@@ -49,6 +49,8 @@ def main():
         if not base.exists():continue
         for folder in sorted([base,*base.rglob('*')]):
             if not folder.is_dir() or any(x.startswith('.') or x.startswith('_') for x in folder.relative_to(base).parts):continue
+            # Exclude the shared simulator launcher
+            if kind == "simulators" and "launch" in folder.relative_to(base).parts:continue
             if folder==base:continue
             meta=readmeta(folder)
             if meta.get('published') is False:continue
