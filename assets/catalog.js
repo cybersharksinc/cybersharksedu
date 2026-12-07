@@ -8,7 +8,7 @@
   if (!kind || !list || !search || !category) return;
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pretty = value => String(value || '').replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-  const hrefFor = item => '../' + item.url.split('/').map(encodeURIComponent).join('/');
+  const hrefFor = item => item.kind === 'simulators' ? 'launch/?sim=' + encodeURIComponent(item.url) : '../' + item.url.split('/').map(encodeURIComponent).join('/');
   const card = (title, subtitle, label, href, tags = []) => `<a class="card card-link" href="${escapeHtml(href)}"><h3>${escapeHtml(title)}</h3>${subtitle ? `<p>${escapeHtml(subtitle)}</p>` : ''}${tags.length ? `<p class="catalog-tags">${tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</p>` : ''}<span class="card-action">${escapeHtml(label)} &rarr;</span></a>`;
   const urlState = () => {
     const p = new URLSearchParams(location.hash.replace(/^#/, ''));
