@@ -5,6 +5,7 @@ import json, re, html
 ROOT=Path(__file__).resolve().parents[1]
 KINDS=('simulators','blog','lessons','projects','resources')
 IGNORE={'index.html','404.html'}
+INTERNAL_DIRS = {'launch'}
 def title(s):return s.replace('-',' ').replace('_',' ').strip().title()
 def safe(p):return p.relative_to(ROOT).as_posix()
 def readmeta(folder):
