@@ -1,0 +1,13 @@
+{
+  "title": "Service & Script Troubleshooting",
+  "category": "Linux Administration",
+  "description": "Diagnose scripts and system services.",
+  "tags": [
+    "Linux",
+    "Troubleshooting"
+  ],
+  "courses": [
+    "Linux"
+  ],
+  "published": true
+}

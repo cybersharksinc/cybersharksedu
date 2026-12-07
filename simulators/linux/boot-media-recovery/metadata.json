@@ -1,0 +1,13 @@
+{
+  "title": "Boot Media & File Recovery",
+  "category": "Linux Administration",
+  "description": "Practice live-boot recovery and mounting filesystems.",
+  "tags": [
+    "Linux",
+    "Troubleshooting"
+  ],
+  "courses": [
+    "Linux"
+  ],
+  "published": true
+}

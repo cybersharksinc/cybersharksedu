@@ -1,0 +1,34 @@
+[
+  {
+    "kind": "simulators",
+    "title": "Boot Media & File Recovery",
+    "category": "Linux Administration",
+    "url": "simulators/linux/boot-media-recovery/index.html",
+    "description": "Practice live-boot recovery and mounting filesystems.",
+    "tags": [
+      "Linux",
+      "Troubleshooting"
+    ],
+    "courses": [
+      "Linux"
+    ],
+    "difficulty": "",
+    "date": ""
+  },
+  {
+    "kind": "simulators",
+    "title": "Service & Script Troubleshooting",
+    "category": "Linux Administration",
+    "url": "simulators/linux/service-troubleshooting/index.html",
+    "description": "Diagnose scripts and system services.",
+    "tags": [
+      "Linux",
+      "Troubleshooting"
+    ],
+    "courses": [
+      "Linux"
+    ],
+    "difficulty": "",
+    "date": ""
+  }
+]
