@@ -74,14 +74,35 @@ const show=which=>{
   query.focus();
   return true;
 };
+const relevance=(entry,q)=>{
+  if(!q)return 0;
+  const name=String(entry.term||'').toLowerCase();
+  const aliases=(entry.aliases||[]).map(a=>String(a).toLowerCase());
+  if(name===q)return 100;
+  if(name.startsWith(q))return 90;
+  if(name.includes(q))return 80;
+  if(aliases.some(a=>a===q))return 70;
+  if(aliases.some(a=>a.startsWith(q)))return 60;
+  if(aliases.some(a=>a.includes(q)))return 50;
+  if(String(entry.definition||'').toLowerCase().includes(q))return 30;
+  if(String(entry.example||'').toLowerCase().includes(q))return 20;
+  if(String(entry.options||'').toLowerCase().includes(q))return 10;
+  return -1;
+};
 const render=()=>{
   const source=mode==='glossary'?glossary:reference;
   if(!source)return;
   const q=query.value.trim().toLowerCase();
   const entries=Array.isArray(source)?source:source.entries;
-  const found=entries.filter(e=>[e.term,e.definition,e.example||'',e.options||'',...(e.aliases||[])].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.term.localeCompare(b.term)).slice(0,40);
+  const found=entries
+    .map(entry=>({entry,score:relevance(entry,q)}))
+    .filter(item=>item.score>=0)
+    .sort((a,b)=>b.score-a.score||a.entry.term.localeCompare(b.entry.term))
+    .slice(0,40)
+    .map(item=>item.entry);
   results.innerHTML=found.map(e=>`<article class="cs-glossary-entry"><strong>${safe(e.term)}</strong><small>${safe(e.category||'')}</small><p>${safe(e.definition||'')}</p>${mode==='reference'&&e.example?`<div class="cs-command-example"><code>${safe(e.example)}</code><button type="button" class="cs-action" data-copy-example="${safe(e.id||e.term)}">Copy</button></div>`:''}${mode==='reference'&&e.options?`<p class="cs-command-options"><b>Common options:</b> ${safe(e.options)}</p>`:''}${e.aliases?.length?`<span class="cs-alias">Also: ${safe(e.aliases.join(', '))}</span>`:''}</article>`).join('')||'<p>No matching entries.</p>';
 };
+
 async function openReference(){
  if(!show('reference'))return;
  if(!referenceDataUrl){results.innerHTML='<p>This reference has no searchable dataset configured. Use “Open full reference” to view it.</p>';return;}
