@@ -1,75 +1,48 @@
-/* Cybersharks catalog: three-level simulator navigation; other catalogs unchanged. */
-(() => {
-  'use strict';
-  const kind = document.body.dataset.catalogKind;
-  const list = document.getElementById('catalog-results');
-  const search = document.getElementById('catalog-search');
-  const category = document.getElementById('catalog-category');
-  if (!kind || !list || !search || !category) return;
-  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const pretty = value => String(value || '').replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-  const hrefFor = item => '../' + item.url.split('/').map(encodeURIComponent).join('/');
-  const card = (title, subtitle, label, href, tags = []) => `<a class="card card-link" href="${escapeHtml(href)}"><h3>${escapeHtml(title)}</h3>${subtitle ? `<p>${escapeHtml(subtitle)}</p>` : ''}${tags.length ? `<p class="catalog-tags">${tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</p>` : ''}<span class="card-action">${escapeHtml(label)} &rarr;</span></a>`;
-  const urlState = () => {
-    const p = new URLSearchParams(location.hash.replace(/^#/, ''));
-    return { group: p.get('group') || '', module: p.get('module') || '' };
-  };
-  const navHref = (group = '', module = '') => {
-    const p = new URLSearchParams();
-    if (group) p.set('group', group);
-    if (module) p.set('module', module);
-    return p.toString() ? '#' + p.toString() : '#';
-  };
-  const moduleFor = item => {
-    if (item.module) return String(item.module);
-    const segments = String(item.url).split('/').filter(Boolean);
-    // simulators / group / module / simulator / index.html
-    // When there is no module folder, use a neutral catch-all module.
-    return segments.length >= 5 ? pretty(segments[2]) : 'General';
-  };
-  fetch('../assets/catalog.json', {cache: 'no-cache'})
-    .then(response => { if (!response.ok) throw Error('Catalog unavailable'); return response.json(); })
-    .then(all => {
-      const items = all.filter(item => item.kind === kind);
-      const groups = [...new Set(items.map(item => item.category || 'Uncategorized'))].sort();
-      groups.forEach(group => { const option = document.createElement('option'); option.value = group; option.textContent = group; category.append(option); });
-      const breadcrumb = document.createElement('nav');
-      breadcrumb.className = 'catalog-breadcrumb';
-      breadcrumb.setAttribute('aria-label', 'Simulator library navigation');
-      list.before(breadcrumb);
-      function render() {
-        const query = search.value.trim().toLowerCase();
-        const selected = category.value;
-        const state = kind === 'simulators' ? urlState() : {group:'', module:''};
-        const matching = items.filter(item => (!selected || item.category === selected) && [item.title, item.description, item.category, moduleFor(item), ...(item.tags || []), ...(item.courses || [])].join(' ').toLowerCase().includes(query));
-        if (kind !== 'simulators') {
-          breadcrumb.hidden = true;
-          list.innerHTML = matching.map(item => card(item.title, item.description, 'Open content', hrefFor(item), [...(item.tags || []), ...(item.courses || [])])).join('') || '<p>No matching published content yet.</p>';
-          return;
-        }
-        const searching = !!query || !!selected;
-        if (searching) {
-          breadcrumb.innerHTML = `<a href="#">All simulations</a><span> / Search results</span>`;
-          list.innerHTML = matching.map(item => card(item.title, `${item.category} / ${moduleFor(item)}${item.description ? ' / ' + item.description : ''}`, 'Open simulator', hrefFor(item), item.tags || [])).join('') || '<p>No matching simulators.</p>';
-          return;
-        }
-        const group = groups.includes(state.group) ? state.group : '';
-        const groupItems = items.filter(item => item.category === group);
-        const modules = [...new Set(groupItems.map(moduleFor))].sort();
-        const module = modules.includes(state.module) ? state.module : '';
-        breadcrumb.innerHTML = `<a href="#">All simulations</a>${group ? ` <span aria-hidden="true">/</span> <a href="${escapeHtml(navHref(group))}">${escapeHtml(group)}</a>` : ''}${module ? ` <span aria-hidden="true">/</span> <span aria-current="page">${escapeHtml(module)}</span>` : ''}`;
-        if (!group) {
-          list.innerHTML = groups.map(g => card(g, `${items.filter(item => item.category === g).length} simulators`, 'Browse modules', navHref(g))).join('') || '<p>No simulators published yet.</p>';
-        } else if (!module) {
-          list.innerHTML = modules.map(m => card(m, `${groupItems.filter(item => moduleFor(item) === m).length} simulators`, 'Browse simulators', navHref(group, m))).join('');
-        } else {
-          list.innerHTML = groupItems.filter(item => moduleFor(item) === module).map(item => card(item.title, item.description, 'Launch simulator', hrefFor(item), item.tags || [])).join('');
-        }
-      }
-      search.addEventListener('input', render);
-      category.addEventListener('change', render);
-      window.addEventListener('hashchange', render);
-      render();
-    })
-    .catch(error => { list.textContent = 'Catalog unavailable. Check the GitHub Actions catalog build and deployment.'; console.error(error); });
+/* Cybersharks catalog: folder-driven simulator hierarchy; other catalogs unchanged. */
+(()=>{'use strict';
+const kind=document.body.dataset.catalogKind,list=document.getElementById('catalog-results'),search=document.getElementById('catalog-search'),category=document.getElementById('catalog-category');
+if(!kind||!list||!search||!category)return;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pretty=s=>decodeURIComponent(s).replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+const root=new URL('../',location.href),site=p=>new URL(p,root).href;
+const folderParts=item=>{const p=decodeURIComponent(item.url).split('/').filter(Boolean);return p[0]==='simulators'?p.slice(1,-1):[]};
+const folderPath=item=>folderParts(item).slice(0,-1).join('/');
+const navHref=path=>'#'+new URLSearchParams({path}).toString();
+const card=(title,subtitle,label,href,tags=[])=>`<a class="card card-link" href="${esc(href)}"><h3>${esc(title)}</h3>${subtitle?`<p>${esc(subtitle)}</p>`:''}${tags.length?`<p class="catalog-tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}<span class="card-action">${esc(label)} &rarr;</span></a>`;
+fetch(site('assets/catalog.json'),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catalog unavailable');return r.json()}).then(all=>{
+ const items=all.filter(i=>i.kind===kind);
+ const groups=[...new Set(items.map(i=>i.category||'Uncategorized'))].sort();
+ for(const g of groups){const o=document.createElement('option');o.value=g;o.textContent=g;category.append(o)}
+ const crumb=document.createElement('nav');crumb.className='catalog-breadcrumb';crumb.setAttribute('aria-label','Library navigation');list.before(crumb);
+ function render(){
+  const q=search.value.trim().toLowerCase(),selected=category.value;
+  const matching=items.filter(i=>(!selected||i.category===selected)&&[i.title,i.description,i.category,folderPath(i),...(i.tags||[]),...(i.courses||[])].join(' ').toLowerCase().includes(q));
+  if(kind!=='simulators'){
+   crumb.hidden=true;list.innerHTML=matching.map(i=>card(i.title,i.description,'Open content',site(i.url),[...(i.tags||[]),...(i.courses||[])])).join('')||'<p>No matching published content yet.</p>';return;
+  }
+  crumb.hidden=false;
+  if(q||selected){crumb.innerHTML='<a href="#">All simulations</a> / Search results';list.innerHTML=matching.map(i=>card(i.title,`${i.category||''} / ${folderPath(i)}${i.description?' / '+i.description:''}`,'Open simulator',site(i.url),i.tags||[])).join('')||'<p>No matching simulators.</p>';return}
+  const params=new URLSearchParams(location.hash.replace(/^#/,''));
+  let path=params.get('path')||'';
+  // Support existing bookmarked #group and #module links.
+  if(!params.has('path')&&params.has('group')){
+   const group=params.get('group');const module=params.get('module');
+   const groupFolder=items.find(i=>i.category===group);
+   if(groupFolder){const base=folderParts(groupFolder)[0];path=module?`${base}/${module}`:base}
+  }
+  const allFolders=new Set(['']);for(const i of items){const parts=folderParts(i);for(let n=1;n<parts.length;n++)allFolders.add(parts.slice(0,n).join('/'))}
+  if(!allFolders.has(path))path='';
+  const chain=path?path.split('/'):[];
+  const links=[`<a href="#">All simulations</a>`];for(let n=1;n<=chain.length;n++)links.push(`<a href="${esc(navHref(chain.slice(0,n).join('/')))}">${esc(pretty(chain[n-1]))}</a>`);
+  crumb.innerHTML=links.join(' / ');
+  const children=new Map(),files=[];
+  for(const i of items){const parts=folderParts(i),parent=parts.slice(0,-1).join('/');
+   if(parent===path){files.push(i);continue}
+   if((!path||parent.startsWith(path+'/'))&&parts.length>chain.length+1){const sub=parts.slice(0,chain.length+1).join('/');if(!children.has(sub))children.set(sub,0);children.set(sub,children.get(sub)+1)}
+  }
+  const folders=[...children.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([p,count])=>card(pretty(p.split('/').at(-1)),`${count} simulator${count===1?'':'s'}`,'Browse',navHref(p)));
+  list.innerHTML=folders.concat(files.map(i=>card(i.title,i.description,'Launch simulator',site(i.url),i.tags||[]))).join('')||'<p>No simulators in this folder.</p>';
+ }
+ search.addEventListener('input',render);category.addEventListener('change',render);window.addEventListener('hashchange',render);render();
+}).catch(e=>{list.textContent='Catalog unavailable. Check the GitHub Actions catalog build.';console.error(e)});
 })();
