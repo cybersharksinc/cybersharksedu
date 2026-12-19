@@ -1,0 +1,1085 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "basename",
+      "term": "basename",
+      "category": "Files & Directories",
+      "definition": "Extract the filename portion of a path.",
+      "example": "basename /var/log/auth.log",
+      "options": "Useful in scripts and path manipulation.",
+      "aliases": []
+    },
+    {
+      "id": "cat",
+      "term": "cat",
+      "category": "Files & Directories",
+      "definition": "Display or concatenate file content.",
+      "example": "cat /etc/os-release",
+      "options": "-n number lines; -A show nonprinting characters. Not ideal for huge files.",
+      "aliases": []
+    },
+    {
+      "id": "cp",
+      "term": "cp",
+      "category": "Files & Directories",
+      "definition": "Copy files and directories.",
+      "example": "cp -a source/ backup/",
+      "options": "-r/-R recursive; -a preserve attributes; -i prompt before overwrite; -v verbose.",
+      "aliases": []
+    },
+    {
+      "id": "df",
+      "term": "df",
+      "category": "Files & Directories",
+      "definition": "Report filesystem space usage.",
+      "example": "df -hT",
+      "options": "-h readable; -T filesystem type; -i inode usage.",
+      "aliases": []
+    },
+    {
+      "id": "dirname",
+      "term": "dirname",
+      "category": "Files & Directories",
+      "definition": "Extract the directory portion of a path.",
+      "example": "dirname /var/log/auth.log",
+      "options": "Useful in scripts and path manipulation.",
+      "aliases": []
+    },
+    {
+      "id": "du",
+      "term": "du",
+      "category": "Files & Directories",
+      "definition": "Estimate disk usage by files or directories.",
+      "example": "du -sh ~/Downloads",
+      "options": "-s summary; -h readable; -a all files; --max-depth=N.",
+      "aliases": []
+    },
+    {
+      "id": "file",
+      "term": "file",
+      "category": "Files & Directories",
+      "definition": "Identify file content type.",
+      "example": "file backup.sh",
+      "options": "-i MIME-style output; file extensions alone may be misleading.",
+      "aliases": []
+    },
+    {
+      "id": "head",
+      "term": "head",
+      "category": "Files & Directories",
+      "definition": "Display the beginning of a file.",
+      "example": "head -n 20 /var/log/syslog",
+      "options": "-n N number of lines; -c N bytes.",
+      "aliases": []
+    },
+    {
+      "id": "less",
+      "term": "less",
+      "category": "Files & Directories",
+      "definition": "Page through text one screen at a time.",
+      "example": "less /var/log/syslog",
+      "options": "-N line numbers; /text search; q quit; G end.",
+      "aliases": []
+    },
+    {
+      "id": "ln",
+      "term": "ln",
+      "category": "Files & Directories",
+      "definition": "Create hard or symbolic links.",
+      "example": "ln -s /opt/app/config.ini ~/config-link",
+      "options": "-s symbolic link; -f replace existing destination (careful).",
+      "aliases": []
+    },
+    {
+      "id": "mkdir",
+      "term": "mkdir",
+      "category": "Files & Directories",
+      "definition": "Create directories.",
+      "example": "mkdir -p ~/projects/lab1",
+      "options": "-p create parent directories; -m set mode.",
+      "aliases": []
+    },
+    {
+      "id": "mv",
+      "term": "mv",
+      "category": "Files & Directories",
+      "definition": "Move or rename files and directories.",
+      "example": "mv report.txt reports/",
+      "options": "-i prompt before overwrite; -n no overwrite; -v verbose.",
+      "aliases": []
+    },
+    {
+      "id": "readlink",
+      "term": "readlink",
+      "category": "Files & Directories",
+      "definition": "Display a symbolic link's destination.",
+      "example": "readlink -f ~/config-link",
+      "options": "-f resolve path; -e require existing components.",
+      "aliases": []
+    },
+    {
+      "id": "rm",
+      "term": "rm",
+      "category": "Files & Directories",
+      "definition": "Remove files and directories.",
+      "example": "rm -i old.txt",
+      "options": "-i prompt; -r recursive; -f force. Deletion normally bypasses GUI Trash; use extreme care with -r and -f.",
+      "aliases": []
+    },
+    {
+      "id": "rmdir",
+      "term": "rmdir",
+      "category": "Files & Directories",
+      "definition": "Remove empty directories.",
+      "example": "rmdir old-folder",
+      "options": "Fails if directory is not empty; -p can remove empty parents.",
+      "aliases": []
+    },
+    {
+      "id": "stat",
+      "term": "stat",
+      "category": "Files & Directories",
+      "definition": "Display filesystem metadata.",
+      "example": "stat /usr/local/sbin/backup.sh",
+      "options": "-c FORMAT custom output; displays mode, owner, size, and timestamps.",
+      "aliases": []
+    },
+    {
+      "id": "tail",
+      "term": "tail",
+      "category": "Files & Directories",
+      "definition": "Display the end of a file or follow changes.",
+      "example": "tail -f /var/log/syslog",
+      "options": "-n N lines; -f follow appended data; -F follow across log rotation.",
+      "aliases": []
+    },
+    {
+      "id": "touch",
+      "term": "touch",
+      "category": "Files & Directories",
+      "definition": "Create an empty file or update its timestamps.",
+      "example": "touch notes.txt",
+      "options": "-c do not create; -t specify timestamp. Existing content is not erased.",
+      "aliases": []
+    },
+    {
+      "id": "cd",
+      "term": "cd",
+      "category": "Navigation",
+      "definition": "Change the shell's working directory.",
+      "example": "cd /var/log",
+      "options": "cd .. parent; cd ~ home; cd - previous directory.",
+      "aliases": []
+    },
+    {
+      "id": "find",
+      "term": "find",
+      "category": "Navigation",
+      "definition": "Find files and directories using criteria.",
+      "example": "find /usr/local -type f -name 'backup.sh'",
+      "options": "-name pattern; -iname case-insensitive; -type f/d; -maxdepth N; -mtime N; -size N; -exec action. Search scope affects permissions and speed.",
+      "aliases": []
+    },
+    {
+      "id": "locate",
+      "term": "locate",
+      "category": "Navigation",
+      "definition": "Find paths from a maintained filename index.",
+      "example": "locate backup.sh",
+      "options": "-i case-insensitive; -n N limit results. Results can be stale; index tool/package varies.",
+      "aliases": []
+    },
+    {
+      "id": "ls",
+      "term": "ls",
+      "category": "Navigation",
+      "definition": "List directory contents.",
+      "example": "ls -lah /var/log",
+      "options": "-l long listing; -a include hidden; -h readable sizes; -R recursive; -t newest first.",
+      "aliases": []
+    },
+    {
+      "id": "pwd",
+      "term": "pwd",
+      "category": "Navigation",
+      "definition": "Print the current working directory.",
+      "example": "pwd",
+      "options": "Displays the absolute path of the shell's current directory.",
+      "aliases": []
+    },
+    {
+      "id": "realpath",
+      "term": "realpath",
+      "category": "Navigation",
+      "definition": "Resolve a path to an absolute canonical path.",
+      "example": "realpath ./backup.sh",
+      "options": "-e require existing components; -m tolerate missing components.",
+      "aliases": []
+    },
+    {
+      "id": "tree",
+      "term": "tree",
+      "category": "Navigation",
+      "definition": "Show a directory hierarchy.",
+      "example": "tree -L 2 ~/Documents",
+      "options": "-L N limit depth; -a hidden files; -d directories only. May require installation.",
+      "aliases": []
+    },
+    {
+      "id": "type",
+      "term": "type",
+      "category": "Navigation",
+      "definition": "Explain how the shell resolves a command.",
+      "example": "type -a ls",
+      "options": "-a show all matches including aliases, functions, builtins, and executables.",
+      "aliases": []
+    },
+    {
+      "id": "which",
+      "term": "which",
+      "category": "Navigation",
+      "definition": "Find an executable on the shell's PATH.",
+      "example": "which python3",
+      "options": "Shows a matching executable path; shell builtins and aliases may require type instead.",
+      "aliases": []
+    },
+    {
+      "id": "curl",
+      "term": "curl",
+      "category": "Networking",
+      "definition": "Transfer data using URLs and inspect HTTP responses.",
+      "example": "curl -I https://example.com",
+      "options": "-I headers only; -L follow redirects; -o output file; -v verbose; --fail treat HTTP errors as failures.",
+      "aliases": []
+    },
+    {
+      "id": "dig",
+      "term": "dig",
+      "category": "Networking",
+      "definition": "Query DNS records.",
+      "example": "dig example.com A",
+      "options": "A/AAAA/MX/TXT record types; +short concise output; @server choose resolver.",
+      "aliases": []
+    },
+    {
+      "id": "ethtool",
+      "term": "ethtool",
+      "category": "Networking",
+      "definition": "Inspect Ethernet device capabilities and link status.",
+      "example": "sudo ethtool eth0",
+      "options": "-i driver info; -S statistics; interface support varies.",
+      "aliases": []
+    },
+    {
+      "id": "firewall-cmd",
+      "term": "firewall-cmd",
+      "category": "Networking",
+      "definition": "Manage firewalld firewall configuration.",
+      "example": "sudo firewall-cmd --list-all",
+      "options": "--add-service; --remove-service; --permanent; --reload. Requires firewalld.",
+      "aliases": []
+    },
+    {
+      "id": "hostname",
+      "term": "hostname",
+      "category": "Networking",
+      "definition": "Display or set the current host name.",
+      "example": "hostname",
+      "options": "-I display assigned addresses; setting name may require privilege.",
+      "aliases": []
+    },
+    {
+      "id": "hostnamectl",
+      "term": "hostnamectl",
+      "category": "Networking",
+      "definition": "Inspect or change system hostname metadata.",
+      "example": "hostnamectl status",
+      "options": "set-hostname NAME; requires systemd.",
+      "aliases": []
+    },
+    {
+      "id": "ip",
+      "term": "ip",
+      "category": "Networking",
+      "definition": "Display and configure IP addresses, links, and routes.",
+      "example": "ip -br addr",
+      "options": "addr; link; route; neigh; -br brief; -s statistics. Changes may be temporary.",
+      "aliases": []
+    },
+    {
+      "id": "nmap",
+      "term": "nmap",
+      "category": "Networking",
+      "definition": "Discover hosts and inspect ports on authorized systems.",
+      "example": "nmap -sV -p 22,80 192.168.56.10",
+      "options": "-sn discovery; -Pn skip discovery; -sT connect; -sS SYN; -sU UDP; -sV versions; -O OS guess; -p ports; -p- all TCP ports; -oN/-oX/-oA output; -T0..5 timing. Scan only authorized targets.",
+      "aliases": []
+    },
+    {
+      "id": "nmcli",
+      "term": "nmcli",
+      "category": "Networking",
+      "definition": "Manage NetworkManager network connections.",
+      "example": "nmcli device status",
+      "options": "connection show; device status; connection up/down; requires NetworkManager.",
+      "aliases": []
+    },
+    {
+      "id": "nslookup",
+      "term": "nslookup",
+      "category": "Networking",
+      "definition": "Query DNS records through a resolver.",
+      "example": "nslookup example.com",
+      "options": "Useful quick DNS query; dig often offers more control.",
+      "aliases": []
+    },
+    {
+      "id": "ping",
+      "term": "ping",
+      "category": "Networking",
+      "definition": "Test reachability using ICMP echo messages.",
+      "example": "ping -c 4 192.168.56.1",
+      "options": "-c count; -W timeout; blocked ICMP does not prove host is offline.",
+      "aliases": []
+    },
+    {
+      "id": "resolvectl",
+      "term": "resolvectl",
+      "category": "Networking",
+      "definition": "Inspect systemd-resolved DNS settings.",
+      "example": "resolvectl status",
+      "options": "query name; status; dns interface. Requires systemd-resolved.",
+      "aliases": []
+    },
+    {
+      "id": "rsync",
+      "term": "rsync",
+      "category": "Networking",
+      "definition": "Synchronize files efficiently.",
+      "example": "rsync -av --dry-run source/ destination/",
+      "options": "-a archive; -v verbose; --delete remove extra destination files (careful); --dry-run preview.",
+      "aliases": []
+    },
+    {
+      "id": "scp",
+      "term": "scp",
+      "category": "Networking",
+      "definition": "Copy files over SSH.",
+      "example": "scp report.txt student@192.168.56.10:~/",
+      "options": "-P port; -r recursive. Uses SSH; modern implementations may use SFTP.",
+      "aliases": []
+    },
+    {
+      "id": "ss",
+      "term": "ss",
+      "category": "Networking",
+      "definition": "Inspect sockets and network listeners.",
+      "example": "ss -tulpen",
+      "options": "-t TCP; -u UDP; -l listening; -p process; -n numeric; -e extended.",
+      "aliases": []
+    },
+    {
+      "id": "ssh",
+      "term": "ssh",
+      "category": "Networking",
+      "definition": "Open an encrypted remote shell.",
+      "example": "ssh student@192.168.56.10",
+      "options": "-p port; -i key file; -L local forwarding; verify host key before trusting.",
+      "aliases": []
+    },
+    {
+      "id": "tcpdump",
+      "term": "tcpdump",
+      "category": "Networking",
+      "definition": "Capture and inspect network packets.",
+      "example": "sudo tcpdump -i eth0 -nn 'tcp port 443'",
+      "options": "-i interface; -nn numeric addresses/ports; -w write pcap; -r read pcap; -c packet count. Capture only authorized traffic.",
+      "aliases": []
+    },
+    {
+      "id": "tracepath",
+      "term": "tracepath",
+      "category": "Networking",
+      "definition": "Trace network path and path MTU where supported.",
+      "example": "tracepath example.com",
+      "options": "Often available without elevated privileges.",
+      "aliases": []
+    },
+    {
+      "id": "traceroute",
+      "term": "traceroute",
+      "category": "Networking",
+      "definition": "Trace network hops toward a destination.",
+      "example": "traceroute example.com",
+      "options": "-n numeric; -I ICMP mode. May require installation; results vary with filtering.",
+      "aliases": []
+    },
+    {
+      "id": "ufw",
+      "term": "ufw",
+      "category": "Networking",
+      "definition": "Manage uncomplicated firewall rules.",
+      "example": "sudo ufw status verbose",
+      "options": "allow; deny; delete; enable; disable; status; review remote access before enabling.",
+      "aliases": []
+    },
+    {
+      "id": "wget",
+      "term": "wget",
+      "category": "Networking",
+      "definition": "Download content from URLs.",
+      "example": "wget https://example.com/file.txt",
+      "options": "-O output filename; -c continue; --spider test existence.",
+      "aliases": []
+    },
+    {
+      "id": "apt",
+      "term": "apt",
+      "category": "Packages & System",
+      "definition": "Manage packages on Debian/Ubuntu systems.",
+      "example": "sudo apt update && sudo apt install htop",
+      "options": "update index; install; remove; upgrade; search; show. Do not confuse update with upgrade.",
+      "aliases": []
+    },
+    {
+      "id": "apt-cache",
+      "term": "apt-cache",
+      "category": "Packages & System",
+      "definition": "Query APT package metadata.",
+      "example": "apt-cache policy openssh-server",
+      "options": "search; show; policy; useful for version and repository checks.",
+      "aliases": []
+    },
+    {
+      "id": "date",
+      "term": "date",
+      "category": "Packages & System",
+      "definition": "Display or format the current date and time.",
+      "example": "date -Is",
+      "options": "-u UTC; +FORMAT custom output.",
+      "aliases": []
+    },
+    {
+      "id": "dnf",
+      "term": "dnf",
+      "category": "Packages & System",
+      "definition": "Manage packages on Fedora/RHEL-family systems.",
+      "example": "sudo dnf install htop",
+      "options": "install; remove; upgrade; search; info; history.",
+      "aliases": []
+    },
+    {
+      "id": "dpkg",
+      "term": "dpkg",
+      "category": "Packages & System",
+      "definition": "Inspect and manage Debian package files.",
+      "example": "dpkg -l",
+      "options": "-l list; -L package files; -S owning package; -i install local .deb (dependencies may need repair).",
+      "aliases": []
+    },
+    {
+      "id": "env",
+      "term": "env",
+      "category": "Packages & System",
+      "definition": "Show environment variables or run with modified environment.",
+      "example": "env | sort",
+      "options": "-i empty environment; NAME=value command temporary setting.",
+      "aliases": []
+    },
+    {
+      "id": "export",
+      "term": "export",
+      "category": "Packages & System",
+      "definition": "Mark shell variables for inheritance by child processes.",
+      "example": "export EDITOR=nano",
+      "options": "Shell builtin; changes affect current shell and descendants.",
+      "aliases": []
+    },
+    {
+      "id": "pacman",
+      "term": "pacman",
+      "category": "Packages & System",
+      "definition": "Manage packages on Arch-based systems.",
+      "example": "sudo pacman -Syu",
+      "options": "-S install/sync; -Syu update system; -R remove; -Q list installed.",
+      "aliases": []
+    },
+    {
+      "id": "printenv",
+      "term": "printenv",
+      "category": "Packages & System",
+      "definition": "Print environment variable values.",
+      "example": "printenv PATH",
+      "options": "Can inspect one or all exported environment variables.",
+      "aliases": []
+    },
+    {
+      "id": "rpm",
+      "term": "rpm",
+      "category": "Packages & System",
+      "definition": "Inspect and manage RPM packages.",
+      "example": "rpm -qa",
+      "options": "-qa installed; -qi package info; -ql files; -qf file owner.",
+      "aliases": []
+    },
+    {
+      "id": "source",
+      "term": "source",
+      "category": "Packages & System",
+      "definition": "Run commands from a file in the current shell.",
+      "example": "source ~/.bashrc",
+      "options": "Bash builtin; . file is an alternative. Only source trusted files.",
+      "aliases": []
+    },
+    {
+      "id": "timedatectl",
+      "term": "timedatectl",
+      "category": "Packages & System",
+      "definition": "Inspect or configure system time settings.",
+      "example": "timedatectl status",
+      "options": "set-timezone ZONE; set-ntp true; requires systemd.",
+      "aliases": []
+    },
+    {
+      "id": "uname",
+      "term": "uname",
+      "category": "Packages & System",
+      "definition": "Display kernel and system information.",
+      "example": "uname -a",
+      "options": "-r kernel release; -m machine architecture; -s kernel name.",
+      "aliases": []
+    },
+    {
+      "id": "uptime",
+      "term": "uptime",
+      "category": "Packages & System",
+      "definition": "Show system uptime and load averages.",
+      "example": "uptime",
+      "options": "-p pretty uptime; -s boot time.",
+      "aliases": []
+    },
+    {
+      "id": "zypper",
+      "term": "zypper",
+      "category": "Packages & System",
+      "definition": "Manage packages on openSUSE systems.",
+      "example": "sudo zypper install htop",
+      "options": "refresh; install; update; search; remove.",
+      "aliases": []
+    },
+    {
+      "id": "chgrp",
+      "term": "chgrp",
+      "category": "Permissions & Users",
+      "definition": "Change a file's group.",
+      "example": "sudo chgrp backups /srv/backups",
+      "options": "-R recursive; requires permission to change group.",
+      "aliases": []
+    },
+    {
+      "id": "chmod",
+      "term": "chmod",
+      "category": "Permissions & Users",
+      "definition": "Change file permission bits.",
+      "example": "chmod u+x /usr/local/sbin/backup.sh",
+      "options": "u/g/o/a user/group/other/all; +/-/= adjust bits; -R recursive; numeric modes such as 755.",
+      "aliases": []
+    },
+    {
+      "id": "chown",
+      "term": "chown",
+      "category": "Permissions & Users",
+      "definition": "Change file owner or group.",
+      "example": "sudo chown root:root /usr/local/sbin/backup.sh",
+      "options": "-R recursive; owner:group syntax; requires appropriate privilege.",
+      "aliases": []
+    },
+    {
+      "id": "groups",
+      "term": "groups",
+      "category": "Permissions & Users",
+      "definition": "Show a user's group memberships.",
+      "example": "groups student",
+      "options": "Group changes may require a new login session.",
+      "aliases": []
+    },
+    {
+      "id": "id",
+      "term": "id",
+      "category": "Permissions & Users",
+      "definition": "Display user and group identifiers.",
+      "example": "id student",
+      "options": "-u user ID; -g primary group ID; -G supplemental group IDs.",
+      "aliases": []
+    },
+    {
+      "id": "passwd",
+      "term": "passwd",
+      "category": "Permissions & Users",
+      "definition": "Change a user's password.",
+      "example": "passwd",
+      "options": "sudo passwd username to change another user's password when authorized.",
+      "aliases": []
+    },
+    {
+      "id": "su",
+      "term": "su",
+      "category": "Permissions & Users",
+      "definition": "Switch user or start a shell as another user.",
+      "example": "su - trainee",
+      "options": "- login shell; requires appropriate credentials or privilege.",
+      "aliases": []
+    },
+    {
+      "id": "sudo",
+      "term": "sudo",
+      "category": "Permissions & Users",
+      "definition": "Execute an authorized command with elevated or another user's privileges.",
+      "example": "sudo systemctl status backup.service",
+      "options": "-u user select user; -l list permissions; -k invalidate cached credentials.",
+      "aliases": []
+    },
+    {
+      "id": "umask",
+      "term": "umask",
+      "category": "Permissions & Users",
+      "definition": "View or set default permission mask.",
+      "example": "umask 027",
+      "options": "-S symbolic display; affects default permissions for newly created files/directories.",
+      "aliases": []
+    },
+    {
+      "id": "useradd",
+      "term": "useradd",
+      "category": "Permissions & Users",
+      "definition": "Create a local user account (low-level tool).",
+      "example": "sudo useradd -m trainee",
+      "options": "-m create home; -s shell; -G supplemental groups. Some distros prefer adduser.",
+      "aliases": []
+    },
+    {
+      "id": "userdel",
+      "term": "userdel",
+      "category": "Permissions & Users",
+      "definition": "Delete a local user account.",
+      "example": "sudo userdel trainee",
+      "options": "-r remove home and mail spool; confirm data retention requirements first.",
+      "aliases": []
+    },
+    {
+      "id": "usermod",
+      "term": "usermod",
+      "category": "Permissions & Users",
+      "definition": "Modify an existing local account.",
+      "example": "sudo usermod -aG sudo trainee",
+      "options": "-aG append supplementary groups; -s shell; -L lock account.",
+      "aliases": []
+    },
+    {
+      "id": "whoami",
+      "term": "whoami",
+      "category": "Permissions & Users",
+      "definition": "Show the effective current username.",
+      "example": "whoami",
+      "options": "Useful after switching user or using elevated shells.",
+      "aliases": []
+    },
+    {
+      "id": "at",
+      "term": "at",
+      "category": "Processes & Services",
+      "definition": "Schedule a command for one-time execution.",
+      "example": "at 17:00",
+      "options": "atq list jobs; atrm remove jobs. Requires at daemon.",
+      "aliases": []
+    },
+    {
+      "id": "crontab",
+      "term": "crontab",
+      "category": "Processes & Services",
+      "definition": "Manage scheduled cron jobs.",
+      "example": "crontab -l",
+      "options": "-e edit; -l list; -r remove all user cron entries (careful).",
+      "aliases": []
+    },
+    {
+      "id": "htop",
+      "term": "htop",
+      "category": "Processes & Services",
+      "definition": "Interactive process monitor (optional package).",
+      "example": "htop",
+      "options": "F6 sort; F9 send signal; q quit. May need installation.",
+      "aliases": []
+    },
+    {
+      "id": "jobs",
+      "term": "jobs",
+      "category": "Processes & Services",
+      "definition": "List jobs managed by the current shell.",
+      "example": "jobs -l",
+      "options": "fg resume foreground; bg resume background; only shell job table.",
+      "aliases": []
+    },
+    {
+      "id": "journalctl",
+      "term": "journalctl",
+      "category": "Processes & Services",
+      "definition": "View logs from the systemd journal.",
+      "example": "journalctl -u backup.service -n 50 --no-pager",
+      "options": "-u unit; -b current boot; -f follow; -n N lines; --since time; -p priority.",
+      "aliases": []
+    },
+    {
+      "id": "kill",
+      "term": "kill",
+      "category": "Processes & Services",
+      "definition": "Send a signal to a process.",
+      "example": "kill -TERM 1234",
+      "options": "-TERM request graceful termination; -KILL force termination; -HUP often reloads; signals depend on process.",
+      "aliases": []
+    },
+    {
+      "id": "nice",
+      "term": "nice",
+      "category": "Processes & Services",
+      "definition": "Start a process with adjusted CPU scheduling priority.",
+      "example": "nice -n 10 ./task.sh",
+      "options": "Positive nice values reduce priority; privileges may be needed to raise it.",
+      "aliases": []
+    },
+    {
+      "id": "nohup",
+      "term": "nohup",
+      "category": "Processes & Services",
+      "definition": "Run a command immune to terminal hangup signals.",
+      "example": "nohup ./long-task.sh >task.log 2>&1 &",
+      "options": "Often combined with backgrounding and output redirection.",
+      "aliases": []
+    },
+    {
+      "id": "pgrep",
+      "term": "pgrep",
+      "category": "Processes & Services",
+      "definition": "Find process IDs matching a pattern.",
+      "example": "pgrep -a sshd",
+      "options": "-a show full command line; -u user filter; -f match full command line.",
+      "aliases": []
+    },
+    {
+      "id": "pkill",
+      "term": "pkill",
+      "category": "Processes & Services",
+      "definition": "Signal processes selected by name or attributes.",
+      "example": "pkill -TERM -f 'test-worker'",
+      "options": "-f match full command; -u user filter. Confirm matches before use.",
+      "aliases": []
+    },
+    {
+      "id": "ps",
+      "term": "ps",
+      "category": "Processes & Services",
+      "definition": "Display process information.",
+      "example": "ps aux",
+      "options": "aux broad process listing; -ef alternative; -p PID select process.",
+      "aliases": []
+    },
+    {
+      "id": "renice",
+      "term": "renice",
+      "category": "Processes & Services",
+      "definition": "Change the nice value of an existing process.",
+      "example": "sudo renice 10 -p 1234",
+      "options": "-p PID; -u user; -g process group.",
+      "aliases": []
+    },
+    {
+      "id": "service",
+      "term": "service",
+      "category": "Processes & Services",
+      "definition": "Manage services via a compatibility interface.",
+      "example": "service ssh status",
+      "options": "Common on Debian-family systems; prefer systemctl for systemd-specific tasks.",
+      "aliases": []
+    },
+    {
+      "id": "systemctl",
+      "term": "systemctl",
+      "category": "Processes & Services",
+      "definition": "Inspect and manage systemd units.",
+      "example": "systemctl status backup.service",
+      "options": "status; start; stop; restart; reload; enable; disable; is-active; is-enabled; cat; list-units; list-timers; daemon-reload. Requires systemd.",
+      "aliases": []
+    },
+    {
+      "id": "top",
+      "term": "top",
+      "category": "Processes & Services",
+      "definition": "Monitor processes and resource use interactively.",
+      "example": "top",
+      "options": "-p PID filter; q quit; h help.",
+      "aliases": []
+    },
+    {
+      "id": "blkid",
+      "term": "blkid",
+      "category": "Storage & Recovery",
+      "definition": "Display block device UUIDs and filesystem types.",
+      "example": "sudo blkid",
+      "options": "Useful for fstab and mount identification.",
+      "aliases": []
+    },
+    {
+      "id": "dd",
+      "term": "dd",
+      "category": "Storage & Recovery",
+      "definition": "Copy raw blocks between files or devices.",
+      "example": "sudo dd if=/dev/sdb of=/mnt/recovery/disk.img bs=4M status=progress",
+      "options": "if source; of destination; bs block size. Reversing if/of can destroy data.",
+      "aliases": []
+    },
+    {
+      "id": "dmesg",
+      "term": "dmesg",
+      "category": "Storage & Recovery",
+      "definition": "Inspect kernel ring-buffer messages.",
+      "example": "sudo dmesg --level=err,warn",
+      "options": "-T human-readable timestamps; -w follow; access may be restricted.",
+      "aliases": []
+    },
+    {
+      "id": "fdisk",
+      "term": "fdisk",
+      "category": "Storage & Recovery",
+      "definition": "Inspect or modify partition tables.",
+      "example": "sudo fdisk -l",
+      "options": "-l list disks; interactive writes can destroy partition data.",
+      "aliases": []
+    },
+    {
+      "id": "free",
+      "term": "free",
+      "category": "Storage & Recovery",
+      "definition": "Display RAM and swap usage.",
+      "example": "free -h",
+      "options": "-h human-readable; -m mebibytes.",
+      "aliases": []
+    },
+    {
+      "id": "fsck",
+      "term": "fsck",
+      "category": "Storage & Recovery",
+      "definition": "Check and potentially repair a filesystem.",
+      "example": "sudo fsck -n /dev/sdb1",
+      "options": "-n no changes; run repairs on unmounted filesystems where appropriate.",
+      "aliases": []
+    },
+    {
+      "id": "gzip",
+      "term": "gzip",
+      "category": "Storage & Recovery",
+      "definition": "Compress a file with gzip.",
+      "example": "gzip -k report.log",
+      "options": "-k retain original; -d decompress; gzip generally processes one file at a time.",
+      "aliases": []
+    },
+    {
+      "id": "lsblk",
+      "term": "lsblk",
+      "category": "Storage & Recovery",
+      "definition": "List block devices, partitions, and mounts.",
+      "example": "lsblk -f",
+      "options": "-f filesystems; -o columns; -p full paths.",
+      "aliases": []
+    },
+    {
+      "id": "mount",
+      "term": "mount",
+      "category": "Storage & Recovery",
+      "definition": "Attach a filesystem to a directory.",
+      "example": "sudo mount -o ro /dev/sdb1 /mnt/recovery",
+      "options": "-o ro read-only; -t filesystem type; verify device identity before mounting.",
+      "aliases": []
+    },
+    {
+      "id": "parted",
+      "term": "parted",
+      "category": "Storage & Recovery",
+      "definition": "Inspect or modify disk partitions.",
+      "example": "sudo parted -l",
+      "options": "-l list devices; changing partitions is destructive if misused.",
+      "aliases": []
+    },
+    {
+      "id": "sha256sum",
+      "term": "sha256sum",
+      "category": "Storage & Recovery",
+      "definition": "Compute or verify SHA-256 checksums.",
+      "example": "sha256sum backup.tar.gz",
+      "options": "-c verify checksum file; matching hashes provide evidence of integrity, not authenticity alone.",
+      "aliases": []
+    },
+    {
+      "id": "tar",
+      "term": "tar",
+      "category": "Storage & Recovery",
+      "definition": "Create or extract archive files.",
+      "example": "tar -czf backup.tar.gz Documents/",
+      "options": "-c create; -x extract; -t list; -z gzip; -f archive file; -v verbose.",
+      "aliases": []
+    },
+    {
+      "id": "umount",
+      "term": "umount",
+      "category": "Storage & Recovery",
+      "definition": "Detach a mounted filesystem.",
+      "example": "sudo umount /mnt/recovery",
+      "options": "Unmount only after files are closed and writes are complete.",
+      "aliases": []
+    },
+    {
+      "id": "unzip",
+      "term": "unzip",
+      "category": "Storage & Recovery",
+      "definition": "Extract ZIP archives.",
+      "example": "unzip archive.zip -d output/",
+      "options": "-l list contents; -d destination; -o overwrite without prompting (careful).",
+      "aliases": []
+    },
+    {
+      "id": "apropos",
+      "term": "apropos",
+      "category": "Text & Pipelines",
+      "definition": "Search manual-page descriptions.",
+      "example": "apropos network",
+      "options": "Requires a manual-page index.",
+      "aliases": []
+    },
+    {
+      "id": "awk",
+      "term": "awk",
+      "category": "Text & Pipelines",
+      "definition": "Process structured text by fields and patterns.",
+      "example": "awk '{print $1}' access.log",
+      "options": "-F separator; supports conditions, variables, and calculations.",
+      "aliases": []
+    },
+    {
+      "id": "cut",
+      "term": "cut",
+      "category": "Text & Pipelines",
+      "definition": "Extract selected fields or characters.",
+      "example": "cut -d: -f1 /etc/passwd",
+      "options": "-d delimiter; -f fields; -c character positions.",
+      "aliases": []
+    },
+    {
+      "id": "echo",
+      "term": "echo",
+      "category": "Text & Pipelines",
+      "definition": "Print text or shell-expanded values.",
+      "example": "echo \"$HOME\"",
+      "options": "-n omit newline; printf is often preferable for portable formatting.",
+      "aliases": []
+    },
+    {
+      "id": "grep",
+      "term": "grep",
+      "category": "Text & Pipelines",
+      "definition": "Search text for matching lines.",
+      "example": "grep -Rni 'error' /var/log/myapp",
+      "options": "-i ignore case; -n line numbers; -R recursive; -E extended regex; -v invert match.",
+      "aliases": []
+    },
+    {
+      "id": "help",
+      "term": "help",
+      "category": "Text & Pipelines",
+      "definition": "Display shell builtin help.",
+      "example": "help cd",
+      "options": "Bash builtin; external commands often support --help.",
+      "aliases": []
+    },
+    {
+      "id": "history",
+      "term": "history",
+      "category": "Text & Pipelines",
+      "definition": "Display shell command history.",
+      "example": "history",
+      "options": "History behavior depends on shell settings and session.",
+      "aliases": []
+    },
+    {
+      "id": "man",
+      "term": "man",
+      "category": "Text & Pipelines",
+      "definition": "Open a command's manual page.",
+      "example": "man systemctl",
+      "options": "-k keyword search; /term search within page; q quit.",
+      "aliases": []
+    },
+    {
+      "id": "printf",
+      "term": "printf",
+      "category": "Text & Pipelines",
+      "definition": "Print formatted output.",
+      "example": "printf 'User: %s\\n' \"$USER\"",
+      "options": "Supports format strings and controlled escaping.",
+      "aliases": []
+    },
+    {
+      "id": "sed",
+      "term": "sed",
+      "category": "Text & Pipelines",
+      "definition": "Transform text streams using editing expressions.",
+      "example": "sed -n '1,20p' notes.txt",
+      "options": "-n suppress default printing; -i edit in place (backup recommended).",
+      "aliases": []
+    },
+    {
+      "id": "sort",
+      "term": "sort",
+      "category": "Text & Pipelines",
+      "definition": "Sort lines of text.",
+      "example": "sort -u users.txt",
+      "options": "-n numeric; -r reverse; -u unique; -k key field.",
+      "aliases": []
+    },
+    {
+      "id": "tee",
+      "term": "tee",
+      "category": "Text & Pipelines",
+      "definition": "Write input to both standard output and a file.",
+      "example": "echo 'test' | tee output.txt",
+      "options": "-a append rather than overwrite.",
+      "aliases": []
+    },
+    {
+      "id": "uniq",
+      "term": "uniq",
+      "category": "Text & Pipelines",
+      "definition": "Filter adjacent repeated lines.",
+      "example": "sort names.txt | uniq -c",
+      "options": "-c counts; -d duplicates only; usually sort first.",
+      "aliases": []
+    },
+    {
+      "id": "wc",
+      "term": "wc",
+      "category": "Text & Pipelines",
+      "definition": "Count lines, words, or bytes.",
+      "example": "wc -l access.log",
+      "options": "-l lines; -w words; -c bytes.",
+      "aliases": []
+    },
+    {
+      "id": "xargs",
+      "term": "xargs",
+      "category": "Text & Pipelines",
+      "definition": "Build command arguments from standard input.",
+      "example": "printf '%s\\n' a b | xargs -n1 echo",
+      "options": "-0 null-delimited input; -n max arguments. Beware whitespace and unsafe input.",
+      "aliases": []
+    }
+  ]
+}
