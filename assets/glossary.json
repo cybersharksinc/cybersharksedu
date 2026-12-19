@@ -1,0 +1,3300 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "information-technology",
+      "term": "Information technology",
+      "definition": "Use of computing, networking, software, and data systems to support people and organizations.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "IT"
+      ]
+    },
+    {
+      "id": "hardware",
+      "term": "Hardware",
+      "definition": "Physical components of a computer or electronic system.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "software",
+      "term": "Software",
+      "definition": "Programs and data that instruct computing hardware to perform tasks.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "firmware",
+      "term": "Firmware",
+      "definition": "Software stored on a device that controls its low-level behavior.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "operating-system",
+      "term": "Operating system",
+      "definition": "Software that manages hardware resources and provides services to applications.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "OS"
+      ]
+    },
+    {
+      "id": "kernel",
+      "term": "Kernel",
+      "definition": "Core operating-system component that manages processes, memory, devices, and system calls.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "process",
+      "term": "Process",
+      "definition": "A running instance of a program with its own execution context.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "thread",
+      "term": "Thread",
+      "definition": "A schedulable execution path within a process.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "service",
+      "term": "Service",
+      "definition": "A program or process that provides a function to other programs or users.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "daemon",
+      "term": "Daemon",
+      "definition": "A background service process, especially on Unix-like systems.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "driver",
+      "term": "Driver",
+      "definition": "Software that enables an operating system to communicate with a device.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "application",
+      "term": "Application",
+      "definition": "Software designed to perform a task for a user or another system.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "App"
+      ]
+    },
+    {
+      "id": "binary",
+      "term": "Binary",
+      "definition": "A compiled executable or data represented using two-state digits, depending on context.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "source-code",
+      "term": "Source code",
+      "definition": "Human-readable instructions used to build or run software.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "compilation",
+      "term": "Compilation",
+      "definition": "Translation of source code into another representation, often machine code.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "interpreter",
+      "term": "Interpreter",
+      "definition": "Software that executes or evaluates instructions without requiring a separately compiled executable.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "runtime",
+      "term": "Runtime",
+      "definition": "The environment and supporting components in which a program executes.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "api",
+      "term": "API",
+      "definition": "A defined interface through which software components exchange requests and responses.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "Application programming interface"
+      ]
+    },
+    {
+      "id": "cli",
+      "term": "CLI",
+      "definition": "A text-based interface for issuing commands.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "Command-line interface"
+      ]
+    },
+    {
+      "id": "gui",
+      "term": "GUI",
+      "definition": "An interface using windows, icons, menus, and other graphical controls.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "Graphical user interface"
+      ]
+    },
+    {
+      "id": "shell",
+      "term": "Shell",
+      "definition": "A program that interprets commands and provides access to operating-system functions.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "terminal-emulator",
+      "term": "Terminal emulator",
+      "definition": "An application that presents a text terminal interface to a shell or another program.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "environment-variable",
+      "term": "Environment variable",
+      "definition": "A named value inherited by processes and used to configure behavior.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "path",
+      "term": "Path",
+      "definition": "A string that identifies a location in a filesystem.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "absolute-path",
+      "term": "Absolute path",
+      "definition": "A path that identifies a location starting from the filesystem root.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "relative-path",
+      "term": "Relative path",
+      "definition": "A path interpreted from a current location, such as a working directory.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "working-directory",
+      "term": "Working directory",
+      "definition": "The directory a process uses as the starting point for relative paths.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "Current directory"
+      ]
+    },
+    {
+      "id": "filesystem",
+      "term": "Filesystem",
+      "definition": "A system for organizing and accessing files and directories on storage.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "directory",
+      "term": "Directory",
+      "definition": "A filesystem container for files and other directories.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "Folder"
+      ]
+    },
+    {
+      "id": "file-extension",
+      "term": "File extension",
+      "definition": "A filename suffix often used to suggest file type.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "metadata",
+      "term": "Metadata",
+      "definition": "Information describing other data, such as ownership, timestamps, or format.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "permissions",
+      "term": "Permissions",
+      "definition": "Rules determining which actions users or processes may perform on resources.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "least-privilege",
+      "term": "Least privilege",
+      "definition": "Granting only the access needed to perform an authorized task.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "administrator",
+      "term": "Administrator",
+      "definition": "An account or role authorized to manage system configuration and resources.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "Admin"
+      ]
+    },
+    {
+      "id": "root-account",
+      "term": "Root account",
+      "definition": "The traditional superuser account on Unix-like systems.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "Superuser"
+      ]
+    },
+    {
+      "id": "distribution",
+      "term": "Distribution",
+      "definition": "A packaged operating-system release combining a kernel and supporting software.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "Distro"
+      ]
+    },
+    {
+      "id": "desktop-environment",
+      "term": "Desktop environment",
+      "definition": "A collection of graphical interfaces and applications providing a desktop experience.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "DE"
+      ]
+    },
+    {
+      "id": "package-manager",
+      "term": "Package manager",
+      "definition": "Software that installs, updates, and removes packaged applications and dependencies.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "repository",
+      "term": "Repository",
+      "definition": "A managed collection of software packages or versioned project files, depending on context.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "Repo"
+      ]
+    },
+    {
+      "id": "dependency",
+      "term": "Dependency",
+      "definition": "A component another program requires to work.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "patch",
+      "term": "Patch",
+      "definition": "A change intended to correct a defect or security issue.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "update",
+      "term": "Update",
+      "definition": "A software change that may include fixes, enhancements, or new versions.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "upgrade",
+      "term": "Upgrade",
+      "definition": "A transition to a newer version or capability, often larger than a routine update.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "end-of-life",
+      "term": "End of life",
+      "definition": "The point at which a product no longer receives normal vendor support.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "EOL"
+      ]
+    },
+    {
+      "id": "end-of-support",
+      "term": "End of support",
+      "definition": "The end of a vendor's committed support period.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "EOS"
+      ]
+    },
+    {
+      "id": "legacy-system",
+      "term": "Legacy system",
+      "definition": "An older system retained in use despite newer alternatives.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "backward-compatibility",
+      "term": "Backward compatibility",
+      "definition": "Ability of a newer system to work with older formats or interfaces.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "open-source",
+      "term": "Open source",
+      "definition": "Software distributed under a license permitting access to and modification of source code.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "proprietary-software",
+      "term": "Proprietary software",
+      "definition": "Software whose use, modification, or redistribution is restricted by its owner.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "license",
+      "term": "License",
+      "definition": "Legal terms governing use, modification, or distribution of software or content.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "virtual-machine",
+      "term": "Virtual machine",
+      "definition": "An isolated software-defined computer running its own operating system.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "VM"
+      ]
+    },
+    {
+      "id": "hypervisor",
+      "term": "Hypervisor",
+      "definition": "Software or firmware that creates and manages virtual machines.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "container",
+      "term": "Container",
+      "definition": "An isolated application environment sharing a host operating-system kernel.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "image",
+      "term": "Image",
+      "definition": "A packaged filesystem or system template used to create containers or virtual machines.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "snapshot",
+      "term": "Snapshot",
+      "definition": "A point-in-time record of system or storage state used for rollback or comparison.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "bare-metal",
+      "term": "Bare metal",
+      "definition": "Computing hardware running software without an intervening virtualization layer.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "dual-boot",
+      "term": "Dual boot",
+      "definition": "A system configured to start one of multiple installed operating systems.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "bios",
+      "term": "BIOS",
+      "definition": "Legacy firmware interface used to initialize hardware and start boot processes.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "Basic input/output system"
+      ]
+    },
+    {
+      "id": "uefi",
+      "term": "UEFI",
+      "definition": "Modern firmware interface for initializing hardware and booting operating systems.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "Unified Extensible Firmware Interface"
+      ]
+    },
+    {
+      "id": "bootloader",
+      "term": "Bootloader",
+      "definition": "Software that starts an operating-system kernel.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "partition",
+      "term": "Partition",
+      "definition": "A defined region of a storage device used for organization or filesystems.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "mount",
+      "term": "Mount",
+      "definition": "Make a filesystem accessible at a directory location.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "symbolic-link",
+      "term": "Symbolic link",
+      "definition": "A filesystem object that refers to another path.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "Symlink",
+        "Soft link"
+      ]
+    },
+    {
+      "id": "hard-link",
+      "term": "Hard link",
+      "definition": "An additional directory entry referring to the same filesystem object.",
+      "category": "IT Fundamentals",
+      "aliases": []
+    },
+    {
+      "id": "process-id",
+      "term": "Process ID",
+      "definition": "A numeric identifier assigned to a running process.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "PID"
+      ]
+    },
+    {
+      "id": "standard-input",
+      "term": "Standard input",
+      "definition": "A process's conventional input stream.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "stdin"
+      ]
+    },
+    {
+      "id": "standard-output",
+      "term": "Standard output",
+      "definition": "A process's conventional normal-output stream.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "stdout"
+      ]
+    },
+    {
+      "id": "standard-error",
+      "term": "Standard error",
+      "definition": "A process's conventional error-output stream.",
+      "category": "IT Fundamentals",
+      "aliases": [
+        "stderr"
+      ]
+    },
+    {
+      "id": "network",
+      "term": "Network",
+      "definition": "Interconnected devices that exchange data over communication links.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "lan",
+      "term": "LAN",
+      "definition": "A network covering a limited area such as a building or campus.",
+      "category": "Networking",
+      "aliases": [
+        "Local area network"
+      ]
+    },
+    {
+      "id": "wan",
+      "term": "WAN",
+      "definition": "A network spanning large geographic areas.",
+      "category": "Networking",
+      "aliases": [
+        "Wide area network"
+      ]
+    },
+    {
+      "id": "wlan",
+      "term": "WLAN",
+      "definition": "A local network using wireless communication.",
+      "category": "Networking",
+      "aliases": [
+        "Wireless local area network"
+      ]
+    },
+    {
+      "id": "pan",
+      "term": "PAN",
+      "definition": "A network connecting devices in a person's immediate vicinity.",
+      "category": "Networking",
+      "aliases": [
+        "Personal area network"
+      ]
+    },
+    {
+      "id": "vlan",
+      "term": "VLAN",
+      "definition": "A logical network segment defined at the data-link layer.",
+      "category": "Networking",
+      "aliases": [
+        "Virtual local area network"
+      ]
+    },
+    {
+      "id": "subnet",
+      "term": "Subnet",
+      "definition": "A logically defined portion of an IP network.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "cidr",
+      "term": "CIDR",
+      "definition": "A notation and addressing method that expresses network prefixes by bit length.",
+      "category": "Networking",
+      "aliases": [
+        "Classless inter-domain routing"
+      ]
+    },
+    {
+      "id": "ip-address",
+      "term": "IP address",
+      "definition": "A logical network-layer address used to identify an interface or endpoint.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "ipv4",
+      "term": "IPv4",
+      "definition": "Version 4 of Internet Protocol using 32-bit addresses.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "ipv6",
+      "term": "IPv6",
+      "definition": "Version 6 of Internet Protocol using 128-bit addresses.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "mac-address",
+      "term": "MAC address",
+      "definition": "A link-layer address associated with a network interface.",
+      "category": "Networking",
+      "aliases": [
+        "Media access control address"
+      ]
+    },
+    {
+      "id": "nic",
+      "term": "NIC",
+      "definition": "Hardware or virtual interface connecting a device to a network.",
+      "category": "Networking",
+      "aliases": [
+        "Network interface card",
+        "Network adapter"
+      ]
+    },
+    {
+      "id": "router",
+      "term": "Router",
+      "definition": "A device or function that forwards packets between IP networks.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "switch",
+      "term": "Switch",
+      "definition": "A device that forwards link-layer frames between network ports.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "access-point",
+      "term": "Access point",
+      "definition": "A device that connects wireless clients to a network.",
+      "category": "Networking",
+      "aliases": [
+        "AP"
+      ]
+    },
+    {
+      "id": "gateway",
+      "term": "Gateway",
+      "definition": "A device or address used to reach another network or protocol domain.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "default-gateway",
+      "term": "Default gateway",
+      "definition": "The next-hop router used when no more specific route matches.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "dns",
+      "term": "DNS",
+      "definition": "A distributed naming system that maps domain names to records such as IP addresses.",
+      "category": "Networking",
+      "aliases": [
+        "Domain Name System"
+      ]
+    },
+    {
+      "id": "dhcp",
+      "term": "DHCP",
+      "definition": "A protocol for automatically assigning IP configuration to clients.",
+      "category": "Networking",
+      "aliases": [
+        "Dynamic Host Configuration Protocol"
+      ]
+    },
+    {
+      "id": "nat",
+      "term": "NAT",
+      "definition": "Translation of network address information between address spaces.",
+      "category": "Networking",
+      "aliases": [
+        "Network address translation"
+      ]
+    },
+    {
+      "id": "pat",
+      "term": "PAT",
+      "definition": "Translation that also distinguishes connections using transport ports.",
+      "category": "Networking",
+      "aliases": [
+        "Port address translation",
+        "NAT overload"
+      ]
+    },
+    {
+      "id": "tcp",
+      "term": "TCP",
+      "definition": "A connection-oriented transport protocol providing ordered, reliable byte streams.",
+      "category": "Networking",
+      "aliases": [
+        "Transmission Control Protocol"
+      ]
+    },
+    {
+      "id": "udp",
+      "term": "UDP",
+      "definition": "A connectionless transport protocol that sends datagrams without delivery guarantees.",
+      "category": "Networking",
+      "aliases": [
+        "User Datagram Protocol"
+      ]
+    },
+    {
+      "id": "icmp",
+      "term": "ICMP",
+      "definition": "A protocol used for IP network errors and diagnostic messages.",
+      "category": "Networking",
+      "aliases": [
+        "Internet Control Message Protocol"
+      ]
+    },
+    {
+      "id": "arp",
+      "term": "ARP",
+      "definition": "An IPv4 protocol for resolving network-layer addresses to link-layer addresses.",
+      "category": "Networking",
+      "aliases": [
+        "Address Resolution Protocol"
+      ]
+    },
+    {
+      "id": "ndp",
+      "term": "NDP",
+      "definition": "An IPv6 protocol suite for neighbor discovery and address resolution.",
+      "category": "Networking",
+      "aliases": [
+        "Neighbor Discovery Protocol"
+      ]
+    },
+    {
+      "id": "http",
+      "term": "HTTP",
+      "definition": "An application protocol for web requests and responses.",
+      "category": "Networking",
+      "aliases": [
+        "Hypertext Transfer Protocol"
+      ]
+    },
+    {
+      "id": "https",
+      "term": "HTTPS",
+      "definition": "HTTP protected by TLS for confidentiality and integrity.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "tls",
+      "term": "TLS",
+      "definition": "A protocol for protecting communication between applications.",
+      "category": "Networking",
+      "aliases": [
+        "Transport Layer Security"
+      ]
+    },
+    {
+      "id": "ssl",
+      "term": "SSL",
+      "definition": "An obsolete family of secure transport protocols superseded by TLS.",
+      "category": "Networking",
+      "aliases": [
+        "Secure Sockets Layer"
+      ]
+    },
+    {
+      "id": "ssh",
+      "term": "SSH",
+      "definition": "A protocol for encrypted remote access and related services.",
+      "category": "Networking",
+      "aliases": [
+        "Secure Shell"
+      ]
+    },
+    {
+      "id": "ftp",
+      "term": "FTP",
+      "definition": "A file-transfer protocol that does not inherently encrypt credentials or content.",
+      "category": "Networking",
+      "aliases": [
+        "File Transfer Protocol"
+      ]
+    },
+    {
+      "id": "sftp",
+      "term": "SFTP",
+      "definition": "A file-transfer protocol running over SSH.",
+      "category": "Networking",
+      "aliases": [
+        "SSH File Transfer Protocol"
+      ]
+    },
+    {
+      "id": "smtp",
+      "term": "SMTP",
+      "definition": "A protocol for transferring email between mail systems.",
+      "category": "Networking",
+      "aliases": [
+        "Simple Mail Transfer Protocol"
+      ]
+    },
+    {
+      "id": "imap",
+      "term": "IMAP",
+      "definition": "A protocol for accessing and managing email stored on a server.",
+      "category": "Networking",
+      "aliases": [
+        "Internet Message Access Protocol"
+      ]
+    },
+    {
+      "id": "pop3",
+      "term": "POP3",
+      "definition": "A protocol for retrieving email from a server.",
+      "category": "Networking",
+      "aliases": [
+        "Post Office Protocol version 3"
+      ]
+    },
+    {
+      "id": "vpn",
+      "term": "VPN",
+      "definition": "A logical private network connection carried over another network.",
+      "category": "Networking",
+      "aliases": [
+        "Virtual private network"
+      ]
+    },
+    {
+      "id": "ssid",
+      "term": "SSID",
+      "definition": "A name identifying a wireless network.",
+      "category": "Networking",
+      "aliases": [
+        "Service set identifier"
+      ]
+    },
+    {
+      "id": "wpa3",
+      "term": "WPA3",
+      "definition": "A family of Wi-Fi security protocols introduced after WPA2.",
+      "category": "Networking",
+      "aliases": [
+        "Wi-Fi Protected Access 3"
+      ]
+    },
+    {
+      "id": "802-1x",
+      "term": "802.1X",
+      "definition": "A standard for port-based network access control.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "radius",
+      "term": "RADIUS",
+      "definition": "A protocol for centralized authentication, authorization, and accounting.",
+      "category": "Networking",
+      "aliases": [
+        "Remote Authentication Dial-In User Service"
+      ]
+    },
+    {
+      "id": "port",
+      "term": "Port",
+      "definition": "A transport-layer identifier used to distinguish network services or endpoints.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "socket",
+      "term": "Socket",
+      "definition": "A software endpoint for network communication.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "packet",
+      "term": "Packet",
+      "definition": "A unit of data transferred across a network layer.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "frame",
+      "term": "Frame",
+      "definition": "A data-link-layer unit of transmitted data.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "mtu",
+      "term": "MTU",
+      "definition": "The largest protocol data unit a link can carry without fragmentation.",
+      "category": "Networking",
+      "aliases": [
+        "Maximum transmission unit"
+      ]
+    },
+    {
+      "id": "latency",
+      "term": "Latency",
+      "definition": "The time delay between an action and its response or delivery.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "bandwidth",
+      "term": "Bandwidth",
+      "definition": "The capacity of a communication channel over time.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "throughput",
+      "term": "Throughput",
+      "definition": "The rate of successfully delivered data.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "jitter",
+      "term": "Jitter",
+      "definition": "Variation in packet delay over time.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "packet-loss",
+      "term": "Packet loss",
+      "definition": "Packets that fail to reach their intended destination.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "ttl",
+      "term": "TTL",
+      "definition": "A field limiting how long a packet may remain in a network.",
+      "category": "Networking",
+      "aliases": [
+        "Time to live"
+      ]
+    },
+    {
+      "id": "routing-table",
+      "term": "Routing table",
+      "definition": "A set of rules used to choose paths for network traffic.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "firewall",
+      "term": "Firewall",
+      "definition": "A system that permits or blocks traffic according to defined rules.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "proxy",
+      "term": "Proxy",
+      "definition": "An intermediary that sends requests on behalf of another system.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "reverse-proxy",
+      "term": "Reverse proxy",
+      "definition": "A server that receives client requests and forwards them to backend services.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "load-balancer",
+      "term": "Load balancer",
+      "definition": "A component that distributes work or traffic across multiple resources.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "cdn",
+      "term": "CDN",
+      "definition": "A distributed service that delivers content from geographically dispersed locations.",
+      "category": "Networking",
+      "aliases": [
+        "Content delivery network"
+      ]
+    },
+    {
+      "id": "qos",
+      "term": "QoS",
+      "definition": "Techniques for prioritizing or managing network traffic.",
+      "category": "Networking",
+      "aliases": [
+        "Quality of service"
+      ]
+    },
+    {
+      "id": "broadcast",
+      "term": "Broadcast",
+      "definition": "Communication delivered to all members of a broadcast domain.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "multicast",
+      "term": "Multicast",
+      "definition": "Communication delivered to a subscribed group of receivers.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "unicast",
+      "term": "Unicast",
+      "definition": "Communication from one sender to one destination.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "loopback",
+      "term": "Loopback",
+      "definition": "A local interface or path that returns traffic to the originating host.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "osi-model",
+      "term": "OSI model",
+      "definition": "A seven-layer conceptual model for network communication.",
+      "category": "Networking",
+      "aliases": [
+        "Open Systems Interconnection model"
+      ]
+    },
+    {
+      "id": "tcp-ip-model",
+      "term": "TCP/IP model",
+      "definition": "A layered model describing Internet networking protocols.",
+      "category": "Networking",
+      "aliases": [
+        "Internet protocol suite"
+      ]
+    },
+    {
+      "id": "handshake",
+      "term": "Handshake",
+      "definition": "An exchange of messages that establishes communication parameters or state.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "three-way-handshake",
+      "term": "Three-way handshake",
+      "definition": "The SYN, SYN-ACK, ACK exchange normally used to establish a TCP connection.",
+      "category": "Networking",
+      "aliases": [
+        "TCP handshake"
+      ]
+    },
+    {
+      "id": "fqdn",
+      "term": "FQDN",
+      "definition": "A domain name that specifies its complete location in DNS.",
+      "category": "Networking",
+      "aliases": [
+        "Fully qualified domain name"
+      ]
+    },
+    {
+      "id": "domain-name",
+      "term": "Domain name",
+      "definition": "A human-readable name in the DNS namespace.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "url",
+      "term": "URL",
+      "definition": "An address identifying a resource and how to access it.",
+      "category": "Networking",
+      "aliases": [
+        "Uniform Resource Locator"
+      ]
+    },
+    {
+      "id": "uri",
+      "term": "URI",
+      "definition": "A string identifying a resource, with or without specifying its retrieval method.",
+      "category": "Networking",
+      "aliases": [
+        "Uniform Resource Identifier"
+      ]
+    },
+    {
+      "id": "captive-portal",
+      "term": "Captive portal",
+      "definition": "A network access page requiring interaction before normal connectivity is granted.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "zero-trust",
+      "term": "Zero trust",
+      "definition": "A security approach requiring explicit verification rather than implicit trust based on network location.",
+      "category": "Networking",
+      "aliases": []
+    },
+    {
+      "id": "cia-triad",
+      "term": "CIA Triad",
+      "definition": "A model describing confidentiality, integrity, and availability as core information-security objectives.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "CIA security triad"
+      ]
+    },
+    {
+      "id": "confidentiality",
+      "term": "Confidentiality",
+      "definition": "Protecting information from unauthorized disclosure.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "integrity",
+      "term": "Integrity",
+      "definition": "Protecting information from unauthorized or unintended modification.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "availability",
+      "term": "Availability",
+      "definition": "Ensuring authorized users can access systems and information when needed.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "authentication",
+      "term": "Authentication",
+      "definition": "Verifying a claimed identity.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "AuthN"
+      ]
+    },
+    {
+      "id": "authorization",
+      "term": "Authorization",
+      "definition": "Determining which actions an authenticated identity may perform.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "AuthZ"
+      ]
+    },
+    {
+      "id": "accounting",
+      "term": "Accounting",
+      "definition": "Recording activity or resource usage for auditing and accountability.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "mfa",
+      "term": "MFA",
+      "definition": "Authentication requiring factors from more than one category.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Multi-factor authentication",
+        "Multifactor authentication"
+      ]
+    },
+    {
+      "id": "2fa",
+      "term": "2FA",
+      "definition": "Authentication using two factors, ideally from different categories.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Two-factor authentication"
+      ]
+    },
+    {
+      "id": "passkey",
+      "term": "Passkey",
+      "definition": "A phishing-resistant credential typically based on public-key cryptography.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "password-manager",
+      "term": "Password manager",
+      "definition": "Software that securely stores and helps generate authentication credentials.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "phishing",
+      "term": "Phishing",
+      "definition": "Deceptive messages designed to trick people into disclosing information or taking unsafe actions.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "spear-phishing",
+      "term": "Spear phishing",
+      "definition": "Phishing tailored to a particular person or organization.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "whaling",
+      "term": "Whaling",
+      "definition": "Spear phishing aimed at high-profile targets such as executives.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "smishing",
+      "term": "Smishing",
+      "definition": "Phishing carried out through text messages.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "SMS phishing"
+      ]
+    },
+    {
+      "id": "vishing",
+      "term": "Vishing",
+      "definition": "Phishing carried out through voice communication.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Voice phishing"
+      ]
+    },
+    {
+      "id": "social-engineering",
+      "term": "Social engineering",
+      "definition": "Manipulating people into taking actions that compromise security.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "pretexting",
+      "term": "Pretexting",
+      "definition": "Using a fabricated story or role to manipulate a target.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "tailgating",
+      "term": "Tailgating",
+      "definition": "Following an authorized person into a restricted area without authorization.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "shoulder-surfing",
+      "term": "Shoulder surfing",
+      "definition": "Observing someone to obtain sensitive information such as a password.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "malware",
+      "term": "Malware",
+      "definition": "Software designed to disrupt, damage, steal, or gain unauthorized access.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "virus",
+      "term": "Virus",
+      "definition": "Malware that infects files or programs and spreads when they execute.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "worm",
+      "term": "Worm",
+      "definition": "Malware that spreads across systems without needing a host file.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "trojan",
+      "term": "Trojan",
+      "definition": "Malicious software disguised as legitimate software.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Trojan horse"
+      ]
+    },
+    {
+      "id": "ransomware",
+      "term": "Ransomware",
+      "definition": "Malware that encrypts, steals, or otherwise holds data or systems hostage for payment.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "spyware",
+      "term": "Spyware",
+      "definition": "Software that covertly collects information about a user or system.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "rootkit",
+      "term": "Rootkit",
+      "definition": "Tools or techniques used to conceal privileged access or malicious activity.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "botnet",
+      "term": "Botnet",
+      "definition": "A collection of compromised devices controlled for coordinated activity.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "command-and-control",
+      "term": "Command and control",
+      "definition": "Infrastructure or communication used to direct compromised systems.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "C2",
+        "C&C"
+      ]
+    },
+    {
+      "id": "indicator-of-compromise",
+      "term": "Indicator of compromise",
+      "definition": "Evidence suggesting that a system may have been compromised.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "IOC"
+      ]
+    },
+    {
+      "id": "indicator-of-attack",
+      "term": "Indicator of attack",
+      "definition": "Behavioral evidence suggesting an attack is underway.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "IOA"
+      ]
+    },
+    {
+      "id": "threat-actor",
+      "term": "Threat actor",
+      "definition": "An individual or group responsible for a malicious or potentially harmful activity.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Adversary"
+      ]
+    },
+    {
+      "id": "attack-surface",
+      "term": "Attack surface",
+      "definition": "The collection of points through which an attacker might interact with a system.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "threat",
+      "term": "Threat",
+      "definition": "A circumstance or actor capable of causing harm.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "vulnerability",
+      "term": "Vulnerability",
+      "definition": "A weakness that can be exploited or cause security failure.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "exploit",
+      "term": "Exploit",
+      "definition": "A method or code that takes advantage of a vulnerability.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "exposure",
+      "term": "Exposure",
+      "definition": "A condition that makes information or systems accessible to potential harm.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "risk",
+      "term": "Risk",
+      "definition": "The potential for loss or harm arising from uncertainty and threats.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "likelihood",
+      "term": "Likelihood",
+      "definition": "An estimate of how probable an event is.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "impact",
+      "term": "Impact",
+      "definition": "The consequence of an event for an organization or system.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "mitigation",
+      "term": "Mitigation",
+      "definition": "An action that reduces risk or its consequences.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "compensating-control",
+      "term": "Compensating control",
+      "definition": "An alternative safeguard used when a preferred control cannot be implemented.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "defense-in-depth",
+      "term": "Defense in depth",
+      "definition": "Use of multiple complementary security controls.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "hardening",
+      "term": "Hardening",
+      "definition": "Reducing unnecessary functionality and tightening security configuration.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "attack-vector",
+      "term": "Attack vector",
+      "definition": "The method or path used to attempt a compromise.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "attack-chain",
+      "term": "Attack chain",
+      "definition": "A sequence of stages through which an adversary pursues an objective.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Kill chain"
+      ]
+    },
+    {
+      "id": "mitre-att-ck",
+      "term": "MITRE ATT&CK",
+      "definition": "A knowledge base describing observed adversary tactics and techniques.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "ATT&CK"
+      ]
+    },
+    {
+      "id": "ttp",
+      "term": "TTP",
+      "definition": "A pattern of adversary tactics, techniques, and procedures.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Tactics techniques and procedures"
+      ]
+    },
+    {
+      "id": "reconnaissance",
+      "term": "Reconnaissance",
+      "definition": "Gathering information about a target or environment.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Recon"
+      ]
+    },
+    {
+      "id": "osint",
+      "term": "OSINT",
+      "definition": "Collecting and analyzing information from publicly available sources.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Open-source intelligence"
+      ]
+    },
+    {
+      "id": "passive-reconnaissance",
+      "term": "Passive reconnaissance",
+      "definition": "Information gathering without directly interacting with the target systems.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "active-reconnaissance",
+      "term": "Active reconnaissance",
+      "definition": "Information gathering that directly interacts with target systems.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "port-scanning",
+      "term": "Port scanning",
+      "definition": "Probing transport ports to determine their apparent accessibility.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "vulnerability-scanning",
+      "term": "Vulnerability scanning",
+      "definition": "Automated checks for known weaknesses or insecure configurations.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "penetration-testing",
+      "term": "Penetration testing",
+      "definition": "Authorized security testing that attempts to demonstrate exploitable weaknesses.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Pentest"
+      ]
+    },
+    {
+      "id": "red-team",
+      "term": "Red team",
+      "definition": "A group simulating adversary behavior to test defenses and detection.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "blue-team",
+      "term": "Blue team",
+      "definition": "A group responsible for monitoring, defending, and responding to threats.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "purple-teaming",
+      "term": "Purple teaming",
+      "definition": "Collaboration between offensive and defensive teams to improve detection and response.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "soc",
+      "term": "SOC",
+      "definition": "A team or function that monitors, detects, investigates, and responds to security threats.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Security operations center"
+      ]
+    },
+    {
+      "id": "siem",
+      "term": "SIEM",
+      "definition": "A platform for collecting, correlating, and analyzing security event data.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Security information and event management"
+      ]
+    },
+    {
+      "id": "soar",
+      "term": "SOAR",
+      "definition": "Tools for coordinating and automating security operations workflows.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Security orchestration automation and response"
+      ]
+    },
+    {
+      "id": "edr",
+      "term": "EDR",
+      "definition": "Endpoint-focused threat detection and response capabilities.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Endpoint detection and response"
+      ]
+    },
+    {
+      "id": "xdr",
+      "term": "XDR",
+      "definition": "Detection and response combining telemetry across multiple security domains.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Extended detection and response"
+      ]
+    },
+    {
+      "id": "ids",
+      "term": "IDS",
+      "definition": "A system that monitors activity and alerts on suspicious patterns.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Intrusion detection system"
+      ]
+    },
+    {
+      "id": "ips",
+      "term": "IPS",
+      "definition": "A system that can detect and block suspicious activity.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Intrusion prevention system"
+      ]
+    },
+    {
+      "id": "dlp",
+      "term": "DLP",
+      "definition": "Controls intended to prevent inappropriate disclosure or movement of sensitive data.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Data loss prevention"
+      ]
+    },
+    {
+      "id": "incident",
+      "term": "Incident",
+      "definition": "An event that compromises or threatens security policy or operations.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "incident-response",
+      "term": "Incident response",
+      "definition": "The process of preparing for, detecting, containing, eradicating, and recovering from incidents.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "IR"
+      ]
+    },
+    {
+      "id": "containment",
+      "term": "Containment",
+      "definition": "Actions taken to limit the spread or impact of a security incident.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "eradication",
+      "term": "Eradication",
+      "definition": "Removal of the underlying cause or artifacts of an incident.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "recovery",
+      "term": "Recovery",
+      "definition": "Restoring normal operations after an incident.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "digital-forensics",
+      "term": "Digital forensics",
+      "definition": "Collection and analysis of digital evidence in a defensible manner.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "DFIR"
+      ]
+    },
+    {
+      "id": "chain-of-custody",
+      "term": "Chain of custody",
+      "definition": "Documentation of who handled evidence, when, and for what purpose.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "log",
+      "term": "Log",
+      "definition": "A recorded event or message from a system or application.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "audit-trail",
+      "term": "Audit trail",
+      "definition": "A record of actions or changes that supports accountability and investigation.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "false-positive",
+      "term": "False positive",
+      "definition": "An alert or test result incorrectly indicating a condition exists.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "false-negative",
+      "term": "False negative",
+      "definition": "A test result that fails to identify a condition that actually exists.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "attacker-in-the-middle",
+      "term": "Attacker-in-the-middle",
+      "definition": "An attack in which an adversary intercepts or alters communications between parties.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "AiTM",
+        "Adversary-in-the-middle",
+        "Man-in-the-middle",
+        "MITM"
+      ]
+    },
+    {
+      "id": "on-path-attack",
+      "term": "On-path attack",
+      "definition": "An attack carried out by an adversary positioned along a communication path.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "On-path adversary"
+      ]
+    },
+    {
+      "id": "eavesdropping",
+      "term": "Eavesdropping",
+      "definition": "Unauthorized observation of communications or information.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "replay-attack",
+      "term": "Replay attack",
+      "definition": "Reuse of captured valid data to deceive a system.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "session-hijacking",
+      "term": "Session hijacking",
+      "definition": "Taking control of or abusing an authenticated session.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "credential-stuffing",
+      "term": "Credential stuffing",
+      "definition": "Trying credentials exposed elsewhere against other accounts.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "password-spraying",
+      "term": "Password spraying",
+      "definition": "Trying a small number of common passwords across many accounts.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "brute-force-attack",
+      "term": "Brute-force attack",
+      "definition": "Repeatedly trying possible credentials or keys.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "privilege-escalation",
+      "term": "Privilege escalation",
+      "definition": "Gaining permissions beyond those initially available.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "lateral-movement",
+      "term": "Lateral movement",
+      "definition": "Moving between systems or accounts after an initial foothold.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "persistence",
+      "term": "Persistence",
+      "definition": "Maintaining access to a system across restarts or changes.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "exfiltration",
+      "term": "Exfiltration",
+      "definition": "Unauthorized transfer of information out of an environment.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Data exfiltration"
+      ]
+    },
+    {
+      "id": "data-breach",
+      "term": "Data breach",
+      "definition": "An incident involving unauthorized access to or disclosure of data.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "data-leak",
+      "term": "Data leak",
+      "definition": "Exposure of information, sometimes without an active intrusion.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "data-dump",
+      "term": "Data dump",
+      "definition": "A collection of data published or transferred in bulk, sometimes from a breach.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "dark-web",
+      "term": "Dark web",
+      "definition": "Web services reachable through anonymity networks rather than ordinary browsing.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "threat-intelligence",
+      "term": "Threat intelligence",
+      "definition": "Evidence-based information about threats used to guide decisions.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "CTI",
+        "Cyber threat intelligence"
+      ]
+    },
+    {
+      "id": "cve",
+      "term": "CVE",
+      "definition": "A standardized identifier for a publicly disclosed cybersecurity vulnerability.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Common Vulnerabilities and Exposures"
+      ]
+    },
+    {
+      "id": "cvss",
+      "term": "CVSS",
+      "definition": "A framework for describing and scoring vulnerability severity.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Common Vulnerability Scoring System"
+      ]
+    },
+    {
+      "id": "cwe",
+      "term": "CWE",
+      "definition": "A classification of software and hardware weakness types.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Common Weakness Enumeration"
+      ]
+    },
+    {
+      "id": "zero-day-vulnerability",
+      "term": "Zero-day vulnerability",
+      "definition": "A vulnerability for which defenders lack an available fix at the time of exploitation.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "0-day"
+      ]
+    },
+    {
+      "id": "patch-management",
+      "term": "Patch management",
+      "definition": "The process of evaluating, deploying, and verifying software fixes.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "vulnerability-management",
+      "term": "Vulnerability management",
+      "definition": "The continuous process of identifying, prioritizing, and addressing weaknesses.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "encryption",
+      "term": "Encryption",
+      "definition": "Transforming data to protect it from unauthorized reading using cryptographic keys.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "decryption",
+      "term": "Decryption",
+      "definition": "Recovering readable data from encrypted information with appropriate keys.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "hash-function",
+      "term": "Hash function",
+      "definition": "A function mapping input data to a fixed-length digest.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "salting",
+      "term": "Salting",
+      "definition": "Adding unique random data before password hashing to reduce reuse attacks.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "symmetric-encryption",
+      "term": "Symmetric encryption",
+      "definition": "Encryption using the same secret key for encryption and decryption.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "asymmetric-cryptography",
+      "term": "Asymmetric cryptography",
+      "definition": "Cryptography using related public and private keys.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Public-key cryptography"
+      ]
+    },
+    {
+      "id": "digital-signature",
+      "term": "Digital signature",
+      "definition": "A cryptographic proof of origin and integrity using a signing key.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "certificate",
+      "term": "Certificate",
+      "definition": "A signed digital document binding an identity or attribute to a public key.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "pki",
+      "term": "PKI",
+      "definition": "Infrastructure for issuing, managing, and validating digital certificates.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Public key infrastructure"
+      ]
+    },
+    {
+      "id": "key-exchange",
+      "term": "Key exchange",
+      "definition": "A protocol for establishing shared cryptographic key material.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "security-policy",
+      "term": "Security policy",
+      "definition": "A documented set of rules governing acceptable security behavior.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "acceptable-use-policy",
+      "term": "Acceptable use policy",
+      "definition": "Rules describing permitted and prohibited use of organizational technology.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "AUP"
+      ]
+    },
+    {
+      "id": "rbac",
+      "term": "RBAC",
+      "definition": "Access control based on assigned roles.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Role-based access control"
+      ]
+    },
+    {
+      "id": "abac",
+      "term": "ABAC",
+      "definition": "Access control based on attributes and policy conditions.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Attribute-based access control"
+      ]
+    },
+    {
+      "id": "acl",
+      "term": "ACL",
+      "definition": "A list specifying permissions for users, groups, or network traffic.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Access control list"
+      ]
+    },
+    {
+      "id": "security-awareness",
+      "term": "Security awareness",
+      "definition": "Training and practices that help people recognize and reduce security risks.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "responsible-disclosure",
+      "term": "Responsible disclosure",
+      "definition": "Reporting security weaknesses to an appropriate party in a coordinated manner.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Coordinated vulnerability disclosure"
+      ]
+    },
+    {
+      "id": "bug-bounty",
+      "term": "Bug bounty",
+      "definition": "A program rewarding eligible reports of security vulnerabilities.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "supply-chain-attack",
+      "term": "Supply-chain attack",
+      "definition": "An attack that compromises software, hardware, or service dependencies to reach downstream targets.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "sbom",
+      "term": "SBOM",
+      "definition": "A structured inventory of software components and dependencies.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "Software bill of materials"
+      ]
+    },
+    {
+      "id": "secure-development-lifecycle",
+      "term": "Secure development lifecycle",
+      "definition": "Integrating security into software planning, design, implementation, and maintenance.",
+      "category": "Cybersecurity",
+      "aliases": [
+        "SSDLC",
+        "Secure SDLC"
+      ]
+    },
+    {
+      "id": "threat-modeling",
+      "term": "Threat modeling",
+      "definition": "A structured process for identifying threats, weaknesses, and mitigations in a design.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "attack-simulation",
+      "term": "Attack simulation",
+      "definition": "A controlled exercise reproducing adversary-like behavior for evaluation.",
+      "category": "Cybersecurity",
+      "aliases": []
+    },
+    {
+      "id": "cloud-computing",
+      "term": "Cloud computing",
+      "definition": "On-demand delivery of computing resources over networks.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "iaas",
+      "term": "IaaS",
+      "definition": "Cloud delivery of virtualized computing infrastructure.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "Infrastructure as a service"
+      ]
+    },
+    {
+      "id": "paas",
+      "term": "PaaS",
+      "definition": "Cloud delivery of managed application platforms.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "Platform as a service"
+      ]
+    },
+    {
+      "id": "saas",
+      "term": "SaaS",
+      "definition": "Software delivered as a managed service over a network.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "Software as a service"
+      ]
+    },
+    {
+      "id": "public-cloud",
+      "term": "Public cloud",
+      "definition": "Cloud infrastructure offered to multiple customers by a provider.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "private-cloud",
+      "term": "Private cloud",
+      "definition": "Cloud infrastructure dedicated to one organization.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "hybrid-cloud",
+      "term": "Hybrid cloud",
+      "definition": "A computing architecture combining private and public environments.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "multi-cloud",
+      "term": "Multi-cloud",
+      "definition": "Use of services from more than one cloud provider.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "region",
+      "term": "Region",
+      "definition": "A provider-defined geographic grouping of cloud infrastructure.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "availability-zone",
+      "term": "Availability zone",
+      "definition": "An isolated location within a cloud region intended to reduce correlated failures.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "AZ"
+      ]
+    },
+    {
+      "id": "object-storage",
+      "term": "Object storage",
+      "definition": "Storage of data as objects with metadata and identifiers.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "block-storage",
+      "term": "Block storage",
+      "definition": "Storage exposing fixed-size blocks to operating systems.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "file-storage",
+      "term": "File storage",
+      "definition": "Storage exposing hierarchical files and directories.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "infrastructure-as-code",
+      "term": "Infrastructure as code",
+      "definition": "Defining and managing infrastructure using versioned machine-readable files.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "IaC"
+      ]
+    },
+    {
+      "id": "ci-cd",
+      "term": "CI/CD",
+      "definition": "Practices for continuously integrating and delivering or deploying software.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "Continuous integration and continuous delivery",
+        "Continuous integration and continuous deployment"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "term": "Pipeline",
+      "definition": "An automated sequence of build, test, or deployment stages.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "artifact",
+      "term": "Artifact",
+      "definition": "An output of a build or development process, such as a package or image.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "orchestration",
+      "term": "Orchestration",
+      "definition": "Coordinated management of multiple services or containers.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "kubernetes",
+      "term": "Kubernetes",
+      "definition": "A platform for orchestrating containerized workloads.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "K8s"
+      ]
+    },
+    {
+      "id": "cluster",
+      "term": "Cluster",
+      "definition": "A group of systems managed together to provide a service.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "node",
+      "term": "Node",
+      "definition": "An individual machine or instance participating in a network or cluster.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "pod",
+      "term": "Pod",
+      "definition": "The smallest deployable workload unit in Kubernetes.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "microservices",
+      "term": "Microservices",
+      "definition": "An architecture that decomposes an application into independently deployable services.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "monolith",
+      "term": "Monolith",
+      "definition": "An application built and deployed as a largely unified unit.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "serverless",
+      "term": "Serverless",
+      "definition": "A cloud execution model where infrastructure management is largely abstracted from the developer.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "observability",
+      "term": "Observability",
+      "definition": "Ability to infer system behavior from telemetry such as logs, metrics, and traces.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "telemetry",
+      "term": "Telemetry",
+      "definition": "Measurements and events collected from systems for analysis.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "metrics",
+      "term": "Metrics",
+      "definition": "Quantitative measurements of system behavior.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "distributed-tracing",
+      "term": "Distributed tracing",
+      "definition": "Tracking a request across multiple services.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "sla",
+      "term": "SLA",
+      "definition": "A contractual commitment to service levels.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "Service level agreement"
+      ]
+    },
+    {
+      "id": "slo",
+      "term": "SLO",
+      "definition": "A measurable target for service reliability.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "Service level objective"
+      ]
+    },
+    {
+      "id": "sli",
+      "term": "SLI",
+      "definition": "A metric used to measure a service's reliability.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "Service level indicator"
+      ]
+    },
+    {
+      "id": "high-availability",
+      "term": "High availability",
+      "definition": "Designing services to remain accessible despite component failures.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "HA"
+      ]
+    },
+    {
+      "id": "failover",
+      "term": "Failover",
+      "definition": "Switching operation to a backup resource after a failure.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "disaster-recovery",
+      "term": "Disaster recovery",
+      "definition": "Restoring systems and services after a major disruption.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "DR"
+      ]
+    },
+    {
+      "id": "rto",
+      "term": "RTO",
+      "definition": "The target maximum time to restore a service after disruption.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "Recovery time objective"
+      ]
+    },
+    {
+      "id": "rpo",
+      "term": "RPO",
+      "definition": "The maximum acceptable age of recoverable data after disruption.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "Recovery point objective"
+      ]
+    },
+    {
+      "id": "backup",
+      "term": "Backup",
+      "definition": "A separate copy of data maintained for restoration.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "replication",
+      "term": "Replication",
+      "definition": "Copying data between systems to improve availability or distribution.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "scalability",
+      "term": "Scalability",
+      "definition": "Ability of a system to accommodate changing workload.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "horizontal-scaling",
+      "term": "Horizontal scaling",
+      "definition": "Increasing capacity by adding more instances.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "vertical-scaling",
+      "term": "Vertical scaling",
+      "definition": "Increasing capacity by adding resources to an existing instance.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "git",
+      "term": "Git",
+      "definition": "A distributed version-control system.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "commit",
+      "term": "Commit",
+      "definition": "A recorded set of changes in a version-control history.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "branch",
+      "term": "Branch",
+      "definition": "A separate line of development in version control.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "pull-request",
+      "term": "Pull request",
+      "definition": "A proposed set of code changes submitted for review before merging.",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "PR",
+        "Merge request"
+      ]
+    },
+    {
+      "id": "merge-conflict",
+      "term": "Merge conflict",
+      "definition": "A version-control conflict requiring a decision about competing changes.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "rollback",
+      "term": "Rollback",
+      "definition": "Returning a system or deployment to an earlier known state.",
+      "category": "Cloud & DevOps",
+      "aliases": []
+    },
+    {
+      "id": "algorithm",
+      "term": "Algorithm",
+      "definition": "A defined sequence of steps for solving a problem.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "data-structure",
+      "term": "Data structure",
+      "definition": "An organization of data optimized for particular operations.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "variable",
+      "term": "Variable",
+      "definition": "A named location or binding for a value in a program.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "function",
+      "term": "Function",
+      "definition": "A reusable block of code performing a defined operation.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "parameter",
+      "term": "Parameter",
+      "definition": "A named input in a function or operation definition.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "argument",
+      "term": "Argument",
+      "definition": "A value passed to a function or operation.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "exception",
+      "term": "Exception",
+      "definition": "An event indicating an error or unusual condition during execution.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "debugging",
+      "term": "Debugging",
+      "definition": "Finding and correcting defects in software.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "unit-test",
+      "term": "Unit test",
+      "definition": "A test of a small, isolated component.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "integration-test",
+      "term": "Integration test",
+      "definition": "A test of interactions between components.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "regression-test",
+      "term": "Regression test",
+      "definition": "A test checking that previously working behavior still works.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "version-control",
+      "term": "Version control",
+      "definition": "Tracking changes to files and enabling collaboration and recovery.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "ide",
+      "term": "IDE",
+      "definition": "An application combining editing, building, debugging, and other development tools.",
+      "category": "Development & Data",
+      "aliases": [
+        "Integrated development environment"
+      ]
+    },
+    {
+      "id": "framework",
+      "term": "Framework",
+      "definition": "Reusable software structure and conventions for building applications.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "library",
+      "term": "Library",
+      "definition": "Reusable code providing functions or components.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "sdk",
+      "term": "SDK",
+      "definition": "A collection of tools and libraries for building software.",
+      "category": "Development & Data",
+      "aliases": [
+        "Software development kit"
+      ]
+    },
+    {
+      "id": "json",
+      "term": "JSON",
+      "definition": "A text format for structured data interchange.",
+      "category": "Development & Data",
+      "aliases": [
+        "JavaScript Object Notation"
+      ]
+    },
+    {
+      "id": "xml",
+      "term": "XML",
+      "definition": "A markup language for representing structured documents and data.",
+      "category": "Development & Data",
+      "aliases": [
+        "Extensible Markup Language"
+      ]
+    },
+    {
+      "id": "yaml",
+      "term": "YAML",
+      "definition": "A human-readable data serialization format.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "csv",
+      "term": "CSV",
+      "definition": "A plain-text tabular data format with delimited values.",
+      "category": "Development & Data",
+      "aliases": [
+        "Comma-separated values"
+      ]
+    },
+    {
+      "id": "html",
+      "term": "HTML",
+      "definition": "A markup language defining web document structure.",
+      "category": "Development & Data",
+      "aliases": [
+        "Hypertext Markup Language"
+      ]
+    },
+    {
+      "id": "css",
+      "term": "CSS",
+      "definition": "A stylesheet language controlling the presentation of documents.",
+      "category": "Development & Data",
+      "aliases": [
+        "Cascading Style Sheets"
+      ]
+    },
+    {
+      "id": "javascript",
+      "term": "JavaScript",
+      "definition": "A programming language commonly used for web applications.",
+      "category": "Development & Data",
+      "aliases": [
+        "JS"
+      ]
+    },
+    {
+      "id": "dom",
+      "term": "DOM",
+      "definition": "An object model representing the structure of an HTML or XML document.",
+      "category": "Development & Data",
+      "aliases": [
+        "Document Object Model"
+      ]
+    },
+    {
+      "id": "rest",
+      "term": "REST",
+      "definition": "An architectural style for networked application interfaces.",
+      "category": "Development & Data",
+      "aliases": [
+        "Representational state transfer"
+      ]
+    },
+    {
+      "id": "graphql",
+      "term": "GraphQL",
+      "definition": "A query language and runtime for application data APIs.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "websocket",
+      "term": "WebSocket",
+      "definition": "A protocol for persistent bidirectional communication over a network connection.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "database",
+      "term": "Database",
+      "definition": "An organized collection of data managed for access and updates.",
+      "category": "Development & Data",
+      "aliases": [
+        "DB"
+      ]
+    },
+    {
+      "id": "dbms",
+      "term": "DBMS",
+      "definition": "Software for managing databases.",
+      "category": "Development & Data",
+      "aliases": [
+        "Database management system"
+      ]
+    },
+    {
+      "id": "sql",
+      "term": "SQL",
+      "definition": "A language for querying and managing relational databases.",
+      "category": "Development & Data",
+      "aliases": [
+        "Structured Query Language"
+      ]
+    },
+    {
+      "id": "nosql",
+      "term": "NoSQL",
+      "definition": "A broad category of non-relational database approaches.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "relational-database",
+      "term": "Relational database",
+      "definition": "A database organizing data in tables linked by keys.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "primary-key",
+      "term": "Primary key",
+      "definition": "A column or set of columns uniquely identifying a table row.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "foreign-key",
+      "term": "Foreign key",
+      "definition": "A reference from one table to another table's key.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "index",
+      "term": "Index",
+      "definition": "A data structure that speeds up lookups at a storage or update cost.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "query",
+      "term": "Query",
+      "definition": "A request to retrieve or manipulate data.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "schema",
+      "term": "Schema",
+      "definition": "A description of how data is structured and constrained.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "normalization",
+      "term": "Normalization",
+      "definition": "Organizing relational data to reduce redundancy and anomalies.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "transaction",
+      "term": "Transaction",
+      "definition": "A unit of database operations treated as a consistent whole.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "acid",
+      "term": "ACID",
+      "definition": "Properties of reliable transactions: atomicity, consistency, isolation, and durability.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "etl",
+      "term": "ETL",
+      "definition": "Extracting, transforming, and loading data between systems.",
+      "category": "Development & Data",
+      "aliases": [
+        "Extract transform load"
+      ]
+    },
+    {
+      "id": "data-warehouse",
+      "term": "Data warehouse",
+      "definition": "A system optimized for analytical queries across integrated data.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "data-lake",
+      "term": "Data lake",
+      "definition": "Storage of raw or varied data for later processing and analysis.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "data-governance",
+      "term": "Data governance",
+      "definition": "Policies and practices for managing data quality, ownership, and use.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "data-lineage",
+      "term": "Data lineage",
+      "definition": "Information describing where data originated and how it changed.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "pii",
+      "term": "PII",
+      "definition": "Information that can identify or be linked to a person.",
+      "category": "Development & Data",
+      "aliases": [
+        "Personally identifiable information"
+      ]
+    },
+    {
+      "id": "data-minimization",
+      "term": "Data minimization",
+      "definition": "Collecting and retaining only data necessary for a purpose.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "accessibility",
+      "term": "Accessibility",
+      "definition": "Designing systems so people with different abilities can use them.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "wcag",
+      "term": "WCAG",
+      "definition": "Guidelines for accessible web content.",
+      "category": "Development & Data",
+      "aliases": [
+        "Web Content Accessibility Guidelines"
+      ]
+    },
+    {
+      "id": "responsive-design",
+      "term": "Responsive design",
+      "definition": "An interface design that adapts to different screen sizes and capabilities.",
+      "category": "Development & Data",
+      "aliases": []
+    },
+    {
+      "id": "ux",
+      "term": "UX",
+      "definition": "The overall experience a person has using a product.",
+      "category": "Development & Data",
+      "aliases": [
+        "User experience"
+      ]
+    },
+    {
+      "id": "ui",
+      "term": "UI",
+      "definition": "The controls and visual elements through which users interact with a system.",
+      "category": "Development & Data",
+      "aliases": [
+        "User interface"
+      ]
+    },
+    {
+      "id": "cpu",
+      "term": "CPU",
+      "definition": "A processor that executes general-purpose instructions.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Central processing unit"
+      ]
+    },
+    {
+      "id": "gpu",
+      "term": "GPU",
+      "definition": "A processor optimized for parallel graphics and compute workloads.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Graphics processing unit"
+      ]
+    },
+    {
+      "id": "ram",
+      "term": "RAM",
+      "definition": "Volatile working memory used by running programs.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Random access memory"
+      ]
+    },
+    {
+      "id": "rom",
+      "term": "ROM",
+      "definition": "Nonvolatile memory used to store fixed or rarely changed data.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Read-only memory"
+      ]
+    },
+    {
+      "id": "ssd",
+      "term": "SSD",
+      "definition": "Solid-state storage using semiconductor memory.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Solid-state drive"
+      ]
+    },
+    {
+      "id": "hdd",
+      "term": "HDD",
+      "definition": "Magnetic rotating-disk storage.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Hard disk drive"
+      ]
+    },
+    {
+      "id": "nvme",
+      "term": "NVMe",
+      "definition": "A protocol for accessing nonvolatile storage over high-speed interfaces.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Non-volatile memory express"
+      ]
+    },
+    {
+      "id": "sata",
+      "term": "SATA",
+      "definition": "An interface for connecting storage devices.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Serial ATA"
+      ]
+    },
+    {
+      "id": "pcie",
+      "term": "PCIe",
+      "definition": "A high-speed expansion interconnect.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Peripheral Component Interconnect Express"
+      ]
+    },
+    {
+      "id": "motherboard",
+      "term": "Motherboard",
+      "definition": "The main circuit board connecting processors, memory, storage, and peripherals.",
+      "category": "Hardware & Support",
+      "aliases": []
+    },
+    {
+      "id": "psu",
+      "term": "PSU",
+      "definition": "A component that supplies regulated electrical power to a computer.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Power supply unit"
+      ]
+    },
+    {
+      "id": "ups",
+      "term": "UPS",
+      "definition": "A battery-backed system that provides temporary power during outages.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Uninterruptible power supply"
+      ]
+    },
+    {
+      "id": "raid",
+      "term": "RAID",
+      "definition": "A method of combining drives for performance or fault tolerance; not a substitute for backups.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Redundant array of independent disks"
+      ]
+    },
+    {
+      "id": "ecc-memory",
+      "term": "ECC memory",
+      "definition": "Memory capable of detecting and correcting certain errors.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Error-correcting code memory"
+      ]
+    },
+    {
+      "id": "thermal-throttling",
+      "term": "Thermal throttling",
+      "definition": "Automatic reduction of performance to limit temperature.",
+      "category": "Hardware & Support",
+      "aliases": []
+    },
+    {
+      "id": "post",
+      "term": "POST",
+      "definition": "Firmware checks performed during system startup.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Power-on self-test"
+      ]
+    },
+    {
+      "id": "peripheral",
+      "term": "Peripheral",
+      "definition": "An attached device providing input, output, or additional capability.",
+      "category": "Hardware & Support",
+      "aliases": []
+    },
+    {
+      "id": "troubleshooting",
+      "term": "Troubleshooting",
+      "definition": "A systematic process for identifying and correcting a problem.",
+      "category": "Hardware & Support",
+      "aliases": []
+    },
+    {
+      "id": "root-cause-analysis",
+      "term": "Root cause analysis",
+      "definition": "Investigation to identify underlying causes rather than only symptoms.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "RCA"
+      ]
+    },
+    {
+      "id": "ticket",
+      "term": "Ticket",
+      "definition": "A tracked record of a request, incident, or work item.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Work order"
+      ]
+    },
+    {
+      "id": "escalation",
+      "term": "Escalation",
+      "definition": "Transfer of an issue to a person or team with additional authority or expertise.",
+      "category": "Hardware & Support",
+      "aliases": []
+    },
+    {
+      "id": "sop",
+      "term": "SOP",
+      "definition": "A documented sequence of steps for performing a repeatable task.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Standard operating procedure"
+      ]
+    },
+    {
+      "id": "knowledge-base",
+      "term": "Knowledge base",
+      "definition": "An organized collection of support and operational guidance.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "KB"
+      ]
+    },
+    {
+      "id": "change-management",
+      "term": "Change management",
+      "definition": "A controlled process for proposing, evaluating, and implementing changes.",
+      "category": "Hardware & Support",
+      "aliases": []
+    },
+    {
+      "id": "configuration-management",
+      "term": "Configuration management",
+      "definition": "Tracking and maintaining the intended state of systems.",
+      "category": "Hardware & Support",
+      "aliases": []
+    },
+    {
+      "id": "asset-inventory",
+      "term": "Asset inventory",
+      "definition": "A record of organizational equipment, software, and other managed assets.",
+      "category": "Hardware & Support",
+      "aliases": []
+    },
+    {
+      "id": "mttr",
+      "term": "MTTR",
+      "definition": "A measure of average time to restore service or repair a failure.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Mean time to repair",
+        "Mean time to recovery"
+      ]
+    },
+    {
+      "id": "preventive-maintenance",
+      "term": "Preventive maintenance",
+      "definition": "Routine actions intended to reduce the likelihood of failure.",
+      "category": "Hardware & Support",
+      "aliases": []
+    },
+    {
+      "id": "remote-desktop",
+      "term": "Remote desktop",
+      "definition": "A technology allowing interactive access to another computer's graphical session.",
+      "category": "Hardware & Support",
+      "aliases": []
+    },
+    {
+      "id": "kvm-switch",
+      "term": "KVM switch",
+      "definition": "A device for controlling multiple computers using shared peripherals.",
+      "category": "Hardware & Support",
+      "aliases": [
+        "Keyboard video mouse switch"
+      ]
+    },
+    {
+      "id": "imaging",
+      "term": "Imaging",
+      "definition": "Creating or deploying a standardized copy of a system or disk.",
+      "category": "Hardware & Support",
+      "aliases": []
+    },
+    {
+      "id": "provisioning",
+      "term": "Provisioning",
+      "definition": "Preparing computing resources with the required software and configuration.",
+      "category": "Hardware & Support",
+      "aliases": []
+    },
+    {
+      "id": "artificial-intelligence",
+      "term": "Artificial intelligence",
+      "definition": "Computer systems performing tasks associated with perception, prediction, reasoning, or generation.",
+      "category": "AI & Emerging Tech",
+      "aliases": [
+        "AI"
+      ]
+    },
+    {
+      "id": "machine-learning",
+      "term": "Machine learning",
+      "definition": "Methods that learn patterns from data to make predictions or decisions.",
+      "category": "AI & Emerging Tech",
+      "aliases": [
+        "ML"
+      ]
+    },
+    {
+      "id": "deep-learning",
+      "term": "Deep learning",
+      "definition": "Machine learning using multi-layer neural networks.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    },
+    {
+      "id": "neural-network",
+      "term": "Neural network",
+      "definition": "A model composed of interconnected mathematical units whose parameters are learned.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    },
+    {
+      "id": "llm",
+      "term": "LLM",
+      "definition": "A large machine-learning model trained on text or other sequences to predict or generate content.",
+      "category": "AI & Emerging Tech",
+      "aliases": [
+        "Large language model"
+      ]
+    },
+    {
+      "id": "generative-ai",
+      "term": "Generative AI",
+      "definition": "Models that create text, images, audio, code, or other content.",
+      "category": "AI & Emerging Tech",
+      "aliases": [
+        "GenAI"
+      ]
+    },
+    {
+      "id": "training-data",
+      "term": "Training data",
+      "definition": "Examples used to fit a machine-learning model.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    },
+    {
+      "id": "inference",
+      "term": "Inference",
+      "definition": "Using a trained model to produce predictions or outputs.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    },
+    {
+      "id": "fine-tuning",
+      "term": "Fine-tuning",
+      "definition": "Additional training that adapts a pretrained model to a task or domain.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    },
+    {
+      "id": "rag",
+      "term": "RAG",
+      "definition": "A method that retrieves external information to help generate a response.",
+      "category": "AI & Emerging Tech",
+      "aliases": [
+        "Retrieval-augmented generation"
+      ]
+    },
+    {
+      "id": "embedding",
+      "term": "Embedding",
+      "definition": "A numeric representation capturing properties or relationships of data.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    },
+    {
+      "id": "vector-database",
+      "term": "Vector database",
+      "definition": "A system optimized for storing and searching vector representations.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    },
+    {
+      "id": "prompt-injection",
+      "term": "Prompt injection",
+      "definition": "Instructions embedded in lower-trust content that attempt to redirect an AI system.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    },
+    {
+      "id": "hallucination",
+      "term": "Hallucination",
+      "definition": "A model output that appears plausible but is unsupported or incorrect.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    },
+    {
+      "id": "model-quantization",
+      "term": "Model quantization",
+      "definition": "Representing model weights or activations at lower precision to reduce resource needs.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    },
+    {
+      "id": "token",
+      "term": "Token",
+      "definition": "A unit of text or other input processed by a language model.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    },
+    {
+      "id": "context-window",
+      "term": "Context window",
+      "definition": "The amount of input and generated content a model can consider in one interaction.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    },
+    {
+      "id": "edge-computing",
+      "term": "Edge computing",
+      "definition": "Processing data near where it is generated rather than only in centralized systems.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    },
+    {
+      "id": "iot",
+      "term": "IoT",
+      "definition": "Connected physical devices with sensors, software, or network interfaces.",
+      "category": "AI & Emerging Tech",
+      "aliases": [
+        "Internet of Things"
+      ]
+    },
+    {
+      "id": "ot",
+      "term": "OT",
+      "definition": "Technology that monitors or controls physical industrial processes.",
+      "category": "AI & Emerging Tech",
+      "aliases": [
+        "Operational technology"
+      ]
+    },
+    {
+      "id": "ics",
+      "term": "ICS",
+      "definition": "Systems used to monitor and control industrial processes.",
+      "category": "AI & Emerging Tech",
+      "aliases": [
+        "Industrial control systems"
+      ]
+    },
+    {
+      "id": "scada",
+      "term": "SCADA",
+      "definition": "Systems for supervisory monitoring and control of industrial processes.",
+      "category": "AI & Emerging Tech",
+      "aliases": [
+        "Supervisory control and data acquisition"
+      ]
+    },
+    {
+      "id": "digital-twin",
+      "term": "Digital twin",
+      "definition": "A digital representation of a physical object, system, or process.",
+      "category": "AI & Emerging Tech",
+      "aliases": []
+    }
+  ]
+}

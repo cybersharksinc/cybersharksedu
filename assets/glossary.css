@@ -1,0 +1,15 @@
+
+.cs-glossary-page{max-width:1120px;margin:auto;padding:30px 24px;color:#e9f5fb;font:16px/1.6 system-ui,sans-serif}
+.cs-glossary-page input,.cs-glossary-page select{background:#102637;border:1px solid #3a6174;border-radius:8px;color:#e9f5fb;padding:12px;font:inherit}
+.cs-glossary-controls{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.cs-glossary-controls input{flex:2;min-width:230px}.cs-glossary-controls select{flex:1;min-width:200px}
+.cs-glossary-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cs-glossary-entry{background:#102637;border:1px solid #2a4b5e;border-radius:12px;padding:16px;scroll-margin-top:20px}
+.cs-glossary-entry h2{font-size:18px;margin:0 0 6px;color:#e9f5fb}
+.cs-glossary-entry p{margin:4px 0;color:#b9cbd6}.cs-glossary-entry small{color:#45d9bd}
+.cs-glossary-entry .cs-alias{font-size:13px;color:#a7bdca}
+.cs-ref-term{color:inherit;text-decoration:underline dotted #45d9bd;text-underline-offset:3px;cursor:pointer}
+.cs-ref-popover{position:fixed;z-index:99999;width:min(340px,calc(100vw - 24px));background:#102637;color:#e9f5fb;border:1px solid #45d9bd;box-shadow:0 12px 40px #0008;border-radius:10px;padding:14px;font:14px/1.5 system-ui,sans-serif}
+.cs-ref-popover[hidden]{display:none}.cs-ref-popover strong{display:block;margin-right:24px;font-size:16px}
+.cs-ref-popover p{margin:8px 0;color:#c6d8e2}.cs-ref-popover a{color:#45d9bd}
+.cs-ref-close{position:absolute;top:7px;right:7px;background:transparent;color:#e9f5fb;border:0;cursor:pointer;font-size:18px}
