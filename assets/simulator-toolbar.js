@@ -3,7 +3,7 @@
 'use strict';
 const script=document.currentScript;
 if(!script||document.querySelector('.cs-toolbar'))return;
-const siteRoot=new URL('../',script.src);
+const siteRoot=window.CYBERSHARKS_SITE_ROOT ? new URL(window.CYBERSHARKS_SITE_ROOT) : new URL('../',script.src);
 const site=path=>new URL(path,siteRoot).href;
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pretty=s=>decodeURIComponent(s).replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
