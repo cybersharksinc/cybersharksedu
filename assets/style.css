@@ -53,3 +53,10 @@ footer#site-footer{border-top:1px solid var(--line);background:#080d16;padding:2
 @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:0}.hero-graphic{display:none}.site-menu-toggle{display:block}nav.site-nav .links{display:none;width:100%;flex-direction:column;align-items:stretch}nav.site-nav .links.open{display:flex}nav.site-nav .links a{width:100%}}
 @media(max-width:600px){main{padding:28px 17px 60px}.hero{padding:38px 0 45px}h1{font-size:clamp(2.8rem,12vw,4.5rem)}.grid{grid-template-columns:1fr}.cs-section-heading{display:block}.site-footer-inner{flex-direction:column;align-items:flex-start}nav.site-nav{padding:12px 17px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Student-designed electronic shark: compact hero emblem, ready for image replacement */
+.hero-graphic.hero-shark:after{content:none}
+.hero-graphic.hero-shark:before{width:215px;max-width:90%;border-color:#58e7ff44;box-shadow:0 0 0 22px #58e7ff09,0 0 0 46px #58e7ff05,inset 0 0 45px #58e7ff0b}
+.hero-shark img{position:absolute;z-index:1;width:110px;height:auto;max-height:160px;object-fit:contain;filter:drop-shadow(0 0 12px #58e7ff44);image-rendering:auto}
+.hero-shark .hero-corner{bottom:0;right:0}
+@media(max-width:850px){.hero-graphic.hero-shark{display:grid;min-height:215px}.hero-shark img{width:95px}.hero-graphic.hero-shark:before{width:170px}.hero-shark .hero-corner{font-size:9px}}
