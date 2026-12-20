@@ -1,0 +1,15 @@
+{
+  "title": "Example Service Work Order",
+  "description": "A simulated troubleshooting scenario.",
+  "category": "Linux Administration",
+  "tags": [
+    "Linux",
+    "Troubleshooting"
+  ],
+  "courses": [
+    "Linux"
+  ],
+  "difficulty": "Beginner",
+  "date": "",
+  "published": false
+}

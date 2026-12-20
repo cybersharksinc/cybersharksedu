@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "example-tool",
+      "term": "example-tool",
+      "category": "Diagnostics",
+      "definition": "An example command for demonstrating the reference format.",
+      "example": "example-tool --help",
+      "options": "--help displays usage information.",
+      "aliases": []
+    }
+  ]
+}
