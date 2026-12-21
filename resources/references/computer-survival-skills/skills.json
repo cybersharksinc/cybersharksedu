@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "clipboard",
+      "term": "Clipboard",
+      "definition": "Temporary storage used by copy, cut, and paste.",
+      "category": "Application",
+      "aliases": []
+    },
+    {
+      "id": "copy",
+      "term": "Copy",
+      "definition": "Duplicate selected content into the clipboard without removing the original.",
+      "category": "Application",
+      "aliases": []
+    },
+    {
+      "id": "cut",
+      "term": "Cut",
+      "definition": "Place selected content in the clipboard and remove it from its current location.",
+      "category": "Application",
+      "aliases": []
+    },
+    {
+      "id": "paste",
+      "term": "Paste",
+      "definition": "Insert the clipboard contents at the current destination.",
+      "category": "Application",
+      "aliases": []
+    },
+    {
+      "id": "undo",
+      "term": "Undo",
+      "definition": "Reverse a recent edit or operation when supported.",
+      "category": "Application",
+      "aliases": []
+    },
+    {
+      "id": "redo",
+      "term": "Redo",
+      "definition": "Reapply an operation that was undone.",
+      "category": "Application",
+      "aliases": []
+    },
+    {
+      "id": "context-menu",
+      "term": "Context menu",
+      "definition": "A menu of actions related to the selected item, commonly opened with right-click.",
+      "category": "Application",
+      "aliases": []
+    },
+    {
+      "id": "keyboard-shortcut",
+      "term": "Keyboard shortcut",
+      "definition": "A key combination that invokes an action normally available through a menu.",
+      "category": "Application",
+      "aliases": []
+    },
+    {
+      "id": "working-directory",
+      "term": "Working directory",
+      "definition": "The directory a process uses for relative paths. Opening a GUI folder does not change an existing terminal directory.",
+      "category": "Filesystem",
+      "aliases": []
+    },
+    {
+      "id": "file-extension",
+      "term": "File extension",
+      "definition": "The suffix of a filename often associated with its format, such as .txt or .pdf.",
+      "category": "Filesystem",
+      "aliases": []
+    },
+    {
+      "id": "screenshot",
+      "term": "Screenshot",
+      "definition": "An image capture of the whole screen, a window, or a selected region.",
+      "category": "Application",
+      "aliases": []
+    },
+    {
+      "id": "terminal",
+      "term": "Terminal",
+      "definition": "An application that provides a text-based interface to a shell or command-line program.",
+      "category": "Operating Systems",
+      "aliases": []
+    },
+    {
+      "id": "crosh",
+      "term": "Crosh",
+      "definition": "ChromeOS Shell, a limited troubleshooting shell, not a full Linux terminal.",
+      "category": "ChromeOS",
+      "aliases": []
+    },
+    {
+      "id": "finder",
+      "term": "Finder",
+      "definition": "The macOS file-management application.",
+      "category": "macOS",
+      "aliases": []
+    },
+    {
+      "id": "nautilus",
+      "term": "Nautilus",
+      "definition": "The GNOME Files application used for file management on Ubuntu GNOME.",
+      "category": "Ubuntu",
+      "aliases": []
+    },
+    {
+      "id": "file-explorer",
+      "term": "File Explorer",
+      "definition": "The file-management application in Windows.",
+      "category": "Windows",
+      "aliases": []
+    },
+    {
+      "id": "launcher",
+      "term": "Launcher",
+      "definition": "An interface for finding and opening installed applications.",
+      "category": "Operating Systems",
+      "aliases": []
+    },
+    {
+      "id": "address-bar",
+      "term": "Address bar",
+      "definition": "A browser field for entering URLs or search terms.",
+      "category": "Browser",
+      "aliases": []
+    },
+    {
+      "id": "bookmark",
+      "term": "Bookmark",
+      "definition": "A saved reference to a webpage.",
+      "category": "Browser",
+      "aliases": []
+    },
+    {
+      "id": "browser-tab",
+      "term": "Browser tab",
+      "definition": "An independently navigable page within a browser window.",
+      "category": "Browser",
+      "aliases": []
+    },
+    {
+      "id": "download",
+      "term": "Download",
+      "definition": "Copying data from a remote service to a local device.",
+      "category": "Browser",
+      "aliases": []
+    }
+  ]
+}
