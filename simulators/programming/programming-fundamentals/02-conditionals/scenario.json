@@ -1,0 +1,158 @@
+{
+  "id": "02-conditionals",
+  "title": "Role-Based Access",
+  "description": "Read a role from standard input. Print ACCESS GRANTED only for admin; print ACCESS DENIED for any other role.",
+  "engine": "coding",
+  "courses": [
+    "Coding I",
+    "Coding II"
+  ],
+  "certifications": [
+    "PCEP",
+    "PCAP"
+  ],
+  "tags": [
+    "CS50",
+    "Programming Fundamentals",
+    "Python",
+    "JavaScript",
+    "C"
+  ],
+  "languages": {
+    "python": {
+      "filename": "main.py",
+      "starter": "# Write a program that solves the task for all test inputs.\n",
+      "solution": "role = input()\nif role == \"admin\":\n    print(\"ACCESS GRANTED\")\nelse:\n    print(\"ACCESS DENIED\")\n",
+      "tests": [
+        {
+          "name": "Input case 1",
+          "input": "admin",
+          "expected": "ACCESS GRANTED"
+        },
+        {
+          "name": "Input case 2",
+          "input": "guest",
+          "expected": "ACCESS DENIED"
+        },
+        {
+          "name": "Input case 3",
+          "input": "Admin",
+          "expected": "ACCESS DENIED"
+        }
+      ]
+    },
+    "javascript": {
+      "filename": "main.js",
+      "starter": "// Write a program that solves the task for all test inputs.\n",
+      "solution": "const role = prompt(\"Role:\");\nif (role === \"admin\") {\n  console.log(\"ACCESS GRANTED\");\n} else {\n  console.log(\"ACCESS DENIED\");\n}\n",
+      "tests": [
+        {
+          "name": "Input case 1",
+          "input": "admin",
+          "expected": "ACCESS GRANTED"
+        },
+        {
+          "name": "Input case 2",
+          "input": "guest",
+          "expected": "ACCESS DENIED"
+        },
+        {
+          "name": "Input case 3",
+          "input": "Admin",
+          "expected": "ACCESS DENIED"
+        }
+      ]
+    },
+    "c": {
+      "filename": "main.c",
+      "starter": "#include <stdio.h>\n\nint main(void)\n{\n  // Write your solution here.\n  return 0;\n}\n",
+      "solution": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n  char role[128];\n  if (fgets(role, sizeof role, stdin) == NULL) return 1;\n  role[strcspn(role, \"\\n\")] = 0;\n  puts(strcmp(role, \"admin\") == 0 ? \"ACCESS GRANTED\" : \"ACCESS DENIED\");\n  return 0;\n}\n",
+      "tests": [
+        {
+          "name": "Input case 1",
+          "input": "admin",
+          "expected": "ACCESS GRANTED"
+        },
+        {
+          "name": "Input case 2",
+          "input": "guest",
+          "expected": "ACCESS DENIED"
+        },
+        {
+          "name": "Input case 3",
+          "input": "Admin",
+          "expected": "ACCESS DENIED"
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "step-1",
+      "title": "Read the role.",
+      "hints": {
+        "python": [
+          "Read the input provided by the test runner, rather than hardcoding a sample.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "role = input()"
+        ],
+        "javascript": [
+          "Read the input provided by the test runner, rather than hardcoding a sample.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "const role = prompt(\"Role:\");"
+        ],
+        "c": [
+          "Read the input provided by the test runner, rather than hardcoding a sample.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "char role[128];"
+        ]
+      },
+      "why": "This step supports the overall goal: Read a role from standard input. Print ACCESS GRANTED only for admin; print ACCESS DENIED for any other role."
+    },
+    {
+      "id": "step-2",
+      "title": "Compare the role exactly with admin.",
+      "hints": {
+        "python": [
+          "Think about the data transformation required at this step.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "if role == \"admin\":"
+        ],
+        "javascript": [
+          "Think about the data transformation required at this step.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "if (role === \"admin\") {"
+        ],
+        "c": [
+          "Think about the data transformation required at this step.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "if (strcmp(role, \"admin\") == 0)"
+        ]
+      },
+      "why": "This step supports the overall goal: Read a role from standard input. Print ACCESS GRANTED only for admin; print ACCESS DENIED for any other role."
+    },
+    {
+      "id": "step-3",
+      "title": "Produce the correct result for both branches.",
+      "hints": {
+        "python": [
+          "Think about the data transformation required at this step.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "else:\n    print(\"ACCESS DENIED\")"
+        ],
+        "javascript": [
+          "Think about the data transformation required at this step.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "console.log(\"ACCESS DENIED\");"
+        ],
+        "c": [
+          "Think about the data transformation required at this step.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "puts(strcmp(role, \"admin\") == 0 ? \"ACCESS GRANTED\" : \"ACCESS DENIED\");"
+        ]
+      },
+      "why": "This step supports the overall goal: Read a role from standard input. Print ACCESS GRANTED only for admin; print ACCESS DENIED for any other role."
+    }
+  ],
+  "validationNotice": "Behavioral tests check program output for several inputs. Source structure (such as use of a function or array) is not automatically verified in this prototype."
+}

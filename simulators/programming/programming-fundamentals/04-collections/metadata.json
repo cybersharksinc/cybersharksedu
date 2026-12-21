@@ -1,0 +1,15 @@
+{
+  "title": "Collections",
+  "description": "Store three device names and print the second one.",
+  "courses": [
+    "Coding I",
+    "Coding II"
+  ],
+  "tags": [
+    "Programming",
+    "CS50",
+    "PCEP",
+    "PCAP"
+  ],
+  "published": true
+}

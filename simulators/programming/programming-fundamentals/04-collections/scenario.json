@@ -1,0 +1,158 @@
+{
+  "id": "04-collections",
+  "title": "Second Device",
+  "description": "Read three device names, one per line, and print the second name. Use a collection to store the values.",
+  "engine": "coding",
+  "courses": [
+    "Coding I",
+    "Coding II"
+  ],
+  "certifications": [
+    "PCEP",
+    "PCAP"
+  ],
+  "tags": [
+    "CS50",
+    "Programming Fundamentals",
+    "Python",
+    "JavaScript",
+    "C"
+  ],
+  "languages": {
+    "python": {
+      "filename": "main.py",
+      "starter": "# Write a program that solves the task for all test inputs.\n",
+      "solution": "devices = [input() for _ in range(3)]\nprint(devices[1])\n",
+      "tests": [
+        {
+          "name": "Input case 1",
+          "input": "router\nswitch\nfirewall",
+          "expected": "switch"
+        },
+        {
+          "name": "Input case 2",
+          "input": "laptop\nserver\nprinter",
+          "expected": "server"
+        },
+        {
+          "name": "Input case 3",
+          "input": "alpha\nbeta\ngamma",
+          "expected": "beta"
+        }
+      ]
+    },
+    "javascript": {
+      "filename": "main.js",
+      "starter": "// Write a program that solves the task for all test inputs.\n",
+      "solution": "const devices = [prompt(\"First:\"), prompt(\"Second:\"), prompt(\"Third:\")];\nconsole.log(devices[1]);\n",
+      "tests": [
+        {
+          "name": "Input case 1",
+          "input": "router\nswitch\nfirewall",
+          "expected": "switch"
+        },
+        {
+          "name": "Input case 2",
+          "input": "laptop\nserver\nprinter",
+          "expected": "server"
+        },
+        {
+          "name": "Input case 3",
+          "input": "alpha\nbeta\ngamma",
+          "expected": "beta"
+        }
+      ]
+    },
+    "c": {
+      "filename": "main.c",
+      "starter": "#include <stdio.h>\n\nint main(void)\n{\n  // Write your solution here.\n  return 0;\n}\n",
+      "solution": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n  char devices[3][128];\n  for (int i = 0; i < 3; i++) {\n    if (fgets(devices[i], sizeof devices[i], stdin) == NULL) return 1;\n    devices[i][strcspn(devices[i], \"\\n\")] = 0;\n  }\n  puts(devices[1]);\n  return 0;\n}\n",
+      "tests": [
+        {
+          "name": "Input case 1",
+          "input": "router\nswitch\nfirewall",
+          "expected": "switch"
+        },
+        {
+          "name": "Input case 2",
+          "input": "laptop\nserver\nprinter",
+          "expected": "server"
+        },
+        {
+          "name": "Input case 3",
+          "input": "alpha\nbeta\ngamma",
+          "expected": "beta"
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "step-1",
+      "title": "Read three names.",
+      "hints": {
+        "python": [
+          "Read the input provided by the test runner, rather than hardcoding a sample.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "devices = [input() for _ in range(3)]"
+        ],
+        "javascript": [
+          "Read the input provided by the test runner, rather than hardcoding a sample.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "const devices = [prompt(\"First:\"), prompt(\"Second:\"), prompt(\"Third:\")];"
+        ],
+        "c": [
+          "Read the input provided by the test runner, rather than hardcoding a sample.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "char devices[3][128];"
+        ]
+      },
+      "why": "This step supports the overall goal: Read three device names, one per line, and print the second name. Use a collection to store the values."
+    },
+    {
+      "id": "step-2",
+      "title": "Store the names in a collection.",
+      "hints": {
+        "python": [
+          "Think about the data transformation required at this step.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "devices = [input() for _ in range(3)]"
+        ],
+        "javascript": [
+          "Think about the data transformation required at this step.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "const devices = [prompt(\"First:\"), prompt(\"Second:\"), prompt(\"Third:\")];"
+        ],
+        "c": [
+          "Think about the data transformation required at this step.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "char devices[3][128];"
+        ]
+      },
+      "why": "This step supports the overall goal: Read three device names, one per line, and print the second name. Use a collection to store the values."
+    },
+    {
+      "id": "step-3",
+      "title": "Print the second element.",
+      "hints": {
+        "python": [
+          "Think about the data transformation required at this step.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "print(devices[1])"
+        ],
+        "javascript": [
+          "Think about the data transformation required at this step.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "console.log(devices[1]);"
+        ],
+        "c": [
+          "Think about the data transformation required at this step.",
+          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "puts(devices[1]);"
+        ]
+      },
+      "why": "This step supports the overall goal: Read three device names, one per line, and print the second name. Use a collection to store the values."
+    }
+  ],
+  "validationNotice": "Behavioral tests check program output for several inputs. Source structure (such as use of a function or array) is not automatically verified in this prototype."
+}
