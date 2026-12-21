@@ -42,7 +42,7 @@
     bash: 'Bash',
     powershell: 'PowerShell'
   };
-  const executable = new Set(['python', 'javascript']);
+  const executable = new Set(['python', 'javascript', 'c']);
 
   function announceLanguage() {
     document.documentElement.dataset.csProgrammingLanguage = state.language;
@@ -132,7 +132,9 @@
     const passed = results.length === getTests().length &&
       results.length > 0 && results.every(result => result.passed);
     const supportMessage = executable.has(state.language)
-      ? 'Real runtime. Python uses Pyodide in a time-limited Web Worker; JavaScript uses a sandboxed iframe.'
+      ? (state.language === 'c'
+        ? 'EXPERIMENTAL: JSCPP interprets a C-like subset using a C++ engine. Standard C headers and functions may be unsupported. A failed test does not prove your C code is incorrect.'
+        : 'Python uses Pyodide in a time-limited Web Worker; JavaScript uses a sandboxed iframe.')
       : `${languageNames[state.language]} editing is available, but real execution is not yet configured. No simulated or pattern-matched results are reported.`;
 
     mount.innerHTML = `
@@ -275,9 +277,42 @@
     });
   }
 
+  function runC(source, stdin) {
+    return new Promise((resolve, reject) => {
+      // A fresh worker for each test isolates the interpreter and enforces a timeout.
+      const worker = new Worker(runtimeBase.href + 'c-worker.js');
+      const id = crypto.randomUUID();
+      let settled = false;
+
+      const timeout = setTimeout(() => {
+        finish(new Error('Experimental C interpreter timed out after 5 seconds.'), true);
+      }, 5000);
+
+      function finish(value, failed) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeout);
+        worker.terminate();
+        if (failed) reject(value);
+        else resolve(value);
+      }
+
+      worker.addEventListener('message', event => {
+        if (event.data?.id === id) finish(event.data, false);
+      });
+
+      worker.addEventListener('error', event => {
+        finish(new Error(event.message || 'Experimental C runtime unavailable.'), true);
+      });
+
+      worker.postMessage({ id, source, stdin });
+    });
+  }
+
   async function execute(source, input) {
     if (state.language === 'python') return runPython(source, input);
     if (state.language === 'javascript') return runJavaScript(source, input);
+    if (state.language === 'c') return runC(source, input);
     throw new Error(`No real ${state.language} runtime has been configured.`);
   }
 
