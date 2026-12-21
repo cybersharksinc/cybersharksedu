@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b12">
+    <title>Programming &amp; Scripting Reference | Cybersharks</title>
+    <link rel="stylesheet" href="reference.css">
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">CYBERSHARKS INC. / TECHNICAL REFERENCES</p>
+      <h1>Programming &amp; Scripting Reference</h1>
+      <p>Search syntax, concepts, and examples across nine languages. Examples illustrate
+        common approaches; valid solutions may look different.</p>
+      <div class="controls">
+        <label>
+          Search
+          <input id="query" type="search" placeholder="Try loops, arrays, functions..." autofocus>
+        </label>
+        <label>
+          Language
+          <select id="language">
+            <option value="">All languages</option>
+            <option value="c">C</option>
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+            <option value="r">R</option>
+            <option value="bash">Bash</option>
+            <option value="powershell">PowerShell</option>
+            <option value="sql">SQL</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+          </select>
+        </label>
+      </div>
+      <p id="count" aria-live="polite"></p>
+      <section id="results" class="results" aria-label="Reference entries"></section>
+    </main>
+    <script src="reference.js" defer></script>
+  </body>
+</html>

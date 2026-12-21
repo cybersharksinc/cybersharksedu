@@ -1,0 +1,126 @@
+/* Cybersharks Noir Pulse: Programming Reference */
+:root {
+  color-scheme: dark;
+  --background: #080b12;
+  --panel: #111a28;
+  --text: #edf4ff;
+  --muted: #aebed1;
+  --cyan: #58e7ff;
+  --purple: #9b6dff;
+  --lime: #b7ff45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.6 system-ui, sans-serif;
+}
+
+main {
+  max-width: 1200px;
+  padding: 28px 22px 70px;
+  margin: auto;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+  margin: 6px 0 12px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+p {
+  color: var(--muted);
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font: 700 12px monospace;
+  letter-spacing: 0.12em;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 25px 0 14px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 230px;
+}
+
+input,
+select {
+  background: #152237;
+  border: 1px solid #58708b;
+  border-radius: 5px;
+  padding: 11px;
+  color: var(--text);
+  font: inherit;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  gap: 15px;
+}
+
+.entry {
+  min-width: 0;
+  padding: 19px;
+  background: var(--panel);
+  border: 1px solid #39526a;
+  border-top: 3px solid var(--purple);
+  border-radius: 6px;
+}
+
+.entry small {
+  display: block;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+
+pre {
+  overflow: auto;
+  background: #080f19;
+  border: 1px solid #2d4459;
+  border-radius: 5px;
+  padding: 13px;
+  white-space: pre;
+  tab-size: 2;
+}
+
+code {
+  color: #dcf8ff;
+  font: 13px/1.6 ui-monospace, monospace;
+}
+
+button {
+  background: var(--purple);
+  color: white;
+  border: 1px solid #bd9dff;
+  padding: 8px 13px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #b084ff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}

@@ -1,0 +1,1308 @@
+{
+  "version": 1,
+  "title": "Programming & Scripting Reference",
+  "entries": [
+    {
+      "id": "python-variables",
+      "term": "Variables (Python)",
+      "topic": "Variables",
+      "language": "python",
+      "category": "Python",
+      "definition": "Assign values with =. Python names are case-sensitive.",
+      "example": "name = \"Avery\"\nprint(name)",
+      "aliases": [
+        "Variables",
+        "python",
+        "Python"
+      ]
+    },
+    {
+      "id": "python-input",
+      "term": "Input (Python)",
+      "topic": "Input",
+      "language": "python",
+      "category": "Python",
+      "definition": "input() returns a string. Convert when numeric input is required.",
+      "example": "name = input(\"Name: \")\nprint(name)",
+      "aliases": [
+        "Input",
+        "python",
+        "Python"
+      ]
+    },
+    {
+      "id": "python-output",
+      "term": "Output (Python)",
+      "topic": "Output",
+      "language": "python",
+      "category": "Python",
+      "definition": "print() writes to standard output.",
+      "example": "print(\"Hello!\")",
+      "aliases": [
+        "Output",
+        "python",
+        "Python"
+      ]
+    },
+    {
+      "id": "python-conditionals",
+      "term": "Conditionals (Python)",
+      "topic": "Conditionals",
+      "language": "python",
+      "category": "Python",
+      "definition": "Indentation defines code blocks.",
+      "example": "score = 85\nif score >= 70:\n  print(\"Pass\")\nelse:\n  print(\"Retry\")",
+      "aliases": [
+        "Conditionals",
+        "python",
+        "Python"
+      ]
+    },
+    {
+      "id": "python-loops",
+      "term": "Loops (Python)",
+      "topic": "Loops",
+      "language": "python",
+      "category": "Python",
+      "definition": "range() excludes the upper bound.",
+      "example": "for number in range(1, 4):\n  print(number)",
+      "aliases": [
+        "Loops",
+        "python",
+        "Python"
+      ]
+    },
+    {
+      "id": "python-collections",
+      "term": "Collections (Python)",
+      "topic": "Collections",
+      "language": "python",
+      "category": "Python",
+      "definition": "Lists are ordered and indexed from zero.",
+      "example": "names = [\"Avery\", \"Jordan\"]\nprint(names[0])",
+      "aliases": [
+        "Collections",
+        "python",
+        "Python"
+      ]
+    },
+    {
+      "id": "python-functions",
+      "term": "Functions (Python)",
+      "topic": "Functions",
+      "language": "python",
+      "category": "Python",
+      "definition": "Define with def and return values with return.",
+      "example": "def greet(name):\n  return f\"Hello, {name}!\"\n\nprint(greet(\"Avery\"))",
+      "aliases": [
+        "Functions",
+        "python",
+        "Python"
+      ]
+    },
+    {
+      "id": "python-imports",
+      "term": "Imports (Python)",
+      "topic": "Imports",
+      "language": "python",
+      "category": "Python",
+      "definition": "Modules must be imported before using their names.",
+      "example": "import math\nprint(math.sqrt(16))",
+      "aliases": [
+        "Imports",
+        "python",
+        "Python"
+      ]
+    },
+    {
+      "id": "python-exceptions",
+      "term": "Exceptions (Python)",
+      "topic": "Exceptions",
+      "language": "python",
+      "category": "Python",
+      "definition": "Catch expected errors rather than hiding every exception.",
+      "example": "try:\n  value = int(\"bad\")\nexcept ValueError:\n  print(\"Invalid number\")",
+      "aliases": [
+        "Exceptions",
+        "python",
+        "Python"
+      ]
+    },
+    {
+      "id": "python-files",
+      "term": "Files (Python)",
+      "topic": "Files",
+      "language": "python",
+      "category": "Python",
+      "definition": "Use with to close files reliably.",
+      "example": "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:\n  file.write(\"Hello\")",
+      "aliases": [
+        "Files",
+        "python",
+        "Python"
+      ]
+    },
+    {
+      "id": "python-classes",
+      "term": "Classes (Python)",
+      "topic": "Classes",
+      "language": "python",
+      "category": "Python",
+      "definition": "Classes group state and behavior.",
+      "example": "class Device:\n  def __init__(self, name):\n    self.name = name\n\nrouter = Device(\"Router\")",
+      "aliases": [
+        "Classes",
+        "python",
+        "Python"
+      ]
+    },
+    {
+      "id": "python-comments",
+      "term": "Comments (Python)",
+      "topic": "Comments",
+      "language": "python",
+      "category": "Python",
+      "definition": "Use # for single-line comments.",
+      "example": "# This is a comment\nprint(\"Ready\")",
+      "aliases": [
+        "Comments",
+        "python",
+        "Python"
+      ]
+    },
+    {
+      "id": "javascript-variables",
+      "term": "Variables (JavaScript)",
+      "topic": "Variables",
+      "language": "javascript",
+      "category": "JavaScript",
+      "definition": "Use const for bindings that are not reassigned; let otherwise.",
+      "example": "const name = \"Avery\";\nlet count = 1;\ncount += 1;",
+      "aliases": [
+        "Variables",
+        "javascript",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "javascript-input",
+      "term": "Input (JavaScript)",
+      "topic": "Input",
+      "language": "javascript",
+      "category": "JavaScript",
+      "definition": "prompt() is available in a browser window, not in every JavaScript runtime.",
+      "example": "const name = prompt(\"Name:\");\nconsole.log(name);",
+      "aliases": [
+        "Input",
+        "javascript",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "javascript-output",
+      "term": "Output (JavaScript)",
+      "topic": "Output",
+      "language": "javascript",
+      "category": "JavaScript",
+      "definition": "console.log() writes to the developer console or captured output.",
+      "example": "console.log(\"Hello!\");",
+      "aliases": [
+        "Output",
+        "javascript",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "javascript-conditionals",
+      "term": "Conditionals (JavaScript)",
+      "topic": "Conditionals",
+      "language": "javascript",
+      "category": "JavaScript",
+      "definition": "Use braces to make branches clear.",
+      "example": "const score = 85;\nif (score >= 70) {\n  console.log(\"Pass\");\n} else {\n  console.log(\"Retry\");\n}",
+      "aliases": [
+        "Conditionals",
+        "javascript",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "javascript-loops",
+      "term": "Loops (JavaScript)",
+      "topic": "Loops",
+      "language": "javascript",
+      "category": "JavaScript",
+      "definition": "A for loop has initialization, condition, and update.",
+      "example": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}",
+      "aliases": [
+        "Loops",
+        "javascript",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "javascript-collections",
+      "term": "Collections (JavaScript)",
+      "topic": "Collections",
+      "language": "javascript",
+      "category": "JavaScript",
+      "definition": "Arrays are zero-indexed.",
+      "example": "const names = [\"Avery\", \"Jordan\"];\nconsole.log(names[0]);",
+      "aliases": [
+        "Collections",
+        "javascript",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "javascript-functions",
+      "term": "Functions (JavaScript)",
+      "topic": "Functions",
+      "language": "javascript",
+      "category": "JavaScript",
+      "definition": "Functions can be declared or expressed as values.",
+      "example": "function greet(name) {\n  return `Hello, ${name}!`;\n}\nconsole.log(greet(\"Avery\"));",
+      "aliases": [
+        "Functions",
+        "javascript",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "javascript-imports",
+      "term": "Imports (JavaScript)",
+      "topic": "Imports",
+      "language": "javascript",
+      "category": "JavaScript",
+      "definition": "ES module imports require module execution and a valid module path.",
+      "example": "import { sum } from \"./math.js\";",
+      "aliases": [
+        "Imports",
+        "javascript",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "javascript-errors",
+      "term": "Errors (JavaScript)",
+      "topic": "Errors",
+      "language": "javascript",
+      "category": "JavaScript",
+      "definition": "Catch and handle expected exceptions.",
+      "example": "try {\n  JSON.parse(\"{\");\n} catch (error) {\n  console.log(error.message);\n}",
+      "aliases": [
+        "Errors",
+        "javascript",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "javascript-dom",
+      "term": "DOM (JavaScript)",
+      "topic": "DOM",
+      "language": "javascript",
+      "category": "JavaScript",
+      "definition": "DOM operations require a document context.",
+      "example": "const heading = document.querySelector(\"h1\");\nheading.textContent = \"Hello\";",
+      "aliases": [
+        "DOM",
+        "javascript",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "javascript-comments",
+      "term": "Comments (JavaScript)",
+      "topic": "Comments",
+      "language": "javascript",
+      "category": "JavaScript",
+      "definition": "Use // and /* */ for comments.",
+      "example": "// One line\n/* Multiple lines */",
+      "aliases": [
+        "Comments",
+        "javascript",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "c-variables",
+      "term": "Variables (C)",
+      "topic": "Variables",
+      "language": "c",
+      "category": "C",
+      "definition": "Declare a type before using a variable.",
+      "example": "#include <stdio.h>\n\nint main(void) {\n  int count = 5;\n  printf(\"%d\\n\", count);\n  return 0;\n}",
+      "aliases": [
+        "Variables",
+        "c",
+        "C"
+      ]
+    },
+    {
+      "id": "c-input",
+      "term": "Input (C)",
+      "topic": "Input",
+      "language": "c",
+      "category": "C",
+      "definition": "scanf() needs a matching format and usually an address (&).",
+      "example": "#include <stdio.h>\n\nint main(void) {\n  int age;\n  if (scanf(\"%d\", &age) == 1) {\n    printf(\"%d\\n\", age);\n  }\n  return 0;\n}",
+      "aliases": [
+        "Input",
+        "c",
+        "C"
+      ]
+    },
+    {
+      "id": "c-output",
+      "term": "Output (C)",
+      "topic": "Output",
+      "language": "c",
+      "category": "C",
+      "definition": "Include stdio.h for printf and other standard I/O declarations.",
+      "example": "#include <stdio.h>\n\nint main(void) {\n  printf(\"Hello!\\n\");\n  return 0;\n}",
+      "aliases": [
+        "Output",
+        "c",
+        "C"
+      ]
+    },
+    {
+      "id": "c-conditionals",
+      "term": "Conditionals (C)",
+      "topic": "Conditionals",
+      "language": "c",
+      "category": "C",
+      "definition": "C uses braces and comparison operators.",
+      "example": "#include <stdio.h>\n\nint main(void) {\n  int score = 85;\n  if (score >= 70) {\n    puts(\"Pass\");\n  } else {\n    puts(\"Retry\");\n  }\n  return 0;\n}",
+      "aliases": [
+        "Conditionals",
+        "c",
+        "C"
+      ]
+    },
+    {
+      "id": "c-loops",
+      "term": "Loops (C)",
+      "topic": "Loops",
+      "language": "c",
+      "category": "C",
+      "definition": "C99 and later allow declarations in for initializers.",
+      "example": "#include <stdio.h>\n\nint main(void) {\n  for (int i = 1; i <= 3; i++) {\n    printf(\"%d\\n\", i);\n  }\n  return 0;\n}",
+      "aliases": [
+        "Loops",
+        "c",
+        "C"
+      ]
+    },
+    {
+      "id": "c-arrays",
+      "term": "Arrays (C)",
+      "topic": "Arrays",
+      "language": "c",
+      "category": "C",
+      "definition": "Array indexing begins at zero; bounds are not automatically checked.",
+      "example": "int values[] = {10, 20, 30};\nint first = values[0];",
+      "aliases": [
+        "Arrays",
+        "c",
+        "C"
+      ]
+    },
+    {
+      "id": "c-functions",
+      "term": "Functions (C)",
+      "topic": "Functions",
+      "language": "c",
+      "category": "C",
+      "definition": "Function declarations include return and parameter types.",
+      "example": "int square(int number) {\n  return number * number;\n}\n\nint main(void) {\n  return square(2) == 4 ? 0 : 1;\n}",
+      "aliases": [
+        "Functions",
+        "c",
+        "C"
+      ]
+    },
+    {
+      "id": "c-headers",
+      "term": "Headers (C)",
+      "topic": "Headers",
+      "language": "c",
+      "category": "C",
+      "definition": "Include the standard headers required for declarations you use.",
+      "example": "#include <stdio.h>\n#include <string.h>",
+      "aliases": [
+        "Headers",
+        "c",
+        "C"
+      ]
+    },
+    {
+      "id": "c-strings",
+      "term": "Strings (C)",
+      "topic": "Strings",
+      "language": "c",
+      "category": "C",
+      "definition": "Use strcmp for string-content comparison, not ==.",
+      "example": "#include <string.h>\n\nint same(const char *a, const char *b) {\n  return strcmp(a, b) == 0;\n}",
+      "aliases": [
+        "Strings",
+        "c",
+        "C"
+      ]
+    },
+    {
+      "id": "c-pointers",
+      "term": "Pointers (C)",
+      "topic": "Pointers",
+      "language": "c",
+      "category": "C",
+      "definition": "& obtains an address; * dereferences a pointer.",
+      "example": "int value = 5;\nint *pointer = &value;\n*pointer = 7;",
+      "aliases": [
+        "Pointers",
+        "c",
+        "C"
+      ]
+    },
+    {
+      "id": "c-memory",
+      "term": "Memory (C)",
+      "topic": "Memory",
+      "language": "c",
+      "category": "C",
+      "definition": "Check allocations and free dynamically allocated memory.",
+      "example": "#include <stdlib.h>\n\nint *values = malloc(3 * sizeof *values);\nif (values != NULL) {\n  free(values);\n}",
+      "aliases": [
+        "Memory",
+        "c",
+        "C"
+      ]
+    },
+    {
+      "id": "c-comments",
+      "term": "Comments (C)",
+      "topic": "Comments",
+      "language": "c",
+      "category": "C",
+      "definition": "C supports both comment forms.",
+      "example": "// One line\n/* Multiple lines */",
+      "aliases": [
+        "Comments",
+        "c",
+        "C"
+      ]
+    },
+    {
+      "id": "r-variables",
+      "term": "Variables (R)",
+      "topic": "Variables",
+      "language": "r",
+      "category": "R",
+      "definition": "<- is a common assignment operator; = also assigns in many contexts.",
+      "example": "name <- \"Avery\"\nprint(name)",
+      "aliases": [
+        "Variables",
+        "r",
+        "R"
+      ]
+    },
+    {
+      "id": "r-input",
+      "term": "Input (R)",
+      "topic": "Input",
+      "language": "r",
+      "category": "R",
+      "definition": "readline() reads interactive text.",
+      "example": "name <- readline(prompt = \"Name: \")\ncat(name, \"\\n\")",
+      "aliases": [
+        "Input",
+        "r",
+        "R"
+      ]
+    },
+    {
+      "id": "r-output",
+      "term": "Output (R)",
+      "topic": "Output",
+      "language": "r",
+      "category": "R",
+      "definition": "cat() writes formatted text without R-style indexing labels.",
+      "example": "cat(\"Hello!\\n\")",
+      "aliases": [
+        "Output",
+        "r",
+        "R"
+      ]
+    },
+    {
+      "id": "r-conditionals",
+      "term": "Conditionals (R)",
+      "topic": "Conditionals",
+      "language": "r",
+      "category": "R",
+      "definition": "Use logical expressions in if statements.",
+      "example": "score <- 85\nif (score >= 70) {\n  cat(\"Pass\\n\")\n} else {\n  cat(\"Retry\\n\")\n}",
+      "aliases": [
+        "Conditionals",
+        "r",
+        "R"
+      ]
+    },
+    {
+      "id": "r-loops",
+      "term": "Loops (R)",
+      "topic": "Loops",
+      "language": "r",
+      "category": "R",
+      "definition": "Sequences and vector operations are common in R.",
+      "example": "for (i in 1:3) {\n  cat(i, \"\\n\")\n}",
+      "aliases": [
+        "Loops",
+        "r",
+        "R"
+      ]
+    },
+    {
+      "id": "r-collections",
+      "term": "Collections (R)",
+      "topic": "Collections",
+      "language": "r",
+      "category": "R",
+      "definition": "R vector indexing starts at 1.",
+      "example": "values <- c(10, 20, 30)\nprint(values[1])",
+      "aliases": [
+        "Collections",
+        "r",
+        "R"
+      ]
+    },
+    {
+      "id": "r-functions",
+      "term": "Functions (R)",
+      "topic": "Functions",
+      "language": "r",
+      "category": "R",
+      "definition": "The last evaluated expression can be returned implicitly.",
+      "example": "square <- function(x) {\n  x * x\n}\nprint(square(4))",
+      "aliases": [
+        "Functions",
+        "r",
+        "R"
+      ]
+    },
+    {
+      "id": "r-libraries",
+      "term": "Libraries (R)",
+      "topic": "Libraries",
+      "language": "r",
+      "category": "R",
+      "definition": "Packages must be available before loading with library().",
+      "example": "library(stats)\nprint(mean(c(1, 2, 3)))",
+      "aliases": [
+        "Libraries",
+        "r",
+        "R"
+      ]
+    },
+    {
+      "id": "r-data-frames",
+      "term": "Data frames (R)",
+      "topic": "Data frames",
+      "language": "r",
+      "category": "R",
+      "definition": "Data frames store tabular columns.",
+      "example": "data <- data.frame(name = c(\"A\", \"B\"), score = c(80, 90))\nprint(data$score)",
+      "aliases": [
+        "Data frames",
+        "r",
+        "R"
+      ]
+    },
+    {
+      "id": "r-comments",
+      "term": "Comments (R)",
+      "topic": "Comments",
+      "language": "r",
+      "category": "R",
+      "definition": "Use # for comments.",
+      "example": "# R comment",
+      "aliases": [
+        "Comments",
+        "r",
+        "R"
+      ]
+    },
+    {
+      "id": "bash-variables",
+      "term": "Variables (Bash)",
+      "topic": "Variables",
+      "language": "bash",
+      "category": "Bash",
+      "definition": "No spaces around = in assignments. Quote expansions.",
+      "example": "name=\"Avery\"\nprintf \"%s\\n\" \"$name\"",
+      "aliases": [
+        "Variables",
+        "bash",
+        "Bash"
+      ]
+    },
+    {
+      "id": "bash-input",
+      "term": "Input (Bash)",
+      "topic": "Input",
+      "language": "bash",
+      "category": "Bash",
+      "definition": "read -r avoids interpreting backslashes.",
+      "example": "read -r -p \"Name: \" name\nprintf \"Hello, %s!\\n\" \"$name\"",
+      "aliases": [
+        "Input",
+        "bash",
+        "Bash"
+      ]
+    },
+    {
+      "id": "bash-output",
+      "term": "Output (Bash)",
+      "topic": "Output",
+      "language": "bash",
+      "category": "Bash",
+      "definition": "printf is portable and more predictable than echo for formatting.",
+      "example": "printf \"Hello!\\n\"",
+      "aliases": [
+        "Output",
+        "bash",
+        "Bash"
+      ]
+    },
+    {
+      "id": "bash-conditionals",
+      "term": "Conditionals (Bash)",
+      "topic": "Conditionals",
+      "language": "bash",
+      "category": "Bash",
+      "definition": "Bash arithmetic conditions use (( )).",
+      "example": "score=85\nif (( score >= 70 )); then\n  printf \"Pass\\n\"\nelse\n  printf \"Retry\\n\"\nfi",
+      "aliases": [
+        "Conditionals",
+        "bash",
+        "Bash"
+      ]
+    },
+    {
+      "id": "bash-loops",
+      "term": "Loops (Bash)",
+      "topic": "Loops",
+      "language": "bash",
+      "category": "Bash",
+      "definition": "Use do and done around loop bodies.",
+      "example": "for number in 1 2 3; do\n  printf \"%s\\n\" \"$number\"\ndone",
+      "aliases": [
+        "Loops",
+        "bash",
+        "Bash"
+      ]
+    },
+    {
+      "id": "bash-arrays",
+      "term": "Arrays (Bash)",
+      "topic": "Arrays",
+      "language": "bash",
+      "category": "Bash",
+      "definition": "Bash indexed arrays begin at zero.",
+      "example": "names=(\"Avery\" \"Jordan\")\nprintf \"%s\\n\" \"${names[0]}\"",
+      "aliases": [
+        "Arrays",
+        "bash",
+        "Bash"
+      ]
+    },
+    {
+      "id": "bash-functions",
+      "term": "Functions (Bash)",
+      "topic": "Functions",
+      "language": "bash",
+      "category": "Bash",
+      "definition": "Function arguments are available as positional parameters.",
+      "example": "greet() {\n  printf \"Hello, %s!\\n\" \"$1\"\n}\ngreet \"Avery\"",
+      "aliases": [
+        "Functions",
+        "bash",
+        "Bash"
+      ]
+    },
+    {
+      "id": "bash-exit-status",
+      "term": "Exit status (Bash)",
+      "topic": "Exit status",
+      "language": "bash",
+      "category": "Bash",
+      "definition": "Shell commands signal success or failure through exit status.",
+      "example": "if grep -q \"ready\" status.txt; then\n  printf \"Found\\n\"\nfi",
+      "aliases": [
+        "Exit status",
+        "bash",
+        "Bash"
+      ]
+    },
+    {
+      "id": "bash-pipelines",
+      "term": "Pipelines (Bash)",
+      "topic": "Pipelines",
+      "language": "bash",
+      "category": "Bash",
+      "definition": "Pipelines pass text streams between commands.",
+      "example": "printf \"one\\ntwo\\n\" | grep \"two\"",
+      "aliases": [
+        "Pipelines",
+        "bash",
+        "Bash"
+      ]
+    },
+    {
+      "id": "bash-comments",
+      "term": "Comments (Bash)",
+      "topic": "Comments",
+      "language": "bash",
+      "category": "Bash",
+      "definition": "Use # for comments outside quoted strings.",
+      "example": "# Shell comment",
+      "aliases": [
+        "Comments",
+        "bash",
+        "Bash"
+      ]
+    },
+    {
+      "id": "powershell-variables",
+      "term": "Variables (PowerShell)",
+      "topic": "Variables",
+      "language": "powershell",
+      "category": "PowerShell",
+      "definition": "Variables begin with $.",
+      "example": "$name = \"Avery\"\nWrite-Output $name",
+      "aliases": [
+        "Variables",
+        "powershell",
+        "PowerShell"
+      ]
+    },
+    {
+      "id": "powershell-input",
+      "term": "Input (PowerShell)",
+      "topic": "Input",
+      "language": "powershell",
+      "category": "PowerShell",
+      "definition": "Read-Host reads interactive input.",
+      "example": "$name = Read-Host \"Name\"\nWrite-Output \"Hello, $name!\"",
+      "aliases": [
+        "Input",
+        "powershell",
+        "PowerShell"
+      ]
+    },
+    {
+      "id": "powershell-output",
+      "term": "Output (PowerShell)",
+      "topic": "Output",
+      "language": "powershell",
+      "category": "PowerShell",
+      "definition": "Write-Output sends objects into the success output stream.",
+      "example": "Write-Output \"Hello!\"",
+      "aliases": [
+        "Output",
+        "powershell",
+        "PowerShell"
+      ]
+    },
+    {
+      "id": "powershell-conditionals",
+      "term": "Conditionals (PowerShell)",
+      "topic": "Conditionals",
+      "language": "powershell",
+      "category": "PowerShell",
+      "definition": "Use -eq, -ne, -gt, -ge, -lt, -le for comparisons.",
+      "example": "$score = 85\nif ($score -ge 70) {\n  \"Pass\"\n} else {\n  \"Retry\"\n}",
+      "aliases": [
+        "Conditionals",
+        "powershell",
+        "PowerShell"
+      ]
+    },
+    {
+      "id": "powershell-loops",
+      "term": "Loops (PowerShell)",
+      "topic": "Loops",
+      "language": "powershell",
+      "category": "PowerShell",
+      "definition": "PowerShell supports foreach and other loops.",
+      "example": "foreach ($number in 1..3) {\n  Write-Output $number\n}",
+      "aliases": [
+        "Loops",
+        "powershell",
+        "PowerShell"
+      ]
+    },
+    {
+      "id": "powershell-collections",
+      "term": "Collections (PowerShell)",
+      "topic": "Collections",
+      "language": "powershell",
+      "category": "PowerShell",
+      "definition": "Arrays are zero-indexed.",
+      "example": "$names = @(\"Avery\", \"Jordan\")\n$names[0]",
+      "aliases": [
+        "Collections",
+        "powershell",
+        "PowerShell"
+      ]
+    },
+    {
+      "id": "powershell-functions",
+      "term": "Functions (PowerShell)",
+      "topic": "Functions",
+      "language": "powershell",
+      "category": "PowerShell",
+      "definition": "Use param to declare function parameters.",
+      "example": "function Get-Greeting {\n  param([string]$Name)\n  \"Hello, $Name!\"\n}\nGet-Greeting -Name \"Avery\"",
+      "aliases": [
+        "Functions",
+        "powershell",
+        "PowerShell"
+      ]
+    },
+    {
+      "id": "powershell-modules",
+      "term": "Modules (PowerShell)",
+      "topic": "Modules",
+      "language": "powershell",
+      "category": "PowerShell",
+      "definition": "Cmdlet availability depends on installed modules and platform.",
+      "example": "Import-Module Microsoft.PowerShell.Management",
+      "aliases": [
+        "Modules",
+        "powershell",
+        "PowerShell"
+      ]
+    },
+    {
+      "id": "powershell-errors",
+      "term": "Errors (PowerShell)",
+      "topic": "Errors",
+      "language": "powershell",
+      "category": "PowerShell",
+      "definition": "Use terminating errors for try/catch.",
+      "example": "try {\n  Get-Item \"missing.txt\" -ErrorAction Stop\n} catch {\n  Write-Output \"File missing\"\n}",
+      "aliases": [
+        "Errors",
+        "powershell",
+        "PowerShell"
+      ]
+    },
+    {
+      "id": "powershell-pipelines",
+      "term": "Pipelines (PowerShell)",
+      "topic": "Pipelines",
+      "language": "powershell",
+      "category": "PowerShell",
+      "definition": "PowerShell pipelines pass objects rather than only text.",
+      "example": "Get-Process | Where-Object CPU -gt 10",
+      "aliases": [
+        "Pipelines",
+        "powershell",
+        "PowerShell"
+      ]
+    },
+    {
+      "id": "powershell-comments",
+      "term": "Comments (PowerShell)",
+      "topic": "Comments",
+      "language": "powershell",
+      "category": "PowerShell",
+      "definition": "PowerShell supports both comment forms.",
+      "example": "# One line\n<# Multiple lines #>",
+      "aliases": [
+        "Comments",
+        "powershell",
+        "PowerShell"
+      ]
+    },
+    {
+      "id": "sql-select",
+      "term": "Select (SQL)",
+      "topic": "Select",
+      "language": "sql",
+      "category": "SQL",
+      "definition": "SELECT retrieves columns from rows.",
+      "example": "SELECT name FROM employees;",
+      "aliases": [
+        "Select",
+        "sql",
+        "SQL"
+      ]
+    },
+    {
+      "id": "sql-filter",
+      "term": "Filter (SQL)",
+      "topic": "Filter",
+      "language": "sql",
+      "category": "SQL",
+      "definition": "WHERE filters rows.",
+      "example": "SELECT name FROM employees WHERE department = 'IT';",
+      "aliases": [
+        "Filter",
+        "sql",
+        "SQL"
+      ]
+    },
+    {
+      "id": "sql-sort",
+      "term": "Sort (SQL)",
+      "topic": "Sort",
+      "language": "sql",
+      "category": "SQL",
+      "definition": "ORDER BY controls result ordering.",
+      "example": "SELECT name FROM employees ORDER BY name ASC;",
+      "aliases": [
+        "Sort",
+        "sql",
+        "SQL"
+      ]
+    },
+    {
+      "id": "sql-aggregate",
+      "term": "Aggregate (SQL)",
+      "topic": "Aggregate",
+      "language": "sql",
+      "category": "SQL",
+      "definition": "Aggregate functions summarize sets of rows.",
+      "example": "SELECT COUNT(*) FROM employees;",
+      "aliases": [
+        "Aggregate",
+        "sql",
+        "SQL"
+      ]
+    },
+    {
+      "id": "sql-group",
+      "term": "Group (SQL)",
+      "topic": "Group",
+      "language": "sql",
+      "category": "SQL",
+      "definition": "GROUP BY creates groups for aggregation.",
+      "example": "SELECT department, COUNT(*) FROM employees GROUP BY department;",
+      "aliases": [
+        "Group",
+        "sql",
+        "SQL"
+      ]
+    },
+    {
+      "id": "sql-join",
+      "term": "Join (SQL)",
+      "topic": "Join",
+      "language": "sql",
+      "category": "SQL",
+      "definition": "JOIN combines related tables using matching keys.",
+      "example": "SELECT e.name, d.name\nFROM employees AS e\nJOIN departments AS d ON e.department_id = d.id;",
+      "aliases": [
+        "Join",
+        "sql",
+        "SQL"
+      ]
+    },
+    {
+      "id": "sql-insert",
+      "term": "Insert (SQL)",
+      "topic": "Insert",
+      "language": "sql",
+      "category": "SQL",
+      "definition": "INSERT adds rows.",
+      "example": "INSERT INTO employees (name, department) VALUES ('Avery', 'IT');",
+      "aliases": [
+        "Insert",
+        "sql",
+        "SQL"
+      ]
+    },
+    {
+      "id": "sql-update",
+      "term": "Update (SQL)",
+      "topic": "Update",
+      "language": "sql",
+      "category": "SQL",
+      "definition": "Use WHERE to limit updates.",
+      "example": "UPDATE employees SET department = 'Security' WHERE id = 1;",
+      "aliases": [
+        "Update",
+        "sql",
+        "SQL"
+      ]
+    },
+    {
+      "id": "sql-delete",
+      "term": "Delete (SQL)",
+      "topic": "Delete",
+      "language": "sql",
+      "category": "SQL",
+      "definition": "Use WHERE to limit deletions.",
+      "example": "DELETE FROM employees WHERE id = 1;",
+      "aliases": [
+        "Delete",
+        "sql",
+        "SQL"
+      ]
+    },
+    {
+      "id": "sql-comments",
+      "term": "Comments (SQL)",
+      "topic": "Comments",
+      "language": "sql",
+      "category": "SQL",
+      "definition": "SQL dialects can differ.",
+      "example": "-- Single line\n/* Multiple lines */",
+      "aliases": [
+        "Comments",
+        "sql",
+        "SQL"
+      ]
+    },
+    {
+      "id": "html-document-structure",
+      "term": "Document structure (HTML)",
+      "topic": "Document structure",
+      "language": "html",
+      "category": "HTML",
+      "definition": "Use semantic HTML and declare document language.",
+      "example": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Example</title>\n  </head>\n  <body>\n    <h1>Hello</h1>\n  </body>\n</html>",
+      "aliases": [
+        "Document structure",
+        "html",
+        "HTML"
+      ]
+    },
+    {
+      "id": "html-headings",
+      "term": "Headings (HTML)",
+      "topic": "Headings",
+      "language": "html",
+      "category": "HTML",
+      "definition": "Use headings to describe document structure.",
+      "example": "<h1>Page title</h1>\n<h2>Section title</h2>",
+      "aliases": [
+        "Headings",
+        "html",
+        "HTML"
+      ]
+    },
+    {
+      "id": "html-links",
+      "term": "Links (HTML)",
+      "topic": "Links",
+      "language": "html",
+      "category": "HTML",
+      "definition": "href defines the destination.",
+      "example": "<a href=\"https://example.org\">Example</a>",
+      "aliases": [
+        "Links",
+        "html",
+        "HTML"
+      ]
+    },
+    {
+      "id": "html-images",
+      "term": "Images (HTML)",
+      "topic": "Images",
+      "language": "html",
+      "category": "HTML",
+      "definition": "Use meaningful alternative text.",
+      "example": "<img src=\"shark.webp\" alt=\"Student-designed shark\">",
+      "aliases": [
+        "Images",
+        "html",
+        "HTML"
+      ]
+    },
+    {
+      "id": "html-forms",
+      "term": "Forms (HTML)",
+      "topic": "Forms",
+      "language": "html",
+      "category": "HTML",
+      "definition": "Associate labels with inputs.",
+      "example": "<label for=\"name\">Name</label>\n<input id=\"name\" name=\"name\" required>",
+      "aliases": [
+        "Forms",
+        "html",
+        "HTML"
+      ]
+    },
+    {
+      "id": "html-lists",
+      "term": "Lists (HTML)",
+      "topic": "Lists",
+      "language": "html",
+      "category": "HTML",
+      "definition": "Use list elements for list content.",
+      "example": "<ul>\n  <li>First</li>\n  <li>Second</li>\n</ul>",
+      "aliases": [
+        "Lists",
+        "html",
+        "HTML"
+      ]
+    },
+    {
+      "id": "html-scripts",
+      "term": "Scripts (HTML)",
+      "topic": "Scripts",
+      "language": "html",
+      "category": "HTML",
+      "definition": "defer delays script execution until parsing completes.",
+      "example": "<script src=\"app.js\" defer></script>",
+      "aliases": [
+        "Scripts",
+        "html",
+        "HTML"
+      ]
+    },
+    {
+      "id": "html-stylesheets",
+      "term": "Stylesheets (HTML)",
+      "topic": "Stylesheets",
+      "language": "html",
+      "category": "HTML",
+      "definition": "Link CSS from the document head.",
+      "example": "<link rel=\"stylesheet\" href=\"style.css\">",
+      "aliases": [
+        "Stylesheets",
+        "html",
+        "HTML"
+      ]
+    },
+    {
+      "id": "html-comments",
+      "term": "Comments (HTML)",
+      "topic": "Comments",
+      "language": "html",
+      "category": "HTML",
+      "definition": "HTML comments are not displayed in normal page rendering.",
+      "example": "<!-- Comment -->",
+      "aliases": [
+        "Comments",
+        "html",
+        "HTML"
+      ]
+    },
+    {
+      "id": "css-selectors",
+      "term": "Selectors (CSS)",
+      "topic": "Selectors",
+      "language": "css",
+      "category": "CSS",
+      "definition": "Selectors choose elements to style.",
+      "example": "h1 {\n  color: #58e7ff;\n}",
+      "aliases": [
+        "Selectors",
+        "css",
+        "CSS"
+      ]
+    },
+    {
+      "id": "css-classes",
+      "term": "Classes (CSS)",
+      "topic": "Classes",
+      "language": "css",
+      "category": "CSS",
+      "definition": "Class selectors begin with a period.",
+      "example": ".card {\n  padding: 1rem;\n}",
+      "aliases": [
+        "Classes",
+        "css",
+        "CSS"
+      ]
+    },
+    {
+      "id": "css-layout",
+      "term": "Layout (CSS)",
+      "topic": "Layout",
+      "language": "css",
+      "category": "CSS",
+      "definition": "CSS Grid creates two-dimensional layouts.",
+      "example": "main {\n  display: grid;\n  grid-template-columns: 1fr 2fr;\n  gap: 1rem;\n}",
+      "aliases": [
+        "Layout",
+        "css",
+        "CSS"
+      ]
+    },
+    {
+      "id": "css-flexbox",
+      "term": "Flexbox (CSS)",
+      "topic": "Flexbox",
+      "language": "css",
+      "category": "CSS",
+      "definition": "Flexbox arranges items in a row or column.",
+      "example": ".toolbar {\n  display: flex;\n  gap: 0.5rem;\n}",
+      "aliases": [
+        "Flexbox",
+        "css",
+        "CSS"
+      ]
+    },
+    {
+      "id": "css-variables",
+      "term": "Variables (CSS)",
+      "topic": "Variables",
+      "language": "css",
+      "category": "CSS",
+      "definition": "Custom properties enable shared themes.",
+      "example": ":root {\n  --accent: #58e7ff;\n}\nbutton {\n  color: var(--accent);\n}",
+      "aliases": [
+        "Variables",
+        "css",
+        "CSS"
+      ]
+    },
+    {
+      "id": "css-responsive-design",
+      "term": "Responsive design (CSS)",
+      "topic": "Responsive design",
+      "language": "css",
+      "category": "CSS",
+      "definition": "Media queries adapt styles to screen conditions.",
+      "example": "@media (max-width: 700px) {\n  main {\n    display: block;\n  }\n}",
+      "aliases": [
+        "Responsive design",
+        "css",
+        "CSS"
+      ]
+    },
+    {
+      "id": "css-hover-and-focus",
+      "term": "Hover and focus (CSS)",
+      "topic": "Hover and focus",
+      "language": "css",
+      "category": "CSS",
+      "definition": "Provide keyboard focus indicators, not hover alone.",
+      "example": "button:hover,\nbutton:focus-visible {\n  outline: 2px solid #b7ff45;\n}",
+      "aliases": [
+        "Hover and focus",
+        "css",
+        "CSS"
+      ]
+    },
+    {
+      "id": "css-comments",
+      "term": "Comments (CSS)",
+      "topic": "Comments",
+      "language": "css",
+      "category": "CSS",
+      "definition": "CSS uses block comments.",
+      "example": "/* CSS comment */",
+      "aliases": [
+        "Comments",
+        "css",
+        "CSS"
+      ]
+    }
+  ]
+}
