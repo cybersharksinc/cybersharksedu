@@ -18,3 +18,9 @@ kbd{border:1px solid #526c84;border-radius:4px;padding:2px 5px;background:#22344
 .status{font:13px monospace;color:var(--lime)}.settings{background:#16263a;border:1px solid #45627e;border-radius:6px;padding:12px;margin:12px 0}
 .note{font-size:13px;color:#b6c8d9}.actions{margin:12px 0}.field{margin:10px 0}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.panel{padding:12px}}
+
+/* Shared objective-help treatment: adjacent to the selected task. */
+.task-help{margin:10px 0 4px 22px;padding:11px 12px;background:#193248;border:1px solid #58e7ff;border-left:4px solid #b7ff45;border-radius:5px;color:#f0faff;box-shadow:0 0 14px #58e7ff19}
+.task-help strong{display:block;color:#b7ff45;font:700 11px/1.5 ui-monospace,monospace;letter-spacing:.1em}
+.task-help p{margin:5px 0 0;color:#f0faff;font-size:13px;line-height:1.5}
+.task button:disabled{opacity:.6;cursor:not-allowed}

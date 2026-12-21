@@ -16,7 +16,7 @@ const objectives=[
 ['Recover from paused output','Pause output with Ctrl+S, then resume with Ctrl+Q.'],
 ['Scroll terminal output','Use the terminal output scrollbar or Shift+Page Up/Down to review earlier lines.']
 ];
-const initial=()=>({name:'',ticket:'',started:false,startedAt:'',attempt:'',code:'',done:new Set(),hints:{},explained:new Set(),log:[],history:[],histIndex:0,dir:'/home/student',lines:[['Welcome to the Cybersharks terminal practice environment.','muted']],input:'',selected:'',clipboard:'',theme:'Midnight',settings:false,running:false,paused:false,searching:false,message:'',searchTerm:'',copyReady:false,tabReady:false});
+const initial=()=>({name:'',ticket:'',started:false,startedAt:'',attempt:'',code:'',done:new Set(),hints:{},explained:new Set(),log:[],history:[],histIndex:0,dir:'/home/student',lines:[['Welcome to the Cybersharks terminal practice environment.','muted']],input:'',selected:'',clipboard:'',theme:'Midnight',settings:false,running:false,paused:false,searching:false,message:'',searchTerm:'',copyReady:false,tabReady:false,helpPanel:null});
 let s=initial();
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const add=(txt,cls='output')=>{s.lines.push([txt,cls]);if(s.lines.length>150)s.lines.shift()};
@@ -65,10 +65,39 @@ function keyAction(kind){
  render();
  if(kind==='paste'||kind==='up'||kind==='down'||kind==='tab')document.getElementById('terminal-input')?.focus();
 }
+const MAX_HINTS = 3;
+const exactSteps = [
+  "pwd",
+  "ls",
+  "cd Documents",
+  "Press ↑ History after entering a command.",
+  "Type cd Doc, then press Tab.",
+  "clear",
+  "Select output text, then press Ctrl+Shift+C or Copy selection.",
+  "Press Ctrl+Shift+V or select Paste after copying output.",
+  "long-task, then Ctrl+C to interrupt.",
+  "Ctrl+R, then search your command history.",
+  "Select Preferences > Color profile > Amber.",
+  "Ctrl+S to pause, then Ctrl+Q to resume.",
+  "Scroll the output pane or select Scroll output."
+];
 function hint(i,explain){
- if(!s.started)return;
- if(explain){s.explained.add(i);s.message=objectives[i][1]+' This skill works differently in terminal emulators than in graphical text editors.';record('Explanation: '+objectives[i][0])}
- else{s.hints[i]=(s.hints[i]||0)+1;s.message=s.hints[i]===1?objectives[i][1]:s.hints[i]===2?'Use the simulated terminal controls, or the corresponding keyboard shortcut when your browser allows it.':'Try the on-screen controls under Terminal Actions; the simulator accepts equivalent methods.';record('Hint '+s.hints[i]+': '+objectives[i][0])}
+ if(!s.started||!objectives[i])return;
+ const previous=s.helpPanel;
+ if(explain){
+  const firstView=!s.explained.has(i);
+  s.explained.add(i);
+  s.helpPanel={index:i,type:'why',text:objectives[i][1]+' This skill works differently in terminal emulators than in graphical text editors.'};
+  if(firstView)record('Explanation: '+objectives[i][0]);
+ }else{
+  const used=s.hints[i]||0;
+  const next=Math.min(MAX_HINTS,used+1);
+  if(next>used){s.hints[i]=next;record('Hint '+next+': '+objectives[i][0]);}
+  const text=next===1?objectives[i][1]:next===2?'Use the simulated terminal controls, or the corresponding keyboard shortcut when your browser allows it.':exactSteps[i];
+  s.helpPanel={index:i,type:'hint',text,level:next};
+ }
+ // Keep the message for ordinary terminal feedback, but show help beside its task.
+ s.message='';
  render();
 }
 function exportEvidence(){
@@ -81,7 +110,7 @@ function render(){
  host.innerHTML=`<div class="eyebrow">Cybersharks Inc. / Computer Survival Skills</div><h1>Terminal Survival Skills</h1><p class="sub">Ubuntu-style terminal basics: keyboard behavior, navigation, command history, copying, scrolling, and appearance.</p>
  <div class="layout"><aside class="panel"><h2>Student & objectives</h2>
  ${s.started?`<p><strong>${safe(s.name)}</strong> · <span class="status">Identity locked</span></p><p class="status">${s.done.size}/${objectives.length} completed</p>`:`<label for="student-name">First and last name</label><input class="full" id="student-name" placeholder="First Last"><label for="ticket">Ticket (optional)</label><input class="full" id="ticket" placeholder="Ticket number"><button data-op="begin">Start simulation</button>`}
- ${objectives.map(([name,desc],i)=>`<div class="task${s.done.has(i)?' done':''}"><span class="mark">${s.done.has(i)?'✓':'○'}</span><strong>${safe(name)}</strong><small>${safe(desc)}</small><button data-op="hint:${i}">Hint${s.hints[i]?' ('+s.hints[i]+')':''}</button><button data-op="why:${i}">Why?</button></div>`).join('')}
+ ${objectives.map(([name,desc],i)=>`<div class="task${s.done.has(i)?' done':''}"><span class="mark">${s.done.has(i)?'✓':'○'}</span><strong>${safe(name)}</strong><small>${safe(desc)}</small><button class="cs-help-btn" data-op="hint:${i}" ${s.hints[i]>=MAX_HINTS?'disabled title="All three hints have been shown"':''}>${s.hints[i]>=MAX_HINTS?'All hints shown':'Hint'+(s.hints[i]?' ('+s.hints[i]+'/'+MAX_HINTS+')':'')}</button><button class="cs-help-btn" data-op="why:${i}">Why?</button>${s.helpPanel?.index===i?`<div class="cs-help-output task-help" role="status" aria-live="polite"><strong>${s.helpPanel.type==='why'?'WHY THIS MATTERS':'HINT '+s.helpPanel.level+' OF '+MAX_HINTS}</strong><p>${safe(s.helpPanel.text)}</p></div>`:''}</div>`).join('')}
  <div class="actions"><button data-op="export">Export evidence</button><button data-op="reset">Reset simulation</button></div></aside>
  <section class="panel"><h2>Interactive terminal</h2><p class="note">This is a simulated shell. Commands do not run on your actual computer. Some shortcuts may be intercepted by your browser or operating system.</p>
  ${s.started?`<div class="term" style="${s.theme==='Amber'?'--term-bg:#211a12;--term-ink:#ffddb0;--term-accent:#ffbf69':s.theme==='Light'?'--term-bg:#e9eff6;--term-ink:#1b2b3d;--term-accent:#146a75':''}">

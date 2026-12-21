@@ -44,8 +44,40 @@ const definitions={
  ['Find the screenshot','Locate the saved screenshot in Pictures or Downloads.','Find the screenshot file.']
  ]
 };
+const exactSteps = {
+  "application": [
+    "Select the first sentence in the document, then choose Edit > Copy or use Ctrl+C.",
+    "Place the cursor at the end of the document and choose Edit > Paste or press Ctrl+V.",
+    "Select a sentence, then choose Edit > Cut or press Ctrl+X.",
+    "Make a text edit, then choose Edit > Undo or press Ctrl+Z.",
+    "After Undo, choose Edit > Redo or press Ctrl+Y.",
+    "Choose File > Save or press Ctrl+S.",
+    "Choose Edit > Find or press Ctrl+F, then enter a word from the document."
+  ],
+  "browser": [
+    "Select + New tab or press Ctrl+T.",
+    "Enter https://cybersharks.example/ in the address bar and select Go.",
+    "Select Find on page or press Ctrl+F, then enter security.",
+    "Select the star button beside the address bar.",
+    "Select Download guide.pdf on the practice page.",
+    "With two tabs open, select × Close tab or press Ctrl+W.",
+    "Select Reopen closed tab or press Ctrl+Shift+T."
+  ],
+  "desktop": [
+    "Select the application launcher: Start, Activities, Spotlight, or Launcher.",
+    "Select the file manager: File Explorer, Files, or Finder.",
+    "Open the file manager, then select Documents.",
+    "Open Documents, select New folder, and name it CyberTraining.",
+    "Select instructions.txt and choose Copy.",
+    "Open Documents/CyberTraining and select Paste.",
+    "In CyberTraining, select Rename and enter notes.txt.",
+    "Select Terminal or Crosh from the simulated desktop controls.",
+    "Select Screenshot in the simulated desktop toolbar.",
+    "After taking a screenshot, open Pictures (or Downloads on ChromeOS) to locate Screenshot.png."
+  ]
+};
 const tasks=definitions[type]||definitions.desktop;
-const state={name:'',ticket:'',started:false,startedAt:'',completed:new Set(),hints:{},explanations:new Set(),history:[],attemptId:'',completionCode:'',copied:'',text:'Cybersecurity requires critical thinking.\nGood documentation helps teams communicate.',savedText:'',undo:[],redo:[],selection:'',find:'',tabList:['Cybersharks Home'],tab:0,closed:[],url:'https://cybersharks.example/',bookmarks:[],downloads:[],launcher:false,filesOpen:false,folder:'Home',folders:new Set(['Home','Documents','Downloads','Pictures']),files:{'Home':['instructions.txt'],'Documents':['instructions.txt'],'Downloads':[],'Pictures':[]},selectedFile:'',clipboardFile:'',terminal:false,screenshot:false,menu:'',message:''};
+const state={name:'',ticket:'',started:false,startedAt:'',completed:new Set(),hints:{},explanations:new Set(),history:[],attemptId:'',completionCode:'',copied:'',text:'Cybersecurity requires critical thinking.\nGood documentation helps teams communicate.',savedText:'',undo:[],redo:[],selection:'',find:'',tabList:['Cybersharks Home'],tab:0,closed:[],url:'https://cybersharks.example/',bookmarks:[],downloads:[],launcher:false,filesOpen:false,folder:'Home',folders:new Set(['Home','Documents','Downloads','Pictures']),files:{'Home':['instructions.txt'],'Documents':['instructions.txt'],'Downloads':[],'Pictures':[]},selectedFile:'',clipboardFile:'',terminal:false,screenshot:false,menu:'',message:'',helpPanel:null};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const escapeAttr=esc;
 const title=meta[type][0];
@@ -85,10 +117,10 @@ function begin(){
 }
 function reset(){if(!confirm('Reset this simulation? This clears the student name, progress, and evidence.'))return;location.reload()}
 function help(index,explain=false){
- if(!state.started)return;
- if(explain){state.explanations.add(index);state.message=tasks[index][2];log('Viewed explanation for '+tasks[index][0])}
- else {state.hints[index]=(state.hints[index]||0)+1;state.message=(state.hints[index]===1?tasks[index][1]:state.hints[index]===2?'Use the controls in the simulated application. The same action may be available through menus, right-click, or a shortcut.':'Complete the action in the workspace, then check for the green objective mark.');log('Hint '+state.hints[index]+' for '+tasks[index][0])}
- render();
+ if(!state.started||!tasks[index])return;
+ if(explain){if(!state.explanations.has(index)){state.explanations.add(index);log('Viewed explanation for '+tasks[index][0])}state.helpPanel={index,type:'why',text:tasks[index][2]};}
+ else{const previous=state.hints[index]||0,next=Math.min(3,previous+1);if(next>previous){state.hints[index]=next;log('Hint '+next+' for '+tasks[index][0])}const text=next===1?tasks[index][1]:next===2?'Find the action in the simulated application menu or right-click menu. You can also use the appropriate keyboard shortcut.':(exactSteps[definitions[type] ? type : 'desktop'][index] || tasks[index][1]);state.helpPanel={index,type:'hint',level:next,text};}
+ state.message='';render();
 }
 function editorAction(op){
  const box=document.getElementById('doc-text');
@@ -172,7 +204,7 @@ function desktopView(){
 }
 function taskList(){
  return tasks.map((t,i)=>`<div class="task${state.completed.has(i)?' done':''}"><span class="mark">${state.completed.has(i)?'✓':'○'}</span><strong>${esc(t[0])}</strong><small>${esc(t[2])}</small>
- <div>${button('Hint'+(state.hints[i]?' ('+state.hints[i]+')':''),'hint:'+i)}${button('Why?','why:'+i)}</div></div>`).join('');
+ <div><button type="button" class="cs-help-btn" data-action="hint:${i}" ${(state.hints[i]||0)>=3?'disabled':''}>${(state.hints[i]||0)>=3?'All hints shown':`Hint ${state.hints[i]||0}/3`}</button><button type="button" class="cs-help-btn" data-action="why:${i}">Why?</button>${state.helpPanel?.index===i?`<div class="cs-help-output" role="status"><strong>${state.helpPanel.type==='why'?'WHY THIS MATTERS':'HINT '+state.helpPanel.level+' OF 3'}</strong><p>${esc(state.helpPanel.text)}</p></div>`:''}</div></div>`).join('');
 }
 function render(){
  root.innerHTML=`<main><div class="eyebrow">Cybersharks Inc. / Computer Survival Skills</div><h1>${esc(title)}</h1><p>${esc(meta[type][1])}</p>

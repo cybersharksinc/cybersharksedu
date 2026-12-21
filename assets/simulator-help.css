@@ -1,0 +1,33 @@
+/* Cybersharks shared simulator assistance standard v1 */
+.cs-help-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:9px}
+.cs-help-btn{appearance:none;border:1px solid #51718a!important;border-radius:5px!important;background:#183047!important;color:#f0faff!important;font:600 12px/1.4 system-ui,sans-serif!important;padding:7px 11px!important;cursor:pointer!important;min-height:34px}
+.cs-help-btn:hover:not(:disabled){border-color:#58e7ff!important;background:#24445d!important}
+.cs-help-btn:focus-visible{outline:2px solid #b7ff45;outline-offset:2px}
+.cs-help-btn:disabled{opacity:.65;cursor:default!important}
+.cs-help-output{display:block;clear:both;margin:10px 0 5px;padding:11px 13px;background:#193248!important;border:1px solid #58e7ff!important;border-left:4px solid #b7ff45!important;border-radius:5px!important;color:#f0faff!important;box-shadow:0 0 16px #58e7ff15}
+.cs-help-output strong{display:block;color:#b7ff45!important;font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.08em;margin-bottom:6px}
+.cs-help-output p{margin:0!important;color:#f0faff!important;font:13px/1.55 system-ui,sans-serif!important}
+
+
+/* Exact solution lines shown only after revealing Hint 3. */
+.cs-solution-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+  padding: 8px 10px;
+  border: 1px solid #42627a;
+  border-radius: 5px;
+  background: #0b1d2c;
+}
+
+.cs-solution-line code {
+  flex: 1;
+  min-width: 0;
+  color: #d9faff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
