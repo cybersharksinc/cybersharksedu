@@ -3,14 +3,17 @@
   'use strict';
 
   const mount = document.getElementById('cs-code-lab');
+  const freeMode = document.body.dataset.csCodeMode === 'free';
   if (!mount) return;
 
   const scriptURL = document.currentScript?.src || '';
   const runtimeBase = new URL('./runtimes/', scriptURL);
   const state = {
     scenario: null,
+    freeMode,
     language: '',
     code: {},
+    stdin: {},
     hintLevels: {},
     explanationsViewed: {},
     completeSolutionsViewed: {},
@@ -96,6 +99,7 @@
   }
 
   function objectivesHTML() {
+    if (state.freeMode) return '';
     const results = state.results[state.language] || [];
     const allPassed = results.length === getTests().length &&
       results.length > 0 && results.every(result => result.passed);
@@ -135,22 +139,28 @@
             <h1>${escapeHTML(scenario.title)}</h1>
             <p>${escapeHTML(scenario.description)}</p>
             <p class="cs-code-note">${escapeHTML(scenario.validationNotice || '')}</p>
-            <p class="cs-code-progress">${passed ? '✓ Tests passed' : '○ Exercise in progress'}</p>
-            <h2>Steps to complete</h2>
-            <p class="cs-code-note">All steps are marked complete when your program passes every behavioral test.
-              Source-code structure is not automatically checked.</p>
-            ${objectivesHTML()}
-            <div class="cs-code-actions">
-              <button class="cs-code-button cs-code-secondary" data-action="full-solution">
-                View Complete Solution
-              </button>
-            </div>
-            ${fullSolutionHTML()}
-            <div class="cs-code-actions">
-              <button class="cs-code-button" data-action="export">Export evidence</button>
-              <button class="cs-code-button cs-code-secondary" data-action="reset">Reset attempt</button>
-            </div>
-            <p class="cs-code-note">No login needed. Your name is requested only when exporting evidence, then locked to the attempt.</p>
+            ${state.freeMode ? '' : `<p class="cs-code-progress">${passed ? '✓ Tests passed' : '○ Exercise in progress'}</p>`}
+            ${state.freeMode ? `
+              <h2>Open workspace</h2>
+              <p class="cs-code-note">Experiment freely. Run your code using the optional input below.
+                No scenario, checklist, or grading is attached to this workspace.</p>
+            ` : `
+              <h2>Steps to complete</h2>
+              <p class="cs-code-note">A passing test set confirms the overall output.
+                Individual steps describe the intended learning process; source structure is not automatically checked.</p>
+              ${objectivesHTML()}
+              <div class="cs-code-actions">
+                <button class="cs-code-button cs-code-secondary" data-action="full-solution">
+                  View Complete Solution
+                </button>
+              </div>
+              ${fullSolutionHTML()}
+              <div class="cs-code-actions">
+                <button class="cs-code-button" data-action="export">Export evidence</button>
+                <button class="cs-code-button cs-code-secondary" data-action="reset">Reset attempt</button>
+              </div>
+              <p class="cs-code-note">Your name is requested only when exporting evidence.</p>
+            `}
           </aside>
           <section class="cs-code-panel">
             <h2>Programming workspace</h2>
@@ -164,14 +174,16 @@
             <p class="cs-code-note"><strong>${escapeHTML(entry.filename)}</strong> · ${escapeHTML(supportMessage)}</p>
             <label for="cs-code-editor">Source code</label>
             <textarea id="cs-code-editor" class="cs-code-editor" spellcheck="false" aria-label="Source code editor">${escapeHTML(currentCode())}</textarea>
+            ${state.freeMode ? `<label for="cs-code-stdin">Standard input (one value per line)</label>
+              <textarea id="cs-code-stdin" class="cs-code-stdin" rows="3" aria-label="Standard input">${escapeHTML(state.stdin[state.language] || '')}</textarea>` : ''}
             <div class="cs-code-actions">
-              <button class="cs-code-button" data-action="run" ${state.running || !executable.has(state.language) ? 'disabled' : ''}>${state.running ? 'Running…' : 'Run & Check'}</button>
+              <button class="cs-code-button" data-action="run" ${state.running || !executable.has(state.language) ? 'disabled' : ''}>${state.running ? 'Running…' : (state.freeMode ? 'Run' : 'Run & Check')}</button>
               <button class="cs-code-button cs-code-secondary" data-action="reset-code">Reset code</button>
               <button class="cs-code-button cs-code-secondary" data-action="download">Download source</button>
             </div>
             <h2>Program output</h2>
             <pre class="cs-code-output" aria-live="polite">${escapeHTML(state.output || 'Run your program to view its actual output.')}</pre>
-            <h2>Test results</h2>
+            ${state.freeMode ? '' : `<h2>Test results</h2>
             <div class="cs-code-tests" aria-live="polite">
               ${results.length ? results.map(result => `
                 <div class="cs-code-test ${result.passed ? 'pass' : 'fail'}">
@@ -179,7 +191,7 @@
                   <div class="cs-code-note">${result.passed ? 'Expected output matched.' : 'Output did not match the expected result.'}</div>
                 </div>
               `).join('') : '<p>No tests run for this language yet.</p>'}
-            </div>
+            </div>`}
           </section>
         </div>
       </main>
@@ -325,6 +337,7 @@
   }
 
   async function runTests() {
+    if (state.freeMode) return runFree();
     if (state.running || !executable.has(state.language)) return;
     state.running = true;
     state.output = 'Running actual program and checking output…';
@@ -384,6 +397,41 @@
       state.output = [error.diagnostics, `Runtime error: ${error.message}`].filter(Boolean).join("\n");
       state.results[state.language] = [];
       record(`Runtime error in ${state.language}`);
+    } finally {
+      state.running = false;
+      render();
+    }
+  }
+
+  async function runFree() {
+    if (state.running || !executable.has(state.language)) return;
+    state.running = true;
+    state.output = 'Running program…';
+    render();
+
+    try {
+      const input = state.stdin[state.language] || '';
+      if (state.language === 'c') {
+        const result = await runCChecks(currentCode(), [
+          { name: 'Interactive run', input, expected: '' }
+        ], message => {
+          const outputElement = mount.querySelector('.cs-code-output');
+          if (outputElement) outputElement.textContent = message;
+        });
+        const execution = result.results[0];
+        state.output = [
+          result.diagnostics,
+          execution.output || '(no output)',
+          execution.stderr,
+          `Exit code: ${execution.exitCode}`
+        ].filter(Boolean).join('\n');
+      } else {
+        const result = await execute(currentCode(), input);
+        state.output = String(result.output || '(no output)');
+      }
+    } catch (error) {
+      state.output = [error.diagnostics, `Runtime error: ${error.message}`]
+        .filter(Boolean).join('\n');
     } finally {
       state.running = false;
       render();
@@ -460,6 +508,9 @@
   }
 
   mount.addEventListener('input', event => {
+    if (event.target.id === 'cs-code-stdin') {
+      state.stdin[state.language] = event.target.value;
+    }
     if (event.target.id === 'cs-code-editor') {
       state.code[state.language] = event.target.value;
       state.results[state.language] = [];
@@ -546,12 +597,39 @@
   });
 
   async function initialize() {
-    const response = await fetch('scenario.json', { cache: 'no-store' });
-    if (!response.ok) throw new Error('Scenario data unavailable');
-    state.scenario = await response.json();
+    if (state.freeMode) {
+      state.scenario = {
+        id: 'open-ide',
+        title: 'Open Code Lab',
+        description: 'Write and run code without an assigned scenario.',
+        objectives: [],
+        languages: {
+          python: {
+            filename: 'main.py',
+            starter: 'print("Hello, Cybersharks!")\n',
+            tests: []
+          },
+          javascript: {
+            filename: 'main.js',
+            starter: 'console.log("Hello, Cybersharks!");\n',
+            tests: []
+          },
+          c: {
+            filename: 'main.c',
+            starter: '#include <stdio.h>\n\nint main(void)\n{\n  printf("Hello, Cybersharks!\\n");\n  return 0;\n}\n',
+            tests: []
+          }
+        }
+      };
+    } else {
+      const response = await fetch('scenario.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Scenario data unavailable');
+      state.scenario = await response.json();
+    }
     state.language = Object.keys(state.scenario.languages)[0];
     for (const [language, entry] of Object.entries(state.scenario.languages)) {
       state.code[language] = entry.starter;
+      state.stdin[language] = '';
     }
     render();
   }

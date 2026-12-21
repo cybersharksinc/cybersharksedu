@@ -38,6 +38,16 @@
           "name": "Input case 3",
           "input": "Samira",
           "expected": "Hello, Samira!"
+        },
+        {
+          "name": "Different name",
+          "input": "Taylor",
+          "expected": "Hello, Taylor!"
+        },
+        {
+          "name": "Another name",
+          "input": "Lee",
+          "expected": "Hello, Lee!"
         }
       ]
     },
@@ -60,6 +70,16 @@
           "name": "Input case 3",
           "input": "Samira",
           "expected": "Hello, Samira!"
+        },
+        {
+          "name": "Different name",
+          "input": "Taylor",
+          "expected": "Hello, Taylor!"
+        },
+        {
+          "name": "Another name",
+          "input": "Lee",
+          "expected": "Hello, Lee!"
         }
       ]
     },
@@ -82,6 +102,16 @@
           "name": "Input case 3",
           "input": "Samira",
           "expected": "Hello, Samira!"
+        },
+        {
+          "name": "Different name",
+          "input": "Taylor",
+          "expected": "Hello, Taylor!"
+        },
+        {
+          "name": "Another name",
+          "input": "Lee",
+          "expected": "Hello, Lee!"
         }
       ]
     }
@@ -89,70 +119,50 @@
   "objectives": [
     {
       "id": "step-1",
-      "title": "Read one name from standard input.",
+      "title": "Read and store a name",
+      "description": "Read the supplied name into a variable, rather than hardcoding a name.",
       "hints": {
         "python": [
-          "Read the input provided by the test runner, rather than hardcoding a sample.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "Think about the goal: Read the supplied name into a variable, rather than hardcoding a name.",
+          "Use Python input(), print(), and the relevant language construct.",
           "name = input()"
         ],
         "javascript": [
-          "Read the input provided by the test runner, rather than hardcoding a sample.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "Think about the goal: Read the supplied name into a variable, rather than hardcoding a name.",
+          "Use JavaScript prompt(), console.log(), and the relevant language construct.",
           "const name = prompt(\"Name:\");"
         ],
         "c": [
-          "Read the input provided by the test runner, rather than hardcoding a sample.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "char name[128];"
+          "Think about the goal: Read the supplied name into a variable, rather than hardcoding a name.",
+          "Use the C standard library and the appropriate declaration or control structure.",
+          "char name[128];\n  if (fgets(name, sizeof name, stdin) == NULL) return 1;\n  name[strcspn(name, \"\\n\")] = 0;"
         ]
       },
-      "why": "This step supports the overall goal: Read a name from standard input and print exactly Hello, NAME! where NAME is whatever the user entered. Do not hardcode a particular name."
+      "why": "Read standard input so the same program works for different names."
     },
     {
       "id": "step-2",
-      "title": "Use the value you read to construct the greeting.",
+      "title": "Print the greeting",
+      "description": "Print Hello, followed by the stored name and an exclamation mark.",
       "hints": {
         "python": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "Think about the goal: Print Hello, followed by the stored name and an exclamation mark.",
+          "Use Python input(), print(), and the relevant language construct.",
           "print(f\"Hello, {name}!\")"
         ],
         "javascript": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "Think about the goal: Print Hello, followed by the stored name and an exclamation mark.",
+          "Use JavaScript prompt(), console.log(), and the relevant language construct.",
           "console.log(`Hello, ${name}!`);"
         ],
         "c": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "name[strcspn(name, \"\\n\")] = 0;"
-        ]
-      },
-      "why": "This step supports the overall goal: Read a name from standard input and print exactly Hello, NAME! where NAME is whatever the user entered. Do not hardcode a particular name."
-    },
-    {
-      "id": "step-3",
-      "title": "Print the greeting with the required punctuation.",
-      "hints": {
-        "python": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "print(f\"Hello, {name}!\")"
-        ],
-        "javascript": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "console.log(`Hello, ${name}!`);"
-        ],
-        "c": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "Think about the goal: Print Hello, followed by the stored name and an exclamation mark.",
+          "Use the C standard library and the appropriate declaration or control structure.",
           "printf(\"Hello, %s!\\n\", name);"
         ]
       },
-      "why": "This step supports the overall goal: Read a name from standard input and print exactly Hello, NAME! where NAME is whatever the user entered. Do not hardcode a particular name."
+      "why": "Using the variable in output makes the greeting respond to input."
     }
   ],
-  "validationNotice": "Behavioral tests check program output for several inputs. Source structure (such as use of a function or array) is not automatically verified in this prototype."
+  "validationNotice": "Automated tests check program behavior. The lesson and review of your code establish whether you used the requested programming construct."
 }

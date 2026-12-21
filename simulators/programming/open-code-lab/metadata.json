@@ -1,0 +1,8 @@
+{
+  "title": "Open Code Lab",
+  "description": "Write and run C, Python, or JavaScript without a guided assignment.",
+  "category": "Programming",
+  "tags": ["Programming", "IDE", "C", "Python", "JavaScript", "Sandbox"],
+  "courses": ["Coding I", "Coding II"],
+  "published": true
+}

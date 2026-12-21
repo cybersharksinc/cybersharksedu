@@ -38,6 +38,11 @@
           "name": "Input case 3",
           "input": "Riley",
           "expected": "Hello, Riley!"
+        },
+        {
+          "name": "Another name",
+          "input": "Taylor",
+          "expected": "Hello, Taylor!"
         }
       ]
     },
@@ -60,6 +65,11 @@
           "name": "Input case 3",
           "input": "Riley",
           "expected": "Hello, Riley!"
+        },
+        {
+          "name": "Another name",
+          "input": "Taylor",
+          "expected": "Hello, Taylor!"
         }
       ]
     },
@@ -82,6 +92,11 @@
           "name": "Input case 3",
           "input": "Riley",
           "expected": "Hello, Riley!"
+        },
+        {
+          "name": "Another name",
+          "input": "Taylor",
+          "expected": "Hello, Taylor!"
         }
       ]
     }
@@ -89,70 +104,50 @@
   "objectives": [
     {
       "id": "step-1",
-      "title": "Identify the broken variable reference.",
+      "title": "Find and fix the incorrect variable",
+      "description": "Inspect the starter code and replace the undefined variable with the name actually read.",
       "hints": {
         "python": [
-          "Read the input provided by the test runner, rather than hardcoding a sample.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "name = input()"
-        ],
-        "javascript": [
-          "Read the input provided by the test runner, rather than hardcoding a sample.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "const name = prompt(\"Name:\");"
-        ],
-        "c": [
-          "Read the input provided by the test runner, rather than hardcoding a sample.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "char name[128];"
-        ]
-      },
-      "why": "This step supports the overall goal: Repair the starter program so it reads a name and prints Hello, NAME! for any input."
-    },
-    {
-      "id": "step-2",
-      "title": "Fix the code so the input is used.",
-      "hints": {
-        "python": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "Think about the goal: Inspect the starter code and replace the undefined variable with the name actually read.",
+          "Use Python input(), print(), and the relevant language construct.",
           "print(f\"Hello, {name}!\")"
         ],
         "javascript": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "Think about the goal: Inspect the starter code and replace the undefined variable with the name actually read.",
+          "Use JavaScript prompt(), console.log(), and the relevant language construct.",
           "console.log(`Hello, ${name}!`);"
         ],
         "c": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "name[strcspn(name, \"\\n\")] = 0;"
-        ]
-      },
-      "why": "This step supports the overall goal: Repair the starter program so it reads a name and prints Hello, NAME! for any input."
-    },
-    {
-      "id": "step-3",
-      "title": "Verify multiple names work.",
-      "hints": {
-        "python": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "print(f\"Hello, {name}!\")"
-        ],
-        "javascript": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "console.log(`Hello, ${name}!`);"
-        ],
-        "c": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "Think about the goal: Inspect the starter code and replace the undefined variable with the name actually read.",
+          "Use the C standard library and the appropriate declaration or control structure.",
           "printf(\"Hello, %s!\\n\", name);"
         ]
       },
-      "why": "This step supports the overall goal: Repair the starter program so it reads a name and prints Hello, NAME! for any input."
+      "why": "Using the wrong identifier causes an error or incorrect output."
+    },
+    {
+      "id": "step-2",
+      "title": "Verify the fix with multiple names",
+      "description": "Run Check to confirm the corrected greeting responds to every supplied name.",
+      "hints": {
+        "python": [
+          "Think about the goal: Run Check to confirm the corrected greeting responds to every supplied name.",
+          "Use Python input(), print(), and the relevant language construct.",
+          "name = input()"
+        ],
+        "javascript": [
+          "Think about the goal: Run Check to confirm the corrected greeting responds to every supplied name.",
+          "Use JavaScript prompt(), console.log(), and the relevant language construct.",
+          "const name = prompt(\"Name:\");"
+        ],
+        "c": [
+          "Think about the goal: Run Check to confirm the corrected greeting responds to every supplied name.",
+          "Use the C standard library and the appropriate declaration or control structure.",
+          "char name[128];"
+        ]
+      },
+      "why": "A repair should work for different inputs, not just the first example."
     }
   ],
-  "validationNotice": "Behavioral tests check program output for several inputs. Source structure (such as use of a function or array) is not automatically verified in this prototype."
+  "validationNotice": "Automated tests check program behavior. The lesson and review of your code establish whether you used the requested programming construct."
 }

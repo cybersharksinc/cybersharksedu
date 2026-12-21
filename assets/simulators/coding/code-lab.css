@@ -105,3 +105,23 @@ button:focus-visible, textarea:focus-visible, input:focus-visible {
   color: #eafaff;
   font: 13px/1.5 ui-monospace, Consolas, monospace;
 }
+
+/* Optional stdin editor for the scenario-free Code Lab workspace. */
+.cs-code-stdin {
+  display: block;
+  width: 100%;
+  min-height: 5rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0.75rem;
+  color: #edf4ff;
+  background: #101b28;
+  border: 1px solid #536982;
+  border-radius: 6px;
+  font: 0.95rem/1.5 ui-monospace, monospace;
+  resize: vertical;
+}
+
+.cs-code-stdin:focus-visible {
+  outline: 3px solid #b7ff45;
+  outline-offset: 2px;
+}

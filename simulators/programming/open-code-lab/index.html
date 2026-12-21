@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Open Code Lab | Cybersharks</title>
+    <meta name="cs-simulator-title" content="Open Code Lab">
+    <meta name="cs-reference-label" content="Programming Reference">
+    <meta name="cs-reference-url" content="resources/references/programming/index.html">
+    <meta name="cs-reference-data" content="resources/references/programming/programming.json">
+  </head>
+  <body data-cs-engine="coding" data-cs-code-mode="free">
+    <div id="cs-code-lab"></div>
+    <script>
+      (() => {
+        'use strict';
+
+        const marker = '/simulators/';
+        const position = location.pathname.indexOf(marker);
+        const root = position >= 0
+          ? location.pathname.slice(0, position + 1)
+          : '/';
+        const assets = root + 'assets/simulators/';
+
+        const stylesheet = document.createElement('link');
+        stylesheet.rel = 'stylesheet';
+        stylesheet.href = assets + 'coding/code-lab.css';
+        document.head.append(stylesheet);
+
+        for (const filename of ['loader.js', 'coding/code-lab.js']) {
+          const script = document.createElement('script');
+          script.src = assets + filename;
+          script.defer = true;
+          document.head.append(script);
+        }
+      })();
+    </script>
+  </body>
+</html>

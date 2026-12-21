@@ -89,70 +89,50 @@
   "objectives": [
     {
       "id": "step-1",
-      "title": "Read three names.",
+      "title": "Read and store three devices",
+      "description": "Store all three input lines in an indexed collection.",
       "hints": {
         "python": [
-          "Read the input provided by the test runner, rather than hardcoding a sample.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "Think about the goal: Store all three input lines in an indexed collection.",
+          "Use Python input(), print(), and the relevant language construct.",
           "devices = [input() for _ in range(3)]"
         ],
         "javascript": [
-          "Read the input provided by the test runner, rather than hardcoding a sample.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "Think about the goal: Store all three input lines in an indexed collection.",
+          "Use JavaScript prompt(), console.log(), and the relevant language construct.",
           "const devices = [prompt(\"First:\"), prompt(\"Second:\"), prompt(\"Third:\")];"
         ],
         "c": [
-          "Read the input provided by the test runner, rather than hardcoding a sample.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "char devices[3][128];"
+          "Think about the goal: Store all three input lines in an indexed collection.",
+          "Use the C standard library and the appropriate declaration or control structure.",
+          "char devices[3][128];\n  for (int i = 0; i < 3; i++) {\n    if (fgets(devices[i], sizeof devices[i], stdin) == NULL) return 1;\n    devices[i][strcspn(devices[i], \"\\n\")] = 0;\n  }"
         ]
       },
-      "why": "This step supports the overall goal: Read three device names, one per line, and print the second name. Use a collection to store the values."
+      "why": "Collections let one variable hold multiple related values."
     },
     {
       "id": "step-2",
-      "title": "Store the names in a collection.",
+      "title": "Print the second device",
+      "description": "Retrieve the second stored name by index.",
       "hints": {
         "python": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "devices = [input() for _ in range(3)]"
-        ],
-        "javascript": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "const devices = [prompt(\"First:\"), prompt(\"Second:\"), prompt(\"Third:\")];"
-        ],
-        "c": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
-          "char devices[3][128];"
-        ]
-      },
-      "why": "This step supports the overall goal: Read three device names, one per line, and print the second name. Use a collection to store the values."
-    },
-    {
-      "id": "step-3",
-      "title": "Print the second element.",
-      "hints": {
-        "python": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "Think about the goal: Retrieve the second stored name by index.",
+          "Use Python input(), print(), and the relevant language construct.",
           "print(devices[1])"
         ],
         "javascript": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "Think about the goal: Retrieve the second stored name by index.",
+          "Use JavaScript prompt(), console.log(), and the relevant language construct.",
           "console.log(devices[1]);"
         ],
         "c": [
-          "Think about the data transformation required at this step.",
-          "Review the corresponding input, control flow, or output technique from the lesson. Use the reference implementation only if needed.",
+          "Think about the goal: Retrieve the second stored name by index.",
+          "Use the C standard library and the appropriate declaration or control structure.",
           "puts(devices[1]);"
         ]
       },
-      "why": "This step supports the overall goal: Read three device names, one per line, and print the second name. Use a collection to store the values."
+      "why": "These languages index their collections from zero."
     }
   ],
-  "validationNotice": "Behavioral tests check program output for several inputs. Source structure (such as use of a function or array) is not automatically verified in this prototype."
+  "validationNotice": "Automated tests check program behavior. The lesson and review of your code establish whether you used the requested programming construct."
 }
