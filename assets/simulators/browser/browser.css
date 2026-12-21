@@ -1,0 +1,303 @@
+/* Firefox-inspired practice browser: a reusable GUI simulation component. */
+.cs-browser {
+  overflow: hidden;
+  border: 1px solid #4d607a;
+  border-radius: 9px;
+  background: #222c40;
+  color: #edf4ff;
+  box-shadow: 0 18px 45px #0006;
+}
+
+.cs-browser-titlebar,
+.cs-browser-tabs,
+.cs-browser-navigation {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.cs-browser-titlebar {
+  justify-content: space-between;
+  background: #151c2c;
+  font-size: 12px;
+}
+
+.cs-browser-tabs {
+  overflow-x: auto;
+  background: #171f31;
+}
+
+.cs-browser-tab {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  max-width: 220px;
+  border-radius: 8px 8px 0 0;
+  background: #2c374e;
+}
+
+.cs-browser-tab.active {
+  background: #3a4760;
+}
+
+.cs-browser button,
+.cs-browser input {
+  font: inherit;
+}
+
+.cs-browser-tab button,
+.cs-browser-icon {
+  border: 0;
+  background: transparent;
+  color: #f1f6ff;
+  cursor: pointer;
+}
+
+.cs-browser-tab button:first-child {
+  overflow: hidden;
+  padding: 9px 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+
+.cs-browser-tab .cs-browser-close {
+  padding: 5px 9px;
+  font-size: 17px;
+}
+
+.cs-browser-icon {
+  flex: 0 0 auto;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 6px;
+  font-size: 20px;
+}
+
+.cs-browser button:hover:not(:disabled) {
+  background: #53627b;
+}
+
+.cs-browser button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cs-browser button:focus-visible,
+.cs-browser input:focus-visible,
+.cs-browser a:focus-visible {
+  outline: 3px solid #b7ff45;
+  outline-offset: 2px;
+}
+
+.cs-browser-navigation {
+  background: #303b52;
+}
+
+.cs-browser-address-form {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 120px;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #111b2c;
+}
+
+.cs-browser-address-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 3px;
+  border: 0;
+  background: transparent;
+  color: #f1f6ff;
+  font-size: 13px;
+}
+
+.cs-browser-panel {
+  padding: 12px 16px;
+  background: #e7edf7;
+  color: #18283a;
+}
+
+.cs-browser-panel p {
+  color: #35475a;
+}
+
+.cs-browser-panel input {
+  padding: 7px;
+  border: 1px solid #748ba2;
+  border-radius: 5px;
+  background: white;
+  color: #17283b;
+}
+
+.cs-browser-panel button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 5px;
+  background: #6745a6;
+  color: white;
+}
+
+.cs-browser-webpage {
+  min-height: 370px;
+  max-height: 580px;
+  overflow: auto;
+  padding: 26px;
+  background: #f2f5fa;
+  color: #1a293d;
+}
+
+.cs-browser-webpage p,
+.cs-browser-webpage li {
+  color: #45566b;
+  line-height: 1.7;
+}
+
+.cs-browser-webpage a {
+  color: #165b9b;
+}
+
+.cs-web-hero {
+  padding: 28px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #0c2b43, #322451);
+  color: #fff;
+}
+
+.cs-web-hero h2 {
+  margin: 12px 0;
+  color: #fff;
+  font-size: clamp(26px, 4vw, 42px);
+}
+
+.cs-web-hero p {
+  color: #d5e6f6;
+}
+
+.cs-web-eyebrow {
+  font: 700 11px ui-monospace, monospace;
+  letter-spacing: 0.13em;
+  color: #24c3de;
+}
+
+.cs-web-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.cs-web-grid a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 17px;
+  border: 1px solid #c9d5e4;
+  border-radius: 10px;
+  background: white;
+  text-decoration: none;
+}
+
+.cs-web-grid a span:last-child {
+  color: #526579;
+  font-size: 12px;
+}
+
+.cs-web-illustration {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: #e5def8;
+  color: #65439e;
+  font: 700 25px ui-monospace, monospace;
+}
+
+.cs-web-article {
+  max-width: 750px;
+  margin: auto;
+}
+
+.cs-web-article h2 {
+  color: #17283b;
+  font-size: 32px;
+}
+
+.cs-web-article h3 {
+  margin-top: 24px;
+  color: #17283b;
+}
+
+.cs-web-lead {
+  font-size: 18px;
+}
+
+.cs-web-banner {
+  margin: 24px 0;
+  padding: 28px 12px;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #123c5c, #6b3c91);
+  color: white;
+  text-align: center;
+  letter-spacing: 0.1em;
+}
+
+.cs-web-callout {
+  padding: 14px;
+  border-left: 4px solid #5b49aa;
+  background: #e5e2f5;
+}
+
+.cs-web-download-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 15px;
+  border: 1px solid #c8d5e2;
+  border-radius: 9px;
+  background: white;
+}
+
+.cs-web-file-icon {
+  padding: 15px 10px;
+  border-radius: 6px;
+  background: #e4d7fb;
+  color: #623b91;
+  font-weight: 800;
+}
+
+.cs-web-download-row button {
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 5px;
+  background: #6745a6;
+  color: white;
+}
+
+.cs-browser-status {
+  padding: 7px 12px;
+  background: #151e30;
+  color: #b9cce2;
+  font-size: 11px;
+}
+
+@media (max-width: 650px) {
+  .cs-browser-webpage {
+    padding: 13px;
+  }
+
+  .cs-browser-navigation {
+    flex-wrap: wrap;
+  }
+
+  .cs-browser-address-form {
+    order: 2;
+    flex-basis: 100%;
+  }
+}

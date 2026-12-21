@@ -2,6 +2,9 @@
 (()=>{'use strict';
 const root=document.getElementById('cs-survival-app');if(!root)return;
 const type=document.body.dataset.csSim||'application';
+const practiceBrowser = type === 'browser'
+  ? window.CybersharksBrowser.createBrowser((name, details) => action(name, details))
+  : null;
 const meta={
  application:['Common Application Skills','Learn the same actions through menus, right-clicks, and shortcuts.'],
  browser:['Browser Survival Skills','Manage tabs, bookmarks, history, downloads, and page search.'],
@@ -160,14 +163,11 @@ function editorAction(op){
  if(op==='save'){state.savedText=state.text;action('save','Document saved in this simulation.');return}
  if(op==='find'){state.find=prompt('Find in document:',state.find)||'';if(state.find){action('find','Search: '+state.find+' ('+(state.text.toLowerCase().includes(state.find.toLowerCase())?'found':'not found')+')')}return}
 }
-function browserAction(op){
- if(op==='newtab'){state.tabList.push('New Tab');state.tab=state.tabList.length-1;action('newtab');return}
- if(op==='visit'){const val=document.getElementById('address')?.value.trim();if(!val)return;state.url=val;state.tabList[state.tab]=val;action('visit','Visited '+val);return}
- if(op==='pagefind'){const val=prompt('Find on page:','security');if(val){state.find=val;action('pagefind','Found "'+val+'" on the sample page.')}return}
- if(op==='bookmark'){state.bookmarks.push(state.url);action('bookmark','Bookmarked '+state.url);return}
- if(op==='download'){state.downloads.push('cybersharks-guide.pdf');action('download','Saved cybersharks-guide.pdf to Downloads.');return}
- if(op==='closetab'){if(state.tabList.length<2){state.message='Open another tab first.';render();return}state.closed.push(state.tabList.splice(state.tab,1)[0]);state.tab=Math.max(0,state.tab-1);action('closetab');return}
- if(op==='reopentab'){if(!state.closed.length){state.message='No closed tabs to reopen.';render();return}state.tabList.push(state.closed.pop());state.tab=state.tabList.length-1;action('reopentab');return}
+function browserAction(op) {
+  if (!practiceBrowser) return;
+  const result = practiceBrowser.execute(op);
+  if (result.message) state.message = result.message;
+  render();
 }
 function desktopAction(op){
  if(op==='launcher'){state.launcher=!state.launcher;action('launcher');return}
@@ -198,13 +198,8 @@ function shortcut(op){
  const key={copy:'C',cut:'X',paste:'V',undo:'Z',redo:isMac?'Shift+Z':'Y',save:'S',find:'F'}[op];
  return ctrl+'+'+key;
 }
-function browserView(){
- return `<div class="window"><div class="window-head"><strong>Browser</strong><span>${state.tabList.length} tabs</span></div>
- <div class="menu">${state.tabList.map((t,i)=>button((i===state.tab?'● ':'')+t.slice(0,19),'tab:'+i)).join('')}${button('+ New tab','browser:newtab')}${button('× Close tab','browser:closetab')}</div>
- <div class="window-body"><div style="display:flex;gap:7px;align-items:center"><input id="address" aria-label="Browser address bar" value="${escapeAttr(state.url)}">${button('Go','browser:visit')}${button('☆','browser:bookmark')}</div>
- <h2>Cybersharks Training Portal</h2><p style="color:#344">Welcome to the sample training page. Security begins with careful observation.</p>
- ${button('Download guide.pdf','browser:download')}${button('Find on page','browser:pagefind')}${button('Reopen closed tab','browser:reopentab')}
- <p style="color:#344">Bookmarks: ${state.bookmarks.length} · Downloads: ${state.downloads.length} · Search: ${esc(state.find||'none')}</p></div></div>`;
+function browserView() {
+  return practiceBrowser.render();
 }
 const os={
  ubuntu:{bar:'Activities · Ubuntu Desktop',launcher:'Activities',files:'Files (Nautilus)',terminal:'Terminal',shot:'Print Screen',termShortcut:'Ctrl+Alt+T'},
@@ -288,6 +283,37 @@ function exportEvidence() {
   })));
   return window.CS_EVIDENCE?.exportEvidence();
 }
+root.addEventListener('submit', event => {
+  const form = event.target.closest('[data-browser-form]');
+  if (!form || !practiceBrowser) return;
+  event.preventDefault();
+  const data = new FormData(form);
+  const operation = form.dataset.browserForm === 'address' ? 'visit' : 'find-answer';
+  const value = form.dataset.browserForm === 'address'
+    ? data.get('address')
+    : data.get('answer');
+  const result = practiceBrowser.execute(operation, value);
+  if (result.message) state.message = result.message;
+  render();
+});
+
+root.addEventListener('click', event => {
+  if (!practiceBrowser) return;
+  const link = event.target.closest('[data-browser-link]');
+  if (link) {
+    event.preventDefault();
+    const result = practiceBrowser.execute('link', link.href);
+    if (result.message) state.message = result.message;
+    render();
+    return;
+  }
+  const control = event.target.closest('[data-browser]');
+  if (!control) return;
+  const result = practiceBrowser.execute(control.dataset.browser, control.dataset.value);
+  if (result.message) state.message = result.message;
+  render();
+});
+
 root.addEventListener('click',e=>{
  const target=e.target.closest('[data-action]');
  if(target){
@@ -312,10 +338,10 @@ root.addEventListener('keydown',e=>{
  const mod=isMac?e.metaKey:e.ctrlKey;
  if(!mod)return;
  const key=e.key.toLowerCase();
- const mapping=type==='application'?{c:'copy',x:'cut',v:'paste',z:e.shiftKey?'redo':'undo',y:'redo',s:'save',f:'find'}:type==='browser'?{t:'newtab',w:'closetab',d:'bookmark',f:'pagefind'}:{};
+ const mapping=type==='application'?{c:'copy',x:'cut',v:'paste',z:e.shiftKey?'redo':'undo',y:'redo',s:'save',f:'find'}:type==='browser'?{}:{};
  const op=mapping[key];
  if(op&&e.target.closest('.window')){e.preventDefault();menuAction(op)}
- if(type==='browser'&&e.shiftKey&&key==='t'){e.preventDefault();browserAction('reopentab')}
+ // Native browser shortcuts remain available for lesson and real-browser practice.
 });
 
 render();

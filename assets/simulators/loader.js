@@ -19,7 +19,12 @@
 
   const engine = document.body.dataset.csEngine || 'linux';
   if (engine === 'linux') styles.push('terminal/terminal.css');
-  if (engine === 'survival') styles.push('gui/survival-skills.css');
+  if (engine === 'survival') {
+    styles.push('gui/survival-skills.css');
+    if (document.body.dataset.csSim === 'browser') {
+      styles.push('browser/browser.css');
+    }
+  }
   if (engine === 'terminal') styles.push('terminal/terminal-survival.css');
 
   for (const path of styles) {
@@ -33,12 +38,16 @@
     'core/core.js',
     'evidence/evidence.js',
     'sidebar/help.js',
-    ...(engine === 'linux' ? ['terminal/surface.js'] : []),
     ...(engine === 'linux' ? ['terminal/clipboard.js'] : []),
     'toolbar/toolbar.js',
     'preferences/preferences.js'
   ];
-  if (engine === 'survival') scripts.push('gui/survival-skills.js');
+  if (engine === 'survival') {
+    if (document.body.dataset.csSim === 'browser') {
+      scripts.push('browser/browser.js');
+    }
+    scripts.push('gui/survival-skills.js');
+  }
   if (engine === 'terminal') scripts.push('terminal/terminal-survival.js');
 
   async function load() {
