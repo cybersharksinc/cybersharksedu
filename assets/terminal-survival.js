@@ -60,9 +60,10 @@ function keyAction(kind){
  if(kind==='up'){if(s.history.length){s.histIndex=Math.max(0,s.histIndex-1);s.input=s.history[s.histIndex];complete(3);record('Up arrow: recalled history')}}
  if(kind==='down'){s.histIndex=Math.min(s.history.length,s.histIndex+1);s.input=s.history[s.histIndex]||''}
  if(kind==='tab'){if(s.input.trim()==='cd Doc'){s.input='cd Documents/';complete(4);record('Tab completion')}else{s.message='Try typing cd Doc before pressing Tab.'}}
- if(kind==='copy'){if(s.selected){s.clipboard=s.selected;complete(6);record('Copied selected output')}else{s.message='First select text in the terminal output.'}}
- if(kind==='paste'){if(s.clipboard){s.input+=s.clipboard;complete(7);record('Pasted clipboard text')}else{s.message='Copy some terminal output first.'}}
+ if(kind==='copy'){const selection=window.getSelection()?.toString().trim();if(selection&&window.getSelection().anchorNode?.parentElement?.closest('#terminal-output'))s.selected=selection;if(s.selected){s.clipboard=s.selected;complete(6);record('Copied selected output');s.message='Text copied to the simulated terminal clipboard.'}else{s.message='First select text in the terminal output.'}}
+ if(kind==='paste'){if(s.clipboard){s.input+=s.clipboard;complete(7);record('Pasted clipboard text');s.message='Text pasted into the terminal command line.'}else{s.message='Copy some terminal output first.'}}
  render();
+ if(kind==='paste'||kind==='up'||kind==='down'||kind==='tab')document.getElementById('terminal-input')?.focus();
 }
 function hint(i,explain){
  if(!s.started)return;
@@ -90,7 +91,7 @@ function render(){
  ${s.settings?`<div class="settings"><strong>Terminal Preferences</strong><p class="note">Themes affect only this simulated terminal. Real terminal settings are usually available from the application menu or Preferences.</p><label for="theme">Color profile</label><select id="theme"><option ${s.theme==='Midnight'?'selected':''}>Midnight</option><option ${s.theme==='Amber'?'selected':''}>Amber</option><option ${s.theme==='Light'?'selected':''}>Light</option></select><button data-op="close-settings">Close</button></div>`:''}
  <div class="actions"><strong>Terminal actions:</strong><div class="row">
  <button data-op="scroll">Scroll output</button><button data-op="up">↑ History</button><button data-op="down">↓ History</button><button data-op="tab">Tab completion</button><button data-op="clear">Ctrl+L Clear</button><button data-op="history">Ctrl+R Search</button>
- <button data-op="copy">Copy selection</button><button data-op="paste">Paste</button><button data-op="interrupt">Ctrl+C Interrupt</button><button data-op="pause">Ctrl+S Pause</button><button data-op="resume">Ctrl+Q Resume</button></div></div>
+ <button data-op="copy">Copy selection</button><button data-op="paste">Paste (context menu)</button><button data-op="interrupt">Ctrl+C Interrupt</button><button data-op="pause">Ctrl+S Pause</button><button data-op="resume">Ctrl+Q Resume</button></div></div>
  ${s.searching?`<div class="settings"><label for="history-search">Search previous commands</label><input class="full" id="history-search" placeholder="Enter a command fragment" value="${safe(s.searchTerm)}"><div class="note">${safe(s.history.filter(x=>x.includes(s.searchTerm)).slice(-6).join(' | ')||'No history matches')}</div><button data-op="close-search">Close search</button></div>`:''}
  <div class="hint"><strong>Terminal differences:</strong> Ctrl+C interrupts a process, Ctrl+Shift+C copies selected text, Ctrl+Shift+V pastes, and Ctrl+S may pause output. Use Ctrl+Q to resume. Shift+Page Up/Down often scrolls terminal history. Scrolling and shortcut behavior vary by terminal emulator.</div>
  <p class="note">Try <kbd>pwd</kbd>, <kbd>ls</kbd>, <kbd>cd Documents</kbd>, <kbd>clear</kbd>, <kbd>history</kbd>, <kbd>long-task</kbd>, or <kbd>help</kbd>. Select text in the terminal output to copy it.</p>`:'<div class="hint">Enter your name and start the simulation to activate the terminal.</div>'}
@@ -106,20 +107,49 @@ host.addEventListener('change',e=>{if(e.target.id==='theme'){s.theme=e.target.va
 host.addEventListener('input',e=>{if(e.target.id==='terminal-input')s.input=e.target.value;if(e.target.id==='history-search'){s.searchTerm=e.target.value}});
 host.addEventListener('scroll',e=>{if(e.target.id==='terminal-output'&&s.started&&s.lines.length>3){complete(12)}},true);
 host.addEventListener('mouseup',e=>{if(e.target.closest('#terminal-output')){const selection=window.getSelection()?.toString().trim();if(selection)s.selected=selection}});
+document.addEventListener('selectionchange',()=>{const sel=window.getSelection();if(sel&&!sel.isCollapsed&&sel.anchorNode?.parentElement?.closest('#terminal-output'))s.selected=sel.toString().trim()});
 host.addEventListener('keydown',e=>{
  if(!s.started)return;
+ const inTerminal=!!e.target.closest('.term');
+ if(e.target.id==='terminal-input'&&e.ctrlKey&&!e.shiftKey&&e.key.toLowerCase()==='v'){e.preventDefault();s.message='GNOME Terminal uses Ctrl+Shift+V to paste. You can also right-click and choose Paste.';record('Blocked Ctrl+V in terminal input');render();document.getElementById('terminal-input')?.focus();return}
+ if(inTerminal&&e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='c'){e.preventDefault();keyAction('copy');return}
+ if(inTerminal&&e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='v'){e.preventDefault();keyAction('paste');return}
  if(e.target.id==='terminal-input'){
   if(e.key==='Enter'){e.preventDefault();const val=e.target.value;s.input='';run(val);return}
   if(e.key==='ArrowUp'){e.preventDefault();keyAction('up');return}
   if(e.key==='ArrowDown'){e.preventDefault();keyAction('down');return}
   if(e.key==='Tab'){e.preventDefault();s.input=e.target.value;keyAction('tab');return}
-  if(e.ctrlKey&&e.key.toLowerCase()==='c'){e.preventDefault();keyAction(e.shiftKey?'copy':'interrupt');return}
-  if(e.ctrlKey&&e.key.toLowerCase()==='v'&&e.shiftKey){e.preventDefault();keyAction('paste');return}
+  if(e.ctrlKey&&!e.shiftKey&&e.key.toLowerCase()==='c'){e.preventDefault();keyAction('interrupt');return}
   if(e.ctrlKey&&e.key.toLowerCase()==='l'){e.preventDefault();keyAction('clear');return}
   if(e.ctrlKey&&e.key.toLowerCase()==='r'){e.preventDefault();keyAction('history');return}
   if(e.ctrlKey&&e.key.toLowerCase()==='s'){e.preventDefault();keyAction('pause');return}
   if(e.ctrlKey&&e.key.toLowerCase()==='q'){e.preventDefault();keyAction('resume');return}
  }
+});
+// Native paste events must never insert text directly into the simulated terminal.
+// Accept only a Ctrl+Shift+V keydown (handled above) or the simulator's Paste action.
+host.addEventListener('paste',e=>{
+ if(e.target.id!=='terminal-input')return;
+ e.preventDefault();
+ // If a browser sends a paste event without our keydown, do not count it.
+ s.message='Use Ctrl+Shift+V or right-click and choose Paste in this GNOME Terminal simulation.';
+ record('Blocked native paste into terminal');
+ render();document.getElementById('terminal-input')?.focus();
+});
+// Offer the familiar terminal context-menu alternative without invoking browser paste.
+host.addEventListener('contextmenu',e=>{
+ if(e.target.id!=='terminal-input')return;
+ e.preventDefault();
+ const input=e.target;
+ const existing=document.getElementById('cs-terminal-context');if(existing)existing.remove();
+ const menu=document.createElement('div');menu.id='cs-terminal-context';
+ menu.setAttribute('role','menu');menu.style.cssText='position:fixed;z-index:1000;background:#1a3045;border:1px solid #58e7ff;padding:6px;border-radius:5px';
+ menu.style.left=Math.min(e.clientX,innerWidth-130)+'px';menu.style.top=Math.min(e.clientY,innerHeight-50)+'px';
+ const btn=document.createElement('button');btn.type='button';btn.textContent='Paste';btn.setAttribute('role','menuitem');
+ btn.addEventListener('click',()=>{menu.remove();keyAction('paste')});menu.append(btn);document.body.append(menu);
+ const dismiss=event=>{if(!menu.contains(event.target)){menu.remove();document.removeEventListener('pointerdown',dismiss,true)}};
+ document.addEventListener('pointerdown',dismiss,true);
+ input.focus();
 });
 document.addEventListener('cybersharks:export-evidence',e=>{e.preventDefault();exportEvidence()});
 render();
