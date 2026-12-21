@@ -1,39 +1,50 @@
 /*
- * Experimental C-subset runner using the JSCPP educational interpreter.
- * JSCPP is a C++ interpreter, not a conforming C interpreter or compiler.
- * Load it in a disposable worker so long-running code can be terminated.
+ * Experimental JSCPP adapter for Cybersharks Code Lab.
+ * JSCPP is a C++ interpreter with limited C compatibility.
+ * This adapter runs in a disposable worker and does not compile standard C.
  */
 (() => {
   'use strict';
 
-  const interpreterURL =
-    'https://felixhao28.github.io/JSCPP/dist/JSCPP.es5.min.js';
+  let interpreter;
 
-  let loaded = false;
+  function initialize() {
+    if (interpreter) {
+      return interpreter;
+    }
+
+    // The browser distribution only exposes window.JSCPP when a document
+    // exists. Supply a minimal worker-local compatibility object.
+    self.window = self;
+    self.document = {};
+
+    importScripts('./vendor/JSCPP.es5.min.js');
+
+    if (typeof self.JSCPP?.run !== 'function') {
+      throw new Error('The local JSCPP library did not expose its run function.');
+    }
+
+    interpreter = self.JSCPP;
+    return interpreter;
+  }
 
   self.addEventListener('message', event => {
     const { id, source, stdin } = event.data || {};
+
     if (!id || typeof source !== 'string') {
       return;
     }
 
     try {
-      if (!loaded) {
-        importScripts(interpreterURL);
-        loaded = true;
-      }
-
-      if (!self.JSCPP || typeof self.JSCPP.run !== 'function') {
-        throw new Error('The JSCPP interpreter could not initialize.');
-      }
-
+      const runtime = initialize();
       let output = '';
-      const exitCode = self.JSCPP.run(source, String(stdin ?? '') + '\n', {
+
+      const exitCode = runtime.run(source, String(stdin ?? '') + '\n', {
         stdio: {
-          write: text => {
-            output += String(text);
+          write: value => {
+            output += String(value);
             if (output.length > 100000) {
-              throw new Error('Output exceeded the 100 KB safety limit.');
+              throw new Error('Output exceeded the 100 KB limit.');
             }
           }
         }
