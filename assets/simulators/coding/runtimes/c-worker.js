@@ -1,67 +1,64 @@
-/*
- * Experimental JSCPP adapter for Cybersharks Code Lab.
- * JSCPP is a C++ interpreter with limited C compatibility.
- * This adapter runs in a disposable worker and does not compile standard C.
- */
-(() => {
-  'use strict';
+/* Cybersharks C runtime: compile once, execute each test in a fresh WASI instance. */
+self.addEventListener('message', async event => {
+  const { id, source, tests = [] } = event.data;
+  self.postMessage({ id, type: 'status', message: 'C worker started; loading compiler modules...' });
+  const decoder = new TextDecoder();
+  let diagnostics = '';
 
-  let interpreter;
-
-  function initialize() {
-    if (interpreter) {
-      return interpreter;
-    }
-
-    // The browser distribution only exposes window.JSCPP when a document
-    // exists. Supply a minimal worker-local compatibility object.
-    self.window = self;
-    self.document = {};
-
-    importScripts('./vendor/JSCPP.es5.min.js');
-
-    if (typeof self.JSCPP?.run !== 'function') {
-      throw new Error('The local JSCPP library did not expose its run function.');
-    }
-
-    interpreter = self.JSCPP;
-    return interpreter;
-  }
-
-  self.addEventListener('message', event => {
-    const { id, source, stdin } = event.data || {};
-
-    if (!id || typeof source !== 'string') {
-      return;
-    }
-
-    try {
-      const runtime = initialize();
-      let output = '';
-
-      const exitCode = runtime.run(source, String(stdin ?? '') + '\n', {
-        stdio: {
-          write: value => {
-            output += String(value);
-            if (output.length > 100000) {
-              throw new Error('Output exceeded the 100 KB limit.');
-            }
+  try {
+    const [{ runClang }, { runWasi }] = await Promise.all([
+      import('./vendor/bundle.js'),
+      import('./wasi-runner.js')
+    ]);
+    self.postMessage({ id, type: 'status', message: 'Compiler modules loaded; compiling...' });
+    const files = await runClang(
+      ['clang', '-std=c11', '-Wall', '-Wextra', 'main.c', '-o', 'main.wasm'],
+      { 'main.c': source },
+      {
+        stdout: chunk => {
+          if (chunk) diagnostics += decoder.decode(chunk, { stream: true });
+        },
+        stderr: chunk => {
+          if (chunk) diagnostics += decoder.decode(chunk, { stream: true });
+        },
+        fetchProgress: ({ totalLength, doneLength }) => {
+          if (totalLength) {
+            const percentage = Math.round(doneLength / totalLength * 100);
+            self.postMessage({
+              id,
+              type: 'status',
+              message: `Loading C compiler: ${percentage}%`
+            });
           }
         }
-      });
+      }
+    );
 
-      self.postMessage({
-        id,
-        output,
-        exitCode,
-        error: exitCode !== 0
-      });
-    } catch (error) {
-      self.postMessage({
-        id,
-        output: String(error?.message || error),
-        error: true
+    if (!files['main.wasm']) {
+      throw new Error('Compilation failed or produced no executable.');
+    }
+
+    self.postMessage({ id, type: 'compiled', diagnostics });
+    const results = [];
+
+    for (let index = 0; index < tests.length; index += 1) {
+      const test = tests[index];
+      const result = await runWasi(files['main.wasm'], String(test.input ?? ''));
+      results.push({
+        name: test.name || `Test ${index + 1}`,
+        output: result.stdout,
+        stderr: result.stderr,
+        exitCode: result.exitCode
       });
     }
-  });
-})();
+
+    self.postMessage({ id, type: 'result', diagnostics, results });
+  } catch (error) {
+    self.postMessage({
+      id,
+      type: 'error',
+      diagnostics,
+      message: error?.message || String(error)
+    });
+  }
+});
