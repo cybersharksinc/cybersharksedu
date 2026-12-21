@@ -31,3 +31,13 @@
   overflow-wrap: anywhere;
   user-select: text;
 }
+
+/* Previously revealed hints remain readable after opening Why. */
+.cs-help-tier + .cs-help-tier {
+  border-top: 1px solid #416078;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.cs-help-tier p {
+  margin: 5px 0 0;
+}

@@ -27,3 +27,29 @@ button:hover{background:#3c2d65;border-color:var(--cs-purple)}button:focus-visib
 code{color:#baf5ff;font-family:'IBM Plex Mono',monospace}
 @media(max-width:820px){header{padding:14px}header strong{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Input is part of the terminal, not a separate highlighted form. */
+article .commandbar.cs-integrated-prompt {
+  background: #101b28;
+  border: 1px solid #476179;
+  border-top: 0;
+  border-radius: 0 0 7px 7px;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+}
+
+article .commandbar.cs-integrated-prompt input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: #edf4ff;
+  border: 0;
+  box-shadow: none;
+  outline: 0;
+  font: 14px ui-monospace, Consolas, monospace;
+}
+
+article .commandbar.cs-integrated-prompt span {
+  color: #b7ff45;
+}

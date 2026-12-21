@@ -35,8 +35,18 @@ function create(tasks,onHelp){
   reset(){revealed.fill(0);explained.clear();active=null},
   count(i){return revealed[i]||0},
   explained(i){return explained.has(i)},
-  html(i){if(!active||active.index!==i)return '';const t=tasks[i],hint=active.type==='hint';const text=hint?(active.level===1?(t.hint||t[1]||fallback(t,1)):fallback(t,active.level)):why(t);return `<div class="cs-help-output" role="status"><strong>${hint?'HINT '+active.level+' OF '+MAX:'WHY THIS MATTERS'}</strong><p>${clean(text)}</p></div>`},
-  buttons(i){return `<div class="cs-help-controls"><button type="button" class="cs-help-btn" data-cs-hint="${i}" ${revealed[i]>=MAX?'disabled':''}>${revealed[i]>=MAX?'All hints shown':`Hint ${revealed[i]}/${MAX}`}</button><button type="button" class="cs-help-btn" data-cs-why="${i}">Why?</button></div>${this.html(i)}`},
+  html(i){
+   if(!active||active.index!==i)return '';
+   const task=tasks[i];
+   if(active.type==='why')return `<div class="cs-help-output" role="status"><strong>WHY THIS MATTERS</strong><p>${clean(why(task))}</p></div>`;
+   const tiers=[];
+   for(let level=1;level<=revealed[i];level++){
+    const text=level===1?(task.hint||task[1]||fallback(task,1)):fallback(task,level);
+    tiers.push(`<div class="cs-help-tier"><strong>HINT ${level} OF ${MAX}</strong><p>${clean(text)}</p></div>`);
+   }
+   return `<div class="cs-help-output" role="status">${tiers.join('')}</div>`;
+  },
+  buttons(i){return `<div class="cs-help-controls"><button type="button" class="cs-help-btn" data-cs-hint="${i}" >${revealed[i]>=MAX?'Review Hints (3/3)':`Hint ${revealed[i]}/${MAX}`}</button><button type="button" class="cs-help-btn" data-cs-why="${i}">Why?</button></div>${this.html(i)}`},
   bind(container,render){container.querySelectorAll('[data-cs-hint]').forEach(b=>b.onclick=()=>{this.hint(Number(b.dataset.csHint));render()});container.querySelectorAll('[data-cs-why]').forEach(b=>b.onclick=()=>{this.why(Number(b.dataset.csWhy));render()})}
  };
 }

@@ -1,0 +1,221 @@
+/* Shared Noir Pulse controls and accessibility preferences. */
+:root {
+  --cs-button-purple: #8246e9;
+  --cs-button-hover: #a36bff;
+  --cs-button-text: #ffffff;
+}
+
+.cs-toolbar .cs-action,
+.cs-help-btn,
+.cs-help-controls button,
+.cs-preferences-dialog button,
+.cs-evidence-dialog button {
+  background: var(--cs-button-purple) !important;
+  border: 1px solid #b99aff !important;
+  border-radius: 5px !important;
+  color: var(--cs-button-text) !important;
+  font-weight: 700 !important;
+  padding: 9px 13px !important;
+  min-height: 38px;
+}
+
+.cs-toolbar .cs-action:hover,
+.cs-help-btn:hover,
+.cs-help-controls button:hover,
+.cs-preferences-dialog button:hover {
+  background: var(--cs-button-hover) !important;
+}
+
+.cs-toolbar .cs-action:focus-visible,
+.cs-help-btn:focus-visible,
+.cs-preferences-dialog :focus-visible,
+.cs-evidence-dialog :focus-visible {
+  outline: 3px solid #b7ff45 !important;
+  outline-offset: 3px !important;
+}
+
+/* Shared Linux command terminal, with prompt and input visually continuous. */
+body:has(.commandbar) #screen,
+body:has(.commandbar) .commandbar {
+  background: var(--cs-terminal-bg) !important;
+  color: var(--cs-terminal-ink) !important;
+  font-size: var(--cs-terminal-font-size) !important;
+}
+
+body:has(.commandbar) .commandbar input {
+  background: transparent !important;
+  color: var(--cs-terminal-ink) !important;
+  font-size: var(--cs-terminal-font-size) !important;
+  box-shadow: none !important;
+}
+
+body:has(.commandbar) .prompt,
+body:has(.commandbar) .commandbar span {
+  color: var(--cs-terminal-accent) !important;
+}
+
+/* Terminal Survival Skills: same palette and font size. */
+.term {
+  --term-bg: var(--cs-terminal-bg) !important;
+  --term-ink: var(--cs-terminal-ink) !important;
+  --term-accent: var(--cs-terminal-accent) !important;
+}
+
+.term-scroll,
+.term-inputline,
+.term-inputline input {
+  font-size: var(--cs-terminal-font-size) !important;
+}
+
+html[data-cs-wrap-terminal="false"] #screen,
+html[data-cs-wrap-terminal="false"] .term-scroll {
+  white-space: pre !important;
+  overflow-wrap: normal !important;
+}
+
+html[data-cs-wrap-terminal="true"] #screen,
+html[data-cs-wrap-terminal="true"] .term-scroll {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Scale interface text without altering the simulated terminal's own font size. */
+body {
+  font-size: calc(15px * var(--cs-interface-scale, 1));
+}
+
+body:has(main > aside) main {
+  grid-template-columns: minmax(250px, var(--cs-sidebar-width)) minmax(0, 1fr);
+}
+
+html[data-cs-sidebar-collapsed="true"] body:has(main > aside) main {
+  grid-template-columns: 1fr;
+}
+
+html[data-cs-sidebar-collapsed="true"] body:has(main > aside) main > aside {
+  display: none;
+}
+
+html[data-cs-contrast="true"] {
+  --cs-panel: #000000;
+  --cs-panel2: #101010;
+  --cs-ink: #ffffff;
+  --cs-muted: #f1f1f1;
+  --cs-border: #ffffff;
+}
+
+html[data-cs-contrast="true"] .task,
+html[data-cs-contrast="true"] .panel,
+html[data-cs-contrast="true"] aside {
+  border-color: #ffffff !important;
+}
+
+html[data-cs-strong-focus="true"] :focus-visible {
+  outline: 3px solid #b7ff45 !important;
+  outline-offset: 3px !important;
+}
+
+html[data-cs-motion="reduce"] *,
+html[data-cs-motion="reduce"] *::before,
+html[data-cs-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+.cs-preferences-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30000;
+  display: grid;
+  place-items: center;
+  padding: 15px;
+  background: #000d;
+}
+
+.cs-preferences-dialog {
+  width: min(720px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #111a28;
+  color: #edf4ff;
+  border: 2px solid #58e7ff;
+  border-radius: 9px;
+  padding: 22px;
+  box-shadow: 0 16px 50px #000a;
+}
+
+.cs-preferences-heading,
+.cs-preferences-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cs-preferences-heading h2 {
+  margin: 0;
+  color: #edf4ff;
+}
+
+.cs-preferences-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.cs-preferences-grid label,
+.cs-preferences-toggles label {
+  display: block;
+  color: #edf4ff;
+}
+
+.cs-preferences-grid select,
+.cs-preferences-grid input[type="range"] {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.cs-preferences-toggles {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.cs-preferences-toggles input {
+  width: auto;
+}
+
+.cs-preferences-preview {
+  padding: 16px;
+  background: var(--cs-terminal-bg);
+  color: var(--cs-terminal-ink);
+  font: var(--cs-terminal-font-size) / 1.6 monospace;
+  border: 1px solid var(--cs-terminal-accent);
+  overflow-x: auto;
+  margin: 18px 0;
+}
+
+.cs-preferences-preview div:first-child {
+  color: var(--cs-terminal-accent);
+}
+
+@media (max-width: 820px) {
+  body:has(main > aside) main {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-preferences-dialog {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

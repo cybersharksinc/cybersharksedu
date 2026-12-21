@@ -8,7 +8,7 @@
   </title>
   <script>
    /* Locate repository root by the /simulators/ path segment. */
-(()=>{const marker='/simulators/';const at=location.pathname.indexOf(marker);const root=at>=0?location.pathname.slice(0,at+1):'./';const script=document.createElement('script');script.src=root+'assets/simulator-loader.js?fresh='+Date.now();document.head.append(script)})();
+(()=>{const marker='/simulators/';const at=location.pathname.indexOf(marker);const root=at>=0?location.pathname.slice(0,at+1):'./';const script=document.createElement('script');script.src=root+'assets/simulators/loader.js?fresh='+Date.now();document.head.append(script)})();
   </script>
   <meta content="SSH Firewall Remediation" name="cs-simulator-title"/>
   <meta content="Linux Command Reference" name="cs-reference-label"/>
@@ -45,7 +45,7 @@
     </h2>
     <div aria-live="polite" id="screen" role="log">
     </div>
-    <div class="commandbar">
+    <div class="commandbar cs-integrated-prompt">
      <span>
       $
      </span>
@@ -94,9 +94,7 @@
     </div>
    </div>
   </div>
-  <script>
-   (()=>{const p=location.pathname.split('/').filter(Boolean),i=p.indexOf('simulators'),root=i>=0?location.origin+'/'+p.slice(0,i).join('/')+(i?'/':''):new URL('../../../../',location.href).href;const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('assets/simulator-help.css',root).href;document.head.append(css);})();
-  </script>
+  
   <script id="lesson-data" type="application/json">
    {
   "folder": "07-networking-security",
@@ -178,24 +176,42 @@ function whyText(index) {
 }
 
 function helpMarkup(index) {
-  const level = helpCount[index];
+  const revealed = helpCount[index];
   const task = lesson.tasks[index];
   const active = activeHelp?.i === index;
-  const isHint = active && activeHelp.type === 'hint';
-  const text = active ? (isHint ? helpText(index, level) : whyText(index)) : '';
-  const solution = isHint && level === 3;
-  const commands = solution ? (task.solutionCommands || []) : [];
-  const explanation = active ? `<div class="cs-help-output" role="status">
-    <strong>${isHint ? `HINT ${level} OF 3` : 'WHY THIS MATTERS'}</strong>
-    ${solution ? '<p>Use these exact commands or editor steps in order. Enter each command separately.</p>' : ''}
-    ${solution ? commands.map((command, number) => `<div class="cs-solution-line">
-      <code>${escape(command)}</code>
-      ${command.startsWith('In the editor') || command.startsWith('Select Save') ? '' : `<button type="button" class="cs-help-btn cs-copy-solution" data-copy-solution="${index}:${number}">Copy</button>`}
-    </div>`).join('') : `<p>${escape(text)}</p>`}
-  </div>` : '';
+  const showingHints = active && activeHelp.type === 'hint';
+  const showingWhy = active && activeHelp.type === 'why';
+
+  let explanation = '';
+  if (showingWhy) {
+    explanation = `<div class="cs-help-output" role="status">
+      <strong>WHY THIS MATTERS</strong>
+      <p>${escape(whyText(index))}</p>
+    </div>`;
+  } else if (showingHints && revealed > 0) {
+    const tiers = [];
+    for (let level = 1; level <= revealed; level++) {
+      const commands = level === 3 ? (task.solutionCommands || []) : [];
+      const content = commands.length
+        ? `<p>Use these exact commands or editor steps in order. Enter each command separately.</p>
+          ${commands.map((command, number) => `<div class="cs-solution-line">
+            <code>${escape(command)}</code>
+            ${command.startsWith('In the editor') || command.startsWith('Select Save')
+              ? ''
+              : `<button type="button" class="cs-help-btn cs-copy-solution" data-copy-solution="${index}:${number}">Copy</button>`}
+          </div>`).join('')}`
+        : `<p>${escape(helpText(index, level))}</p>`;
+      tiers.push(`<div class="cs-help-tier">
+        <strong>HINT ${level} OF 3${level === 3 ? ': SOLUTION' : ''}</strong>
+        ${content}
+      </div>`);
+    }
+    explanation = `<div class="cs-help-output" role="status">${tiers.join('')}</div>`;
+  }
+
   return `<div class="cs-help-controls">
-    <button type="button" class="cs-help-btn" data-hint="${index}" ${level >= 3 ? 'disabled' : ''}>
-      ${level >= 3 ? 'All hints shown' : `Hint ${level}/3`}
+    <button type="button" class="cs-help-btn" data-hint="${index}">
+      ${revealed >= 3 ? 'Review Hints (3/3)' : `Hint ${revealed}/3`}
     </button>
     <button type="button" class="cs-help-btn" data-why="${index}">Why?</button>
   </div>${explanation}`;
@@ -249,7 +265,7 @@ return `${cmd}: command not recognized in this training simulator. Type help top
 function editor(file){$('editor-title').textContent='Edit: '+file;$('editor-text').value=file==='crontab'?state.cron.join('\n'):state.files[file]||'';$('editor').hidden=false;$('editor').dataset.file=file;$('editor-text').focus()}
 $('save-editor').onclick=()=>{let file=$('editor').dataset.file,val=$('editor-text').value;if(file==='crontab'){state.cron=val.split('\n').map(x=>x.trim()).filter(Boolean)}else{state.files[file]=val;if(file==='/etc/resolv.conf'){let m=val.match(/nameserver\s+(\S+)/);state.dns=m?m[1]:''}}$('editor').hidden=true;output('[editor] Saved '+file);renderTasks()};$('cancel-editor').onclick=()=>$('editor').hidden=true;
 function output(s,cls=''){window.CS_EVIDENCE?.recordOutput(s);let div=document.createElement('div');div.className='line '+cls;div.textContent=s;$('screen').appendChild(div);$('screen').scrollTop=$('screen').scrollHeight}
-function submit(){let line=$('command').value.trim();$('command').value='';if(!line)return;if(!window.CS_EVIDENCE?.requireIdentity())return;window.CS_EVIDENCE?.recordCommand(line);output('intern@cybersharks:'+state.cwd+'$ '+line,'prompt');if(line==='clear'){$('screen').innerHTML='';return}if(line==='reset'){if(!window.CS_EVIDENCE?.resetIdentity())return;completed.clear();helpCount.fill(0);whySeen.clear();activeHelp=null;state=initial();$('screen').innerHTML='';output('Simulation reset to the starting state.');renderTasks();return}let chunks=line.split(/\s*;\s*/);for(let chunk of chunks){let out=run(chunk);if(out)output(out)}renderTasks()}
+function submit(){let line=$('command').value.trim();$('command').value='';if(!line)return;window.CS_EVIDENCE?.recordCommand(line);output('intern@cybersharks:'+state.cwd+'$ '+line,'prompt');if(line==='clear'){$('screen').innerHTML='';return}if(line==='reset'){completed.clear();helpCount.fill(0);whySeen.clear();activeHelp=null;state=initial();$('screen').innerHTML='';output('Simulation reset to the starting state.');renderTasks();return}let chunks=line.split(/\s*;\s*/);for(let chunk of chunks){let out=run(chunk);if(out)output(out)}renderTasks()}
 $('run').onclick=submit;$('command').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});window.CS_LAB_RESET=()=>{completed.clear();helpCount.fill(0);whySeen.clear();activeHelp=null;state=initial();completed.clear();helpCount.fill(0);whySeen.clear();activeHelp=null;$('screen').innerHTML='';output('Lab reset.');renderTasks()};$('reset').onclick=()=>{if(window.CS_EVIDENCE?.resetIdentity()){state=initial();completed.clear();helpCount.fill(0);whySeen.clear();activeHelp=null;$('screen').innerHTML='';output('Lab reset.');renderTasks()}};$('check').onclick=()=>{renderTasks();output('Verification complete: '+$('progress').textContent+' satisfied.','info')};
 $('title').textContent=lesson.title;$('scenario').textContent=lesson.scenario;$('module').textContent=lesson.folder.replace(/^\d+-/,'').replace(/-/g,' ').toUpperCase();$('screen').innerHTML='';output('CYBERSHARKS TRAINING TERMINAL • isolated simulation');output('This is a simulated Linux environment. Changes affect only this page.');output('Type help to see commands. Use the checklist to guide your work.');renderTasks();$('command').focus();
 })();

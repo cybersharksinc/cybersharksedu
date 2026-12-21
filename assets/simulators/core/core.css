@@ -1,0 +1,48 @@
+/* Shared simulator presentation. Scenario engines retain their own layout. */
+:root {
+  --cs-accent: #58e7ff;
+  --cs-success: #b7ff45;
+  --cs-panel: #111a28;
+}
+
+.cs-evidence-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: grid;
+  place-items: center;
+  background: #000b;
+  padding: 20px;
+}
+
+.cs-evidence-dialog[hidden] {
+  display: none;
+}
+
+.cs-evidence-dialog__content {
+  background: #111e30;
+  color: #edf4ff;
+  border: 1px solid var(--cs-accent);
+  border-radius: 8px;
+  padding: 24px;
+  width: min(440px, 100%);
+}
+
+.cs-evidence-dialog input {
+  width: 100%;
+  margin: 6px 0 12px;
+  padding: 10px;
+  background: #0b1726;
+  border: 1px solid #4c6580;
+  color: white;
+}
+
+.cs-evidence-dialog button {
+  padding: 9px 14px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.cs-evidence-dialog__error {
+  color: #ffbd59;
+}

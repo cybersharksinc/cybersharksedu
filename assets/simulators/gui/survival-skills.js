@@ -77,13 +77,13 @@ const exactSteps = {
   ]
 };
 const tasks=definitions[type]||definitions.desktop;
-const state={name:'',ticket:'',started:false,startedAt:'',completed:new Set(),hints:{},explanations:new Set(),history:[],attemptId:'',completionCode:'',copied:'',text:'Cybersecurity requires critical thinking.\nGood documentation helps teams communicate.',savedText:'',undo:[],redo:[],selection:'',find:'',tabList:['Cybersharks Home'],tab:0,closed:[],url:'https://cybersharks.example/',bookmarks:[],downloads:[],launcher:false,filesOpen:false,folder:'Home',folders:new Set(['Home','Documents','Downloads','Pictures']),files:{'Home':['instructions.txt'],'Documents':['instructions.txt'],'Downloads':[],'Pictures':[]},selectedFile:'',clipboardFile:'',terminal:false,screenshot:false,menu:'',message:'',helpPanel:null};
+const state={name:'',ticket:'',started:true,startedAt:new Date().toISOString(),completed:new Set(),hints:{},explanations:new Set(),history:[],attemptId:'',completionCode:'',copied:'',text:'Cybersecurity requires critical thinking.\nGood documentation helps teams communicate.',savedText:'',undo:[],redo:[],selection:'',find:'',tabList:['Cybersharks Home'],tab:0,closed:[],url:'https://cybersharks.example/',bookmarks:[],downloads:[],launcher:false,filesOpen:false,folder:'Home',folders:new Set(['Home','Documents','Downloads','Pictures']),files:{'Home':['instructions.txt'],'Documents':['instructions.txt'],'Downloads':[],'Pictures':[]},selectedFile:'',clipboardFile:'',terminal:false,screenshot:false,menu:'',message:'',helpPanel:null};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const escapeAttr=esc;
 const title=meta[type][0];
 const log=(label)=>{state.history.push({time:new Date().toISOString(),action:label});if(state.history.length>250)state.history.shift()};
 function complete(index,action){
- if(!state.started)return;
+ 
  if(!state.completed.has(index)){state.completed.add(index);log('Completed objective: '+tasks[index][0])}
  if(action)log(action);
  if(state.completed.size===tasks.length&&!state.completionCode){
@@ -97,7 +97,7 @@ function complete(index,action){
  render();
 }
 function action(name,details=''){
- if(!state.started)return;
+ 
  state.message=details||'Action completed: '+name;log(name);
  const map={
  copy:0,paste:1,cut:2,undo:3,redo:4,save:5,find:6,
@@ -116,12 +116,38 @@ function begin(){
  log('Attempt started');render();
 }
 function reset(){if(!confirm('Reset this simulation? This clears the student name, progress, and evidence.'))return;location.reload()}
-function help(index,explain=false){
- if(!state.started||!tasks[index])return;
- if(explain){if(!state.explanations.has(index)){state.explanations.add(index);log('Viewed explanation for '+tasks[index][0])}state.helpPanel={index,type:'why',text:tasks[index][2]};}
- else{const previous=state.hints[index]||0,next=Math.min(3,previous+1);if(next>previous){state.hints[index]=next;log('Hint '+next+' for '+tasks[index][0])}const text=next===1?tasks[index][1]:next===2?'Find the action in the simulated application menu or right-click menu. You can also use the appropriate keyboard shortcut.':(exactSteps[definitions[type] ? type : 'desktop'][index] || tasks[index][1]);state.helpPanel={index,type:'hint',level:next,text};}
- state.message='';render();
+function help(index, explain = false) {
+  if (!tasks[index]) return;
+
+  if (explain) {
+    if (!state.explanations.has(index)) {
+      state.explanations.add(index);
+      log('Viewed explanation for ' + tasks[index][0]);
+    }
+    state.helpPanel = { index, type: 'why' };
+  } else {
+    const previous = state.hints[index] || 0;
+    const next = Math.min(3, previous + 1);
+    if (next > previous) {
+      state.hints[index] = next;
+      log('Hint ' + next + ' for ' + tasks[index][0]);
+    }
+    state.helpPanel = { index, type: 'hint' };
+  }
+
+  state.message = '';
+  render();
 }
+
+function hintText(index, level) {
+  if (level === 1) return tasks[index][1];
+  if (level === 2) {
+    return 'Find the action in the simulated application menu or right-click menu. ' +
+      'You can also use the appropriate keyboard shortcut.';
+  }
+  return exactSteps[definitions[type] ? type : 'desktop'][index] || tasks[index][1];
+}
+
 function editorAction(op){
  const box=document.getElementById('doc-text');
  const selection=box?box.value.slice(box.selectionStart,box.selectionEnd):'';
@@ -202,17 +228,50 @@ function desktopView(){
  ${state.terminal?`<div class="overlay" style="font-family:monospace"><strong>${esc(x.terminal)}</strong><p style="color:#cfe">student@cybersharks:~$ pwd</p><p style="color:#cfe">/home/student</p>${type==='chromeos'?'<p>Crosh is a limited ChromeOS shell, not a full Linux terminal.</p>':''}</div>`:''}
  </div></div>`;
 }
-function taskList(){
- return tasks.map((t,i)=>`<div class="task${state.completed.has(i)?' done':''}"><span class="mark">${state.completed.has(i)?'✓':'○'}</span><strong>${esc(t[0])}</strong><small>${esc(t[2])}</small>
- <div><button type="button" class="cs-help-btn" data-action="hint:${i}" ${(state.hints[i]||0)>=3?'disabled':''}>${(state.hints[i]||0)>=3?'All hints shown':`Hint ${state.hints[i]||0}/3`}</button><button type="button" class="cs-help-btn" data-action="why:${i}">Why?</button>${state.helpPanel?.index===i?`<div class="cs-help-output" role="status"><strong>${state.helpPanel.type==='why'?'WHY THIS MATTERS':'HINT '+state.helpPanel.level+' OF 3'}</strong><p>${esc(state.helpPanel.text)}</p></div>`:''}</div></div>`).join('');
+function taskList() {
+  return tasks.map((task, index) => {
+    const revealed = state.hints[index] || 0;
+    const active = state.helpPanel?.index === index;
+    let help = '';
+
+    if (active && state.helpPanel.type === 'why') {
+      help = `<div class="cs-help-output" role="status">
+        <strong>WHY THIS MATTERS</strong><p>${esc(task[2])}</p>
+      </div>`;
+    } else if (active && state.helpPanel.type === 'hint' && revealed > 0) {
+      const tiers = [];
+      for (let level = 1; level <= revealed; level++) {
+        tiers.push(`<div class="cs-help-tier">
+          <strong>HINT ${level} OF 3${level === 3 ? ': SOLUTION' : ''}</strong>
+          <p>${esc(hintText(index, level))}</p>
+        </div>`);
+      }
+      help = `<div class="cs-help-output" role="status">${tiers.join('')}</div>`;
+    }
+
+    return `<div class="task${state.completed.has(index) ? ' done' : ''}">
+      <span class="mark">${state.completed.has(index) ? '✓' : '○'}</span>
+      <strong>${esc(task[0])}</strong>
+      <small>${esc(task[2])}</small>
+      <div>
+        <button type="button" class="cs-help-btn" data-action="hint:${index}">
+          ${revealed >= 3 ? 'Review Hints (3/3)' : `Hint ${revealed}/3`}
+        </button>
+        <button type="button" class="cs-help-btn" data-action="why:${index}">Why?</button>
+        ${help}
+      </div>
+    </div>`;
+  }).join('');
 }
+
 function render(){
+ window.CS_EVIDENCE?.updateObjectives(tasks.map((task, index) => ({label: task[0], completed: state.completed.has(index), hints: state.hints[index] || 0})));
  root.innerHTML=`<main><div class="eyebrow">Cybersharks Inc. / Computer Survival Skills</div><h1>${esc(title)}</h1><p>${esc(meta[type][1])}</p>
  <div class="layout"><aside class="panel"><h2>Student & Objectives</h2>
- ${!state.started?`<label for="student-name">First and last name</label><input id="student-name" placeholder="Student name"><label for="ticket">Ticket (optional)</label><input id="ticket" placeholder="Ticket number">${button('Start simulation','begin')}`:`<p><strong>${esc(state.name)}</strong> <span class="pill">Identity locked</span></p><p class="small">Ticket: ${esc(state.ticket||'None')}</p><p class="status">${state.completed.size}/${tasks.length} objectives completed</p>`}
+ <p class="status">${state.completed.size}/${tasks.length} objectives completed</p>
  <div>${taskList()}</div><div class="controls">${button('Export evidence','export')}${button('Reset simulation','reset')}</div></aside>
  <section class="panel"><h2>Interactive workspace</h2><p class="notice">This is a browser simulation. No real files, OS settings, or applications are changed. Menus and shortcuts are simulated.</p>
- ${state.started?(type==='application'?appView():type==='browser'?browserView():desktopView()):'<div class="overlay">Enter your name and select Start simulation to begin.</div>'}
+ ${type==='application'?appView():type==='browser'?browserView():desktopView()}
  ${state.message?`<div class="hint" role="status">${esc(state.message)}</div>`:''}
  <h2 style="margin-top:18px">Activity log</h2><div class="log">${esc(state.history.slice(-8).map(x=>x.action).join('\n')||'No activity yet.')}</div>
  <div class="foot">Keyboard shortcuts may be intercepted by your browser or operating system. Use the corresponding menu or on-screen action when needed.</div></section></div></main>`;
@@ -220,11 +279,14 @@ function render(){
 function download(name,text,mime='text/plain'){
  const blob=new Blob([text],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
-function exportEvidence(){
- if(!state.started){state.message='Start the simulation before exporting evidence.';render();return}
- const evidence={format:'cybersharks-survival-v1',student:state.name,ticket:state.ticket,simulator:title,startedAt:state.startedAt,exportedAt:new Date().toISOString(),attemptId:state.attemptId,complete:state.completed.size===tasks.length,completionCode:state.completionCode||null,objectives:tasks.map((t,i)=>({title:t[0],completed:state.completed.has(i),hints:state.hints[i]||0,explanationViewed:state.explanations.has(i)})),history:state.history};
- const text=['CYBERSHARKS INC. | SIMULATION EVIDENCE','Student: '+evidence.student,'Ticket: '+(evidence.ticket||'None'),'Simulator: '+title,'Attempt: '+evidence.attemptId,'Started: '+evidence.startedAt,'Exported: '+evidence.exportedAt,'Status: '+(evidence.complete?'COMPLETE':'INCOMPLETE'),'Completion code: '+(evidence.completionCode||'Not issued'),'','OBJECTIVES',...evidence.objectives.map(x=>(x.completed?'[X] ':'[ ] ')+x.title+' | Hints: '+x.hints+' | Explanation: '+(x.explanationViewed?'Yes':'No')),'','ACTIVITY',...evidence.history.map(x=>x.time+' | '+x.action)].join('\n');
- download(type+'-'+state.name.replace(/\s+/g,'_')+'-evidence.txt',text);
+function exportEvidence() {
+  window.CS_EVIDENCE?.updateObjectives(tasks.map((task, index) => ({
+    label: task[0],
+    completed: state.completed.has(index),
+    hints: state.hints[index] || 0,
+    explanationViewed: state.explanations.has(index)
+  })));
+  return window.CS_EVIDENCE?.exportEvidence();
 }
 root.addEventListener('click',e=>{
  const target=e.target.closest('[data-action]');
@@ -233,7 +295,6 @@ root.addEventListener('click',e=>{
   if(cmd==='begin')begin();else if(cmd==='reset')reset();else if(cmd==='export')exportEvidence();
   else if(cmd.startsWith('hint:'))help(Number(cmd.split(':')[1]));
   else if(cmd.startsWith('why:'))help(Number(cmd.split(':')[1]),true);
-  else if(!state.started)return;
   else if(cmd.startsWith('menu:')){state.menu=state.menu===cmd.slice(5)?'':cmd.slice(5);render()}
   else if(cmd.startsWith('editor:'))editorAction(cmd.slice(7));
   else if(cmd.startsWith('browser:'))browserAction(cmd.slice(8));
@@ -247,7 +308,7 @@ root.addEventListener('click',e=>{
  const file=e.target.closest('[data-file]');if(file){state.selectedFile=file.dataset.file;render()}
 });
 root.addEventListener('keydown',e=>{
- if(!state.started)return;
+ 
  const mod=isMac?e.metaKey:e.ctrlKey;
  if(!mod)return;
  const key=e.key.toLowerCase();
@@ -256,6 +317,6 @@ root.addEventListener('keydown',e=>{
  if(op&&e.target.closest('.window')){e.preventDefault();menuAction(op)}
  if(type==='browser'&&e.shiftKey&&key==='t'){e.preventDefault();browserAction('reopentab')}
 });
-document.addEventListener('cybersharks:export-evidence',e=>{e.preventDefault();exportEvidence()});
+
 render();
 })();
