@@ -33,6 +33,7 @@
     'core/core.js',
     'evidence/evidence.js',
     'sidebar/help.js',
+    ...(engine === 'linux' ? ['terminal/surface.js'] : []),
     ...(engine === 'linux' ? ['terminal/clipboard.js'] : []),
     'toolbar/toolbar.js',
     'preferences/preferences.js'

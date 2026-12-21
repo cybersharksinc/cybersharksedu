@@ -60,3 +60,94 @@ footer#site-footer{border-top:1px solid var(--line);background:#080d16;padding:2
 .hero-shark img{position:absolute;z-index:1;width:110px;height:auto;max-height:160px;object-fit:contain;filter:drop-shadow(0 0 12px #58e7ff44);image-rendering:auto}
 .hero-shark .hero-corner{bottom:0;right:0}
 @media(max-width:850px){.hero-graphic.hero-shark{display:grid;min-height:215px}.hero-shark img{width:95px}.hero-graphic.hero-shark:before{width:170px}.hero-shark .hero-corner{font-size:9px}}
+
+
+/* Neon category card system: Option A (outlines and icons). */
+:root {
+  --category-simulations: #58e7ff;
+  --category-lessons: #ad86ff;
+  --category-resources: #b7ff45;
+  --category-projects: #ffbd59;
+  --category-blog: #ff6d9e;
+  --category-about: #62a9ff;
+}
+
+.category-simulations { --card-accent: var(--category-simulations); }
+.category-lessons { --card-accent: var(--category-lessons); }
+.category-resources { --card-accent: var(--category-resources); }
+.category-projects { --card-accent: var(--category-projects); }
+.category-blog { --card-accent: var(--category-blog); }
+.category-about { --card-accent: var(--category-about); }
+
+/* Catalog cards inherit their collection color; homepage cards use category colors. */
+body[data-catalog-kind="simulators"] { --collection-accent: var(--category-simulations); }
+body[data-catalog-kind="lessons"] { --collection-accent: var(--category-lessons); }
+body[data-catalog-kind="resources"] { --collection-accent: var(--category-resources); }
+body[data-catalog-kind="projects"] { --collection-accent: var(--category-projects); }
+body[data-catalog-kind="blog"] { --collection-accent: var(--category-blog); }
+
+.category-grid .card,
+#catalog-results .card {
+  --active-card-accent: var(--card-accent, var(--collection-accent, var(--cyan)));
+  border: 2px solid var(--active-card-accent);
+  background: #101724;
+  box-shadow: inset 0 0 0 1px #ffffff05;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.category-grid .card::before,
+#catalog-results .card::before {
+  background: var(--active-card-accent);
+  width: 65px;
+  height: 3px;
+}
+
+.category-grid .card:hover,
+#catalog-results .card:hover {
+  border-color: var(--active-card-accent);
+  background: #162133;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--active-card-accent) 22%, transparent),
+    0 10px 28px #0008;
+}
+
+.category-grid .card-action,
+#catalog-results .card-action {
+  color: var(--active-card-accent);
+}
+
+.category-grid .cs-card-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 22px;
+  color: var(--active-card-accent);
+  background: #101724;
+  border: 1px solid var(--active-card-accent);
+  border-radius: 4px;
+}
+
+.category-grid .cs-card-icon svg {
+  width: 29px;
+  height: 29px;
+}
+
+#catalog-results .catalog-card-icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 14px;
+  object-fit: contain;
+}
+
+.category-grid .card:focus-visible,
+#catalog-results .card:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-grid .card,
+  #catalog-results .card {
+    transition: none;
+  }
+}

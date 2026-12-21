@@ -53,3 +53,159 @@ article .commandbar.cs-integrated-prompt input {
 article .commandbar.cs-integrated-prompt span {
   color: #b7ff45;
 }
+
+
+/* Immersive terminal: one continuous screen with the prompt inside it. */
+.cs-terminal-surface {
+  --terminal-background: var(--cs-terminal-bg, #070c13);
+  --terminal-foreground: var(--cs-terminal-fg, #dce9f5);
+  --terminal-prompt: var(--cs-terminal-accent, #b7ff45);
+  background: var(--terminal-background);
+  border: 1px solid #33475f;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+}
+
+.cs-terminal-surface #screen {
+  flex: 1 1 auto;
+  min-height: 240px;
+  height: min(52vh, 600px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--terminal-foreground);
+  margin: 0;
+  padding: 16px 16px 3px;
+  overflow: auto;
+  font-size: var(--cs-terminal-font-size, 14px);
+}
+
+.cs-terminal-surface .commandbar.cs-integrated-prompt {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 16px 16px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.cs-terminal-surface .cs-terminal-prompt {
+  flex: 0 0 auto;
+  color: var(--terminal-prompt);
+  font: inherit;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: var(--cs-terminal-font-size, 14px);
+  white-space: nowrap;
+}
+
+.cs-terminal-surface .commandbar input,
+.cs-terminal-surface .commandbar input:focus,
+.cs-terminal-surface .commandbar input:focus-visible {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  color: var(--terminal-foreground);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  font: inherit;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: var(--cs-terminal-font-size, 14px);
+  line-height: 1.5;
+}
+
+.cs-terminal-surface:focus-within {
+  border-color: var(--cs-cyan, #58e7ff);
+  box-shadow: 0 0 0 1px var(--cs-cyan, #58e7ff);
+}
+
+@media (max-width: 600px) {
+  .cs-terminal-surface .cs-terminal-prompt {
+    font-size: 12px;
+  }
+
+  .cs-terminal-surface #screen {
+    min-height: 200px;
+  }
+}
+
+
+/* Idle input affordance: never place a visible box around the command field. */
+.cs-terminal-input-area {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+}
+
+.cs-terminal-input-area > input {
+  position: relative;
+  z-index: 1;
+}
+
+.cs-terminal-idle-indicator {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.cs-terminal-idle .cs-terminal-idle-indicator {
+  display: inline-flex;
+}
+
+.cs-terminal-idle-cursor {
+  display: inline-block;
+  width: 0.58em;
+  height: 1.1em;
+  background: var(--terminal-prompt);
+  animation: cs-terminal-cursor-blink 1.1s steps(1, end) infinite;
+}
+
+.cs-terminal-idle-label {
+  color: #aebfd1;
+  font: 12px/1.5 'IBM Plex Mono', ui-monospace, monospace;
+  opacity: 0.9;
+}
+
+.cs-terminal-surface .cs-integrated-prompt.cs-terminal-idle:hover {
+  background: color-mix(in srgb, var(--terminal-background) 90%, #58e7ff 10%);
+  cursor: text;
+}
+
+.cs-terminal-surface .cs-integrated-prompt:focus-within .cs-terminal-idle-indicator,
+.cs-terminal-surface .cs-integrated-prompt.cs-terminal-has-text .cs-terminal-idle-indicator {
+  display: none;
+}
+
+@keyframes cs-terminal-cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-terminal-idle-cursor {
+    animation: none;
+  }
+}
+
+/* Shared preferences may set reduced motion independently of OS preferences. */
+.cs-reduced-motion .cs-terminal-idle-cursor,
+[data-reduced-motion="true"] .cs-terminal-idle-cursor {
+  animation: none;
+}
