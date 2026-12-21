@@ -102,12 +102,32 @@ body[data-catalog-kind="blog"] { --collection-accent: var(--category-blog); }
   height: 3px;
 }
 
+/* Hover and keyboard focus use each card's own outline color. */
 .category-grid .card:hover,
-#catalog-results .card:hover {
+.category-grid .card:focus-visible,
+#catalog-results .card:hover,
+#catalog-results .card:focus-visible {
   border-color: var(--active-card-accent);
-  background: #162133;
-  box-shadow: 0 0 24px color-mix(in srgb, var(--active-card-accent) 22%, transparent),
+  background: color-mix(in srgb, var(--active-card-accent) 10%, #101724);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--active-card-accent) 38%, transparent),
+    0 0 30px color-mix(in srgb, var(--active-card-accent) 18%, transparent),
     0 10px 28px #0008;
+  transform: translateY(-3px);
+}
+
+.category-grid .card:hover .cs-card-icon,
+.category-grid .card:focus-visible .cs-card-icon {
+  background: color-mix(in srgb, var(--active-card-accent) 14%, #101724);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--active-card-accent) 22%, transparent);
+}
+
+.category-grid .card:hover .card-action,
+.category-grid .card:focus-visible .card-action,
+#catalog-results .card:hover .card-action,
+#catalog-results .card:focus-visible .card-action {
+  color: var(--active-card-accent);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--active-card-accent) 32%, transparent);
 }
 
 .category-grid .card-action,
