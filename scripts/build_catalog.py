@@ -2,12 +2,18 @@
 """Generate the Cybersharks catalog from approved public content folders."""
 from pathlib import Path
 import json, re, html
+
 ROOT=Path(__file__).resolve().parents[1]
 KINDS=('simulators','blog','lessons','projects','resources')
 IGNORE={'index.html','404.html'}
-INTERNAL_DIRS = {'launch'}
-def title(s):return s.replace('-',' ').replace('_',' ').strip().title()
-def safe(p):return p.relative_to(ROOT).as_posix()
+INTERNAL_DIRS={'launch'}
+
+def title(s):
+    return s.replace('-',' ').replace('_',' ').strip().title()
+
+def safe(p):
+    return p.relative_to(ROOT).as_posix()
+
 def readmeta(folder):
     p=folder/'metadata.json'
     if not p.exists():return {}
@@ -22,7 +28,7 @@ def inline(s):
     return s
 
 def markdown_page(source,dest,name):
-    lines=source.read_text(encoding='utf-8').splitlines(); body=[]; para=[]; listing=[]
+    lines=source.read_text(encoding='utf-8').splitlines();body=[];para=[];listing=[]
     def flush():
         if para:body.append('<p>'+inline(' '.join(para))+'</p>');para.clear()
         if listing:body.append('<ul>'+''.join('<li>'+inline(x)+'</li>' for x in listing)+'</ul>');listing.clear()
@@ -49,29 +55,37 @@ def main():
         if not base.exists():continue
         for folder in sorted([base,*base.rglob('*')]):
             if not folder.is_dir() or any(x.startswith('.') or x.startswith('_') for x in folder.relative_to(base).parts):continue
-            # Exclude the shared simulator launcher
-            if kind == "simulators" and "launch" in folder.relative_to(base).parts:continue
+            if kind=='simulators' and 'launch' in folder.relative_to(base).parts:continue
             if folder==base:continue
             meta=readmeta(folder)
             if meta.get('published') is False:continue
-            target=folder/'index.html'; source=folder/'index.md'
+            target=folder/'index.html';source=folder/'index.md'
             if source.is_file():
                 markdown_page(source,target,str(meta.get('title') or title(folder.name)))
-            elif not target.is_file():
-                # Allow a single HTML file in a module folder, including older standalone simulators.
-                pass
             candidates=[target] if target.is_file() else sorted(p for p in folder.glob('*.html') if p.name not in IGNORE)
             for file in candidates:
                 if not file.is_file():continue
-                itemmeta=meta if file==target else readmeta(folder) # folder metadata optional
                 rel=file.relative_to(base)
                 parts=rel.parts[:-1]
-                category=itemmeta.get('category') or (title(parts[0]) if parts else title(folder.name))
-                label=itemmeta.get('title') if file==target else None
+                category=meta.get('category') or (title(parts[0]) if parts else title(folder.name))
+                label=meta.get('title') if file==target else None
                 if not label:label=title(folder.name if file==target else file.stem)
-                record={'kind':kind,'title':str(label),'category':str(category),'url':safe(file),'description':str(itemmeta.get('description','')),'tags':itemmeta.get('tags',[]),'courses':itemmeta.get('courses',[]),'difficulty':str(itemmeta.get('difficulty','')),'date':str(itemmeta.get('date',''))}
+                record={'kind':kind,'title':str(label),'category':str(category),'url':safe(file),'description':str(meta.get('description','')),'tags':meta.get('tags',[]),'courses':meta.get('courses',[]),'difficulty':str(meta.get('difficulty','')),'date':str(meta.get('date',''))}
                 if not isinstance(record['tags'],list) or not isinstance(record['courses'],list):raise ValueError('tags/courses must be arrays in '+str(folder))
+                # An icon belongs to the containing folder, not the entire content category.
+                icon=folder/'icon.webp'
+                if icon.is_file():record['icon']=safe(icon)
+                # Preserve folder icons at every level for dynamically generated cards.
+                folder_icons={}
+                current=folder
+                while current!=base and base in current.parents:
+                    candidate=current/'icon.webp'
+                    if candidate.is_file():
+                        folder_icons[safe(current)]=safe(candidate)
+                    current=current.parent
+                if folder_icons:record['folder_icons']=folder_icons
                 records.append(record)
-    out=ROOT/'assets/catalog.json';out.write_text(json.dumps(records,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    out=ROOT/'assets/catalog.json';out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(records,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print(f'Catalog generated: {len(records)} items')
 if __name__=='__main__':main()
