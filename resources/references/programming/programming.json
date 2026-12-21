@@ -11,9 +11,13 @@
       "definition": "Assign values with =. Python names are case-sensitive.",
       "example": "name = \"Avery\"\nprint(name)",
       "aliases": [
-        "Variables",
+        "assign",
+        "assignment",
+        "Python",
         "python",
-        "Python"
+        "variable",
+        "variables",
+        "Variables"
       ]
     },
     {
@@ -25,9 +29,14 @@
       "definition": "input() returns a string. Convert when numeric input is required.",
       "example": "name = input(\"Name: \")\nprint(name)",
       "aliases": [
+        "input",
         "Input",
+        "prompt",
+        "Python",
         "python",
-        "Python"
+        "read",
+        "read-host",
+        "scanf"
       ]
     },
     {
@@ -39,9 +48,16 @@
       "definition": "print() writes to standard output.",
       "example": "print(\"Hello!\")",
       "aliases": [
+        "console.log",
+        "display",
+        "echo",
+        "output",
         "Output",
+        "print",
+        "printf",
+        "Python",
         "python",
-        "Python"
+        "write-output"
       ]
     },
     {
@@ -53,9 +69,14 @@
       "definition": "Indentation defines code blocks.",
       "example": "score = 85\nif score >= 70:\n  print(\"Pass\")\nelse:\n  print(\"Retry\")",
       "aliases": [
+        "branch",
+        "conditional",
         "Conditionals",
-        "python",
-        "Python"
+        "conditionals",
+        "else",
+        "if",
+        "Python",
+        "python"
       ]
     },
     {
@@ -67,9 +88,15 @@
       "definition": "range() excludes the upper bound.",
       "example": "for number in range(1, 4):\n  print(number)",
       "aliases": [
+        "for",
+        "foreach",
+        "iteration",
+        "loop",
         "Loops",
+        "loops",
+        "Python",
         "python",
-        "Python"
+        "while"
       ]
     },
     {
@@ -81,9 +108,19 @@
       "definition": "Lists are ordered and indexed from zero.",
       "example": "names = [\"Avery\", \"Jordan\"]\nprint(names[0])",
       "aliases": [
+        "array",
+        "arrays",
         "Collections",
+        "indexed collection",
+        "list",
+        "lists",
+        "Python",
         "python",
-        "Python"
+        "python lists",
+        "sequence",
+        "sequences",
+        "vector",
+        "vectors"
       ]
     },
     {
@@ -95,9 +132,15 @@
       "definition": "Define with def and return values with return.",
       "example": "def greet(name):\n  return f\"Hello, {name}!\"\n\nprint(greet(\"Avery\"))",
       "aliases": [
+        "def",
+        "function",
         "Functions",
-        "python",
-        "Python"
+        "functions",
+        "method",
+        "methods",
+        "procedure",
+        "Python",
+        "python"
       ]
     },
     {
@@ -109,9 +152,15 @@
       "definition": "Modules must be imported before using their names.",
       "example": "import math\nprint(math.sqrt(16))",
       "aliases": [
+        "headers",
+        "import",
         "Imports",
-        "python",
-        "Python"
+        "imports",
+        "libraries",
+        "library",
+        "modules",
+        "Python",
+        "python"
       ]
     },
     {
@@ -166,8 +215,8 @@
       "example": "# This is a comment\nprint(\"Ready\")",
       "aliases": [
         "Comments",
-        "python",
-        "Python"
+        "Python",
+        "python"
       ]
     },
     {
@@ -179,9 +228,13 @@
       "definition": "Use const for bindings that are not reassigned; let otherwise.",
       "example": "const name = \"Avery\";\nlet count = 1;\ncount += 1;",
       "aliases": [
-        "Variables",
+        "assign",
+        "assignment",
         "javascript",
-        "JavaScript"
+        "JavaScript",
+        "variable",
+        "variables",
+        "Variables"
       ]
     },
     {
@@ -193,9 +246,14 @@
       "definition": "prompt() is available in a browser window, not in every JavaScript runtime.",
       "example": "const name = prompt(\"Name:\");\nconsole.log(name);",
       "aliases": [
+        "input",
         "Input",
         "javascript",
-        "JavaScript"
+        "JavaScript",
+        "prompt",
+        "read",
+        "read-host",
+        "scanf"
       ]
     },
     {
@@ -207,9 +265,16 @@
       "definition": "console.log() writes to the developer console or captured output.",
       "example": "console.log(\"Hello!\");",
       "aliases": [
-        "Output",
+        "console.log",
+        "display",
+        "echo",
         "javascript",
-        "JavaScript"
+        "JavaScript",
+        "output",
+        "Output",
+        "print",
+        "printf",
+        "write-output"
       ]
     },
     {
@@ -221,7 +286,12 @@
       "definition": "Use braces to make branches clear.",
       "example": "const score = 85;\nif (score >= 70) {\n  console.log(\"Pass\");\n} else {\n  console.log(\"Retry\");\n}",
       "aliases": [
+        "branch",
+        "conditional",
         "Conditionals",
+        "conditionals",
+        "else",
+        "if",
         "javascript",
         "JavaScript"
       ]
@@ -235,9 +305,15 @@
       "definition": "A for loop has initialization, condition, and update.",
       "example": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}",
       "aliases": [
-        "Loops",
+        "for",
+        "foreach",
+        "iteration",
         "javascript",
-        "JavaScript"
+        "JavaScript",
+        "loop",
+        "Loops",
+        "loops",
+        "while"
       ]
     },
     {
@@ -249,9 +325,17 @@
       "definition": "Arrays are zero-indexed.",
       "example": "const names = [\"Avery\", \"Jordan\"];\nconsole.log(names[0]);",
       "aliases": [
+        "array",
+        "arrays",
         "Collections",
         "javascript",
-        "JavaScript"
+        "JavaScript",
+        "list",
+        "lists",
+        "sequence",
+        "sequences",
+        "vector",
+        "vectors"
       ]
     },
     {
@@ -263,9 +347,15 @@
       "definition": "Functions can be declared or expressed as values.",
       "example": "function greet(name) {\n  return `Hello, ${name}!`;\n}\nconsole.log(greet(\"Avery\"));",
       "aliases": [
+        "def",
+        "function",
         "Functions",
+        "functions",
         "javascript",
-        "JavaScript"
+        "JavaScript",
+        "method",
+        "methods",
+        "procedure"
       ]
     },
     {
@@ -277,9 +367,15 @@
       "definition": "ES module imports require module execution and a valid module path.",
       "example": "import { sum } from \"./math.js\";",
       "aliases": [
+        "headers",
+        "import",
         "Imports",
+        "imports",
         "javascript",
-        "JavaScript"
+        "JavaScript",
+        "libraries",
+        "library",
+        "modules"
       ]
     },
     {
@@ -333,9 +429,13 @@
       "definition": "Declare a type before using a variable.",
       "example": "#include <stdio.h>\n\nint main(void) {\n  int count = 5;\n  printf(\"%d\\n\", count);\n  return 0;\n}",
       "aliases": [
-        "Variables",
+        "assign",
+        "assignment",
+        "C",
         "c",
-        "C"
+        "variable",
+        "variables",
+        "Variables"
       ]
     },
     {
@@ -347,9 +447,14 @@
       "definition": "scanf() needs a matching format and usually an address (&).",
       "example": "#include <stdio.h>\n\nint main(void) {\n  int age;\n  if (scanf(\"%d\", &age) == 1) {\n    printf(\"%d\\n\", age);\n  }\n  return 0;\n}",
       "aliases": [
-        "Input",
+        "C",
         "c",
-        "C"
+        "input",
+        "Input",
+        "prompt",
+        "read",
+        "read-host",
+        "scanf"
       ]
     },
     {
@@ -361,9 +466,16 @@
       "definition": "Include stdio.h for printf and other standard I/O declarations.",
       "example": "#include <stdio.h>\n\nint main(void) {\n  printf(\"Hello!\\n\");\n  return 0;\n}",
       "aliases": [
-        "Output",
+        "C",
         "c",
-        "C"
+        "console.log",
+        "display",
+        "echo",
+        "output",
+        "Output",
+        "print",
+        "printf",
+        "write-output"
       ]
     },
     {
@@ -375,9 +487,14 @@
       "definition": "C uses braces and comparison operators.",
       "example": "#include <stdio.h>\n\nint main(void) {\n  int score = 85;\n  if (score >= 70) {\n    puts(\"Pass\");\n  } else {\n    puts(\"Retry\");\n  }\n  return 0;\n}",
       "aliases": [
-        "Conditionals",
+        "branch",
+        "C",
         "c",
-        "C"
+        "conditional",
+        "Conditionals",
+        "conditionals",
+        "else",
+        "if"
       ]
     },
     {
@@ -389,9 +506,15 @@
       "definition": "C99 and later allow declarations in for initializers.",
       "example": "#include <stdio.h>\n\nint main(void) {\n  for (int i = 1; i <= 3; i++) {\n    printf(\"%d\\n\", i);\n  }\n  return 0;\n}",
       "aliases": [
-        "Loops",
+        "C",
         "c",
-        "C"
+        "for",
+        "foreach",
+        "iteration",
+        "loop",
+        "Loops",
+        "loops",
+        "while"
       ]
     },
     {
@@ -403,9 +526,17 @@
       "definition": "Array indexing begins at zero; bounds are not automatically checked.",
       "example": "int values[] = {10, 20, 30};\nint first = values[0];",
       "aliases": [
+        "array",
         "Arrays",
+        "arrays",
+        "C",
         "c",
-        "C"
+        "collection",
+        "collections",
+        "list",
+        "lists",
+        "vector",
+        "vectors"
       ]
     },
     {
@@ -417,9 +548,15 @@
       "definition": "Function declarations include return and parameter types.",
       "example": "int square(int number) {\n  return number * number;\n}\n\nint main(void) {\n  return square(2) == 4 ? 0 : 1;\n}",
       "aliases": [
-        "Functions",
+        "C",
         "c",
-        "C"
+        "def",
+        "function",
+        "Functions",
+        "functions",
+        "method",
+        "methods",
+        "procedure"
       ]
     },
     {
@@ -431,9 +568,15 @@
       "definition": "Include the standard headers required for declarations you use.",
       "example": "#include <stdio.h>\n#include <string.h>",
       "aliases": [
-        "Headers",
+        "C",
         "c",
-        "C"
+        "headers",
+        "Headers",
+        "import",
+        "imports",
+        "libraries",
+        "library",
+        "modules"
       ]
     },
     {
@@ -445,9 +588,9 @@
       "definition": "Use strcmp for string-content comparison, not ==.",
       "example": "#include <string.h>\n\nint same(const char *a, const char *b) {\n  return strcmp(a, b) == 0;\n}",
       "aliases": [
-        "Strings",
+        "C",
         "c",
-        "C"
+        "Strings"
       ]
     },
     {
@@ -459,9 +602,9 @@
       "definition": "& obtains an address; * dereferences a pointer.",
       "example": "int value = 5;\nint *pointer = &value;\n*pointer = 7;",
       "aliases": [
-        "Pointers",
+        "C",
         "c",
-        "C"
+        "Pointers"
       ]
     },
     {
@@ -473,9 +616,9 @@
       "definition": "Check allocations and free dynamically allocated memory.",
       "example": "#include <stdlib.h>\n\nint *values = malloc(3 * sizeof *values);\nif (values != NULL) {\n  free(values);\n}",
       "aliases": [
-        "Memory",
+        "C",
         "c",
-        "C"
+        "Memory"
       ]
     },
     {
@@ -487,9 +630,9 @@
       "definition": "C supports both comment forms.",
       "example": "// One line\n/* Multiple lines */",
       "aliases": [
-        "Comments",
+        "C",
         "c",
-        "C"
+        "Comments"
       ]
     },
     {
@@ -501,9 +644,13 @@
       "definition": "<- is a common assignment operator; = also assigns in many contexts.",
       "example": "name <- \"Avery\"\nprint(name)",
       "aliases": [
-        "Variables",
+        "assign",
+        "assignment",
         "r",
-        "R"
+        "R",
+        "variable",
+        "variables",
+        "Variables"
       ]
     },
     {
@@ -515,9 +662,14 @@
       "definition": "readline() reads interactive text.",
       "example": "name <- readline(prompt = \"Name: \")\ncat(name, \"\\n\")",
       "aliases": [
+        "input",
         "Input",
+        "prompt",
         "r",
-        "R"
+        "R",
+        "read",
+        "read-host",
+        "scanf"
       ]
     },
     {
@@ -529,9 +681,16 @@
       "definition": "cat() writes formatted text without R-style indexing labels.",
       "example": "cat(\"Hello!\\n\")",
       "aliases": [
+        "console.log",
+        "display",
+        "echo",
+        "output",
         "Output",
+        "print",
+        "printf",
         "r",
-        "R"
+        "R",
+        "write-output"
       ]
     },
     {
@@ -543,7 +702,12 @@
       "definition": "Use logical expressions in if statements.",
       "example": "score <- 85\nif (score >= 70) {\n  cat(\"Pass\\n\")\n} else {\n  cat(\"Retry\\n\")\n}",
       "aliases": [
+        "branch",
+        "conditional",
         "Conditionals",
+        "conditionals",
+        "else",
+        "if",
         "r",
         "R"
       ]
@@ -557,9 +721,15 @@
       "definition": "Sequences and vector operations are common in R.",
       "example": "for (i in 1:3) {\n  cat(i, \"\\n\")\n}",
       "aliases": [
+        "for",
+        "foreach",
+        "iteration",
+        "loop",
         "Loops",
+        "loops",
         "r",
-        "R"
+        "R",
+        "while"
       ]
     },
     {
@@ -571,9 +741,18 @@
       "definition": "R vector indexing starts at 1.",
       "example": "values <- c(10, 20, 30)\nprint(values[1])",
       "aliases": [
+        "array",
+        "arrays",
         "Collections",
+        "list",
+        "lists",
         "r",
-        "R"
+        "R",
+        "r vectors",
+        "sequence",
+        "sequences",
+        "vector",
+        "vectors"
       ]
     },
     {
@@ -585,7 +764,13 @@
       "definition": "The last evaluated expression can be returned implicitly.",
       "example": "square <- function(x) {\n  x * x\n}\nprint(square(4))",
       "aliases": [
+        "def",
+        "function",
         "Functions",
+        "functions",
+        "method",
+        "methods",
+        "procedure",
         "r",
         "R"
       ]
@@ -599,7 +784,13 @@
       "definition": "Packages must be available before loading with library().",
       "example": "library(stats)\nprint(mean(c(1, 2, 3)))",
       "aliases": [
+        "headers",
+        "import",
+        "imports",
+        "libraries",
         "Libraries",
+        "library",
+        "modules",
         "r",
         "R"
       ]
@@ -613,9 +804,13 @@
       "definition": "Data frames store tabular columns.",
       "example": "data <- data.frame(name = c(\"A\", \"B\"), score = c(80, 90))\nprint(data$score)",
       "aliases": [
+        "data frame",
         "Data frames",
+        "dataframe",
         "r",
-        "R"
+        "R",
+        "table",
+        "tables"
       ]
     },
     {
@@ -641,9 +836,13 @@
       "definition": "No spaces around = in assignments. Quote expansions.",
       "example": "name=\"Avery\"\nprintf \"%s\\n\" \"$name\"",
       "aliases": [
-        "Variables",
+        "assign",
+        "assignment",
         "bash",
-        "Bash"
+        "Bash",
+        "variable",
+        "variables",
+        "Variables"
       ]
     },
     {
@@ -655,9 +854,14 @@
       "definition": "read -r avoids interpreting backslashes.",
       "example": "read -r -p \"Name: \" name\nprintf \"Hello, %s!\\n\" \"$name\"",
       "aliases": [
-        "Input",
         "bash",
-        "Bash"
+        "Bash",
+        "input",
+        "Input",
+        "prompt",
+        "read",
+        "read-host",
+        "scanf"
       ]
     },
     {
@@ -669,9 +873,16 @@
       "definition": "printf is portable and more predictable than echo for formatting.",
       "example": "printf \"Hello!\\n\"",
       "aliases": [
-        "Output",
         "bash",
-        "Bash"
+        "Bash",
+        "console.log",
+        "display",
+        "echo",
+        "output",
+        "Output",
+        "print",
+        "printf",
+        "write-output"
       ]
     },
     {
@@ -683,9 +894,14 @@
       "definition": "Bash arithmetic conditions use (( )).",
       "example": "score=85\nif (( score >= 70 )); then\n  printf \"Pass\\n\"\nelse\n  printf \"Retry\\n\"\nfi",
       "aliases": [
-        "Conditionals",
         "bash",
-        "Bash"
+        "Bash",
+        "branch",
+        "conditional",
+        "Conditionals",
+        "conditionals",
+        "else",
+        "if"
       ]
     },
     {
@@ -697,9 +913,15 @@
       "definition": "Use do and done around loop bodies.",
       "example": "for number in 1 2 3; do\n  printf \"%s\\n\" \"$number\"\ndone",
       "aliases": [
-        "Loops",
         "bash",
-        "Bash"
+        "Bash",
+        "for",
+        "foreach",
+        "iteration",
+        "loop",
+        "Loops",
+        "loops",
+        "while"
       ]
     },
     {
@@ -711,9 +933,17 @@
       "definition": "Bash indexed arrays begin at zero.",
       "example": "names=(\"Avery\" \"Jordan\")\nprintf \"%s\\n\" \"${names[0]}\"",
       "aliases": [
+        "array",
         "Arrays",
+        "arrays",
         "bash",
-        "Bash"
+        "Bash",
+        "collection",
+        "collections",
+        "list",
+        "lists",
+        "vector",
+        "vectors"
       ]
     },
     {
@@ -725,9 +955,15 @@
       "definition": "Function arguments are available as positional parameters.",
       "example": "greet() {\n  printf \"Hello, %s!\\n\" \"$1\"\n}\ngreet \"Avery\"",
       "aliases": [
-        "Functions",
         "bash",
-        "Bash"
+        "Bash",
+        "def",
+        "function",
+        "Functions",
+        "functions",
+        "method",
+        "methods",
+        "procedure"
       ]
     },
     {
@@ -739,9 +975,9 @@
       "definition": "Shell commands signal success or failure through exit status.",
       "example": "if grep -q \"ready\" status.txt; then\n  printf \"Found\\n\"\nfi",
       "aliases": [
-        "Exit status",
         "bash",
-        "Bash"
+        "Bash",
+        "Exit status"
       ]
     },
     {
@@ -753,9 +989,9 @@
       "definition": "Pipelines pass text streams between commands.",
       "example": "printf \"one\\ntwo\\n\" | grep \"two\"",
       "aliases": [
-        "Pipelines",
         "bash",
-        "Bash"
+        "Bash",
+        "Pipelines"
       ]
     },
     {
@@ -767,9 +1003,9 @@
       "definition": "Use # for comments outside quoted strings.",
       "example": "# Shell comment",
       "aliases": [
-        "Comments",
         "bash",
-        "Bash"
+        "Bash",
+        "Comments"
       ]
     },
     {
@@ -781,9 +1017,13 @@
       "definition": "Variables begin with $.",
       "example": "$name = \"Avery\"\nWrite-Output $name",
       "aliases": [
-        "Variables",
+        "assign",
+        "assignment",
+        "PowerShell",
         "powershell",
-        "PowerShell"
+        "variable",
+        "variables",
+        "Variables"
       ]
     },
     {
@@ -795,9 +1035,14 @@
       "definition": "Read-Host reads interactive input.",
       "example": "$name = Read-Host \"Name\"\nWrite-Output \"Hello, $name!\"",
       "aliases": [
+        "input",
         "Input",
+        "PowerShell",
         "powershell",
-        "PowerShell"
+        "prompt",
+        "read",
+        "read-host",
+        "scanf"
       ]
     },
     {
@@ -809,9 +1054,16 @@
       "definition": "Write-Output sends objects into the success output stream.",
       "example": "Write-Output \"Hello!\"",
       "aliases": [
+        "console.log",
+        "display",
+        "echo",
+        "output",
         "Output",
+        "PowerShell",
         "powershell",
-        "PowerShell"
+        "print",
+        "printf",
+        "write-output"
       ]
     },
     {
@@ -823,9 +1075,14 @@
       "definition": "Use -eq, -ne, -gt, -ge, -lt, -le for comparisons.",
       "example": "$score = 85\nif ($score -ge 70) {\n  \"Pass\"\n} else {\n  \"Retry\"\n}",
       "aliases": [
+        "branch",
+        "conditional",
         "Conditionals",
-        "powershell",
-        "PowerShell"
+        "conditionals",
+        "else",
+        "if",
+        "PowerShell",
+        "powershell"
       ]
     },
     {
@@ -837,9 +1094,15 @@
       "definition": "PowerShell supports foreach and other loops.",
       "example": "foreach ($number in 1..3) {\n  Write-Output $number\n}",
       "aliases": [
+        "for",
+        "foreach",
+        "iteration",
+        "loop",
         "Loops",
+        "loops",
+        "PowerShell",
         "powershell",
-        "PowerShell"
+        "while"
       ]
     },
     {
@@ -851,9 +1114,17 @@
       "definition": "Arrays are zero-indexed.",
       "example": "$names = @(\"Avery\", \"Jordan\")\n$names[0]",
       "aliases": [
+        "array",
+        "arrays",
         "Collections",
+        "list",
+        "lists",
+        "PowerShell",
         "powershell",
-        "PowerShell"
+        "sequence",
+        "sequences",
+        "vector",
+        "vectors"
       ]
     },
     {
@@ -865,9 +1136,15 @@
       "definition": "Use param to declare function parameters.",
       "example": "function Get-Greeting {\n  param([string]$Name)\n  \"Hello, $Name!\"\n}\nGet-Greeting -Name \"Avery\"",
       "aliases": [
+        "def",
+        "function",
         "Functions",
+        "functions",
+        "method",
+        "methods",
+        "PowerShell",
         "powershell",
-        "PowerShell"
+        "procedure"
       ]
     },
     {
@@ -879,9 +1156,15 @@
       "definition": "Cmdlet availability depends on installed modules and platform.",
       "example": "Import-Module Microsoft.PowerShell.Management",
       "aliases": [
+        "headers",
+        "import",
+        "imports",
+        "libraries",
+        "library",
+        "modules",
         "Modules",
-        "powershell",
-        "PowerShell"
+        "PowerShell",
+        "powershell"
       ]
     },
     {
@@ -935,7 +1218,11 @@
       "definition": "SELECT retrieves columns from rows.",
       "example": "SELECT name FROM employees;",
       "aliases": [
+        "queries",
+        "query",
+        "retrieve",
         "Select",
+        "select",
         "sql",
         "SQL"
       ]
@@ -1033,9 +1320,9 @@
       "definition": "Use WHERE to limit updates.",
       "example": "UPDATE employees SET department = 'Security' WHERE id = 1;",
       "aliases": [
-        "Update",
         "sql",
-        "SQL"
+        "SQL",
+        "Update"
       ]
     },
     {
@@ -1103,9 +1390,9 @@
       "definition": "href defines the destination.",
       "example": "<a href=\"https://example.org\">Example</a>",
       "aliases": [
-        "Links",
         "html",
-        "HTML"
+        "HTML",
+        "Links"
       ]
     },
     {
@@ -1117,9 +1404,9 @@
       "definition": "Use meaningful alternative text.",
       "example": "<img src=\"shark.webp\" alt=\"Student-designed shark\">",
       "aliases": [
-        "Images",
         "html",
-        "HTML"
+        "HTML",
+        "Images"
       ]
     },
     {
@@ -1145,9 +1432,9 @@
       "definition": "Use list elements for list content.",
       "example": "<ul>\n  <li>First</li>\n  <li>Second</li>\n</ul>",
       "aliases": [
-        "Lists",
         "html",
-        "HTML"
+        "HTML",
+        "Lists"
       ]
     },
     {
@@ -1159,9 +1446,9 @@
       "definition": "defer delays script execution until parsing completes.",
       "example": "<script src=\"app.js\" defer></script>",
       "aliases": [
-        "Scripts",
         "html",
-        "HTML"
+        "HTML",
+        "Scripts"
       ]
     },
     {
@@ -1173,9 +1460,9 @@
       "definition": "Link CSS from the document head.",
       "example": "<link rel=\"stylesheet\" href=\"style.css\">",
       "aliases": [
-        "Stylesheets",
         "html",
-        "HTML"
+        "HTML",
+        "Stylesheets"
       ]
     },
     {
@@ -1201,9 +1488,12 @@
       "definition": "Selectors choose elements to style.",
       "example": "h1 {\n  color: #58e7ff;\n}",
       "aliases": [
-        "Selectors",
+        "CSS",
         "css",
-        "CSS"
+        "css selector",
+        "selector",
+        "Selectors",
+        "selectors"
       ]
     },
     {
@@ -1216,8 +1506,8 @@
       "example": ".card {\n  padding: 1rem;\n}",
       "aliases": [
         "Classes",
-        "css",
-        "CSS"
+        "CSS",
+        "css"
       ]
     },
     {
@@ -1229,9 +1519,9 @@
       "definition": "CSS Grid creates two-dimensional layouts.",
       "example": "main {\n  display: grid;\n  grid-template-columns: 1fr 2fr;\n  gap: 1rem;\n}",
       "aliases": [
-        "Layout",
         "css",
-        "CSS"
+        "CSS",
+        "Layout"
       ]
     },
     {
@@ -1243,9 +1533,9 @@
       "definition": "Flexbox arranges items in a row or column.",
       "example": ".toolbar {\n  display: flex;\n  gap: 0.5rem;\n}",
       "aliases": [
-        "Flexbox",
         "css",
-        "CSS"
+        "CSS",
+        "Flexbox"
       ]
     },
     {
@@ -1257,9 +1547,13 @@
       "definition": "Custom properties enable shared themes.",
       "example": ":root {\n  --accent: #58e7ff;\n}\nbutton {\n  color: var(--accent);\n}",
       "aliases": [
-        "Variables",
+        "assign",
+        "assignment",
+        "CSS",
         "css",
-        "CSS"
+        "variable",
+        "variables",
+        "Variables"
       ]
     },
     {
@@ -1271,9 +1565,9 @@
       "definition": "Media queries adapt styles to screen conditions.",
       "example": "@media (max-width: 700px) {\n  main {\n    display: block;\n  }\n}",
       "aliases": [
-        "Responsive design",
         "css",
-        "CSS"
+        "CSS",
+        "Responsive design"
       ]
     },
     {
@@ -1285,9 +1579,9 @@
       "definition": "Provide keyboard focus indicators, not hover alone.",
       "example": "button:hover,\nbutton:focus-visible {\n  outline: 2px solid #b7ff45;\n}",
       "aliases": [
-        "Hover and focus",
         "css",
-        "CSS"
+        "CSS",
+        "Hover and focus"
       ]
     },
     {
@@ -1302,6 +1596,184 @@
         "Comments",
         "css",
         "CSS"
+      ]
+    },
+    {
+      "id": "python-dictionaries",
+      "term": "Dictionaries (Python)",
+      "topic": "Dictionaries",
+      "language": "python",
+      "category": "Python",
+      "definition": "A dictionary maps unique keys to values.",
+      "example": "data = {\"host\": \"server1\", \"port\": 443}\nprint(data[\"host\"])",
+      "aliases": [
+        "dictionary",
+        "dictionaries",
+        "map",
+        "hashmap",
+        "hashtable"
+      ]
+    },
+    {
+      "id": "javascript-objects",
+      "term": "Objects (JavaScript)",
+      "topic": "Objects",
+      "language": "javascript",
+      "category": "JavaScript",
+      "definition": "Objects store named properties.",
+      "example": "const device = {host: \"server1\", port: 443};\nconsole.log(device.host);",
+      "aliases": [
+        "dictionary",
+        "dictionaries",
+        "map",
+        "hashmap"
+      ]
+    },
+    {
+      "id": "powershell-hashtables",
+      "term": "Hashtables (PowerShell)",
+      "topic": "Hashtables",
+      "language": "powershell",
+      "category": "PowerShell",
+      "definition": "Hashtables associate keys with values.",
+      "example": "$device = @{ Host = \"server1\"; Port = 443 }\n$device.Host",
+      "aliases": [
+        "dictionary",
+        "dictionaries",
+        "map",
+        "hashmap"
+      ]
+    },
+    {
+      "id": "r-named-lists",
+      "term": "Named lists (R)",
+      "topic": "Named lists",
+      "language": "r",
+      "category": "R",
+      "definition": "Named lists can store values of different types.",
+      "example": "device <- list(host = \"server1\", port = 443)\nprint(device$host)",
+      "aliases": [
+        "dictionary",
+        "dictionaries",
+        "map",
+        "hashmap"
+      ]
+    },
+    {
+      "id": "python-while-loops",
+      "term": "While loops (Python)",
+      "topic": "While loops",
+      "language": "python",
+      "category": "Python",
+      "definition": "Repeat while the condition is true.",
+      "example": "count = 0\nwhile count < 3:\n  print(count)\n  count += 1",
+      "aliases": [
+        "loop",
+        "loops",
+        "while"
+      ]
+    },
+    {
+      "id": "c-while-loops",
+      "term": "While loops (C)",
+      "topic": "While loops",
+      "language": "c",
+      "category": "C",
+      "definition": "Repeat while a condition is true; put this snippet inside a function.",
+      "example": "int count = 0;\nwhile (count < 3) {\n  count++;\n}",
+      "aliases": [
+        "loop",
+        "loops",
+        "while"
+      ]
+    },
+    {
+      "id": "javascript-while-loops",
+      "term": "While loops (JavaScript)",
+      "topic": "While loops",
+      "language": "javascript",
+      "category": "JavaScript",
+      "definition": "Repeat while a condition is true.",
+      "example": "let count = 0;\nwhile (count < 3) {\n  count++;\n}",
+      "aliases": [
+        "loop",
+        "loops",
+        "while"
+      ]
+    },
+    {
+      "id": "python-tuples",
+      "term": "Tuples (Python)",
+      "topic": "Tuples",
+      "language": "python",
+      "category": "Python",
+      "definition": "Tuples are ordered immutable sequences.",
+      "example": "point = (10, 20)\nprint(point[0])",
+      "aliases": [
+        "tuple",
+        "tuples",
+        "collection",
+        "collections"
+      ]
+    },
+    {
+      "id": "python-sets",
+      "term": "Sets (Python)",
+      "topic": "Sets",
+      "language": "python",
+      "category": "Python",
+      "definition": "Sets hold unique elements.",
+      "example": "ports = {22, 80, 443}\nprint(443 in ports)",
+      "aliases": [
+        "set",
+        "sets",
+        "collection",
+        "collections"
+      ]
+    },
+    {
+      "id": "bash-associative-arrays",
+      "term": "Associative arrays (Bash)",
+      "topic": "Associative arrays",
+      "language": "bash",
+      "category": "Bash",
+      "definition": "Associative arrays map string keys to values in Bash.",
+      "example": "declare -A device\ndevice[host]=\"server1\"\nprintf \"%s\\n\" \"${device[host]}\"",
+      "aliases": [
+        "dictionary",
+        "dictionaries",
+        "map",
+        "hashmap"
+      ]
+    },
+    {
+      "id": "sql-tables",
+      "term": "Tables (SQL)",
+      "topic": "Tables",
+      "language": "sql",
+      "category": "SQL",
+      "definition": "Tables organize records in rows and columns.",
+      "example": "CREATE TABLE devices (id INTEGER PRIMARY KEY, name TEXT);",
+      "aliases": [
+        "table",
+        "tables",
+        "collection",
+        "collections"
+      ]
+    },
+    {
+      "id": "css-arrays-versus-css-lists",
+      "term": "Arrays versus CSS lists (CSS)",
+      "topic": "Arrays versus CSS lists",
+      "language": "css",
+      "category": "CSS",
+      "definition": "CSS comma-separated property values are not programming arrays.",
+      "example": "font-family: Arial, Helvetica, sans-serif;",
+      "aliases": [
+        "array",
+        "arrays",
+        "list",
+        "lists"
       ]
     }
   ]

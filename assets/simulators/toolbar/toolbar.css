@@ -12,3 +12,27 @@
 .cs-toolbar .cs-command-example{background:#07131e;border:1px solid #2a4b5e;border-radius:7px;padding:8px;display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:9px}
 .cs-toolbar .cs-command-example code{font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#e9f5fb}
 .cs-toolbar .cs-command-options{font-size:13px}
+
+/* Programming reference language selector */
+.cs-reference-language-label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 9px 0;
+  color: #edf4ff;
+}
+.cs-reference-language-label[hidden] {
+  display: none;
+}
+.cs-reference-language-filter {
+  background: #1c2942;
+  border: 1px solid #ad86ff;
+  color: #ffffff;
+  border-radius: 5px;
+  padding: 7px;
+  font: inherit;
+}
+.cs-reference-language-filter:focus-visible {
+  outline: 3px solid #b7ff45;
+  outline-offset: 2px;
+}

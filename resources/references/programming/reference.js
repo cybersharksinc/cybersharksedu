@@ -8,6 +8,29 @@
   const count = document.getElementById('count');
 
   let entries = [];
+  const tabHost = document.getElementById('language-tabs');
+  const languageNames = [
+    ['', 'All'], ['python', 'Python'], ['javascript', 'JavaScript'],
+    ['c', 'C'], ['r', 'R'], ['bash', 'Bash'],
+    ['powershell', 'PowerShell'], ['sql', 'SQL'],
+    ['html', 'HTML'], ['css', 'CSS']
+  ];
+
+  function renderTabs() {
+    tabHost.replaceChildren();
+    for (const [id, name] of languageNames) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = name;
+      button.setAttribute('aria-pressed', String(language.value === id));
+      button.addEventListener('click', () => {
+        language.value = id;
+        render();
+      });
+      tabHost.append(button);
+    }
+  }
+
 
   function createEntry(entry) {
     const article = document.createElement('article');
@@ -61,6 +84,7 @@
         return searchable.includes(query);
       });
 
+    renderTabs();
     count.textContent = `${matching.length} reference entries`;
     results.replaceChildren(...matching.map(createEntry));
   }
@@ -75,6 +99,10 @@
     })
     .then(data => {
       entries = data.entries;
+      const requested = new URLSearchParams(location.search).get('language');
+      if (requested && languageNames.some(([id]) => id === requested)) {
+        language.value = requested;
+      }
       render();
     })
     .catch(error => {

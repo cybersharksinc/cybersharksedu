@@ -43,6 +43,14 @@
     powershell: 'PowerShell'
   };
   const executable = new Set(['python', 'javascript']);
+
+  function announceLanguage() {
+    document.documentElement.dataset.csProgrammingLanguage = state.language;
+    document.dispatchEvent(new CustomEvent('cybersharks:language-change', {
+      detail: { language: state.language }
+    }));
+  }
+
   const record = action => state.history.push({ at: new Date().toISOString(), action });
   const currentEntry = () => state.scenario.languages[state.language];
   const currentCode = () => state.code[state.language];
@@ -387,6 +395,7 @@
     const tab = event.target.closest('[data-language]');
     if (tab) {
       state.language = tab.dataset.language;
+      announceLanguage();
       state.output = '';
       state.help = null;
       render();
@@ -467,6 +476,7 @@
     if (!response.ok) throw new Error('Scenario data unavailable');
     state.scenario = await response.json();
     state.language = Object.keys(state.scenario.languages)[0];
+    announceLanguage();
     for (const [language, entry] of Object.entries(state.scenario.languages)) {
       state.code[language] = entry.starter;
     }

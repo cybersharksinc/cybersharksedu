@@ -124,3 +124,20 @@ button:hover {
   outline: 3px solid var(--lime);
   outline-offset: 3px;
 }
+
+/* Shared language filter tabs */
+.language-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 20px;
+}
+.language-tabs button {
+  background: #1b2940;
+  border-color: #526984;
+}
+.language-tabs button[aria-pressed="true"] {
+  background: #8149d3;
+  border-color: #c1a0ff;
+  box-shadow: 0 0 12px #9b6dff55;
+}

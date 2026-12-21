@@ -53,6 +53,45 @@ const panel=bar.querySelector('.cs-glossary-panel');
 const glossaryBtn=bar.querySelector('[data-cs-glossary]');
 const query=bar.querySelector('#cs-glossary-query');
 const results=bar.querySelector('.cs-glossary-results');
+const programmingLanguages = [
+  ['', 'All languages'], ['python', 'Python'], ['javascript', 'JavaScript'],
+  ['c', 'C'], ['r', 'R'], ['bash', 'Bash'], ['powershell', 'PowerShell'],
+  ['sql', 'SQL'], ['html', 'HTML'], ['css', 'CSS']
+];
+const languageFilter = document.createElement('select');
+languageFilter.className = 'cs-reference-language-filter';
+languageFilter.setAttribute('aria-label', 'Filter reference by programming language');
+for (const [value, label] of programmingLanguages) {
+  const option = document.createElement('option');
+  option.value = value;
+  option.textContent = label;
+  languageFilter.append(option);
+}
+const referenceIsProgramming = () => referenceDataUrl.includes('/references/programming/');
+const languageLabel = document.createElement('label');
+languageLabel.className = 'cs-reference-language-label';
+languageLabel.textContent = 'Language: ';
+languageLabel.append(languageFilter);
+query.before(languageLabel);
+languageLabel.hidden = true;
+function currentProgrammingLanguage() {
+  return document.documentElement.dataset.csProgrammingLanguage || '';
+}
+languageFilter.addEventListener('change', () => {
+  if (mode === 'reference') {
+    fullLink.href = languageFilter.value && referenceIsProgramming()
+      ? referenceUrl + '?language=' + encodeURIComponent(languageFilter.value)
+      : referenceUrl;
+    render();
+  }
+});
+document.addEventListener('cybersharks:language-change', event => {
+  const selected = event.detail?.language || '';
+  if (programmingLanguages.some(([id]) => id === selected)) {
+    languageFilter.value = selected;
+    if (mode === 'reference' && referenceIsProgramming()) render();
+  }
+});
 const panelTitle=bar.querySelector('.cs-panel-head strong');
 const fullLink=bar.querySelector('.cs-full-link');
 let glossary=null,reference=null,mode='';
@@ -70,6 +109,14 @@ const show=which=>{
   query.placeholder=which==='glossary'?'e.g. CIA Triad, attacker-in-the-middle':'e.g. systemctl, journalctl, permissions';
   fullLink.href=which==='glossary'?site('resources/references/glossary/index.html'):referenceUrl;
   fullLink.textContent=which==='glossary'?'Open full glossary':'Open full reference';
+  languageLabel.hidden = !(which === 'reference' && referenceIsProgramming());
+  if (!languageLabel.hidden) {
+    const selected = currentProgrammingLanguage();
+    languageFilter.value = programmingLanguages.some(([id]) => id === selected) ? selected : '';
+    fullLink.href = languageFilter.value
+      ? referenceUrl + '?language=' + encodeURIComponent(languageFilter.value)
+      : referenceUrl;
+  }
   results.textContent='Loading…';
   query.focus();
   return true;
@@ -77,11 +124,14 @@ const show=which=>{
 const relevance=(entry,q)=>{
   if(!q)return 0;
   const name=String(entry.term||'').toLowerCase();
+  const topic=String(entry.topic||'').toLowerCase();
   const aliases=(entry.aliases||[]).map(a=>String(a).toLowerCase());
+  if(topic===q)return 110;
   if(name===q)return 100;
+  if(topic.startsWith(q))return 95;
   if(name.startsWith(q))return 90;
   if(name.includes(q))return 80;
-  if(aliases.some(a=>a===q))return 70;
+  if(aliases.some(a=>a===q))return 85;
   if(aliases.some(a=>a.startsWith(q)))return 60;
   if(aliases.some(a=>a.includes(q)))return 50;
   if(String(entry.definition||'').toLowerCase().includes(q))return 30;
@@ -94,7 +144,10 @@ const render=()=>{
   if(!source)return;
   const q=query.value.trim().toLowerCase();
   const entries=Array.isArray(source)?source:source.entries;
-  const found=entries
+  const filteredEntries = mode === 'reference' && referenceIsProgramming() && languageFilter.value
+    ? entries.filter(entry => entry.language === languageFilter.value)
+    : entries;
+  const found=filteredEntries
     .map(entry=>({entry,score:relevance(entry,q)}))
     .filter(item=>item.score>=0)
     .sort((a,b)=>b.score-a.score||a.entry.term.localeCompare(b.entry.term))
