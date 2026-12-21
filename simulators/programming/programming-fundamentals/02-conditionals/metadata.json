@@ -1,0 +1,15 @@
+{
+  "title": "Conditionals",
+  "description": "Print ACCESS GRANTED when role is admin.",
+  "courses": [
+    "Coding I",
+    "Coding II"
+  ],
+  "tags": [
+    "Programming",
+    "CS50",
+    "PCEP",
+    "PCAP"
+  ],
+  "published": true
+}

@@ -1,0 +1,52 @@
+{
+  "id": "01-variables-input",
+  "title": "Variables and Input",
+  "description": "Create a program that greets a named user.",
+  "engine": "coding",
+  "courses": [
+    "Coding I",
+    "Coding II"
+  ],
+  "certifications": [
+    "PCEP",
+    "PCAP"
+  ],
+  "tags": [
+    "CS50",
+    "Programming Fundamentals",
+    "Python",
+    "JavaScript",
+    "C"
+  ],
+  "languages": {
+    "python": {
+      "filename": "main.py",
+      "starter": "# Write your solution here.\n",
+      "solution": "name = \"Avery\"\nprint(\"Hello, \" + name)"
+    },
+    "javascript": {
+      "filename": "main.js",
+      "starter": "// Write your solution here.\n",
+      "solution": "const name = \"Avery\";\nconsole.log(\"Hello, \" + name);"
+    },
+    "c": {
+      "filename": "main.c",
+      "starter": "#include <stdio.h>\n\nint main(void)\n{\n  // Store a name and print a greeting.\n  return 0;\n}\n",
+      "solution": "#include <stdio.h>\n\nint main(void)\n{\n  char name[] = \"Avery\";\n  printf(\"Hello, %s\\n\", name);\n  return 0;\n}\n",
+      "runtime": "guided-c"
+    }
+  },
+  "objectives": [
+    {
+      "id": "program-output",
+      "title": "Create a program that greets a named user.",
+      "hints": [
+        "Store a name in a variable.",
+        "Combine the greeting and name. In C, include the appropriate standard headers and use printf for output.",
+        "Review the complete working solution for your selected language below."
+      ],
+      "why": "Programming skills transfer across languages, but syntax differs.",
+      "expectedOutput": "Hello, Avery"
+    }
+  ]
+}

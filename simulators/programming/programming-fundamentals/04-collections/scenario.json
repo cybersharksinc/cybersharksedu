@@ -1,0 +1,52 @@
+{
+  "id": "04-collections",
+  "title": "Collections",
+  "description": "Store three device names and print the second one.",
+  "engine": "coding",
+  "courses": [
+    "Coding I",
+    "Coding II"
+  ],
+  "certifications": [
+    "PCEP",
+    "PCAP"
+  ],
+  "tags": [
+    "CS50",
+    "Programming Fundamentals",
+    "Python",
+    "JavaScript",
+    "C"
+  ],
+  "languages": {
+    "python": {
+      "filename": "main.py",
+      "starter": "# Write your solution here.\n",
+      "solution": "devices = [\"router\", \"switch\", \"firewall\"]\nprint(devices[1])"
+    },
+    "javascript": {
+      "filename": "main.js",
+      "starter": "// Write your solution here.\n",
+      "solution": "const devices = [\"router\", \"switch\", \"firewall\"];\nconsole.log(devices[1]);"
+    },
+    "c": {
+      "filename": "main.c",
+      "starter": "#include <stdio.h>\n\nint main(void)\n{\n  const char *devices[] = {\"router\", \"switch\", \"firewall\"};\n  // Print the second device.\n  return 0;\n}\n",
+      "solution": "#include <stdio.h>\n\nint main(void)\n{\n  const char *devices[] = {\"router\", \"switch\", \"firewall\"};\n  printf(\"%s\\n\", devices[1]);\n  return 0;\n}\n",
+      "runtime": "guided-c"
+    }
+  },
+  "objectives": [
+    {
+      "id": "program-output",
+      "title": "Store three device names and print the second one.",
+      "hints": [
+        "Store the devices in a collection.",
+        "Indexes start at zero in these languages. In C, include the appropriate standard headers and use printf for output.",
+        "Review the complete working solution for your selected language below."
+      ],
+      "why": "Programming skills transfer across languages, but syntax differs.",
+      "expectedOutput": "switch"
+    }
+  ]
+}

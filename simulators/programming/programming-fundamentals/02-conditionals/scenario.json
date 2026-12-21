@@ -1,0 +1,52 @@
+{
+  "id": "02-conditionals",
+  "title": "Conditionals",
+  "description": "Print ACCESS GRANTED when role is admin.",
+  "engine": "coding",
+  "courses": [
+    "Coding I",
+    "Coding II"
+  ],
+  "certifications": [
+    "PCEP",
+    "PCAP"
+  ],
+  "tags": [
+    "CS50",
+    "Programming Fundamentals",
+    "Python",
+    "JavaScript",
+    "C"
+  ],
+  "languages": {
+    "python": {
+      "filename": "main.py",
+      "starter": "# Write your solution here.\n",
+      "solution": "role = \"admin\"\nif role == \"admin\":\n    print(\"ACCESS GRANTED\")"
+    },
+    "javascript": {
+      "filename": "main.js",
+      "starter": "// Write your solution here.\n",
+      "solution": "const role = \"admin\";\nif (role === \"admin\") {\n  console.log(\"ACCESS GRANTED\");\n}"
+    },
+    "c": {
+      "filename": "main.c",
+      "starter": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n  char role[] = \"admin\";\n  // Use strcmp to check whether role is admin.\n  return 0;\n}\n",
+      "solution": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n  char role[] = \"admin\";\n  if (strcmp(role, \"admin\") == 0)\n  {\n    printf(\"ACCESS GRANTED\\n\");\n  }\n  return 0;\n}\n",
+      "runtime": "guided-c"
+    }
+  },
+  "objectives": [
+    {
+      "id": "program-output",
+      "title": "Print ACCESS GRANTED when role is admin.",
+      "hints": [
+        "Create a condition using the role.",
+        "Compare role to admin. In C, include the appropriate standard headers and use printf for output.",
+        "Review the complete working solution for your selected language below."
+      ],
+      "why": "Programming skills transfer across languages, but syntax differs.",
+      "expectedOutput": "ACCESS GRANTED"
+    }
+  ]
+}

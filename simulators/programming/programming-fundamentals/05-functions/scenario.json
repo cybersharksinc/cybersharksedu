@@ -1,0 +1,52 @@
+{
+  "id": "05-functions",
+  "title": "Functions",
+  "description": "Define and call a function that prints STATUS OK.",
+  "engine": "coding",
+  "courses": [
+    "Coding I",
+    "Coding II"
+  ],
+  "certifications": [
+    "PCEP",
+    "PCAP"
+  ],
+  "tags": [
+    "CS50",
+    "Programming Fundamentals",
+    "Python",
+    "JavaScript",
+    "C"
+  ],
+  "languages": {
+    "python": {
+      "filename": "main.py",
+      "starter": "# Write your solution here.\n",
+      "solution": "def status():\n    print(\"STATUS OK\")\n\nstatus()"
+    },
+    "javascript": {
+      "filename": "main.js",
+      "starter": "// Write your solution here.\n",
+      "solution": "function status() {\n  console.log(\"STATUS OK\");\n}\n\nstatus();"
+    },
+    "c": {
+      "filename": "main.c",
+      "starter": "#include <stdio.h>\n\nvoid status(void)\n{\n  printf(\"STATUS OK\\n\");\n}\n\nint main(void)\n{\n  // Call status.\n  return 0;\n}\n",
+      "solution": "#include <stdio.h>\n\nvoid status(void)\n{\n  printf(\"STATUS OK\\n\");\n}\n\nint main(void)\n{\n  status();\n  return 0;\n}\n",
+      "runtime": "guided-c"
+    }
+  },
+  "objectives": [
+    {
+      "id": "program-output",
+      "title": "Define and call a function that prints STATUS OK.",
+      "hints": [
+        "Define reusable behavior in a function.",
+        "A function must be called to execute. In C, include the appropriate standard headers and use printf for output.",
+        "Review the complete working solution for your selected language below."
+      ],
+      "why": "Programming skills transfer across languages, but syntax differs.",
+      "expectedOutput": "STATUS OK"
+    }
+  ]
+}

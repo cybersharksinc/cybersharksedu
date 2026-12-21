@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cybersharks Code Lab</title>
+    <meta name="cs-reference-label" content="Computer Skills Reference">
+    <meta name="cs-reference-url" content="resources/references/computer-survival-skills/index.html">
+    <meta name="cs-reference-data" content="resources/references/computer-survival-skills/skills.json">
+  </head>
+  <body data-cs-engine="coding">
+    <div id="cs-code-lab"></div>
+    <script>
+      (() => {
+        const marker = '/simulators/';
+        const position = location.pathname.indexOf(marker);
+        const root = position >= 0 ? location.pathname.slice(0, position + 1) : '/';
+        const assets = root + 'assets/simulators/';
+        for (const file of ['coding/code-lab.css']) {
+          const link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = assets + file;
+          document.head.append(link);
+        }
+        for (const file of ['loader.js', 'coding/code-lab.js']) {
+          const script = document.createElement('script');
+          script.src = assets + file;
+          script.defer = true;
+          document.head.append(script);
+        }
+      })();
+    </script>
+  </body>
+</html>

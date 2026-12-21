@@ -1,0 +1,52 @@
+{
+  "id": "03-loops",
+  "title": "Loops",
+  "description": "Print the numbers 1 through 3.",
+  "engine": "coding",
+  "courses": [
+    "Coding I",
+    "Coding II"
+  ],
+  "certifications": [
+    "PCEP",
+    "PCAP"
+  ],
+  "tags": [
+    "CS50",
+    "Programming Fundamentals",
+    "Python",
+    "JavaScript",
+    "C"
+  ],
+  "languages": {
+    "python": {
+      "filename": "main.py",
+      "starter": "# Write your solution here.\n",
+      "solution": "for number in range(1, 4):\n    print(number)"
+    },
+    "javascript": {
+      "filename": "main.js",
+      "starter": "// Write your solution here.\n",
+      "solution": "for (let number = 1; number <= 3; number++) {\n  console.log(number);\n}"
+    },
+    "c": {
+      "filename": "main.c",
+      "starter": "#include <stdio.h>\n\nint main(void)\n{\n  // Print the numbers 1 through 3 with a loop.\n  return 0;\n}\n",
+      "solution": "#include <stdio.h>\n\nint main(void)\n{\n  for (int number = 1; number <= 3; number++)\n  {\n    printf(\"%d\\n\", number);\n  }\n  return 0;\n}\n",
+      "runtime": "guided-c"
+    }
+  },
+  "objectives": [
+    {
+      "id": "program-output",
+      "title": "Print the numbers 1 through 3.",
+      "hints": [
+        "Use repetition instead of three separate print statements.",
+        "Start at 1 and stop after 3. In C, include the appropriate standard headers and use printf for output.",
+        "Review the complete working solution for your selected language below."
+      ],
+      "why": "Programming skills transfer across languages, but syntax differs.",
+      "expectedOutput": "1\n2\n3"
+    }
+  ]
+}

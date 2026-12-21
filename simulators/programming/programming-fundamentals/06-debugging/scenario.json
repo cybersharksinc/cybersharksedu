@@ -1,0 +1,52 @@
+{
+  "id": "06-debugging",
+  "title": "Debugging",
+  "description": "Fix a broken program so it prints READY.",
+  "engine": "coding",
+  "courses": [
+    "Coding I",
+    "Coding II"
+  ],
+  "certifications": [
+    "PCEP",
+    "PCAP"
+  ],
+  "tags": [
+    "CS50",
+    "Programming Fundamentals",
+    "Python",
+    "JavaScript",
+    "C"
+  ],
+  "languages": {
+    "python": {
+      "filename": "main.py",
+      "starter": "message = \"READY\"\nprint(mesage)",
+      "solution": "message = \"READY\"\nprint(message)"
+    },
+    "javascript": {
+      "filename": "main.js",
+      "starter": "const message = \"READY\";\nconsole.log(mesage);",
+      "solution": "const message = \"READY\";\nconsole.log(message);"
+    },
+    "c": {
+      "filename": "main.c",
+      "starter": "#include <stdio.h>\n\nint main(void)\n{\n  char message[] = \"READY\";\n  printf(\"%s\\n\", mesage);\n  return 0;\n}\n",
+      "solution": "#include <stdio.h>\n\nint main(void)\n{\n  char message[] = \"READY\";\n  printf(\"%s\\n\", message);\n  return 0;\n}\n",
+      "runtime": "guided-c"
+    }
+  },
+  "objectives": [
+    {
+      "id": "program-output",
+      "title": "Fix a broken program so it prints READY.",
+      "hints": [
+        "Read the error and identify the variable involved.",
+        "Compare the spelling of the declaration and use. In C, include the appropriate standard headers and use printf for output.",
+        "Review the complete working solution for your selected language below."
+      ],
+      "why": "Programming skills transfer across languages, but syntax differs.",
+      "expectedOutput": "READY"
+    }
+  ]
+}
