@@ -1,84 +1,71 @@
-/* Shared immersive terminal surface for Linux Administration simulators. */
+/* Shared immersive terminal presentation. Scenario engines own command execution. */
 (() => {
   'use strict';
 
-  const screen = document.getElementById('screen');
-  const commandBar = document.querySelector('article .commandbar');
-  const input = document.getElementById('command');
-  const runButton = document.getElementById('run');
+  if (window.CS_TERMINAL_SURFACE) return;
 
-  if (!screen || !commandBar || !input || screen.closest('.cs-terminal-surface')) {
-    return;
-  }
+  function attach({ getCwd, input, screen, commandBar, runButton }) {
+    if (!input || !screen || !commandBar) return null;
 
-  const surface = document.createElement('section');
-  surface.className = 'cs-terminal-surface';
-  surface.setAttribute('aria-label', 'Simulated Linux terminal');
+    const surface = document.createElement('section');
+    surface.className = 'cs-terminal-surface';
+    surface.setAttribute('aria-label', 'Simulated Ubuntu terminal');
+    screen.before(surface);
+    surface.append(screen, commandBar);
 
-  screen.before(surface);
-  surface.append(screen, commandBar);
-
-  commandBar.classList.add('cs-integrated-prompt');
-
-  const prompt = commandBar.querySelector('span');
-  if (prompt) {
+    commandBar.classList.add('cs-integrated-prompt');
+    const prompt = commandBar.querySelector('span');
     prompt.classList.add('cs-terminal-prompt');
-    prompt.textContent = 'intern@cybersharks:$';
     prompt.setAttribute('aria-hidden', 'true');
-  }
 
-  input.removeAttribute('placeholder');
-  input.setAttribute('aria-label', 'Terminal command input');
-  input.setAttribute('autocapitalize', 'off');
-  input.setAttribute('autocorrect', 'off');
+    const indicator = document.createElement('span');
+    indicator.className = 'cs-idle-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    indicator.innerHTML = '<span class="cs-idle-cursor"></span><span class="cs-idle-label">Click to type</span>';
+    commandBar.append(indicator);
 
+    input.removeAttribute('placeholder');
+    input.setAttribute('aria-label', 'Terminal command input');
+    input.setAttribute('autocapitalize', 'off');
+    input.setAttribute('autocorrect', 'off');
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('spellcheck', 'false');
 
-  // The prompt remains a real input. An idle overlay only indicates where to click.
-  const inputArea = document.createElement('span');
-  inputArea.className = 'cs-terminal-input-area';
-  input.parentNode.insertBefore(inputArea, input);
-  inputArea.append(input);
-
-  const idleIndicator = document.createElement('span');
-  idleIndicator.className = 'cs-terminal-idle-indicator';
-  idleIndicator.setAttribute('aria-hidden', 'true');
-  idleIndicator.innerHTML =
-    '<span class="cs-terminal-idle-cursor"></span>' +
-    '<span class="cs-terminal-idle-label">Click to type</span>';
-  inputArea.append(idleIndicator);
-
-  const updateIdleState = () => {
-    const isEmpty = input.value.length === 0;
-    const isFocused = document.activeElement === input;
-    commandBar.classList.toggle('cs-terminal-idle', isEmpty && !isFocused);
-    commandBar.classList.toggle('cs-terminal-has-text', !isEmpty);
-  };
-
-  input.addEventListener('input', updateIdleState);
-  input.addEventListener('focus', updateIdleState);
-  input.addEventListener('blur', updateIdleState);
-  updateIdleState();
-
-  // Keep the indicator synchronized when a scenario changes the input
-  // programmatically (for example, after Enter or history navigation).
-  const observer = new MutationObserver(updateIdleState);
-  observer.observe(input, { attributes: true, attributeFilter: ['value'] });
-
-  // The Enter key already submits commands in the scenario engine.
-  // Keep the Run button available to assistive technology and pointer users,
-  // but place it in the secondary controls outside the terminal.
-  if (runButton) {
-    const toolbar = document.querySelector('article .toolbar');
-    if (toolbar) {
-      runButton.textContent = 'Run command';
-      toolbar.prepend(runButton);
+    if (runButton) {
+      const toolbar = document.querySelector('article .toolbar');
+      if (toolbar) {
+        runButton.textContent = 'Run command';
+        toolbar.prepend(runButton);
+      }
     }
-  }
 
-  surface.addEventListener('click', event => {
-    if (event.target === surface || event.target === commandBar ||
-        event.target.closest('.cs-terminal-idle-indicator')) {
+    function update() {
+      const cwd = typeof getCwd === 'function' ? getCwd() : '/home/intern';
+      const display = cwd === '/home/intern' ? '~' :
+        cwd.startsWith('/home/intern/') ? `~${cwd.slice('/home/intern'.length)}` : cwd;
+      prompt.textContent = input.dataset.passwordMode === 'true'
+        ? '[sudo] password:' : `student@cybersharks:${display}$`;
+      commandBar.style.setProperty('--cs-prompt-width', `${prompt.getBoundingClientRect().width + 8}px`);
+      const idle = document.activeElement !== input && !input.value && input.dataset.passwordMode !== 'true';
+      commandBar.classList.toggle('cs-idle', idle);
+    }
+
+    function passwordMode(enabled) {
+      input.dataset.passwordMode = String(enabled);
+      input.type = enabled ? 'password' : 'text';
+      input.setAttribute('aria-label', enabled ? 'Sudo password (input is not displayed)' : 'Terminal command input');
+      input.value = '';
+      update();
       input.focus();
     }
-  });
+
+    for (const event of ['input', 'focus', 'blur']) input.addEventListener(event, update);
+    commandBar.addEventListener('click', event => {
+      if (event.target !== input) input.focus();
+    });
+    update();
+    return { update, passwordMode };
+  }
+
+  window.CS_TERMINAL_SURFACE = { attach };
 })();

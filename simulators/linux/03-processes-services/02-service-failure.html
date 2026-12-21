@@ -95,8 +95,12 @@
    </div>
   </div>
   
+  <!-- Shared Linux terminal presentation and sudo policy. -->
+  <link rel="stylesheet" href="../../../assets/simulators/terminal/surface.css">
+  <script src="../../../assets/simulators/terminal/surface.js"></script>
+  <script src="../../../assets/simulators/terminal/sudo.js"></script>
   <script id="lesson-data" type="application/json">
-   {
+{
   "folder": "03-processes-services",
   "slug": "02-service-failure",
   "title": "Service and Script Troubleshooting",
@@ -137,14 +141,14 @@
     },
     {
       "label": "Start the service and verify successful execution",
-      "hint": "systemctl start followed by status or journalctl.",
+      "hint": "This operation changes protected system state and requires elevated privileges.",
       "check": "service-working:cybersharks-health.service",
       "solutionCommands": [
-        "systemctl start cybersharks-health.service",
+        "sudo systemctl start cybersharks-health.service",
         "systemctl status cybersharks-health.service"
       ],
-      "solution": "systemctl start cybersharks-health.service; systemctl status cybersharks-health.service",
-      "guide": "Identify the appropriate inspection or configuration command, then verify its result.",
+      "solution": "sudo systemctl start cybersharks-health.service; systemctl status cybersharks-health.service",
+      "guide": "Use sudo for privileged system changes. Authenticate with the training password, then verify the result.",
       "why": "This action demonstrates a practical administration skill and its observable result."
     }
   ],
@@ -153,7 +157,8 @@
 }
   </script>
   <script>
-   (()=>{'use strict';
+   function initializeLinuxScenario() {
+'use strict';
 const lesson=JSON.parse(document.getElementById('lesson-data').textContent);
 const $=id=>document.getElementById(id); const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function path(p){if(!p)return state.cwd;p=p.replace(/^~(?=\/|$)/,'/home/intern');const parts=(p.startsWith('/')?p:state.cwd+'/'+p).split('/'),out=[];for(const n of parts){if(!n||n==='.')continue;if(n==='..')out.pop();else out.push(n)}return '/'+out.join('/');}
@@ -234,7 +239,7 @@ const baseNames=()=>Object.keys(state.files).concat(state.dirs).filter(x=>x!=='/
 function cat(p){let x=path(p);if(x==='/mnt/appdata/application.txt'&&state.mounted.includes('/mnt/appdata'))return 'Application record preserved.\n';if(state.files[x]===undefined)return 'cat: '+p+': No such file';if(x==='/var/log/auth.log')mark('auth-read');if(x==='/home/intern/projects/active/status.txt')mark('status-read');if(x==='/home/intern/scripts/health.sh')mark('script-inspected');if(x==='/etc/fstab')mark('fstab-checked');if(x==='/etc/resolv.conf')mark('dns-checked');if(x==='/etc/os-release')mark('os-checked');if(x==='/mnt/appdata/application.txt')mark('data-verified');return state.files[x]}
 function listing(p,long){let x=path(p);if(state.files[x]!==undefined)return (long?'-rw-r--r-- intern intern ':'')+x.split('/').pop();if(!isdir(x))return 'ls: cannot access '+p+': No such file or directory';let xs=baseNames().filter(f=>f.startsWith(x==='/'?'/':x+'/')&&f.slice(x==='/'?1:x.length+1).indexOf('/')===-1);if(x==='/mnt/appdata'&&state.mounted.includes('/mnt/appdata')){xs.push('/mnt/appdata/application.txt');mark('data-verified')}if(long&&xs.some(v=>v==='/home/intern/access/report.txt'))mark('permissions-checked');return xs.length?xs.map(f=>long?`${state.dirs.includes(f)?'d':'-'}${modeStr(state.modes[f]||'755')} intern ${state.ownergrp[f]||'intern'} ${f.split('/').pop()}`:f.split('/').pop()).join('\n'):'(empty)'}
 function modeStr(n){let v=parseInt(n,8),s='';for(let i of [6,3,0])s+=(v&(4<<i)?'r':'-')+(v&(2<<i)?'w':'-')+(v&(1<<i)?'x':'-');return s}
-function run(line){let raw=line.trim();if(!raw)return '';if(raw.startsWith('sudo '))raw=raw.slice(5);let tokens=splitArgs(raw),cmd=tokens[0]||'',args=tokens.slice(1),non=args.filter(a=>!a.startsWith('-'));if(raw==='help')return 'Try: pwd, ls, cd, find, grep, cat, mkdir, touch, cp, mv, chmod, chown, chgrp, useradd, groupadd, usermod, id, ps, kill, systemctl, journalctl, apt, dnf, lsblk, blkid, mount, ip, ping, docker, crontab, nano. Type help topics for supported operations.';if(raw==='help topics')return 'This is a bounded simulation. Commands alter simulated system state; no real system is affected. Edits: nano <file> opens an editor; systemctl start/status; ip addr replace <CIDR> dev eth0; cron via crontab -e. Multiple ordinary command forms are supported.';
+function run(line){let raw=line.trim();if(!raw)return '';let tokens=splitArgs(raw),cmd=tokens[0]||'',args=tokens.slice(1),non=args.filter(a=>!a.startsWith('-'));if(raw==='help')return 'Try: pwd, ls, cd, find, grep, cat, mkdir, touch, cp, mv, chmod, chown, chgrp, useradd, groupadd, usermod, id, ps, kill, systemctl, journalctl, apt, dnf, lsblk, blkid, mount, ip, ping, docker, crontab, nano. Type help topics for supported operations.';if(raw==='help topics')return 'This is a bounded simulation. Commands alter simulated system state; no real system is affected. Edits: nano <file> opens an editor; systemctl start/status; ip addr replace <CIDR> dev eth0; cron via crontab -e. Multiple ordinary command forms are supported.';
 if(cmd==='pwd')return state.cwd;if(cmd==='whoami')return 'intern';if(cmd==='cd'){let p=path(non[0]||'~');if(!isdir(p))return 'cd: no such directory: '+p;state.cwd=p;return ''}if(cmd==='ls'||cmd==='dir')return listing(non[0]||'.',args.some(a=>a.includes('l')));if(cmd==='find'){let start=non[0]||'.',pattern=(args[args.indexOf('-name')+1]||args[args.indexOf('-iname')+1]||'').replace(/\*/g,'');let hits=baseNames().filter(x=>x.startsWith(path(start))&&(!pattern||x.split('/').pop().toLowerCase().includes(pattern.toLowerCase())));if(hits.some(x=>x.endsWith('status.txt')))mark('status-location');if(hits.some(x=>x.endsWith('auth.log')))mark('auth-location');return hits.join('\n')||'(no matches)'}
 if(cmd==='cat'||cmd==='head'||cmd==='tail'){let p=non[non.length-1];if(!p)return 'Missing file';let str=cat(p);if(cmd==='head'||cmd==='tail'){if(path(p)==='/var/log/auth.log')mark('auth-sample');let lines=str.trimEnd().split('\n'),n=parseInt(args[args.indexOf('-n')+1])||10;return (cmd==='head'?lines.slice(0,n):lines.slice(-n)).join('\n')}return str}
 if(cmd==='grep'){let count=args.includes('-c'),number=args.includes('-n'),ignore=args.includes('-i'),pat=non[0],file=non[1];if(!pat||!file)return 'grep: requires pattern and file';let x=path(file);if(!exists(file))return 'grep: file not found';let lines=state.files[x].split('\n').filter(Boolean),matches=lines.map((v,i)=>({v,i:i+1})).filter(z=>(ignore?z.v.toLowerCase():z.v).includes(ignore?pat.toLowerCase():pat));if(x==='/var/log/auth.log'&&pat.toLowerCase().includes('fail'))mark(count?'auth-count':'auth-failures');return count?String(matches.length):matches.map(z=>(number?z.i+':':'')+z.v).join('\n')}
@@ -264,10 +269,87 @@ return `${cmd}: command not recognized in this training simulator. Type help top
 function editor(file){$('editor-title').textContent='Edit: '+file;$('editor-text').value=file==='crontab'?state.cron.join('\n'):state.files[file]||'';$('editor').hidden=false;$('editor').dataset.file=file;$('editor-text').focus()}
 $('save-editor').onclick=()=>{let file=$('editor').dataset.file,val=$('editor-text').value;if(file==='crontab'){state.cron=val.split('\n').map(x=>x.trim()).filter(Boolean)}else{state.files[file]=val;if(file==='/etc/resolv.conf'){let m=val.match(/nameserver\s+(\S+)/);state.dns=m?m[1]:''}}$('editor').hidden=true;output('[editor] Saved '+file);renderTasks()};$('cancel-editor').onclick=()=>$('editor').hidden=true;
 function output(s,cls=''){window.CS_EVIDENCE?.recordOutput(s);let div=document.createElement('div');div.className='line '+cls;div.textContent=s;$('screen').appendChild(div);$('screen').scrollTop=$('screen').scrollHeight}
-function submit(){let line=$('command').value.trim();$('command').value='';if(!line)return;window.CS_EVIDENCE?.recordCommand(line);output('intern@cybersharks:'+state.cwd+'$ '+line,'prompt');if(line==='clear'){$('screen').innerHTML='';return}if(line==='reset'){completed.clear();helpCount.fill(0);whySeen.clear();activeHelp=null;state=initial();$('screen').innerHTML='';output('Simulation reset to the starting state.');renderTasks();return}let chunks=line.split(/\s*;\s*/);for(let chunk of chunks){let out=run(chunk);if(out)output(out)}renderTasks()}
-$('run').onclick=submit;$('command').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});window.CS_LAB_RESET=()=>{completed.clear();helpCount.fill(0);whySeen.clear();activeHelp=null;state=initial();completed.clear();helpCount.fill(0);whySeen.clear();activeHelp=null;$('screen').innerHTML='';output('Lab reset.');renderTasks()};$('reset').onclick=()=>{if(window.CS_EVIDENCE?.resetIdentity()){state=initial();completed.clear();helpCount.fill(0);whySeen.clear();activeHelp=null;$('screen').innerHTML='';output('Lab reset.');renderTasks()}};$('check').onclick=()=>{renderTasks();output('Verification complete: '+$('progress').textContent+' satisfied.','info')};
-$('title').textContent=lesson.title;$('scenario').textContent=lesson.scenario;$('module').textContent=lesson.folder.replace(/^\d+-/,'').replace(/-/g,' ').toUpperCase();$('screen').innerHTML='';output('CYBERSHARKS TRAINING TERMINAL • isolated simulation');output('This is a simulated Linux environment. Changes affect only this page.');output('Type help to see commands. Use the checklist to guide your work.');renderTasks();$('command').focus();
-})();
+const terminalSurface = window.CS_TERMINAL_SURFACE.attach({
+  getCwd: () => state.cwd,
+  input: $('command'),
+  screen: $('screen'),
+  commandBar: document.querySelector('article .commandbar'),
+  runButton: $('run')
+});
+
+const sudoController = window.CS_SUDO.create({
+  print: message => output(message, 'info'),
+  onPrompt: enabled => terminalSurface.passwordMode(enabled),
+  execute: (command, context) => {
+    // The shared sudo policy authorizes the operation. The scenario still
+    // decides whether the command is valid and what state it changes.
+    const result = run(command);
+    if (result) output(result);
+    renderTasks();
+    terminalSurface.update();
+  }
+});
+
+function submit() {
+  const line = $('command').value;
+  $('command').value = '';
+
+  if (sudoController.isPasswordPending()) {
+    sudoController.password(line);
+    renderTasks();
+    return;
+  }
+
+  if (!line.trim()) return;
+  window.CS_EVIDENCE?.recordCommand(line);
+  output(`student@cybersharks:${state.cwd}$ ${line}`, 'prompt');
+
+  if (line.trim() === 'clear') {
+    $('screen').replaceChildren();
+    return;
+  }
+
+  if (line.trim() === 'reset') {
+    state = initial();
+    completed.clear();
+    helpCount.fill(0);
+    whySeen.clear();
+    activeHelp = null;
+    sudoController.reset();
+    $('screen').replaceChildren();
+    output('Simulation reset to the starting state.');
+    renderTasks();
+    terminalSurface.update();
+    return;
+  }
+
+  for (const command of line.split(/\s*;\s*/)) {
+    if (sudoController.isPasswordPending()) break;
+    sudoController.handle(command);
+  }
+  renderTasks();
+  terminalSurface.update();
+}
+$('run').onclick = submit;
+$('command').addEventListener('keydown', event => {
+  if (event.ctrlKey && event.key.toLowerCase() === 'c' && sudoController.isPasswordPending()) {
+    event.preventDefault();
+    sudoController.cancel();
+    return;
+  }
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    submit();
+  }
+});window.CS_LAB_RESET=()=>{sudoController.reset();completed.clear();helpCount.fill(0);whySeen.clear();activeHelp=null;state=initial();completed.clear();helpCount.fill(0);whySeen.clear();activeHelp=null;$('screen').innerHTML='';output('Lab reset.');renderTasks()};$('reset').onclick=()=>{if(window.CS_EVIDENCE?.resetIdentity()){sudoController.reset();state=initial();completed.clear();helpCount.fill(0);whySeen.clear();activeHelp=null;$('screen').innerHTML='';output('Lab reset.');renderTasks()}};$('check').onclick=()=>{renderTasks();output('Verification complete: '+$('progress').textContent+' satisfied.','info')};
+$('title').textContent=lesson.title;$('scenario').textContent=lesson.scenario;$('module').textContent=lesson.folder.replace(/^\d+-/,'').replace(/-/g,' ').toUpperCase();$('screen').innerHTML='';output('CYBERSHARKS TRAINING TERMINAL • isolated simulation');output('This is a simulated Linux environment. Changes affect only this page.');output('Type help to see commands. Use the checklist to guide your work.');renderTasks();$('command').focus();terminalSurface.update();
+}
+
+if (window.CS_SUDO && window.CS_TERMINAL_SURFACE) {
+  initializeLinuxScenario();
+} else {
+  document.addEventListener('cs:framework-ready', initializeLinuxScenario, { once: true });
+}
   </script>
  </body>
 </html>

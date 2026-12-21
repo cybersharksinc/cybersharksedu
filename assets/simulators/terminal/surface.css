@@ -1,0 +1,125 @@
+/* Shared integrated terminal surface: no separate command-input box. */
+.cs-terminal-surface {
+  --terminal-background: var(--cs-terminal-bg, #070c13);
+  --terminal-foreground: var(--cs-terminal-fg, #dce9f5);
+  --terminal-accent: var(--cs-terminal-accent, #b7ff45);
+  background: var(--terminal-background);
+  border: 1px solid #33475f;
+  border-radius: 7px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 390px;
+}
+
+.cs-terminal-surface #screen {
+  flex: 1;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  min-height: 280px;
+  height: min(52vh, 600px);
+  padding: 16px 16px 4px;
+  font-size: var(--cs-terminal-font-size, 14px);
+}
+
+.cs-terminal-surface .commandbar.cs-integrated-prompt {
+  display: flex;
+  position: relative;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 16px 16px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: text;
+}
+
+.cs-terminal-surface .cs-terminal-prompt {
+  flex: none;
+  color: var(--terminal-accent);
+  white-space: nowrap;
+  font: var(--cs-terminal-font-size, 14px)/1.5 'IBM Plex Mono', monospace;
+}
+
+.cs-terminal-surface .commandbar input,
+.cs-terminal-surface .commandbar input:focus-visible {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--terminal-foreground);
+  font: var(--cs-terminal-font-size, 14px)/1.5 'IBM Plex Mono', monospace;
+}
+
+.cs-terminal-surface:focus-within {
+  border-color: var(--cs-cyan, #58e7ff);
+  box-shadow: 0 0 0 1px var(--cs-cyan, #58e7ff);
+}
+
+.cs-idle-indicator {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  position: absolute;
+  left: 16px;
+  top: 5px;
+  transform: translateX(var(--cs-prompt-width, 205px));
+}
+
+.cs-idle .cs-idle-indicator {
+  display: flex;
+}
+
+.cs-idle-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 17px;
+  background: var(--terminal-accent);
+  animation: cs-cursor-blink 1s steps(1) infinite;
+}
+
+.cs-idle-label {
+  color: #a8bbce;
+  font: 11px 'IBM Plex Mono', monospace;
+}
+
+@keyframes cs-cursor-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-idle-cursor { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .cs-terminal-surface .cs-terminal-prompt { font-size: 12px; }
+  .cs-idle-label { display: none; }
+}
+
+
+/* Ubuntu-style sudo input: no echoed letters, bullets, or caret.
+   The actual password remains in the input for authentication. */
+.cs-terminal-surface .commandbar input[data-password-mode="true"],
+.cs-terminal-surface .commandbar input[data-password-mode="true"]:focus,
+.cs-terminal-surface .commandbar input[data-password-mode="true"]:focus-visible {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: transparent;
+  text-shadow: none;
+}
+
+.cs-terminal-surface .commandbar input[data-password-mode="true"]::selection {
+  background: transparent;
+  color: transparent;
+}
