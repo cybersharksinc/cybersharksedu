@@ -1,152 +1,650 @@
 {
-  "version": 1,
+  "version": 2,
   "entries": [
     {
       "id": "clipboard",
       "term": "Clipboard",
       "definition": "Temporary storage used by copy, cut, and paste.",
       "category": "Application",
-      "aliases": []
-    },
-    {
-      "id": "copy",
-      "term": "Copy",
-      "definition": "Duplicate selected content into the clipboard without removing the original.",
-      "category": "Application",
-      "aliases": []
-    },
-    {
-      "id": "cut",
-      "term": "Cut",
-      "definition": "Place selected content in the clipboard and remove it from its current location.",
-      "category": "Application",
-      "aliases": []
-    },
-    {
-      "id": "paste",
-      "term": "Paste",
-      "definition": "Insert the clipboard contents at the current destination.",
-      "category": "Application",
-      "aliases": []
-    },
-    {
-      "id": "undo",
-      "term": "Undo",
-      "definition": "Reverse a recent edit or operation when supported.",
-      "category": "Application",
-      "aliases": []
-    },
-    {
-      "id": "redo",
-      "term": "Redo",
-      "definition": "Reapply an operation that was undone.",
-      "category": "Application",
-      "aliases": []
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "",
+        "macos": ""
+      },
+      "methods": "",
+      "notes": "",
+      "example": "Windows / Ubuntu / ChromeOS: Varies | macOS: Varies",
+      "options": "Menu / mouse: Varies"
     },
     {
       "id": "context-menu",
       "term": "Context menu",
-      "definition": "A menu of actions related to the selected item, commonly opened with right-click.",
+      "definition": "A menu of actions for the selected item or location.",
       "category": "Application",
-      "aliases": []
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Menu key or Shift+F10 (where supported)",
+        "macos": "Control-click or two-finger click"
+      },
+      "methods": "Right-click with mouse or supported touchpad gesture",
+      "notes": "The available actions depend on the current selection.",
+      "example": "Windows / Ubuntu / ChromeOS: Menu key or Shift+F10 (where supported) | macOS: Control-click or two-finger click",
+      "options": "Menu / mouse: Right-click with mouse or supported touchpad gesture | Note: The available actions depend on the current selection."
+    },
+    {
+      "id": "copy",
+      "term": "Copy",
+      "definition": "Copies selected content to the clipboard without removing the original.",
+      "category": "Application",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+C",
+        "macos": "Command+C"
+      },
+      "methods": "Edit > Copy or right-click > Copy",
+      "notes": "In most Linux terminals Ctrl+C interrupts a running process; copying commonly uses Ctrl+Shift+C.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+C | macOS: Command+C",
+      "options": "Menu / mouse: Edit > Copy or right-click > Copy | Note: In most Linux terminals Ctrl+C interrupts a running process; copying commonly uses Ctrl+Shift+C."
+    },
+    {
+      "id": "cut",
+      "term": "Cut",
+      "definition": "Removes selected content and places it on the clipboard for pasting.",
+      "category": "Application",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+X",
+        "macos": "Command+X"
+      },
+      "methods": "Edit > Cut or right-click > Cut",
+      "notes": "File managers may handle moving files differently; macOS Finder moves copied files with Option+Command+V. Ctrl+X is not the standard terminal cut shortcut.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+X | macOS: Command+X",
+      "options": "Menu / mouse: Edit > Cut or right-click > Cut | Note: File managers may handle moving files differently; macOS Finder moves copied files with Option+Command+V. Ctrl+X is not the standard terminal cut shortcut."
+    },
+    {
+      "id": "find",
+      "term": "Find",
+      "definition": "Searches within the active document, page, or file listing.",
+      "category": "Application",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+F",
+        "macos": "Command+F"
+      },
+      "methods": "Edit > Find or an in-app search field",
+      "notes": "In a terminal, Ctrl+R commonly performs reverse search through command history.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+F | macOS: Command+F",
+      "options": "Menu / mouse: Edit > Find or an in-app search field | Note: In a terminal, Ctrl+R commonly performs reverse search through command history."
     },
     {
       "id": "keyboard-shortcut",
       "term": "Keyboard shortcut",
       "definition": "A key combination that invokes an action normally available through a menu.",
       "category": "Application",
-      "aliases": []
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "",
+        "macos": ""
+      },
+      "methods": "",
+      "notes": "",
+      "example": "Windows / Ubuntu / ChromeOS: Varies | macOS: Varies",
+      "options": "Menu / mouse: Varies"
     },
     {
-      "id": "working-directory",
-      "term": "Working directory",
-      "definition": "The directory a process uses for relative paths. Opening a GUI folder does not change an existing terminal directory.",
-      "category": "Filesystem",
-      "aliases": []
+      "id": "new-document",
+      "term": "New document",
+      "definition": "Creates a new document or window, depending on the application.",
+      "category": "Application",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+N",
+        "macos": "Command+N"
+      },
+      "methods": "File > New",
+      "notes": "In browsers Ctrl+N opens a new window.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+N | macOS: Command+N",
+      "options": "Menu / mouse: File > New | Note: In browsers Ctrl+N opens a new window."
     },
     {
-      "id": "file-extension",
-      "term": "File extension",
-      "definition": "The suffix of a filename often associated with its format, such as .txt or .pdf.",
-      "category": "Filesystem",
-      "aliases": []
+      "id": "open",
+      "term": "Open",
+      "definition": "Opens a file or document using the active application.",
+      "category": "Application",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+O",
+        "macos": "Command+O"
+      },
+      "methods": "File > Open",
+      "notes": "Some terminal applications use Ctrl+O for other purposes.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+O | macOS: Command+O",
+      "options": "Menu / mouse: File > Open | Note: Some terminal applications use Ctrl+O for other purposes."
+    },
+    {
+      "id": "paste",
+      "term": "Paste",
+      "definition": "Inserts clipboard contents at the cursor or selected destination.",
+      "category": "Application",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+V",
+        "macos": "Command+V"
+      },
+      "methods": "Edit > Paste or right-click > Paste",
+      "notes": "Linux terminals commonly use Ctrl+Shift+V; terminal text may be interpreted as commands, so inspect pasted text before executing.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+V | macOS: Command+V",
+      "options": "Menu / mouse: Edit > Paste or right-click > Paste | Note: Linux terminals commonly use Ctrl+Shift+V; terminal text may be interpreted as commands, so inspect pasted text before executing."
+    },
+    {
+      "id": "print",
+      "term": "Print",
+      "definition": "Opens the print dialog for the current content.",
+      "category": "Application",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+P",
+        "macos": "Command+P"
+      },
+      "methods": "File > Print",
+      "notes": "In some terminal shells Ctrl+P navigates to the previous history entry.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+P | macOS: Command+P",
+      "options": "Menu / mouse: File > Print | Note: In some terminal shells Ctrl+P navigates to the previous history entry."
+    },
+    {
+      "id": "redo",
+      "term": "Redo",
+      "definition": "Restores a change that was undone.",
+      "category": "Application",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+Y or Ctrl+Shift+Z",
+        "macos": "Shift+Command+Z"
+      },
+      "methods": "Edit > Redo",
+      "notes": "Availability and shortcuts vary by application.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+Y or Ctrl+Shift+Z | macOS: Shift+Command+Z",
+      "options": "Menu / mouse: Edit > Redo | Note: Availability and shortcuts vary by application."
+    },
+    {
+      "id": "save",
+      "term": "Save",
+      "definition": "Writes changes to a file or document.",
+      "category": "Application",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+S",
+        "macos": "Command+S"
+      },
+      "methods": "File > Save or a Save button",
+      "notes": "Ctrl+S may pause terminal output in terminals using software flow control; Ctrl+Q can resume it.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+S | macOS: Command+S",
+      "options": "Menu / mouse: File > Save or a Save button | Note: Ctrl+S may pause terminal output in terminals using software flow control; Ctrl+Q can resume it."
+    },
+    {
+      "id": "save-as",
+      "term": "Save As",
+      "definition": "Saves a separate copy or chooses a different filename or location.",
+      "category": "Application",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+Shift+S (many apps)",
+        "macos": "Shift+Command+S (some apps)"
+      },
+      "methods": "File > Save As",
+      "notes": "Shortcut and availability depend on the application.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+Shift+S (many apps) | macOS: Shift+Command+S (some apps)",
+      "options": "Menu / mouse: File > Save As | Note: Shortcut and availability depend on the application."
     },
     {
       "id": "screenshot",
       "term": "Screenshot",
-      "definition": "An image capture of the whole screen, a window, or a selected region.",
+      "definition": "Captures the screen, a window, or a selected region as an image.",
       "category": "Application",
-      "aliases": []
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Windows: Win+Shift+S; Ubuntu GNOME: Print Screen; ChromeOS: Screenshot key or Ctrl+Shift+Show Windows",
+        "macos": "Shift+Command+5 (toolbar); Shift+Command+4 (region)"
+      },
+      "methods": "Use the platform screenshot app or menu",
+      "notes": "Screenshot save locations vary by OS and configuration.",
+      "example": "Windows / Ubuntu / ChromeOS: Windows: Win+Shift+S; Ubuntu GNOME: Print Screen; ChromeOS: Screenshot key or Ctrl+Shift+Show Windows | macOS: Shift+Command+5 (toolbar); Shift+Command+4 (region)",
+      "options": "Menu / mouse: Use the platform screenshot app or menu | Note: Screenshot save locations vary by OS and configuration."
     },
     {
-      "id": "terminal",
-      "term": "Terminal",
-      "definition": "An application that provides a text-based interface to a shell or command-line program.",
-      "category": "Operating Systems",
-      "aliases": []
+      "id": "select-all",
+      "term": "Select all",
+      "definition": "Selects all text or items in the active context.",
+      "category": "Application",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+A",
+        "macos": "Command+A"
+      },
+      "methods": "Edit > Select All",
+      "notes": "In Bash Ctrl+A moves the cursor to the beginning of the command line, rather than selecting all.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+A | macOS: Command+A",
+      "options": "Menu / mouse: Edit > Select All | Note: In Bash Ctrl+A moves the cursor to the beginning of the command line, rather than selecting all."
     },
     {
-      "id": "crosh",
-      "term": "Crosh",
-      "definition": "ChromeOS Shell, a limited troubleshooting shell, not a full Linux terminal.",
-      "category": "ChromeOS",
-      "aliases": []
-    },
-    {
-      "id": "finder",
-      "term": "Finder",
-      "definition": "The macOS file-management application.",
-      "category": "macOS",
-      "aliases": []
-    },
-    {
-      "id": "nautilus",
-      "term": "Nautilus",
-      "definition": "The GNOME Files application used for file management on Ubuntu GNOME.",
-      "category": "Ubuntu",
-      "aliases": []
-    },
-    {
-      "id": "file-explorer",
-      "term": "File Explorer",
-      "definition": "The file-management application in Windows.",
-      "category": "Windows",
-      "aliases": []
-    },
-    {
-      "id": "launcher",
-      "term": "Launcher",
-      "definition": "An interface for finding and opening installed applications.",
-      "category": "Operating Systems",
-      "aliases": []
+      "id": "undo",
+      "term": "Undo",
+      "definition": "Reverses the most recent supported change.",
+      "category": "Application",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+Z",
+        "macos": "Command+Z"
+      },
+      "methods": "Edit > Undo",
+      "notes": "In a Unix terminal Ctrl+Z suspends a foreground process rather than undoing a command.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+Z | macOS: Command+Z",
+      "options": "Menu / mouse: Edit > Undo | Note: In a Unix terminal Ctrl+Z suspends a foreground process rather than undoing a command."
     },
     {
       "id": "address-bar",
       "term": "Address bar",
-      "definition": "A browser field for entering URLs or search terms.",
+      "definition": "A browser field for entering a web address or search query.",
       "category": "Browser",
-      "aliases": []
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+L",
+        "macos": "Command+L"
+      },
+      "methods": "Click the address bar",
+      "notes": "In a terminal Ctrl+L usually clears or redraws the visible screen.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+L | macOS: Command+L",
+      "options": "Menu / mouse: Click the address bar | Note: In a terminal Ctrl+L usually clears or redraws the visible screen."
     },
     {
       "id": "bookmark",
       "term": "Bookmark",
-      "definition": "A saved reference to a webpage.",
+      "definition": "Saves a link to a webpage for later use.",
       "category": "Browser",
-      "aliases": []
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+D",
+        "macos": "Command+D"
+      },
+      "methods": "Click the star or choose Bookmarks > Bookmark This Tab",
+      "notes": "Shortcuts may vary in specialized browsers.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+D | macOS: Command+D",
+      "options": "Menu / mouse: Click the star or choose Bookmarks > Bookmark This Tab | Note: Shortcuts may vary in specialized browsers."
     },
     {
       "id": "browser-tab",
       "term": "Browser tab",
       "definition": "An independently navigable page within a browser window.",
       "category": "Browser",
-      "aliases": []
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "",
+        "macos": ""
+      },
+      "methods": "",
+      "notes": "",
+      "example": "Windows / Ubuntu / ChromeOS: Varies | macOS: Varies",
+      "options": "Menu / mouse: Varies"
+    },
+    {
+      "id": "close-tab",
+      "term": "Close tab",
+      "definition": "Closes the active tab in many applications.",
+      "category": "Browser",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+W",
+        "macos": "Command+W"
+      },
+      "methods": "Click the tab close button or use File > Close Tab",
+      "notes": "Ctrl+W in Bash deletes the word before the cursor.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+W | macOS: Command+W",
+      "options": "Menu / mouse: Click the tab close button or use File > Close Tab | Note: Ctrl+W in Bash deletes the word before the cursor."
     },
     {
       "id": "download",
       "term": "Download",
       "definition": "Copying data from a remote service to a local device.",
       "category": "Browser",
-      "aliases": []
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+J opens downloads in many browsers",
+        "macos": "Command+Option+L opens Downloads in some browsers"
+      },
+      "methods": "Browser menu > Downloads",
+      "notes": "The browser download list is not necessarily the same as the Downloads folder.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+J opens downloads in many browsers | macOS: Command+Option+L opens Downloads in some browsers",
+      "options": "Menu / mouse: Browser menu > Downloads | Note: The browser download list is not necessarily the same as the Downloads folder."
+    },
+    {
+      "id": "new-tab",
+      "term": "New tab",
+      "definition": "Opens a new browser tab.",
+      "category": "Browser",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+T",
+        "macos": "Command+T"
+      },
+      "methods": "Click + or File > New Tab",
+      "notes": "Terminal applications may also use Ctrl+Shift+T to create tabs.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+T | macOS: Command+T",
+      "options": "Menu / mouse: Click + or File > New Tab | Note: Terminal applications may also use Ctrl+Shift+T to create tabs."
+    },
+    {
+      "id": "reopen-closed-tab",
+      "term": "Reopen closed tab",
+      "definition": "Restores a recently closed browser tab.",
+      "category": "Browser",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+Shift+T",
+        "macos": "Shift+Command+T"
+      },
+      "methods": "Browser history or tab menu",
+      "notes": "Depends on the browser and whether the closed tab is recoverable.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+Shift+T | macOS: Shift+Command+T",
+      "options": "Menu / mouse: Browser history or tab menu | Note: Depends on the browser and whether the closed tab is recoverable."
+    },
+    {
+      "id": "switch-tabs",
+      "term": "Switch tabs",
+      "definition": "Moves between open browser tabs.",
+      "category": "Browser",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+Tab / Ctrl+Shift+Tab",
+        "macos": "Control+Tab / Control+Shift+Tab"
+      },
+      "methods": "Click the desired tab",
+      "notes": "Browser and application behavior can vary.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+Tab / Ctrl+Shift+Tab | macOS: Control+Tab / Control+Shift+Tab",
+      "options": "Menu / mouse: Click the desired tab | Note: Browser and application behavior can vary."
+    },
+    {
+      "id": "crosh",
+      "term": "Crosh",
+      "definition": "ChromeOS Shell, a limited troubleshooting shell, not a full Linux terminal.",
+      "category": "ChromeOS",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+Alt+T",
+        "macos": "Not applicable"
+      },
+      "methods": "Open Crosh from ChromeOS",
+      "notes": "Linux development environment terminal is separate from Crosh.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+Alt+T | macOS: Not applicable",
+      "options": "Menu / mouse: Open Crosh from ChromeOS | Note: Linux development environment terminal is separate from Crosh."
+    },
+    {
+      "id": "file-extension",
+      "term": "File extension",
+      "definition": "A suffix often associated with file type, such as .txt, .pdf, or .zip.",
+      "category": "Filesystem",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "",
+        "macos": ""
+      },
+      "methods": "View filename details in file manager",
+      "notes": "Extensions may be hidden by default; they do not guarantee actual file contents.",
+      "example": "Windows / Ubuntu / ChromeOS: Varies | macOS: Varies",
+      "options": "Menu / mouse: View filename details in file manager | Note: Extensions may be hidden by default; they do not guarantee actual file contents."
+    },
+    {
+      "id": "working-directory",
+      "term": "Working directory",
+      "definition": "The directory a process uses to resolve relative paths.",
+      "category": "Filesystem",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "",
+        "macos": ""
+      },
+      "methods": "Use file manager to navigate, or a terminal to change directory",
+      "notes": "Opening a folder in the GUI does not change the working directory of an existing terminal.",
+      "example": "Windows / Ubuntu / ChromeOS: Varies | macOS: Varies",
+      "options": "Menu / mouse: Use file manager to navigate, or a terminal to change directory | Note: Opening a folder in the GUI does not change the working directory of an existing terminal."
+    },
+    {
+      "id": "launcher",
+      "term": "Launcher",
+      "definition": "An interface for finding and opening installed applications.",
+      "category": "Operating Systems",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Windows: Win; Ubuntu: Super; ChromeOS: Launcher/Search",
+        "macos": "Command+Space for Spotlight"
+      },
+      "methods": "Click Start, Activities, Spotlight, or Launcher",
+      "notes": "Names and behaviors differ by desktop environment and version.",
+      "example": "Windows / Ubuntu / ChromeOS: Windows: Win; Ubuntu: Super; ChromeOS: Launcher/Search | macOS: Command+Space for Spotlight",
+      "options": "Menu / mouse: Click Start, Activities, Spotlight, or Launcher | Note: Names and behaviors differ by desktop environment and version."
+    },
+    {
+      "id": "terminal",
+      "term": "Terminal",
+      "definition": "An application that provides a text-based interface to a shell or command-line program.",
+      "category": "Operating Systems",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ubuntu GNOME: Ctrl+Alt+T; Windows: Start > Terminal; ChromeOS: Ctrl+Alt+T opens Crosh",
+        "macos": "Spotlight (Command+Space), then type Terminal"
+      },
+      "methods": "Open from the application launcher",
+      "notes": "Crosh is not a full Linux terminal. macOS and Windows terminal shortcuts vary by configuration.",
+      "example": "Windows / Ubuntu / ChromeOS: Ubuntu GNOME: Ctrl+Alt+T; Windows: Start > Terminal; ChromeOS: Ctrl+Alt+T opens Crosh | macOS: Spotlight (Command+Space), then type Terminal",
+      "options": "Menu / mouse: Open from the application launcher | Note: Crosh is not a full Linux terminal. macOS and Windows terminal shortcuts vary by configuration."
+    },
+    {
+      "id": "terminal-clear",
+      "term": "Terminal clear",
+      "definition": "Clears or redraws visible terminal output.",
+      "category": "Terminal",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+L",
+        "macos": "Control+L"
+      },
+      "methods": "Clear menu or clear command",
+      "notes": "Clearing the screen does not erase shell history.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+L | macOS: Control+L",
+      "options": "Menu / mouse: Clear menu or clear command | Note: Clearing the screen does not erase shell history."
+    },
+    {
+      "id": "terminal-copy",
+      "term": "Terminal copy",
+      "definition": "Copies selected terminal text without sending an interrupt.",
+      "category": "Terminal",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Linux GNOME Terminal: Ctrl+Shift+C; Windows Terminal: Ctrl+Shift+C",
+        "macos": "Command+C in Terminal when text is selected"
+      },
+      "methods": "Terminal Edit menu or context menu > Copy",
+      "notes": "Ctrl+C without a selection normally sends an interrupt to a running process in Unix-like terminals.",
+      "example": "Windows / Ubuntu / ChromeOS: Linux GNOME Terminal: Ctrl+Shift+C; Windows Terminal: Ctrl+Shift+C | macOS: Command+C in Terminal when text is selected",
+      "options": "Menu / mouse: Terminal Edit menu or context menu > Copy | Note: Ctrl+C without a selection normally sends an interrupt to a running process in Unix-like terminals."
+    },
+    {
+      "id": "terminal-cursor-movement",
+      "term": "Terminal cursor movement",
+      "definition": "Moves within the command line without using the mouse.",
+      "category": "Terminal",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+A beginning; Ctrl+E end; Ctrl+U delete to start; Ctrl+K delete to end",
+        "macos": "Control+A/E/U/K in common Unix shells"
+      },
+      "methods": "Left/Right, Home/End where supported",
+      "notes": "These are shell line-editing conventions, not universal GUI shortcuts.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+A beginning; Ctrl+E end; Ctrl+U delete to start; Ctrl+K delete to end | macOS: Control+A/E/U/K in common Unix shells",
+      "options": "Menu / mouse: Left/Right, Home/End where supported | Note: These are shell line-editing conventions, not universal GUI shortcuts."
+    },
+    {
+      "id": "terminal-flow-control",
+      "term": "Terminal flow control",
+      "definition": "Controls pausing and resuming terminal output in configurations using XON/XOFF.",
+      "category": "Terminal",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+S pause; Ctrl+Q resume",
+        "macos": "Control+S pause; Control+Q resume (where enabled)"
+      },
+      "methods": "Terminal configuration dependent",
+      "notes": "If output appears frozen after Ctrl+S, Ctrl+Q may resume it. Not all terminals enable this.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+S pause; Ctrl+Q resume | macOS: Control+S pause; Control+Q resume (where enabled)",
+      "options": "Menu / mouse: Terminal configuration dependent | Note: If output appears frozen after Ctrl+S, Ctrl+Q may resume it. Not all terminals enable this."
+    },
+    {
+      "id": "terminal-history",
+      "term": "Terminal history",
+      "definition": "Accesses previously entered shell commands.",
+      "category": "Terminal",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Up/Down arrows; Ctrl+R for reverse search",
+        "macos": "Up/Down arrows; Control+R in common shells"
+      },
+      "methods": "Shell history controls vary",
+      "notes": "Up/Down often traverse command history; Ctrl+R searches history interactively.",
+      "example": "Windows / Ubuntu / ChromeOS: Up/Down arrows; Ctrl+R for reverse search | macOS: Up/Down arrows; Control+R in common shells",
+      "options": "Menu / mouse: Shell history controls vary | Note: Up/Down often traverse command history; Ctrl+R searches history interactively."
+    },
+    {
+      "id": "terminal-interrupt",
+      "term": "Terminal interrupt",
+      "definition": "Requests that the current foreground process stop.",
+      "category": "Terminal",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+C",
+        "macos": "Control+C"
+      },
+      "methods": "Terminal menu or process controls if available",
+      "notes": "Ctrl+C sends SIGINT in typical Unix-like terminal sessions. It is not the graphical Copy action.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+C | macOS: Control+C",
+      "options": "Menu / mouse: Terminal menu or process controls if available | Note: Ctrl+C sends SIGINT in typical Unix-like terminal sessions. It is not the graphical Copy action."
+    },
+    {
+      "id": "terminal-paste",
+      "term": "Terminal paste",
+      "definition": "Pastes clipboard text into a terminal input area.",
+      "category": "Terminal",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Linux GNOME Terminal: Ctrl+Shift+V; Windows Terminal: Ctrl+Shift+V",
+        "macos": "Command+V"
+      },
+      "methods": "Terminal Edit menu or right-click Paste where supported",
+      "notes": "Pasting multiple lines can execute commands depending on the terminal and shell; review content before running it.",
+      "example": "Windows / Ubuntu / ChromeOS: Linux GNOME Terminal: Ctrl+Shift+V; Windows Terminal: Ctrl+Shift+V | macOS: Command+V",
+      "options": "Menu / mouse: Terminal Edit menu or right-click Paste where supported | Note: Pasting multiple lines can execute commands depending on the terminal and shell; review content before running it."
+    },
+    {
+      "id": "terminal-scrolling",
+      "term": "Terminal scrolling",
+      "definition": "Reviews earlier terminal output.",
+      "category": "Terminal",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Shift+PageUp / Shift+PageDown (many terminals)",
+        "macos": "Trackpad scroll, PageUp/PageDown, or application shortcuts"
+      },
+      "methods": "Scroll bar, mouse wheel, or touchpad",
+      "notes": "Behavior varies by terminal emulator; arrows at the shell prompt usually navigate history, not screen scrollback.",
+      "example": "Windows / Ubuntu / ChromeOS: Shift+PageUp / Shift+PageDown (many terminals) | macOS: Trackpad scroll, PageUp/PageDown, or application shortcuts",
+      "options": "Menu / mouse: Scroll bar, mouse wheel, or touchpad | Note: Behavior varies by terminal emulator; arrows at the shell prompt usually navigate history, not screen scrollback."
+    },
+    {
+      "id": "terminal-suspend",
+      "term": "Terminal suspend",
+      "definition": "Suspends the current foreground job in shells that support job control.",
+      "category": "Terminal",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+Z",
+        "macos": "Control+Z"
+      },
+      "methods": "Use shell job control commands to resume",
+      "notes": "In Bash this is not Undo; fg resumes a suspended foreground job.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+Z | macOS: Control+Z",
+      "options": "Menu / mouse: Use shell job control commands to resume | Note: In Bash this is not Undo; fg resumes a suspended foreground job."
+    },
+    {
+      "id": "terminal-tab-completion",
+      "term": "Terminal tab completion",
+      "definition": "Completes commands and paths using shell suggestions.",
+      "category": "Terminal",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Tab",
+        "macos": "Tab"
+      },
+      "methods": "Type a prefix and press Tab",
+      "notes": "Some shells offer multiple completions or menus.",
+      "example": "Windows / Ubuntu / ChromeOS: Tab | macOS: Tab",
+      "options": "Menu / mouse: Type a prefix and press Tab | Note: Some shells offer multiple completions or menus."
+    },
+    {
+      "id": "terminal-word-deletion",
+      "term": "Terminal word deletion",
+      "definition": "Deletes text around the shell cursor.",
+      "category": "Terminal",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+W delete previous word; Alt+Backspace may also work",
+        "macos": "Control+W in common shells"
+      },
+      "methods": "Use Backspace or keyboard editing controls",
+      "notes": "Ctrl+W may close a browser tab but deletes a word in Bash.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+W delete previous word; Alt+Backspace may also work | macOS: Control+W in common shells",
+      "options": "Menu / mouse: Use Backspace or keyboard editing controls | Note: Ctrl+W may close a browser tab but deletes a word in Bash."
+    },
+    {
+      "id": "nautilus",
+      "term": "Nautilus",
+      "definition": "The GNOME Files application used for file management on Ubuntu GNOME.",
+      "category": "Ubuntu",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Ctrl+L edit path; Ctrl+T new tab; Ctrl+N new window",
+        "macos": ""
+      },
+      "methods": "Open Files from Activities or the dock",
+      "notes": "Right-clicking a folder background may offer Open in Terminal when integration is installed.",
+      "example": "Windows / Ubuntu / ChromeOS: Ctrl+L edit path; Ctrl+T new tab; Ctrl+N new window | macOS: Varies",
+      "options": "Menu / mouse: Open Files from Activities or the dock | Note: Right-clicking a folder background may offer Open in Terminal when integration is installed."
+    },
+    {
+      "id": "file-explorer",
+      "term": "File Explorer",
+      "definition": "The Windows file-management application.",
+      "category": "Windows",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "Win+E opens File Explorer",
+        "macos": ""
+      },
+      "methods": "Open from Start or taskbar",
+      "notes": "Ctrl+C/X/V and F2 are common file-management shortcuts.",
+      "example": "Windows / Ubuntu / ChromeOS: Win+E opens File Explorer | macOS: Varies",
+      "options": "Menu / mouse: Open from Start or taskbar | Note: Ctrl+C/X/V and F2 are common file-management shortcuts."
+    },
+    {
+      "id": "finder",
+      "term": "Finder",
+      "definition": "The macOS file-management application.",
+      "category": "macOS",
+      "aliases": [],
+      "shortcuts": {
+        "windows_linux_chromeos": "",
+        "macos": "Command+N opens a new Finder window when Finder is active"
+      },
+      "methods": "Open Finder from the Dock",
+      "notes": "Finder uses Command+C to copy files and Option+Command+V to move copied files.",
+      "example": "Windows / Ubuntu / ChromeOS: Varies | macOS: Command+N opens a new Finder window when Finder is active",
+      "options": "Menu / mouse: Open Finder from the Dock | Note: Finder uses Command+C to copy files and Option+Command+V to move copied files."
     }
   ]
 }

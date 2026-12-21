@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terminal Survival Skills | Cybersharks Inc.</title><meta name="cs-simulator-title" content="Terminal Survival Skills">
+<meta name="cs-reference-label" content="Computer Skills Reference">
+<meta name="cs-reference-url" content="resources/references/computer-survival-skills/index.html">
+<meta name="cs-reference-data" content="resources/references/computer-survival-skills/skills.json">
+</head><body><div id="terminal-survival-app"></div><script>
+(()=>{const parts=location.pathname.split('/').filter(Boolean),i=parts.indexOf('simulators');
+const root=i>=0?location.origin+'/'+parts.slice(0,i).join('/')+(i?'/':''):new URL('../../../../',location.href).href;
+window.CYBERSHARKS_SITE_ROOT=root;
+for(const name of ['terminal-survival.css','simulator-toolbar.css']){const el=document.createElement('link');el.rel='stylesheet';el.href=new URL('assets/'+name,root).href;document.head.append(el)}
+for(const name of ['terminal-survival.js','simulator-toolbar.js']){const el=document.createElement('script');el.src=new URL('assets/'+name,root).href+'?fresh='+Date.now();document.body.append(el)}
+})();
+</script></body></html>
