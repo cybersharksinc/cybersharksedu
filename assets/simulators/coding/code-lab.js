@@ -43,14 +43,6 @@
     powershell: 'PowerShell'
   };
   const executable = new Set(['python', 'javascript', 'c']);
-
-  function announceLanguage() {
-    document.documentElement.dataset.csProgrammingLanguage = state.language;
-    document.dispatchEvent(new CustomEvent('cybersharks:language-change', {
-      detail: { language: state.language }
-    }));
-  }
-
   const record = action => state.history.push({ at: new Date().toISOString(), action });
   const currentEntry = () => state.scenario.languages[state.language];
   const currentCode = () => state.code[state.language];
@@ -132,9 +124,7 @@
     const passed = results.length === getTests().length &&
       results.length > 0 && results.every(result => result.passed);
     const supportMessage = executable.has(state.language)
-      ? (state.language === 'c'
-        ? 'EXPERIMENTAL: JSCPP interprets a C-like subset using a C++ engine. Standard C headers and functions may be unsupported. A failed test does not prove your C code is incorrect.'
-        : 'Python uses Pyodide in a time-limited Web Worker; JavaScript uses a sandboxed iframe.')
+      ? 'Real execution: C uses browser-hosted YoWASP Clang/WASI; Python uses Pyodide; JavaScript uses a sandboxed iframe.'
       : `${languageNames[state.language]} editing is available, but real execution is not yet configured. No simulated or pattern-matched results are reported.`;
 
     mount.innerHTML = `
@@ -277,42 +267,60 @@
     });
   }
 
-  function runC(source, stdin) {
+  function runCChecks(source, tests, onStatus) {
     return new Promise((resolve, reject) => {
-      // A fresh worker for each test isolates the interpreter and enforces a timeout.
-      const worker = new Worker(runtimeBase.href + 'c-worker.js');
+      // A fresh worker makes it possible to stop compilation or infinite loops.
+      const worker = new Worker(runtimeBase.href + 'c-worker.js', { type: 'module' });
       const id = crypto.randomUUID();
       let settled = false;
+      let timer;
 
-      const timeout = setTimeout(() => {
-        finish(new Error('Experimental C interpreter timed out after 5 seconds.'), true);
-      }, 5000);
+      function setLimit(milliseconds, label) {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          finish(new Error(`${label} timed out. C worker terminated.`), true);
+        }, milliseconds);
+      }
 
       function finish(value, failed) {
         if (settled) return;
         settled = true;
-        clearTimeout(timeout);
+        clearTimeout(timer);
         worker.terminate();
         if (failed) reject(value);
         else resolve(value);
       }
 
       worker.addEventListener('message', event => {
-        if (event.data?.id === id) finish(event.data, false);
+        const message = event.data;
+        if (message?.id !== id) return;
+
+        if (message.type === 'status') {
+          onStatus(message.message);
+        } else if (message.type === 'compiled') {
+          onStatus('Compiled. Running C test cases...');
+          setLimit(5000, 'C execution');
+        } else if (message.type === 'result') {
+          finish(message, false);
+        } else if (message.type === 'error') {
+          const error = new Error(message.message);
+          error.diagnostics = message.diagnostics || '';
+          finish(error, true);
+        }
       });
 
       worker.addEventListener('error', event => {
-        finish(new Error(event.message || 'Experimental C runtime unavailable.'), true);
+        finish(new Error(event.message || 'C compiler worker failed.'), true);
       });
 
-      worker.postMessage({ id, source, stdin });
+      setLimit(120000, 'C compilation');
+      worker.postMessage({ id, source, tests });
     });
   }
 
   async function execute(source, input) {
     if (state.language === 'python') return runPython(source, input);
     if (state.language === 'javascript') return runJavaScript(source, input);
-    if (state.language === 'c') return runC(source, input);
     throw new Error(`No real ${state.language} runtime has been configured.`);
   }
 
@@ -324,13 +332,45 @@
     const results = [];
     const tests = getTests();
     try {
-      for (const test of tests) {
-        const result = await execute(currentCode(), test.input || '');
-        const actual = String(result.output || '').trim();
-        const expected = String(test.expected || '').trim();
-        results.push({ name: test.name || 'Output test', passed: !result.error && actual === expected });
-        if (results.length === 1) state.output = actual || '(no output)';
-        if (result.error) break;
+      if (state.language === 'c') {
+        const batch = await runCChecks(currentCode(), tests, message => {
+          state.output = message;
+          const outputElement = mount.querySelector('.cs-code-output');
+          if (outputElement) outputElement.textContent = message;
+        });
+        const diagnostics = batch.diagnostics.trim();
+
+        for (let index = 0; index < tests.length; index += 1) {
+          const test = tests[index];
+          const execution = batch.results[index];
+          const actual = String(execution.output || '').trim();
+          const expected = String(test.expected || '').trim();
+          results.push({
+            name: test.name || 'Output test',
+            passed: execution.exitCode === 0 && actual === expected,
+            exitCode: execution.exitCode
+          });
+          if (index === 0) {
+            state.output = [
+              diagnostics,
+              actual || '(no output)',
+              execution.stderr,
+              `Exit code: ${execution.exitCode}`
+            ].filter(Boolean).join('\n');
+          }
+        }
+      } else {
+        for (const test of tests) {
+          const result = await execute(currentCode(), test.input || '');
+          const actual = String(result.output || '').trim();
+          const expected = String(test.expected || '').trim();
+          results.push({
+            name: test.name || 'Output test',
+            passed: !result.error && actual === expected
+          });
+          if (results.length === 1) state.output = actual || '(no output)';
+          if (result.error) break;
+        }
       }
       state.results[state.language] = results;
       const passed = results.length === tests.length && results.every(result => result.passed);
@@ -341,7 +381,7 @@
         record(`Ran tests in ${state.language}: ${results.filter(result => result.passed).length}/${tests.length} passed`);
       }
     } catch (error) {
-      state.output = `Runtime error: ${error.message}`;
+      state.output = [error.diagnostics, `Runtime error: ${error.message}`].filter(Boolean).join("\n");
       state.results[state.language] = [];
       record(`Runtime error in ${state.language}`);
     } finally {
@@ -430,7 +470,6 @@
     const tab = event.target.closest('[data-language]');
     if (tab) {
       state.language = tab.dataset.language;
-      announceLanguage();
       state.output = '';
       state.help = null;
       render();
@@ -511,7 +550,6 @@
     if (!response.ok) throw new Error('Scenario data unavailable');
     state.scenario = await response.json();
     state.language = Object.keys(state.scenario.languages)[0];
-    announceLanguage();
     for (const [language, entry] of Object.entries(state.scenario.languages)) {
       state.code[language] = entry.starter;
     }
