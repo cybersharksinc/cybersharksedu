@@ -1,179 +1,305 @@
-/* Cybersharks Code Lab: shared language tabs and browser runtimes. */
+/* Cybersharks Code Lab v2: real Python/JavaScript execution and behavior-based tests. */
 (() => {
   'use strict';
 
   const mount = document.getElementById('cs-code-lab');
   if (!mount) return;
 
+  const scriptURL = document.currentScript?.src || '';
+  const runtimeBase = new URL('./runtimes/', scriptURL);
   const state = {
     scenario: null,
-    language: 'javascript',
+    language: '',
     code: {},
-    hints: 0,
-    help: '',
-    passed: false,
-    history: [],
+    hintLevels: {},
+    explanationsViewed: {},
+    completeSolutionsViewed: {},
+    help: null,
+    results: {},
     output: '',
-    identity: '',
+    running: false,
+    student: '',
     attempt: crypto.randomUUID(),
     completedAt: null,
     completionCode: '',
-    running: false
+    history: [],
+    runtimeWorker: null,
+    pending: null
   };
 
-  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[character]);
+  })[char]);
 
-  function record(message) {
-    state.history.push({ at: new Date().toISOString(), action: message });
+  const languageNames = {
+    python: 'Python',
+    javascript: 'JavaScript',
+    c: 'C',
+    sql: 'SQL',
+    r: 'R',
+    html: 'HTML',
+    css: 'CSS',
+    bash: 'Bash',
+    powershell: 'PowerShell'
+  };
+  const executable = new Set(['python', 'javascript']);
+  const record = action => state.history.push({ at: new Date().toISOString(), action });
+  const currentEntry = () => state.scenario.languages[state.language];
+  const currentCode = () => state.code[state.language];
+
+  function getTests() {
+    const entry = currentEntry();
+    return entry.tests || [];
   }
 
-  function getCode() {
-    return state.code[state.language];
+  function objectiveKey(index) {
+    return `${state.language}:${state.scenario.objectives[index].id}`;
+  }
+
+  function helpHTML(index) {
+    const objective = state.scenario.objectives[index];
+    const key = objectiveKey(index);
+    if (state.help?.index !== index) return '';
+
+    if (state.help.type === 'why') {
+      return `<div class="cs-code-help" role="status">
+        <strong>Why this matters</strong>
+        <p>${escapeHTML(objective.why)}</p>
+      </div>`;
+    }
+
+    if (state.help.type !== 'hints') return '';
+    const revealed = state.hintLevels[key] || 0;
+    const hints = objective.hints[state.language] || [];
+    return `<div class="cs-code-help" role="status">
+      ${hints.slice(0, revealed).map((hint, position) => `
+        <div class="cs-code-hint">
+          <strong>Hint ${position + 1}</strong>
+          ${position === 2 ? `
+            <pre>${escapeHTML(hint)}</pre>
+            <button class="cs-code-button cs-code-secondary"
+              data-action="copy-hint" data-index="${index}">Copy snippet</button>
+          ` : `<p>${escapeHTML(hint)}</p>`}
+        </div>
+      `).join('')}
+    </div>`;
+  }
+
+  function fullSolutionHTML() {
+    if (!state.help || state.help.type !== 'solution') return '';
+    return `<div class="cs-code-help" role="region" aria-label="Complete solution">
+      <strong>Complete example: ${escapeHTML(languageNames[state.language])}</strong>
+      <p>This is one possible implementation, not the only correct answer.</p>
+      <pre>${escapeHTML(currentEntry().solution)}</pre>
+      <button class="cs-code-button" data-action="copy-solution">Copy complete solution</button>
+    </div>`;
+  }
+
+  function objectivesHTML() {
+    const results = state.results[state.language] || [];
+    const allPassed = results.length === getTests().length &&
+      results.length > 0 && results.every(result => result.passed);
+    return state.scenario.objectives.map((objective, index) => {
+      const key = objectiveKey(index);
+      const revealed = state.hintLevels[key] || 0;
+      return `<section class="cs-code-objective">
+        <h3>${allPassed ? '✓' : '○'} Step ${index + 1}: ${escapeHTML(objective.title)}</h3>
+        <div class="cs-code-actions">
+          <button class="cs-code-button" data-action="hint" data-index="${index}">
+            ${revealed === 3 ? 'Review Hints (3/3)' : `Hint (${revealed}/3)`}
+          </button>
+          <button class="cs-code-button cs-code-secondary" data-action="why"
+            data-index="${index}">Why?</button>
+        </div>
+        ${helpHTML(index)}
+      </section>`;
+    }).join('');
   }
 
   function render() {
+    if (!state.scenario) return;
     const scenario = state.scenario;
-    const objective = scenario.objectives[0];
-    const languageOptions = Object.keys(scenario.languages);
-    const entry = scenario.languages[state.language];
-    const help = state.help === 'why'
-      ? `<strong>Why?</strong><p>${escapeHTML(objective.why)}</p>`
-      : state.help === 'hints'
-        ? `<strong>Hints revealed: ${state.hints}/3</strong>${objective.hints.slice(0, state.hints).map((hint, index) => `<p>${index + 1}. ${escapeHTML(hint)}</p>`).join('')}${state.hints === 3 ? `<pre>${escapeHTML(entry.solution)}</pre><button class="cs-code-button" data-action="copy-solution">Copy solution</button>` : ''}`
-        : '';
+    const entry = currentEntry();
+    const results = state.results[state.language] || [];
+    const passed = results.length === getTests().length &&
+      results.length > 0 && results.every(result => result.passed);
+    const supportMessage = executable.has(state.language)
+      ? 'Real runtime. Python uses Pyodide in a time-limited Web Worker; JavaScript uses a sandboxed iframe.'
+      : `${languageNames[state.language]} editing is available, but real execution is not yet configured. No simulated or pattern-matched results are reported.`;
 
     mount.innerHTML = `
-      <p class="cs-code-label">Cybersharks / Programming / Code Lab</p>
-      <div class="cs-code-grid">
-        <aside class="cs-code-panel">
-          <h1>${escapeHTML(scenario.title)}</h1>
-          <p>${escapeHTML(scenario.description)}</p>
-          <p class="cs-code-progress">${state.passed ? '✓ Objective completed' : '○ Objective in progress'}</p>
-          <p>${escapeHTML(objective.title)}</p>
-          <div class="cs-code-actions">
-            <button class="cs-code-button" data-action="hint">${state.hints === 3 ? 'Review Hints (3/3)' : `Hint (${state.hints}/3)`}</button>
-            <button class="cs-code-button" data-action="why">Why?</button>
-          </div>
-          ${help ? `<div class="cs-code-help" role="status">${help}</div>` : ''}
-          <div class="cs-code-actions">
-            <button class="cs-code-button" data-action="export">Export evidence</button>
-            <button class="cs-code-button" data-action="reset">Reset attempt</button>
-          </div>
-          <p class="cs-code-note">Try the exercise without signing in. A name is requested only when exporting evidence.</p>
-        </aside>
-        <section class="cs-code-panel">
-          <h2>Programming workspace</h2>
-          <div class="cs-code-tabs" role="tablist" aria-label="Programming language">
-            ${languageOptions.map(language => `<button class="cs-code-button" role="tab" aria-selected="${language === state.language}" data-language="${language}">${language === 'python' ? 'Python' : 'JavaScript'}</button>`).join('')}
-          </div>
-          <p class="cs-code-note">${escapeHTML(entry.filename)} · Each language keeps its own code. Python requires an internet connection to load Pyodide.</p>
-          <label for="cs-code-editor" class="cs-code-label">Source code</label>
-          <textarea id="cs-code-editor" class="cs-code-editor" spellcheck="false" aria-label="Source code editor">${escapeHTML(getCode())}</textarea>
-          <div class="cs-code-actions">
-            <button class="cs-code-button" data-action="run" ${state.running ? 'disabled' : ''}>${state.running ? 'Running…' : 'Run & Check'}</button>
-            <button class="cs-code-button" data-action="reset-code">Reset code</button>
-            <button class="cs-code-button" data-action="download">Download source</button>
-          </div>
-          <h2>Program output</h2>
-          <pre class="cs-code-output" aria-live="polite">${escapeHTML(state.output || 'Run your program to see output.')}</pre>
-        </section>
-      </div>
+      <main class="cs-code-root">
+        <p class="cs-code-overline">CYBERSHARKS / PROGRAMMING / CODE LAB V2</p>
+        <div class="cs-code-grid">
+          <aside class="cs-code-panel">
+            <h1>${escapeHTML(scenario.title)}</h1>
+            <p>${escapeHTML(scenario.description)}</p>
+            <p class="cs-code-note">${escapeHTML(scenario.validationNotice || '')}</p>
+            <p class="cs-code-progress">${passed ? '✓ Tests passed' : '○ Exercise in progress'}</p>
+            <h2>Steps to complete</h2>
+            <p class="cs-code-note">All steps are marked complete when your program passes every behavioral test.
+              Source-code structure is not automatically checked.</p>
+            ${objectivesHTML()}
+            <div class="cs-code-actions">
+              <button class="cs-code-button cs-code-secondary" data-action="full-solution">
+                View Complete Solution
+              </button>
+            </div>
+            ${fullSolutionHTML()}
+            <div class="cs-code-actions">
+              <button class="cs-code-button" data-action="export">Export evidence</button>
+              <button class="cs-code-button cs-code-secondary" data-action="reset">Reset attempt</button>
+            </div>
+            <p class="cs-code-note">No login needed. Your name is requested only when exporting evidence, then locked to the attempt.</p>
+          </aside>
+          <section class="cs-code-panel">
+            <h2>Programming workspace</h2>
+            <div class="cs-code-tabs" role="tablist" aria-label="Programming language">
+              ${Object.keys(scenario.languages).map(language => `
+                <button class="cs-code-button" role="tab" aria-selected="${language === state.language}" data-language="${escapeHTML(language)}">
+                  ${escapeHTML(languageNames[language] || language)}
+                </button>
+              `).join('')}
+            </div>
+            <p class="cs-code-note"><strong>${escapeHTML(entry.filename)}</strong> · ${escapeHTML(supportMessage)}</p>
+            <label for="cs-code-editor">Source code</label>
+            <textarea id="cs-code-editor" class="cs-code-editor" spellcheck="false" aria-label="Source code editor">${escapeHTML(currentCode())}</textarea>
+            <div class="cs-code-actions">
+              <button class="cs-code-button" data-action="run" ${state.running || !executable.has(state.language) ? 'disabled' : ''}>${state.running ? 'Running…' : 'Run & Check'}</button>
+              <button class="cs-code-button cs-code-secondary" data-action="reset-code">Reset code</button>
+              <button class="cs-code-button cs-code-secondary" data-action="download">Download source</button>
+            </div>
+            <h2>Program output</h2>
+            <pre class="cs-code-output" aria-live="polite">${escapeHTML(state.output || 'Run your program to view its actual output.')}</pre>
+            <h2>Test results</h2>
+            <div class="cs-code-tests" aria-live="polite">
+              ${results.length ? results.map(result => `
+                <div class="cs-code-test ${result.passed ? 'pass' : 'fail'}">
+                  <strong>${result.passed ? '✓' : '✗'} ${escapeHTML(result.name)}</strong>
+                  <div class="cs-code-note">${result.passed ? 'Expected output matched.' : 'Output did not match the expected result.'}</div>
+                </div>
+              `).join('') : '<p>No tests run for this language yet.</p>'}
+            </div>
+          </section>
+        </div>
+      </main>
     `;
   }
 
-  function switchLanguage(language) {
-    if (!state.scenario.languages[language]) return;
-    state.language = language;
-    state.output = '';
-    state.help = '';
-    render();
+  function runPython(source, stdin) {
+    return new Promise((resolve, reject) => {
+      // Reuse the loaded runtime between test cases. Terminate a hung worker.
+      const worker = state.runtimeWorker || new Worker(runtimeBase.href + 'python-worker.js');
+      state.runtimeWorker = worker;
+      const id = crypto.randomUUID();
+      let settled = false;
+      const timeout = setTimeout(() => finish(new Error('Python execution timed out after 25 seconds.'), true), 25000);
+
+      function finish(value, failed) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeout);
+        worker.removeEventListener('message', onMessage);
+        worker.removeEventListener('error', onError);
+        if (failed) {
+          worker.terminate();
+          state.runtimeWorker = null;
+          reject(value);
+        } else {
+          resolve(value);
+        }
+      }
+
+      function onMessage(event) {
+        if (event.data?.id === id) finish(event.data, false);
+      }
+
+      function onError(event) {
+        finish(new Error(event.message || 'Python runtime unavailable.'), true);
+      }
+
+      worker.addEventListener('message', onMessage);
+      worker.addEventListener('error', onError);
+      worker.postMessage({ id, source, stdin });
+    });
   }
 
-  function runJavaScript(source) {
+  function runJavaScript(source, stdin) {
     return new Promise((resolve, reject) => {
-      const token = crypto.randomUUID();
       const frame = document.createElement('iframe');
-      frame.sandbox = 'allow-scripts';
+      frame.setAttribute('sandbox', 'allow-scripts');
       frame.style.display = 'none';
-      const timeout = setTimeout(() => finish('Execution timed out.', true), 4000);
-      let finished = false;
+      const token = crypto.randomUUID();
+      let settled = false;
+      const timeout = setTimeout(() => finish(new Error('JavaScript execution timed out after 4 seconds.'), true), 4000);
 
-      function finish(value, error = false) {
-        if (finished) return;
-        finished = true;
+      function finish(value, failed) {
+        if (settled) return;
+        settled = true;
         clearTimeout(timeout);
         window.removeEventListener('message', onMessage);
         frame.remove();
-        if (error) reject(new Error(value));
+        if (failed) reject(value);
         else resolve(value);
       }
 
       function onMessage(event) {
         if (event.source !== frame.contentWindow || event.data?.token !== token) return;
-        finish(event.data.output, !!event.data.error);
+        finish(event.data, false);
       }
 
       window.addEventListener('message', onMessage);
-      const payload = JSON.stringify({ token, source }).replace(/</g, '\\u003c');
-      frame.srcdoc = `<script>
+      const payload = JSON.stringify({ token, source, stdin }).replace(/</g, '\\u003c');
+      frame.srcdoc = `<!doctype html><meta charset="utf-8"><script>
         const payload = ${payload};
         const output = [];
+        const inputs = payload.stdin.split('\\n');
         console.log = (...args) => output.push(args.map(String).join(' '));
+        window.prompt = () => inputs.shift() || '';
         try {
           new Function(payload.source)();
-          parent.postMessage({token: payload.token, output: output.join('\\n')}, '*');
+          parent.postMessage({ token: payload.token, output: output.join('\\n'), error: false }, '*');
         } catch (error) {
-          parent.postMessage({token: payload.token, output: String(error), error: true}, '*');
+          parent.postMessage({ token: payload.token, output: String(error), error: true }, '*');
         }
       <\/script>`;
       document.body.append(frame);
     });
   }
 
-  let pyodidePromise;
-
-  async function runPython(source) {
-    if (!pyodidePromise) {
-      pyodidePromise = (async () => {
-        const module = await import('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.mjs');
-        return module.loadPyodide();
-      })();
-    }
-    const pyodide = await pyodidePromise;
-    pyodide.globals.set('cybersharks_source', source);
-    return pyodide.runPython(`
-import contextlib
-import io
-_buffer = io.StringIO()
-try:
-    with contextlib.redirect_stdout(_buffer):
-        exec(cybersharks_source, {'__name__': '__main__'})
-    _buffer.getvalue().rstrip()
-except Exception as error:
-    str(type(error).__name__) + ': ' + str(error)
-`);
+  async function execute(source, input) {
+    if (state.language === 'python') return runPython(source, input);
+    if (state.language === 'javascript') return runJavaScript(source, input);
+    throw new Error(`No real ${state.language} runtime has been configured.`);
   }
 
-  async function run() {
-    if (state.running) return;
+  async function runTests() {
+    if (state.running || !executable.has(state.language)) return;
     state.running = true;
-    state.output = 'Running…';
+    state.output = 'Running actual program and checking output…';
     render();
+    const results = [];
+    const tests = getTests();
     try {
-      const output = state.language === 'python'
-        ? await runPython(getCode())
-        : await runJavaScript(getCode());
-      state.output = String(output || '(no output)');
-      record(`Ran ${state.language} program`);
-      if (String(output).trim() === state.scenario.objectives[0].expectedOutput.trim()) {
-        state.passed = true;
+      for (const test of tests) {
+        const result = await execute(currentCode(), test.input || '');
+        const actual = String(result.output || '').trim();
+        const expected = String(test.expected || '').trim();
+        results.push({ name: test.name || 'Output test', passed: !result.error && actual === expected });
+        if (results.length === 1) state.output = actual || '(no output)';
+        if (result.error) break;
+      }
+      state.results[state.language] = results;
+      const passed = results.length === tests.length && results.every(result => result.passed);
+      if (passed) {
         state.completedAt ||= new Date().toISOString();
-        record('Passed expected-output check');
+        record(`Passed ${tests.length} real-output test(s) in ${state.language}`);
+      } else {
+        record(`Ran tests in ${state.language}: ${results.filter(result => result.passed).length}/${tests.length} passed`);
       }
     } catch (error) {
-      state.output = `Execution unavailable: ${error.message}`;
+      state.output = `Runtime error: ${error.message}`;
+      state.results[state.language] = [];
       record(`Runtime error in ${state.language}`);
     } finally {
       state.running = false;
@@ -181,70 +307,71 @@ except Exception as error:
     }
   }
 
-  function hint() {
-    if (state.hints < 3) {
-      state.hints += 1;
-      record(`Revealed hint ${state.hints}`);
-    }
-    state.help = 'hints';
-    render();
-  }
-
-  function download(name, content, type = 'text/plain') {
+  function download(filename, content, type = 'text/plain') {
     const url = URL.createObjectURL(new Blob([content], { type }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = name;
+    link.download = filename;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function exportEvidence() {
-    if (!state.identity) {
-      const dialog = document.createElement('div');
-      dialog.className = 'cs-code-dialog';
-      dialog.innerHTML = `
-        <form class="cs-code-dialog-inner">
-          <h2>Export evidence</h2>
-          <p>Enter your first and last name. Your name locks after the first export.</p>
+  function evidenceExport() {
+    if (!state.student) {
+      const overlay = document.createElement('div');
+      overlay.className = 'cs-code-dialog';
+      overlay.innerHTML = `
+        <form class="cs-code-dialog-inner" role="dialog" aria-modal="true" aria-labelledby="cs-export-title">
+          <h2 id="cs-export-title">Export evidence</h2>
+          <p>Enter your first and last name. This identity locks after export.</p>
           <label for="cs-student-name">Student name</label>
-          <input id="cs-student-name" required autocomplete="name">
+          <input id="cs-student-name" autocomplete="name" required>
           <div class="cs-code-actions">
             <button class="cs-code-button" type="submit">Export</button>
-            <button class="cs-code-button" type="button" data-cancel>Cancel</button>
+            <button class="cs-code-button cs-code-secondary" type="button" data-cancel>Cancel</button>
           </div>
         </form>`;
-      document.body.append(dialog);
-      dialog.querySelector('input').focus();
-      dialog.querySelector('[data-cancel]').onclick = () => dialog.remove();
-      dialog.querySelector('form').onsubmit = event => {
+      document.body.append(overlay);
+      const field = overlay.querySelector('input');
+      field.focus();
+      overlay.querySelector('[data-cancel]').onclick = () => overlay.remove();
+      overlay.querySelector('form').onsubmit = event => {
         event.preventDefault();
-        const name = dialog.querySelector('input').value.trim().replace(/\s+/g, ' ');
+        const name = field.value.trim().replace(/\s+/g, ' ');
         if (name.split(' ').length < 2) return;
-        state.identity = name;
-        dialog.remove();
-        exportEvidence();
+        state.student = name;
+        overlay.remove();
+        evidenceExport();
       };
       return;
     }
 
-    if (state.passed && !state.completionCode) {
-      const initials = state.identity.split(' ').map(part => part[0].toUpperCase());
-      const random = Array.from(crypto.getRandomValues(new Uint8Array(4)), byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+    const completed = Object.entries(state.results).some(([language, results]) => {
+      const tests = state.scenario.languages[language]?.tests || [];
+      return tests.length > 0 && results.length === tests.length &&
+        results.every(result => result.passed);
+    });
+    if (completed && !state.completionCode) {
+      const initials = state.student.split(' ').map(part => part[0].toUpperCase());
+      const bytes = crypto.getRandomValues(new Uint8Array(4));
+      const random = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
       state.completionCode = `${initials[0]}${initials.at(-1)}-${state.completedAt.slice(0, 16).replace(/[-:T]/g, '')}-${random}`;
     }
 
     const report = {
+      format: 'cybersharks-code-lab-v2',
       simulator: state.scenario.title,
-      student: state.identity,
+      student: state.student,
       attempt: state.attempt,
-      complete: state.passed,
+      completed,
       completedAt: state.completedAt,
       completionCode: state.completionCode || null,
-      hintsRevealed: state.hints,
-      activity: state.history,
-      language: state.language,
-      source: state.code
+      hintsRevealed: state.hintLevels,
+      explanationsViewed: state.explanationsViewed,
+      completeSolutionsViewed: state.completeSolutionsViewed,
+      testResults: state.results,
+      sourceFiles: state.code,
+      activity: state.history
     };
     download(`cybersharks-${state.scenario.id}-evidence.json`, JSON.stringify(report, null, 2), 'application/json');
   }
@@ -252,32 +379,87 @@ except Exception as error:
   mount.addEventListener('input', event => {
     if (event.target.id === 'cs-code-editor') {
       state.code[state.language] = event.target.value;
+      state.results[state.language] = [];
     }
   });
 
   mount.addEventListener('click', async event => {
     const tab = event.target.closest('[data-language]');
-    if (tab) return switchLanguage(tab.dataset.language);
+    if (tab) {
+      state.language = tab.dataset.language;
+      state.output = '';
+      state.help = null;
+      render();
+      return;
+    }
     const action = event.target.closest('[data-action]')?.dataset.action;
     if (!action) return;
-    if (action === 'run') return run();
-    if (action === 'hint') return hint();
-    if (action === 'why') { state.help = 'why'; return render(); }
-    if (action === 'export') return exportEvidence();
-    if (action === 'copy-solution') {
-      return navigator.clipboard.writeText(state.scenario.languages[state.language].solution);
-    }
-    if (action === 'reset-code') {
-      state.code[state.language] = state.scenario.languages[state.language].starter;
+    if (action === 'run') return runTests();
+    if (action === 'hint') {
+      const index = Number(event.target.closest('[data-index]')?.dataset.index);
+      if (!Number.isInteger(index) || !state.scenario.objectives[index]) return;
+      const key = objectiveKey(index);
+      const previous = state.hintLevels[key] || 0;
+      if (previous < 3) {
+        state.hintLevels[key] = previous + 1;
+        record(`Revealed hint ${previous + 1} for ${key}`);
+      }
+      state.help = { type: 'hints', index };
       return render();
     }
-    if (action === 'download') return download(state.scenario.languages[state.language].filename, getCode());
-    if (action === 'reset' && confirm('Reset all progress, code, and evidence for this attempt?')) location.reload();
+    if (action === 'why') {
+      const index = Number(event.target.closest('[data-index]')?.dataset.index);
+      if (!Number.isInteger(index) || !state.scenario.objectives[index]) return;
+      const key = objectiveKey(index);
+      if (!state.explanationsViewed[key]) {
+        state.explanationsViewed[key] = true;
+        record(`Viewed explanation for ${key}`);
+      }
+      state.help = { type: 'why', index };
+      return render();
+    }
+    if (action === 'full-solution') {
+      if (!state.completeSolutionsViewed[state.language]) {
+        state.completeSolutionsViewed[state.language] = true;
+        record(`Viewed complete solution for ${state.language}`);
+      }
+      state.help = { type: 'solution' };
+      return render();
+    }
+    if (action === 'copy-hint') {
+      const index = Number(event.target.closest('[data-index]')?.dataset.index);
+      const snippets = state.scenario.objectives[index]?.hints[state.language];
+      if (!snippets || (state.hintLevels[objectiveKey(index)] || 0) < 3) return;
+      try {
+        await navigator.clipboard.writeText(snippets[2]);
+      } catch (error) {
+        state.output = `Copy unavailable: ${error.message}`;
+        render();
+      }
+      return;
+    }
+    if (action === 'export') return evidenceExport();
+    if (action === 'copy-solution') {
+      try {
+        await navigator.clipboard.writeText(currentEntry().solution);
+      } catch (error) {
+        state.output = `Copy unavailable: ${error.message}`;
+        render();
+      }
+      return;
+    }
+    if (action === 'download') return download(currentEntry().filename, currentCode());
+    if (action === 'reset-code') {
+      state.code[state.language] = currentEntry().starter;
+      state.results[state.language] = [];
+      return render();
+    }
+    if (action === 'reset' && confirm('Reset all code, progress, and identity?')) location.reload();
   });
 
   document.addEventListener('cybersharks:export-evidence', event => {
     event.preventDefault();
-    exportEvidence();
+    evidenceExport();
   });
 
   async function initialize() {
