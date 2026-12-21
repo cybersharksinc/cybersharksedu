@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attack Lifecycle & Defensive Opportunities | Cybersharks</title>
+    <meta name="cs-simulator-title" content="Attack Lifecycle & Defensive Opportunities">
+  </head>
+  <body data-cs-engine="cyber">
+    <main id="cs-cyber-app" data-scenario="scenario.json"></main>
+    <script>
+      (() => {
+        const marker = '/simulators/';
+        const index = location.pathname.indexOf(marker);
+        const base = index >= 0 ? location.pathname.slice(0, index + 1) : '/';
+        const loader = document.createElement('script');
+        loader.src = base + 'assets/simulators/loader.js';
+        document.head.append(loader);
+      })();
+    </script>
+  </body>
+</html>

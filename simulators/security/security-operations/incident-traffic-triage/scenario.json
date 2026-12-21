@@ -1,0 +1,48 @@
+{
+  "id": "incident-traffic-triage",
+  "title": "Suspicious Traffic Triage",
+  "description": "Interpret a fictional packet summary and prioritize response.",
+  "course": "Cyber II",
+  "category": "security",
+  "module": "security-operations",
+  "choices": [
+    "Repeated multiport probes from 10.44.8.77",
+    "Routine DNS lookup",
+    "HTTP login transmitted without TLS",
+    "Encrypted TLS login",
+    "Preserve logs, reset affected credentials, enable HTTPS",
+    "Delete all logs"
+  ],
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Identify suspicious behavior",
+      "hint1": "Compare normal traffic to repeated connection attempts.",
+      "hint2": "A single host contacted many ports on the same server.",
+      "hint3": "Select Repeated multiport probes from 10.44.8.77.",
+      "solution": "Repeated multiport probes from 10.44.8.77",
+      "why": "Patterns matter more than one isolated packet.",
+      "answer": "Repeated multiport probes from 10.44.8.77"
+    },
+    {
+      "id": "objective-2",
+      "title": "Identify credential risk",
+      "hint1": "Find evidence of plaintext application traffic.",
+      "hint2": "HTTP requests may expose submitted credentials.",
+      "hint3": "Select HTTP login transmitted without TLS.",
+      "solution": "HTTP login transmitted without TLS",
+      "why": "HTTPS protects credentials in transit when correctly configured.",
+      "answer": "HTTP login transmitted without TLS"
+    },
+    {
+      "id": "objective-3",
+      "title": "Choose a response",
+      "hint1": "Preserve evidence and reduce exposure.",
+      "hint2": "Review logs, rotate exposed credentials, and enable HTTPS.",
+      "hint3": "Select Preserve logs, reset affected credentials, enable HTTPS.",
+      "solution": "Preserve logs, reset affected credentials, enable HTTPS",
+      "why": "Incident triage connects evidence to prioritized containment.",
+      "answer": "Preserve logs, reset affected credentials, enable HTTPS"
+    }
+  ]
+}

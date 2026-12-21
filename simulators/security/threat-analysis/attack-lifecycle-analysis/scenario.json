@@ -1,0 +1,48 @@
+{
+  "id": "attack-lifecycle-analysis",
+  "title": "Attack Lifecycle & Defensive Opportunities",
+  "description": "Match observed behavior to defensive opportunities in an attack lifecycle.",
+  "course": "Cyber II",
+  "category": "security",
+  "module": "threat-analysis",
+  "choices": [
+    "Public research of employee profiles",
+    "Routine server patching",
+    "Malicious attachment sent to an employee",
+    "Successful backup verification",
+    "Filter suspicious attachments and encourage reporting",
+    "Ignore reported phishing"
+  ],
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Identify reconnaissance",
+      "hint1": "Look for public information gathering.",
+      "hint2": "Researching employee profiles is reconnaissance.",
+      "hint3": "Select Public research of employee profiles.",
+      "solution": "Public research of employee profiles",
+      "why": "Early-stage signals can inform defensive awareness.",
+      "answer": "Public research of employee profiles"
+    },
+    {
+      "id": "objective-2",
+      "title": "Identify delivery",
+      "hint1": "Look for an attempt to introduce a malicious payload.",
+      "hint2": "A suspicious attachment is a delivery indicator.",
+      "hint3": "Select Malicious attachment sent to an employee.",
+      "solution": "Malicious attachment sent to an employee",
+      "why": "Delivery is distinct from successful execution.",
+      "answer": "Malicious attachment sent to an employee"
+    },
+    {
+      "id": "objective-3",
+      "title": "Choose defensive opportunity",
+      "hint1": "Select a control that can interrupt the sequence.",
+      "hint2": "Attachment filtering and user reporting can reduce delivery success.",
+      "hint3": "Select Filter suspicious attachments and encourage reporting.",
+      "solution": "Filter suspicious attachments and encourage reporting",
+      "why": "Layered defenses create multiple opportunities to interrupt an attack.",
+      "answer": "Filter suspicious attachments and encourage reporting"
+    }
+  ]
+}

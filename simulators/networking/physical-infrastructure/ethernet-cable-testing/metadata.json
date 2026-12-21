@@ -1,0 +1,12 @@
+{
+  "title": "Ethernet Cable Fault Diagnosis",
+  "description": "Inspect a cable tester and identify the wiring fault.",
+  "courses": [
+    "Cyber I"
+  ],
+  "tags": [
+    "Networking",
+    "Physical Infrastructure"
+  ],
+  "published": true
+}

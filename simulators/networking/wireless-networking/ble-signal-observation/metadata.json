@@ -1,0 +1,12 @@
+{
+  "title": "BLE Signal Observation",
+  "description": "Compare received signal strength under controlled conditions.",
+  "courses": [
+    "Cyber I"
+  ],
+  "tags": [
+    "Networking",
+    "Wireless Networking"
+  ],
+  "published": true
+}

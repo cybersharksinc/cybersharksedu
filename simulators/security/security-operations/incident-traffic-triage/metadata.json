@@ -1,0 +1,12 @@
+{
+  "title": "Suspicious Traffic Triage",
+  "description": "Interpret a fictional packet summary and prioritize response.",
+  "courses": [
+    "Cyber II"
+  ],
+  "tags": [
+    "Security",
+    "Security Operations"
+  ],
+  "published": true
+}

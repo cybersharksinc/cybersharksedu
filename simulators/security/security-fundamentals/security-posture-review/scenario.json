@@ -1,0 +1,48 @@
+{
+  "id": "security-posture-review",
+  "title": "Security Posture Assessment",
+  "description": "Evaluate an inherited training network without making changes.",
+  "course": "Cyber II",
+  "category": "security",
+  "module": "security-fundamentals",
+  "choices": [
+    "Employee records server",
+    "Lobby printer",
+    "Shared administrator credentials",
+    "Strong unique passwords",
+    "Replace shared admin access with individual accounts and MFA",
+    "Disable all network services"
+  ],
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Identify a critical asset",
+      "hint1": "Look for systems holding sensitive information.",
+      "hint2": "Employee records require confidentiality and access controls.",
+      "hint3": "Select Employee records server.",
+      "solution": "Employee records server",
+      "why": "Asset identification precedes risk assessment.",
+      "answer": "Employee records server"
+    },
+    {
+      "id": "objective-2",
+      "title": "Identify a concern",
+      "hint1": "Find a weakness that increases exposure.",
+      "hint2": "A shared administrator password reduces accountability.",
+      "hint3": "Select Shared administrator credentials.",
+      "solution": "Shared administrator credentials",
+      "why": "Authentication and accountability are separate control concerns.",
+      "answer": "Shared administrator credentials"
+    },
+    {
+      "id": "objective-3",
+      "title": "Recommend an improvement",
+      "hint1": "Recommend a proportional defensive next step.",
+      "hint2": "Unique accounts and MFA improve attribution and access control.",
+      "hint3": "Select Replace shared admin access with individual accounts and MFA.",
+      "solution": "Replace shared admin access with individual accounts and MFA",
+      "why": "Assessment recommends investigation and mitigation, not unauthorized testing.",
+      "answer": "Replace shared admin access with individual accounts and MFA"
+    }
+  ]
+}

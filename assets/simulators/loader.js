@@ -19,13 +19,9 @@
 
   const engine = document.body.dataset.csEngine || 'linux';
   if (engine === 'linux') styles.push('terminal/terminal.css');
-  if (engine === 'survival') {
-    styles.push('gui/survival-skills.css');
-    if (document.body.dataset.csSim === 'browser') {
-      styles.push('browser/browser.css');
-    }
-  }
+  if (engine === 'survival') styles.push('gui/survival-skills.css');
   if (engine === 'terminal') styles.push('terminal/terminal-survival.css');
+  if (engine === 'cyber') styles.push('cyber/cyber.css');
 
   for (const path of styles) {
     const link = document.createElement('link');
@@ -42,13 +38,9 @@
     'toolbar/toolbar.js',
     'preferences/preferences.js'
   ];
-  if (engine === 'survival') {
-    if (document.body.dataset.csSim === 'browser') {
-      scripts.push('browser/browser.js');
-    }
-    scripts.push('gui/survival-skills.js');
-  }
+  if (engine === 'survival') scripts.push('gui/survival-skills.js');
   if (engine === 'terminal') scripts.push('terminal/terminal-survival.js');
+  if (engine === 'cyber') scripts.push('cyber/cyber.js');
 
   async function load() {
     for (const path of scripts) {

@@ -1,0 +1,49 @@
+{
+  "id": "subnet-planning",
+  "title": "Subnet Planning",
+  "description": "Allocate an appropriate subnet for a department with 103 hosts.",
+  "course": "Cyber I",
+  "category": "networking",
+  "module": "ip-addressing",
+  "choices": [
+    "/24",
+    "/25",
+    "/26",
+    "255.255.255.128",
+    "255.255.255.0",
+    "172.22.3.127",
+    "172.22.3.126"
+  ],
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Choose a subnet prefix",
+      "hint1": "A subnet must have enough usable host addresses.",
+      "hint2": "A /25 provides 126 usable IPv4 addresses.",
+      "hint3": "Select /25.",
+      "solution": "/25",
+      "why": "Subnet size must account for network and broadcast addresses.",
+      "answer": "/25"
+    },
+    {
+      "id": "objective-2",
+      "title": "Identify the mask",
+      "hint1": "Translate CIDR notation into dotted decimal.",
+      "hint2": "A /25 has 25 network bits.",
+      "hint3": "Select 255.255.255.128.",
+      "solution": "255.255.255.128",
+      "why": "CIDR prefix and subnet mask express the same boundary.",
+      "answer": "255.255.255.128"
+    },
+    {
+      "id": "objective-3",
+      "title": "Identify broadcast",
+      "hint1": "The last address in a /25 is reserved for broadcast.",
+      "hint2": "For 172.22.3.0/25, the last address is .127.",
+      "hint3": "Select 172.22.3.127.",
+      "solution": "172.22.3.127",
+      "why": "The broadcast address cannot be assigned to a host.",
+      "answer": "172.22.3.127"
+    }
+  ]
+}

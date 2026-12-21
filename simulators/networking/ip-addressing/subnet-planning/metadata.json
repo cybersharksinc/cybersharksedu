@@ -1,0 +1,12 @@
+{
+  "title": "Subnet Planning",
+  "description": "Allocate an appropriate subnet for a department with 103 hosts.",
+  "courses": [
+    "Cyber I"
+  ],
+  "tags": [
+    "Networking",
+    "Ip Addressing"
+  ],
+  "published": true
+}

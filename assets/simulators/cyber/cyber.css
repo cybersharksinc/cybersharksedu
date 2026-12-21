@@ -1,0 +1,123 @@
+/* Shared Cyber I/II simulation presentation: Noir Pulse. */
+#cs-cyber-app {
+  --cyber-bg: #080b12;
+  --cyber-cyan: #58e7ff;
+  --cyber-lime: #b7ff45;
+  --cyber-purple: #9255ef;
+  --cyber-line: #3b516a;
+  max-width: 1440px;
+  margin: auto;
+  padding: 24px;
+  color: #edf4ff;
+  font: 15px/1.55 system-ui, sans-serif;
+}
+body[data-cs-engine="cyber"] {
+  background: #080b12;
+}
+.cs-cyber-eyebrow {
+  color: #58e7ff;
+  font: 700 12px monospace;
+  letter-spacing: 0.12em;
+}
+.cs-cyber-heading h1 {
+  margin: 8px 0;
+  font-size: clamp(28px, 4vw, 48px);
+}
+.cs-cyber-heading > p:last-child,
+.cs-cyber-note {
+  color: #afc1d4;
+}
+.cs-cyber-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: 18px;
+}
+.cs-cyber-panel {
+  background: #101a29;
+  border: 1px solid var(--cyber-line);
+  border-radius: 7px;
+  padding: 18px;
+  min-width: 0;
+}
+.cs-cyber-sidebar h2 {
+  display: flex;
+  justify-content: space-between;
+}
+.cs-cyber-sidebar h2 span {
+  color: var(--cyber-lime);
+}
+.cs-cyber-objective,
+.cs-cyber-question {
+  border-top: 1px solid #2b3c52;
+  padding: 15px 0;
+}
+.cs-cyber-objective h3,
+.cs-cyber-question h3 {
+  margin: 0 0 9px;
+  font-size: 16px;
+}
+.cs-cyber-buttons,
+.cs-cyber-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#cs-cyber-app button {
+  padding: 9px 12px;
+  border: 1px solid #b18bfa;
+  border-radius: 5px;
+  background: var(--cyber-purple);
+  color: #fff;
+  font: 600 13px system-ui, sans-serif;
+  cursor: pointer;
+}
+#cs-cyber-app button:hover {
+  background: #ad76ff;
+}
+#cs-cyber-app button:focus-visible {
+  outline: 3px solid var(--cyber-lime);
+  outline-offset: 3px;
+}
+#cs-cyber-app button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.cs-cyber-options button {
+  background: #1b3047 !important;
+  border-color: #52718d !important;
+  text-align: left;
+}
+.cs-cyber-options button:hover {
+  border-color: var(--cyber-cyan) !important;
+}
+.cs-cyber-help {
+  margin-top: 10px;
+  border-left: 4px solid var(--cyber-lime);
+  background: #193248;
+  padding: 10px 12px;
+  color: #f0faff;
+}
+.cs-cyber-help strong,
+.cs-cyber-status {
+  color: var(--cyber-lime);
+}
+.cs-cyber-evidence {
+  background: #081320;
+  border: 1px solid #38536b;
+  padding: 14px;
+}
+.cs-cyber-evidence pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #b8edff;
+}
+@media (max-width: 850px) {
+  .cs-cyber-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cs-cyber-app * {
+    transition: none !important;
+  }
+}

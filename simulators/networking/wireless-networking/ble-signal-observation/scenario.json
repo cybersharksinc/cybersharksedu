@@ -1,0 +1,47 @@
+{
+  "id": "ble-signal-observation",
+  "title": "BLE Signal Observation",
+  "description": "Compare received signal strength under controlled conditions.",
+  "course": "Cyber I",
+  "category": "networking",
+  "module": "wireless-networking",
+  "choices": [
+    "Baseline: -42 dBm at 1 m",
+    "Far reading: -78 dBm at 8 m",
+    "Far reading: -18 dBm at 8 m",
+    "Increased distance generally weakened reception",
+    "RSSI proves exact distance"
+  ],
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Identify the baseline",
+      "hint1": "Start with a fixed beacon and a known distance.",
+      "hint2": "The baseline is the close-range measurement.",
+      "hint3": "Select Baseline: -42 dBm at 1 m.",
+      "solution": "Baseline: -42 dBm at 1 m",
+      "why": "RSSI is a noisy estimate of received signal strength.",
+      "answer": "Baseline: -42 dBm at 1 m"
+    },
+    {
+      "id": "objective-2",
+      "title": "Compare distance",
+      "hint1": "Greater separation usually reduces signal strength.",
+      "hint2": "-78 dBm is weaker than -42 dBm.",
+      "hint3": "Select Far reading: -78 dBm at 8 m.",
+      "solution": "Far reading: -78 dBm at 8 m",
+      "why": "Signal strength varies with obstructions and interference.",
+      "answer": "Far reading: -78 dBm at 8 m"
+    },
+    {
+      "id": "objective-3",
+      "title": "Interpret the change",
+      "hint1": "Describe the result without claiming precise ranging.",
+      "hint2": "RSSI is not a reliable distance measurement by itself.",
+      "hint3": "Select Increased distance generally weakened reception.",
+      "solution": "Increased distance generally weakened reception",
+      "why": "BLE observations should account for environmental variables.",
+      "answer": "Increased distance generally weakened reception"
+    }
+  ]
+}
