@@ -1,0 +1,10 @@
+/* Shared identity and evidence presentation; applies to all Linux simulators. */
+.cs-evidence-identity{padding:14px;margin:0 0 22px;border:1px solid #415672;background:#111b2b;border-left:3px solid #58e7ff}
+.cs-evidence-identity h2{margin:0 0 8px}.cs-evidence-identity p{font-size:12px;color:#9aaabe}
+.cs-evidence-identity label{display:block;font:11px/1.5 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:#a9c7db;margin:10px 0 4px}
+.cs-evidence-identity input{display:block;width:100%;padding:9px;background:#070e18;border:1px solid #476078;color:#edf4ff;border-radius:2px}
+.cs-evidence-identity input:disabled{opacity:.7}.cs-evidence-identity button{margin-top:12px}.cs-evidence-identity .cs-attempt{font:11px "IBM Plex Mono",monospace;color:#58e7ff}
+/* The old hardcoded navigation header is redundant: the shared toolbar owns navigation. */
+body>header{display:none!important}
+
+.cs-toolbar{position:relative;z-index:10}.cs-toolbar .cs-actions button{font:inherit}.cs-toolbar .cs-crumbs{min-width:0}

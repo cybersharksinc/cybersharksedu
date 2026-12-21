@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cybersharks Evidence Verification</title><style>body{background:#080b12;color:#edf4ff;font:16px/1.6 system-ui;max-width:760px;margin:40px auto;padding:20px}h1{color:#58e7ff}input{padding:12px;border:1px solid #58e7ff}#result{margin-top:24px;padding:16px;background:#101724;border:1px solid #354b62;white-space:pre-wrap}code{color:#b7ff45}</style></head><body><h1>Evidence Verification</h1><p>Choose a Cybersharks simulator evidence text file. Verification happens entirely in your browser; no student information is uploaded.</p><input type="file" id="file" accept=".txt,text/plain"><div id="result" role="status">Select an evidence report.</div><script>
+const output=document.getElementById('result');
+const sha=async text=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase().slice(0,12);
+const initials=name=>name.trim().split(/\s+/).map(x=>x[0]).filter(Boolean).filter((_,i,a)=>i===0||i===a.length-1).join('').toUpperCase();
+const dateCode=iso=>{const d=new Date(iso),pad=n=>String(n).padStart(2,'0');return String(d.getUTCFullYear()).slice(-2)+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'-'+pad(d.getUTCHours())+pad(d.getUTCMinutes())};
+function makeLines(r,code,checksum,encoded){return [
+'CYBERSHARKS INC. | SIMULATOR EVIDENCE','Student: '+r.student,'Ticket: '+(r.ticket||'(none)'),
+'Simulator: '+r.simulator,'Attempt: '+r.attempt,'Started: '+r.startedAt,
+'Completion / export time: '+r.exportedAt,'Status: '+r.status,'Completion code: '+code,
+'','OBJECTIVES',...r.objectives.map(x=>(x.completed?'[X] ':'[ ] ')+x.label),
+'','COMMAND HISTORY',...r.commands.flatMap(x=>[x.at+'  '+x.command,...(x.output||[]).map(y=>'    '+y)]),
+'','HINTS VIEWED',...r.hints.map(x=>x.at+'  '+x.label),
+'','REPORT DATA (base64 JSON; used by verification tool)',encoded,'SHA256-12: '+checksum].join('\n')+'\n'}
+document.getElementById('file').addEventListener('change',async e=>{try{
+const f=e.target.files[0];if(!f)return;const actual=(await f.text()).replace(/\r\n/g,'\n');
+const m=actual.match(/REPORT DATA \(base64 JSON; used by verification tool\)\n([^\n]+)\nSHA256-12: ([A-F0-9]{12})\n?$/);
+if(!m)throw Error('Report data or checksum is missing.');
+const canonical=new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)));
+const r=JSON.parse(canonical);if(r.format!=='Cybersharks Evidence v1')throw Error('Unsupported report format.');
+const checksum=await sha(canonical);if(checksum!==m[2])throw Error('Checksum does not match the embedded report.');
+const code=r.status==='Complete'?`${initials(r.student)}-${dateCode(r.exportedAt)}-${r.attempt.slice(0,6)}-${checksum}`:'INCOMPLETE';
+if(actual!==makeLines(r,code,checksum,m[1]))throw Error('Visible report text differs from the recorded evidence.');
+output.textContent='MATCH: Report contents match the embedded checksum.\nStudent: '+r.student+'\nStatus: '+r.status+'\nCode: '+code+'\n\nThis does not establish who performed the work.';
+}catch(err){output.textContent='NOT VERIFIED: '+err.message}});
+</script></body></html>
