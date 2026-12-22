@@ -1,0 +1,171 @@
+{
+  "id": "management-motivation-engagement",
+  "version": "2.0.0",
+  "title": "Motivation and Team Engagement",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "motivation-engagement"
+  ],
+  "prerequisites": [
+    "management-team-leadership"
+  ],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-motivation-engagement",
+    "title": "Warm-Up Challenge: Motivation and Team Engagement",
+    "prompt": "Before the explanation, make your best prediction. Use the scenario to reason about what a professional lead should do. A previously reliable technician stops contributing after being assigned repetitive work for months.",
+    "code": [
+      "SCENARIO:",
+      "A previously reliable technician stops contributing after being assigned repetitive work for months.",
+      "",
+      "QUESTION:",
+      "What should the lead do first?"
+    ],
+    "choices": [
+      "Assume laziness",
+      "Have a private conversation about workload, goals, and barriers",
+      "Publicly criticize the technician",
+      "Offer a prize without asking questions"
+    ],
+    "answer": 1,
+    "explanation": "Understanding the cause comes before choosing an intervention."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "PEOPLE & LEADERSHIP // PURPOSE",
+      "title": "Motivation and Team Engagement",
+      "body": "Identify barriers to engagement and choose appropriate recognition and autonomy. A previously reliable technician stops contributing after being assigned repetitive work for months.",
+      "visual": "branch"
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // CORE IDEA",
+      "title": "What the lead is responsible for",
+      "body": "Identify barriers to engagement and choose appropriate recognition and autonomy.",
+      "callout": "Understanding the cause comes before choosing an intervention.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "DEMONSTRATE // DECISION PROCESS",
+      "title": "A repeatable professional approach",
+      "body": "Work through this decision process. The steps are management actions, not terminal commands.",
+      "code": [
+        "OBSERVE changes without assuming motives",
+        "ASK open questions privately",
+        "IDENTIFY barriers and goals",
+        "AGREE on meaningful changes",
+        "FOLLOW UP"
+      ],
+      "highlight": 0,
+      "note": "Consider the information needed at each step and who should be consulted."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best first action",
+      "body": "A previously reliable technician stops contributing after being assigned repetitive work for months.",
+      "code": [
+        "SCENARIO:",
+        "A previously reliable technician stops contributing after being assigned repetitive work for months."
+      ],
+      "choices": [
+        "Assume laziness",
+        "Have a private conversation about workload, goals, and barriers",
+        "Publicly criticize the technician",
+        "Offer a prize without asking questions"
+      ],
+      "answer": 1,
+      "feedback": "Understanding the cause comes before choosing an intervention."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD // JUDGMENT",
+      "title": "Why context matters",
+      "body": "Rewards alone cannot fix unclear priorities, burnout risk, or lack of autonomy.",
+      "note": "Avoid memorizing one universal answer. Assess urgency, evidence, people, policy, and consequences.",
+      "facts": [
+        "Clarify the facts before assuming intent or choosing a remedy.",
+        "Consider both team well-being and service or project outcomes.",
+        "Document decisions and verify whether the intervention worked."
+      ]
+    },
+    {
+      "id": "case-study",
+      "type": "code",
+      "eyebrow": "ANALYZE // WORKED EXAMPLE",
+      "title": "Trace the decision and its consequences",
+      "body": "Use the steps to predict how a team lead could handle the situation. Identify where new evidence could change the plan.",
+      "code": [
+        "OBSERVE changes without assuming motives",
+        "ASK open questions privately",
+        "IDENTIFY barriers and goals",
+        "AGREE on meaningful changes",
+        "FOLLOW UP"
+      ],
+      "highlight": 3,
+      "note": "Rewards alone cannot fix unclear priorities, burnout risk, or lack of autonomy."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Transfer the skill to a new situation",
+      "body": "The team completes tickets but sees no connection to student outcomes.",
+      "code": [
+        "NEW SITUATION:",
+        "The team completes tickets but sees no connection to student outcomes."
+      ],
+      "choices": [
+        "Only track ticket count",
+        "Connect work to service value and meaningful feedback",
+        "Stop discussing users",
+        "Increase ticket quotas immediately"
+      ],
+      "answer": 1,
+      "feedback": "Show how service improvements help users and recognize specific contributions."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Lead a team exercise",
+      "body": "Design a recognition and engagement plan for a service desk.",
+      "note": "Rotate roles. Record the decision, why it was chosen, the communication made, and evidence of the result.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Identify barriers to engagement and choose appropriate recognition and autonomy.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

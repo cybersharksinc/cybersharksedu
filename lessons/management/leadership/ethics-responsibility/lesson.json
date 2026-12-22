@@ -1,0 +1,171 @@
+{
+  "id": "management-ethics-responsibility",
+  "version": "2.0.0",
+  "title": "Ethics and Professional Responsibility",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "ethics-responsibility"
+  ],
+  "prerequisites": [
+    "management-team-leadership"
+  ],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-ethics-responsibility",
+    "title": "Warm-Up Challenge: Ethics and Professional Responsibility",
+    "prompt": "Before the explanation, make your best prediction. Use the scenario to reason about what a professional lead should do. A project lead learns that a vendor bidding on equipment is owned by a close relative.",
+    "code": [
+      "SCENARIO:",
+      "A project lead learns that a vendor bidding on equipment is owned by a close relative.",
+      "",
+      "QUESTION:",
+      "What should the lead do?"
+    ],
+    "choices": [
+      "Keep the relationship secret",
+      "Disclose the conflict and follow procurement rules",
+      "Choose the vendor automatically",
+      "Share competitors’ bids"
+    ],
+    "answer": 1,
+    "explanation": "Transparency and impartial procurement protect trust and decision quality."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "PEOPLE & LEADERSHIP // PURPOSE",
+      "title": "Ethics and Professional Responsibility",
+      "body": "Handle confidentiality, fairness, conflicts of interest, and ethical escalation. A project lead learns that a vendor bidding on equipment is owned by a close relative.",
+      "visual": "branch"
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // CORE IDEA",
+      "title": "What the lead is responsible for",
+      "body": "Handle confidentiality, fairness, conflicts of interest, and ethical escalation.",
+      "callout": "Transparency and impartial procurement protect trust and decision quality.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "DEMONSTRATE // DECISION PROCESS",
+      "title": "A repeatable professional approach",
+      "body": "Work through this decision process. The steps are management actions, not terminal commands.",
+      "code": [
+        "IDENTIFY the ethical concern",
+        "CHECK policy and obligations",
+        "DISCLOSE conflicts appropriately",
+        "PROTECT confidential information",
+        "DOCUMENT the resolution"
+      ],
+      "highlight": 0,
+      "note": "Consider the information needed at each step and who should be consulted."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best first action",
+      "body": "A project lead learns that a vendor bidding on equipment is owned by a close relative.",
+      "code": [
+        "SCENARIO:",
+        "A project lead learns that a vendor bidding on equipment is owned by a close relative."
+      ],
+      "choices": [
+        "Keep the relationship secret",
+        "Disclose the conflict and follow procurement rules",
+        "Choose the vendor automatically",
+        "Share competitors’ bids"
+      ],
+      "answer": 1,
+      "feedback": "Transparency and impartial procurement protect trust and decision quality."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD // JUDGMENT",
+      "title": "Why context matters",
+      "body": "An ethical decision may require escalation even when it delays a project.",
+      "note": "Avoid memorizing one universal answer. Assess urgency, evidence, people, policy, and consequences.",
+      "facts": [
+        "Clarify the facts before assuming intent or choosing a remedy.",
+        "Consider both team well-being and service or project outcomes.",
+        "Document decisions and verify whether the intervention worked."
+      ]
+    },
+    {
+      "id": "case-study",
+      "type": "code",
+      "eyebrow": "ANALYZE // WORKED EXAMPLE",
+      "title": "Trace the decision and its consequences",
+      "body": "Use the steps to predict how a team lead could handle the situation. Identify where new evidence could change the plan.",
+      "code": [
+        "IDENTIFY the ethical concern",
+        "CHECK policy and obligations",
+        "DISCLOSE conflicts appropriately",
+        "PROTECT confidential information",
+        "DOCUMENT the resolution"
+      ],
+      "highlight": 3,
+      "note": "An ethical decision may require escalation even when it delays a project."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Transfer the skill to a new situation",
+      "body": "A teammate asks you to alter a status report to hide an outage.",
+      "code": [
+        "NEW SITUATION:",
+        "A teammate asks you to alter a status report to hide an outage."
+      ],
+      "choices": [
+        "Alter the report",
+        "Preserve accurate records and escalate appropriately",
+        "Delete the incident",
+        "Wait until nobody notices"
+      ],
+      "answer": 1,
+      "feedback": "Report accurately and follow the appropriate escalation path."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Lead a team exercise",
+      "body": "Evaluate an ethics case and write a factual decision record.",
+      "note": "Rotate roles. Record the decision, why it was chosen, the communication made, and evidence of the result.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Handle confidentiality, fairness, conflicts of interest, and ethical escalation.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

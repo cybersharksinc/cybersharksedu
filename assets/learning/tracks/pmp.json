@@ -1,0 +1,44 @@
+{
+  "id": "pmp",
+  "title": "PMP Concept Foundations",
+  "status": "foundational",
+  "note": "Learning sequence only; not a verified mapping to a specific current certification exam syllabus.",
+  "modules": [
+    {
+      "id": "core",
+      "title": "Recommended lessons",
+      "resources": [
+        "management-projects-operations",
+        "management-stakeholders-communication",
+        "management-team-leadership",
+        "management-scope-requirements",
+        "management-delivery-approaches",
+        "management-work-breakdown-schedules",
+        "management-risk-issues-change",
+        "management-quality-cost-performance",
+        "management-agile-scrum",
+        "management-kanban-flow",
+        "management-hybrid-coordination"
+      ]
+    },
+    {
+      "id": "people-leadership",
+      "title": "People, Leadership, and Team Development",
+      "resources": [
+        "management-team-leadership",
+        "management-leadership-styles",
+        "management-conflict-resolution",
+        "management-team-selection",
+        "management-team-development",
+        "management-motivation-engagement",
+        "management-coaching-training",
+        "management-professional-development",
+        "management-performance-feedback",
+        "management-emotional-intelligence",
+        "management-remote-teams",
+        "management-organizational-change",
+        "management-ethics-responsibility"
+      ]
+    }
+  ]
+}

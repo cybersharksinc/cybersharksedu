@@ -1,0 +1,169 @@
+{
+  "id": "management-leadership-styles",
+  "version": "2.0.0",
+  "title": "Leadership Styles and Servant Leadership",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "leadership-styles"
+  ],
+  "prerequisites": [
+    "management-team-leadership"
+  ],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-leadership-styles",
+    "title": "Warm-Up Challenge: Leadership Styles and Servant Leadership",
+    "prompt": "Before the explanation, make your best prediction. Use the scenario to reason about what a professional lead should do. A capable technician asks for autonomy while a new teammate needs close guidance.",
+    "code": [
+      "SCENARIO:",
+      "A capable technician asks for autonomy while a new teammate needs close guidance.",
+      "",
+      "QUESTION:",
+      "Which response fits both needs?"
+    ],
+    "choices": [
+      "Give both identical detailed instructions",
+      "Delegate outcomes to the experienced technician and coach the newcomer",
+      "Avoid discussing expectations",
+      "Take over both tasks"
+    ],
+    "answer": 1,
+    "explanation": "Different experience levels call for different support, while both need clear outcomes."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "PEOPLE & LEADERSHIP // PURPOSE",
+      "title": "Leadership Styles and Servant Leadership",
+      "body": "Choose a leadership approach based on team capability, urgency, and constraints. A capable technician asks for autonomy while a new teammate needs close guidance.",
+      "visual": "branch"
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // CORE IDEA",
+      "title": "What the lead is responsible for",
+      "body": "Choose a leadership approach based on team capability, urgency, and constraints.",
+      "callout": "Different experience levels call for different support, while both need clear outcomes.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "DEMONSTRATE // DECISION PROCESS",
+      "title": "A repeatable professional approach",
+      "body": "Work through this decision process. The steps are management actions, not terminal commands.",
+      "code": [
+        "ASSESS skill, urgency, and authority",
+        "CLARIFY the desired outcome",
+        "CHOOSE coaching, direction, or delegation",
+        "REMOVE blockers and verify results"
+      ],
+      "highlight": 0,
+      "note": "Consider the information needed at each step and who should be consulted."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best first action",
+      "body": "A capable technician asks for autonomy while a new teammate needs close guidance.",
+      "code": [
+        "SCENARIO:",
+        "A capable technician asks for autonomy while a new teammate needs close guidance."
+      ],
+      "choices": [
+        "Give both identical detailed instructions",
+        "Delegate outcomes to the experienced technician and coach the newcomer",
+        "Avoid discussing expectations",
+        "Take over both tasks"
+      ],
+      "answer": 1,
+      "feedback": "Different experience levels call for different support, while both need clear outcomes."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD // JUDGMENT",
+      "title": "Why context matters",
+      "body": "Servant leadership removes obstacles and supports the team; it does not mean avoiding accountability.",
+      "note": "Avoid memorizing one universal answer. Assess urgency, evidence, people, policy, and consequences.",
+      "facts": [
+        "Clarify the facts before assuming intent or choosing a remedy.",
+        "Consider both team well-being and service or project outcomes.",
+        "Document decisions and verify whether the intervention worked."
+      ]
+    },
+    {
+      "id": "case-study",
+      "type": "code",
+      "eyebrow": "ANALYZE // WORKED EXAMPLE",
+      "title": "Trace the decision and its consequences",
+      "body": "Use the steps to predict how a team lead could handle the situation. Identify where new evidence could change the plan.",
+      "code": [
+        "ASSESS skill, urgency, and authority",
+        "CLARIFY the desired outcome",
+        "CHOOSE coaching, direction, or delegation",
+        "REMOVE blockers and verify results"
+      ],
+      "highlight": 3,
+      "note": "Servant leadership removes obstacles and supports the team; it does not mean avoiding accountability."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Transfer the skill to a new situation",
+      "body": "A technician knows the fix but lacks approval to implement it.",
+      "code": [
+        "NEW SITUATION:",
+        "A technician knows the fix but lacks approval to implement it."
+      ],
+      "choices": [
+        "Bypass the change process",
+        "Secure the required approval and empower the technician",
+        "Reassign the work without explanation",
+        "Wait indefinitely"
+      ],
+      "answer": 1,
+      "feedback": "Remove the approval blocker while maintaining the change process."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Lead a team exercise",
+      "body": "In pairs, role-play a lead supporting an expert and a beginner on different tickets.",
+      "note": "Rotate roles. Record the decision, why it was chosen, the communication made, and evidence of the result.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Choose a leadership approach based on team capability, urgency, and constraints.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

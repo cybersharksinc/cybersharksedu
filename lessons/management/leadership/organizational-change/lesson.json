@@ -1,0 +1,171 @@
+{
+  "id": "management-organizational-change",
+  "version": "2.0.0",
+  "title": "Organizational Change and Resistance",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "organizational-change"
+  ],
+  "prerequisites": [
+    "management-team-leadership"
+  ],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-organizational-change",
+    "title": "Warm-Up Challenge: Organizational Change and Resistance",
+    "prompt": "Before the explanation, make your best prediction. Use the scenario to reason about what a professional lead should do. A school is introducing a new ticketing system; staff keep using email because the new workflow is confusing.",
+    "code": [
+      "SCENARIO:",
+      "A school is introducing a new ticketing system; staff keep using email because the new workflow is confusing.",
+      "",
+      "QUESTION:",
+      "What should the project lead do?"
+    ],
+    "choices": [
+      "Punish everyone immediately",
+      "Investigate friction, provide training, and measure adoption",
+      "Declare the rollout complete",
+      "Remove all feedback channels"
+    ],
+    "answer": 1,
+    "explanation": "Adoption is a change-management outcome, not simply a deployment milestone."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "PEOPLE & LEADERSHIP // PURPOSE",
+      "title": "Organizational Change and Resistance",
+      "body": "Understand change impacts, engage stakeholders, and support adoption. A school is introducing a new ticketing system; staff keep using email because the new workflow is confusing.",
+      "visual": "branch"
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // CORE IDEA",
+      "title": "What the lead is responsible for",
+      "body": "Understand change impacts, engage stakeholders, and support adoption.",
+      "callout": "Adoption is a change-management outcome, not simply a deployment milestone.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "DEMONSTRATE // DECISION PROCESS",
+      "title": "A repeatable professional approach",
+      "body": "Work through this decision process. The steps are management actions, not terminal commands.",
+      "code": [
+        "IDENTIFY affected groups",
+        "ASSESS readiness and concerns",
+        "COMMUNICATE why change matters",
+        "TRAIN and support adoption",
+        "MEASURE and adjust"
+      ],
+      "highlight": 0,
+      "note": "Consider the information needed at each step and who should be consulted."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best first action",
+      "body": "A school is introducing a new ticketing system; staff keep using email because the new workflow is confusing.",
+      "code": [
+        "SCENARIO:",
+        "A school is introducing a new ticketing system; staff keep using email because the new workflow is confusing."
+      ],
+      "choices": [
+        "Punish everyone immediately",
+        "Investigate friction, provide training, and measure adoption",
+        "Declare the rollout complete",
+        "Remove all feedback channels"
+      ],
+      "answer": 1,
+      "feedback": "Adoption is a change-management outcome, not simply a deployment milestone."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD // JUDGMENT",
+      "title": "Why context matters",
+      "body": "Resistance can reveal legitimate usability, workload, or communication problems.",
+      "note": "Avoid memorizing one universal answer. Assess urgency, evidence, people, policy, and consequences.",
+      "facts": [
+        "Clarify the facts before assuming intent or choosing a remedy.",
+        "Consider both team well-being and service or project outcomes.",
+        "Document decisions and verify whether the intervention worked."
+      ]
+    },
+    {
+      "id": "case-study",
+      "type": "code",
+      "eyebrow": "ANALYZE // WORKED EXAMPLE",
+      "title": "Trace the decision and its consequences",
+      "body": "Use the steps to predict how a team lead could handle the situation. Identify where new evidence could change the plan.",
+      "code": [
+        "IDENTIFY affected groups",
+        "ASSESS readiness and concerns",
+        "COMMUNICATE why change matters",
+        "TRAIN and support adoption",
+        "MEASURE and adjust"
+      ],
+      "highlight": 3,
+      "note": "Resistance can reveal legitimate usability, workload, or communication problems."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Transfer the skill to a new situation",
+      "body": "Training attendance is high, but use of the new system remains low.",
+      "code": [
+        "NEW SITUATION:",
+        "Training attendance is high, but use of the new system remains low."
+      ],
+      "choices": [
+        "Report training attendance as success",
+        "Review usage evidence and remove obstacles",
+        "Ignore the discrepancy",
+        "Disable the old system without notice"
+      ],
+      "answer": 1,
+      "feedback": "Measure actual workflow adoption and investigate barriers."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Lead a team exercise",
+      "body": "Plan a change announcement, training session, and adoption measure.",
+      "note": "Rotate roles. Record the decision, why it was chosen, the communication made, and evidence of the result.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Understand change impacts, engage stakeholders, and support adoption.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

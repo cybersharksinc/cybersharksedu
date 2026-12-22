@@ -1,0 +1,20 @@
+{
+  "id": "management-hybrid-coordination",
+  "title": "Hybrid Delivery and Governance",
+  "description": "Hybrid delivery coordinates different cadences, dependencies, and governance rather than mixing ceremonies at random.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "agile",
+    "capm",
+    "pmp",
+    "project-management"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}

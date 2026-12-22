@@ -1,0 +1,20 @@
+{
+  "id": "management-team-leadership",
+  "title": "Delegation, Leadership, and Conflict",
+  "description": "Delegation defines outcomes, authority, and follow-up; leadership supports clarity, psychological safety, and accountability.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "leadership",
+    "capm",
+    "pmp",
+    "project-management"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}

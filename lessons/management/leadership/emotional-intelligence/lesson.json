@@ -1,0 +1,171 @@
+{
+  "id": "management-emotional-intelligence",
+  "version": "2.0.0",
+  "title": "Emotional Intelligence and Difficult Conversations",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "emotional-intelligence"
+  ],
+  "prerequisites": [
+    "management-team-leadership"
+  ],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-emotional-intelligence",
+    "title": "Warm-Up Challenge: Emotional Intelligence and Difficult Conversations",
+    "prompt": "Before the explanation, make your best prediction. Use the scenario to reason about what a professional lead should do. A stakeholder angrily demands immediate service restoration during an outage.",
+    "code": [
+      "SCENARIO:",
+      "A stakeholder angrily demands immediate service restoration during an outage.",
+      "",
+      "QUESTION:",
+      "What is the strongest first response?"
+    ],
+    "choices": [
+      "Match their tone",
+      "Acknowledge the impact, clarify facts, and explain the next update",
+      "Promise an impossible deadline",
+      "End the conversation without information"
+    ],
+    "answer": 1,
+    "explanation": "Acknowledge impact while remaining accurate and maintaining boundaries."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "PEOPLE & LEADERSHIP // PURPOSE",
+      "title": "Emotional Intelligence and Difficult Conversations",
+      "body": "Practice self-awareness, active listening, empathy, and respectful boundaries. A stakeholder angrily demands immediate service restoration during an outage.",
+      "visual": "branch"
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // CORE IDEA",
+      "title": "What the lead is responsible for",
+      "body": "Practice self-awareness, active listening, empathy, and respectful boundaries.",
+      "callout": "Acknowledge impact while remaining accurate and maintaining boundaries.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "DEMONSTRATE // DECISION PROCESS",
+      "title": "A repeatable professional approach",
+      "body": "Work through this decision process. The steps are management actions, not terminal commands.",
+      "code": [
+        "NOTICE your response",
+        "LISTEN and paraphrase concerns",
+        "ASK clarifying questions",
+        "STATE known facts and uncertainty",
+        "AGREE on the next update"
+      ],
+      "highlight": 0,
+      "note": "Consider the information needed at each step and who should be consulted."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best first action",
+      "body": "A stakeholder angrily demands immediate service restoration during an outage.",
+      "code": [
+        "SCENARIO:",
+        "A stakeholder angrily demands immediate service restoration during an outage."
+      ],
+      "choices": [
+        "Match their tone",
+        "Acknowledge the impact, clarify facts, and explain the next update",
+        "Promise an impossible deadline",
+        "End the conversation without information"
+      ],
+      "answer": 1,
+      "feedback": "Acknowledge impact while remaining accurate and maintaining boundaries."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD // JUDGMENT",
+      "title": "Why context matters",
+      "body": "Empathy does not require agreeing to unrealistic requests or concealing risks.",
+      "note": "Avoid memorizing one universal answer. Assess urgency, evidence, people, policy, and consequences.",
+      "facts": [
+        "Clarify the facts before assuming intent or choosing a remedy.",
+        "Consider both team well-being and service or project outcomes.",
+        "Document decisions and verify whether the intervention worked."
+      ]
+    },
+    {
+      "id": "case-study",
+      "type": "code",
+      "eyebrow": "ANALYZE // WORKED EXAMPLE",
+      "title": "Trace the decision and its consequences",
+      "body": "Use the steps to predict how a team lead could handle the situation. Identify where new evidence could change the plan.",
+      "code": [
+        "NOTICE your response",
+        "LISTEN and paraphrase concerns",
+        "ASK clarifying questions",
+        "STATE known facts and uncertainty",
+        "AGREE on the next update"
+      ],
+      "highlight": 3,
+      "note": "Empathy does not require agreeing to unrealistic requests or concealing risks."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Transfer the skill to a new situation",
+      "body": "The stakeholder requests a guarantee that the service will be restored in five minutes.",
+      "code": [
+        "NEW SITUATION:",
+        "The stakeholder requests a guarantee that the service will be restored in five minutes."
+      ],
+      "choices": [
+        "Guarantee five minutes",
+        "Communicate verified status and the next checkpoint",
+        "Blame another team",
+        "Avoid further updates"
+      ],
+      "answer": 1,
+      "feedback": "Explain the current estimate and uncertainty without inventing certainty."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Lead a team exercise",
+      "body": "Practice a two-minute outage update with an upset stakeholder.",
+      "note": "Rotate roles. Record the decision, why it was chosen, the communication made, and evidence of the result.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Practice self-awareness, active listening, empathy, and respectful boundaries.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

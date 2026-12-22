@@ -1,0 +1,20 @@
+{
+  "id": "management-team-selection",
+  "title": "Team Selection and Resource Planning",
+  "description": "Match capabilities, availability, development needs, and dependencies to assignments.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "team-selection"
+  ],
+  "version": "2.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP"
+  ]
+}

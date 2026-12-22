@@ -1,0 +1,20 @@
+{
+  "id": "management-work-breakdown-schedules",
+  "title": "Work Breakdown, Dependencies, and Schedules",
+  "description": "Decompose deliverables into manageable work, identify dependencies, estimate duration, and distinguish critical from flexible tasks.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "project-management",
+    "capm",
+    "pmp",
+    "project-management"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "management-service-level-improvement",
+  "version": "1.0.0",
+  "title": "Service Levels and Continual Improvement",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "it-service-management",
+    "capm",
+    "pmp",
+    "itil"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-service-level-improvement",
+    "title": "Warm-Up Challenge: Service Levels and Continual Improvement",
+    "prompt": "Before the lesson, use the scenario to make a prediction. You can change your mind after investigating. The help desk resolves tickets quickly but users report recurring disruptions.",
+    "code": [
+      "SCENARIO:",
+      "The help desk resolves tickets quickly but users report recurring disruptions.",
+      "",
+      "QUESTION:",
+      "Average resolution time improves, but outages become more frequent. What should the team conclude?"
+    ],
+    "choices": [
+      "The service is definitely better",
+      "One metric is insufficient; inspect outcomes and other measures",
+      "Stop collecting feedback",
+      "Ignore recurrence"
+    ],
+    "answer": 1,
+    "explanation": "Single metrics can hide worsening user experience; use a balanced view of service outcomes."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "MANAGEMENT // WHY IT MATTERS",
+      "title": "Service Levels and Continual Improvement",
+      "body": "The help desk resolves tickets quickly but users report recurring disruptions. Choose meaningful service measures, analyze trends, prioritize improvements, and verify whether changes help.",
+      "visual": "branch"
+    },
+    {
+      "id": "principle",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Understand the decision",
+      "body": "Choose meaningful service measures, analyze trends, prioritize improvements, and verify whether changes help.",
+      "callout": "Continual improvement is iterative, not a one-time audit.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "WORKED SCENARIO",
+      "title": "Follow the workflow",
+      "body": "Read this sequence as a simplified management workflow. Each line represents a decision, task, or state, not a computer command.",
+      "code": [
+        "DEFINE user-centered outcome",
+        "BASELINE service performance",
+        "IDENTIFY recurring failure pattern",
+        "TEST one improvement",
+        "MEASURE again and adjust"
+      ],
+      "highlight": 0,
+      "note": "Identify who owns each action, what evidence would confirm it, and what happens next."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best response",
+      "body": "The help desk resolves tickets quickly but users report recurring disruptions. Average resolution time improves, but outages become more frequent. What should the team conclude?",
+      "code": [
+        "SCENARIO:",
+        "The help desk resolves tickets quickly but users report recurring disruptions."
+      ],
+      "choices": [
+        "The service is definitely better",
+        "One metric is insufficient; inspect outcomes and other measures",
+        "Stop collecting feedback",
+        "Ignore recurrence"
+      ],
+      "answer": 1,
+      "feedback": "Single metrics can hide worsening user experience; use a balanced view of service outcomes."
+    },
+    {
+      "id": "underhood",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD",
+      "title": "What professionals look for",
+      "body": "Management decisions are evaluated against observable outcomes and constraints, not just whether a checklist was completed.",
+      "note": "Continual improvement is iterative, not a one-time audit.",
+      "facts": [
+        "Identify the intended outcome and affected stakeholders.",
+        "Explain the reasoning and tradeoffs behind the decision.",
+        "Verify the result with evidence and communicate what changed."
+      ]
+    },
+    {
+      "id": "second-example",
+      "type": "code",
+      "eyebrow": "ANALYZE",
+      "title": "Read the evidence",
+      "body": "Imagine you are reviewing this workflow after the fact. Identify one step that needs an owner, one possible risk, and one measure of success.",
+      "code": [
+        "DEFINE user-centered outcome",
+        "BASELINE service performance",
+        "IDENTIFY recurring failure pattern",
+        "TEST one improvement",
+        "MEASURE again and adjust"
+      ],
+      "highlight": 4,
+      "note": "A sound management process makes ownership and verification visible."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // TRANSFER",
+      "title": "Apply the principle again",
+      "body": "Which evidence best shows that a management decision was successful?",
+      "code": [
+        "OUTCOME:",
+        "MEASURE again and adjust",
+        "",
+        "EVIDENCE: what would prove success?"
+      ],
+      "choices": [
+        "The team was busy",
+        "The lead spoke most often",
+        "The intended outcome was verified against agreed criteria",
+        "No one wrote a status report"
+      ],
+      "answer": 2,
+      "feedback": "Verification against agreed outcomes is stronger evidence than activity alone."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Try it with a team",
+      "body": "Propose one improvement experiment with baseline, target, owner, and review date.",
+      "note": "Use a fictional scenario or classroom ticket set. Record your decision, the reason for it, and evidence of the outcome.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Choose meaningful service measures, analyze trends, prioritize improvements, and verify whether changes help.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

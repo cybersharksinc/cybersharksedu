@@ -1,0 +1,171 @@
+{
+  "id": "management-performance-feedback",
+  "version": "2.0.0",
+  "title": "Performance Management and Feedback",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "performance-feedback"
+  ],
+  "prerequisites": [
+    "management-team-leadership"
+  ],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-performance-feedback",
+    "title": "Warm-Up Challenge: Performance Management and Feedback",
+    "prompt": "Before the explanation, make your best prediction. Use the scenario to reason about what a professional lead should do. A teammate misses two handoff deadlines, affecting other technicians.",
+    "code": [
+      "SCENARIO:",
+      "A teammate misses two handoff deadlines, affecting other technicians.",
+      "",
+      "QUESTION:",
+      "How should the lead address it?"
+    ],
+    "choices": [
+      "Criticize the person publicly",
+      "Discuss specific missed commitments privately and agree on corrective steps",
+      "Ignore the impact",
+      "Immediately remove them from the team"
+    ],
+    "answer": 1,
+    "explanation": "Feedback should describe observable behavior, impact, and a path forward."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "PEOPLE & LEADERSHIP // PURPOSE",
+      "title": "Performance Management and Feedback",
+      "body": "Provide specific feedback, set expectations, and distinguish performance from system barriers. A teammate misses two handoff deadlines, affecting other technicians.",
+      "visual": "branch"
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // CORE IDEA",
+      "title": "What the lead is responsible for",
+      "body": "Provide specific feedback, set expectations, and distinguish performance from system barriers.",
+      "callout": "Feedback should describe observable behavior, impact, and a path forward.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "DEMONSTRATE // DECISION PROCESS",
+      "title": "A repeatable professional approach",
+      "body": "Work through this decision process. The steps are management actions, not terminal commands.",
+      "code": [
+        "STATE observable behavior",
+        "EXPLAIN impact",
+        "ASK for context",
+        "AGREE on expectations and support",
+        "REVIEW improvement"
+      ],
+      "highlight": 0,
+      "note": "Consider the information needed at each step and who should be consulted."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best first action",
+      "body": "A teammate misses two handoff deadlines, affecting other technicians.",
+      "code": [
+        "SCENARIO:",
+        "A teammate misses two handoff deadlines, affecting other technicians."
+      ],
+      "choices": [
+        "Criticize the person publicly",
+        "Discuss specific missed commitments privately and agree on corrective steps",
+        "Ignore the impact",
+        "Immediately remove them from the team"
+      ],
+      "answer": 1,
+      "feedback": "Feedback should describe observable behavior, impact, and a path forward."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD // JUDGMENT",
+      "title": "Why context matters",
+      "body": "Performance conversations should separate skill gaps, resource constraints, and conduct issues.",
+      "note": "Avoid memorizing one universal answer. Assess urgency, evidence, people, policy, and consequences.",
+      "facts": [
+        "Clarify the facts before assuming intent or choosing a remedy.",
+        "Consider both team well-being and service or project outcomes.",
+        "Document decisions and verify whether the intervention worked."
+      ]
+    },
+    {
+      "id": "case-study",
+      "type": "code",
+      "eyebrow": "ANALYZE // WORKED EXAMPLE",
+      "title": "Trace the decision and its consequences",
+      "body": "Use the steps to predict how a team lead could handle the situation. Identify where new evidence could change the plan.",
+      "code": [
+        "STATE observable behavior",
+        "EXPLAIN impact",
+        "ASK for context",
+        "AGREE on expectations and support",
+        "REVIEW improvement"
+      ],
+      "highlight": 3,
+      "note": "Performance conversations should separate skill gaps, resource constraints, and conduct issues."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Transfer the skill to a new situation",
+      "body": "The missed deadlines were caused by a shared tool outage.",
+      "code": [
+        "NEW SITUATION:",
+        "The missed deadlines were caused by a shared tool outage."
+      ],
+      "choices": [
+        "Blame the technician anyway",
+        "Correct the blocker and revise the plan",
+        "Erase all records",
+        "Punish the whole team"
+      ],
+      "answer": 1,
+      "feedback": "Address the system issue and adjust expectations fairly."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Lead a team exercise",
+      "body": "Role-play a private feedback conversation using evidence and follow-up criteria.",
+      "note": "Rotate roles. Record the decision, why it was chosen, the communication made, and evidence of the result.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Provide specific feedback, set expectations, and distinguish performance from system barriers.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

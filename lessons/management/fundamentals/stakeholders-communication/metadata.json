@@ -1,0 +1,20 @@
+{
+  "id": "management-stakeholders-communication",
+  "title": "Stakeholders and Communication",
+  "description": "Stakeholders have different interests and influence. Communication must specify audience, message, timing, and channel.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "fundamentals",
+    "capm",
+    "pmp",
+    "project-management"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}

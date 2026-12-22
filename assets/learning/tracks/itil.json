@@ -1,0 +1,21 @@
+{
+  "id": "itil",
+  "title": "IT Service Management Foundations",
+  "status": "foundational",
+  "note": "Learning sequence only; not a verified mapping to a specific current certification exam syllabus.",
+  "modules": [
+    {
+      "id": "core",
+      "title": "Recommended lessons",
+      "resources": [
+        "management-projects-operations",
+        "management-service-value",
+        "management-incident-request-problem",
+        "management-change-enablement",
+        "management-service-level-improvement",
+        "management-stakeholders-communication",
+        "management-team-leadership"
+      ]
+    }
+  ]
+}

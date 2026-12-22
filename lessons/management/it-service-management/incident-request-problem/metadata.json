@@ -1,0 +1,20 @@
+{
+  "id": "management-incident-request-problem",
+  "title": "Incidents, Requests, and Problems",
+  "description": "Incidents restore disrupted services; service requests fulfill predefined needs; problem management addresses causes of incidents.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "it-service-management",
+    "capm",
+    "pmp",
+    "itil"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}

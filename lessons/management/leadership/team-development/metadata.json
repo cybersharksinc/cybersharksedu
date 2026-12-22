@@ -1,0 +1,20 @@
+{
+  "id": "management-team-development",
+  "title": "Building High-Performing Teams",
+  "description": "Build trust, shared norms, accountability, and psychological safety.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "team-development"
+  ],
+  "version": "2.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP"
+  ]
+}

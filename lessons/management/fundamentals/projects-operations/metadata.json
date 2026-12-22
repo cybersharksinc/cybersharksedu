@@ -1,0 +1,20 @@
+{
+  "id": "management-projects-operations",
+  "title": "Projects, Operations, and Services",
+  "description": "A project creates a unique outcome and ends; operations repeatedly deliver services. The launch is a project; handling tickets afterward is operations.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "fundamentals",
+    "capm",
+    "pmp",
+    "project-management"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}

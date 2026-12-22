@@ -1,0 +1,20 @@
+{
+  "id": "management-service-level-improvement",
+  "title": "Service Levels and Continual Improvement",
+  "description": "Choose meaningful service measures, analyze trends, prioritize improvements, and verify whether changes help.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "it-service-management",
+    "capm",
+    "pmp",
+    "itil"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}

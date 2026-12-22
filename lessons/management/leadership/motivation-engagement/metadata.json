@@ -1,0 +1,20 @@
+{
+  "id": "management-motivation-engagement",
+  "title": "Motivation and Team Engagement",
+  "description": "Identify barriers to engagement and choose appropriate recognition and autonomy.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "motivation-engagement"
+  ],
+  "version": "2.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP"
+  ]
+}

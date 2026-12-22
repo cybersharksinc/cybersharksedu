@@ -1,0 +1,20 @@
+{
+  "id": "management-change-enablement",
+  "title": "Change Enablement and Configuration",
+  "description": "Assess risk, authorization, scheduling, implementation, rollback, and configuration dependencies before making changes.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "it-service-management",
+    "capm",
+    "pmp",
+    "itil"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}

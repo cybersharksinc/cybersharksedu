@@ -1,0 +1,20 @@
+{
+  "id": "management-coaching-training",
+  "title": "Coaching, Mentoring, and Training",
+  "description": "Identify skill gaps, choose learning interventions, and verify skill transfer.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "coaching-training"
+  ],
+  "version": "2.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP"
+  ]
+}

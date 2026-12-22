@@ -1,0 +1,20 @@
+{
+  "id": "management-remote-teams",
+  "title": "Remote and Distributed Team Coordination",
+  "description": "Coordinate time zones, asynchronous work, handoffs, and inclusive communication.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "remote-teams"
+  ],
+  "version": "2.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP"
+  ]
+}

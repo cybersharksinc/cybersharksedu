@@ -1,0 +1,171 @@
+{
+  "id": "management-coaching-training",
+  "version": "2.0.0",
+  "title": "Coaching, Mentoring, and Training",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "coaching-training"
+  ],
+  "prerequisites": [
+    "management-team-leadership"
+  ],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-coaching-training",
+    "title": "Warm-Up Challenge: Coaching, Mentoring, and Training",
+    "prompt": "Before the explanation, make your best prediction. Use the scenario to reason about what a professional lead should do. A new technician repeatedly misconfigures file permissions despite receiving a written guide.",
+    "code": [
+      "SCENARIO:",
+      "A new technician repeatedly misconfigures file permissions despite receiving a written guide.",
+      "",
+      "QUESTION:",
+      "What is the most useful next step?"
+    ],
+    "choices": [
+      "Send the same guide again",
+      "Observe the task, identify the gap, then provide guided practice",
+      "Remove all future tasks",
+      "Record the technician as incapable"
+    ],
+    "answer": 1,
+    "explanation": "Training should respond to an observed gap and include practice and feedback."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "PEOPLE & LEADERSHIP // PURPOSE",
+      "title": "Coaching, Mentoring, and Training",
+      "body": "Identify skill gaps, choose learning interventions, and verify skill transfer. A new technician repeatedly misconfigures file permissions despite receiving a written guide.",
+      "visual": "branch"
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // CORE IDEA",
+      "title": "What the lead is responsible for",
+      "body": "Identify skill gaps, choose learning interventions, and verify skill transfer.",
+      "callout": "Training should respond to an observed gap and include practice and feedback.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "DEMONSTRATE // DECISION PROCESS",
+      "title": "A repeatable professional approach",
+      "body": "Work through this decision process. The steps are management actions, not terminal commands.",
+      "code": [
+        "OBSERVE task performance",
+        "DIAGNOSE knowledge versus process gaps",
+        "SELECT coaching or training",
+        "PRACTICE with feedback",
+        "VERIFY independent performance"
+      ],
+      "highlight": 0,
+      "note": "Consider the information needed at each step and who should be consulted."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best first action",
+      "body": "A new technician repeatedly misconfigures file permissions despite receiving a written guide.",
+      "code": [
+        "SCENARIO:",
+        "A new technician repeatedly misconfigures file permissions despite receiving a written guide."
+      ],
+      "choices": [
+        "Send the same guide again",
+        "Observe the task, identify the gap, then provide guided practice",
+        "Remove all future tasks",
+        "Record the technician as incapable"
+      ],
+      "answer": 1,
+      "feedback": "Training should respond to an observed gap and include practice and feedback."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD // JUDGMENT",
+      "title": "Why context matters",
+      "body": "Coaching targets current performance; mentoring often supports longer-term growth.",
+      "note": "Avoid memorizing one universal answer. Assess urgency, evidence, people, policy, and consequences.",
+      "facts": [
+        "Clarify the facts before assuming intent or choosing a remedy.",
+        "Consider both team well-being and service or project outcomes.",
+        "Document decisions and verify whether the intervention worked."
+      ]
+    },
+    {
+      "id": "case-study",
+      "type": "code",
+      "eyebrow": "ANALYZE // WORKED EXAMPLE",
+      "title": "Trace the decision and its consequences",
+      "body": "Use the steps to predict how a team lead could handle the situation. Identify where new evidence could change the plan.",
+      "code": [
+        "OBSERVE task performance",
+        "DIAGNOSE knowledge versus process gaps",
+        "SELECT coaching or training",
+        "PRACTICE with feedback",
+        "VERIFY independent performance"
+      ],
+      "highlight": 3,
+      "note": "Coaching targets current performance; mentoring often supports longer-term growth."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Transfer the skill to a new situation",
+      "body": "A technician passes a quiz but still cannot apply the procedure.",
+      "code": [
+        "NEW SITUATION:",
+        "A technician passes a quiz but still cannot apply the procedure."
+      ],
+      "choices": [
+        "Count the quiz as proof of mastery",
+        "Provide supervised practice and recheck performance",
+        "Stop offering training",
+        "Assign a harder task immediately"
+      ],
+      "answer": 1,
+      "feedback": "Assess performance through a realistic task."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Lead a team exercise",
+      "body": "Create a micro-training plan with demonstration, practice, and independent verification.",
+      "note": "Rotate roles. Record the decision, why it was chosen, the communication made, and evidence of the result.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Identify skill gaps, choose learning interventions, and verify skill transfer.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

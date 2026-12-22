@@ -1,0 +1,170 @@
+{
+  "id": "management-change-enablement",
+  "version": "1.0.0",
+  "title": "Change Enablement and Configuration",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "it-service-management",
+    "capm",
+    "pmp",
+    "itil"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-change-enablement",
+    "title": "Warm-Up Challenge: Change Enablement and Configuration",
+    "prompt": "Before the lesson, use the scenario to make a prediction. You can change your mind after investigating. A firewall rule change may affect access to several school services.",
+    "code": [
+      "SCENARIO:",
+      "A firewall rule change may affect access to several school services.",
+      "",
+      "QUESTION:",
+      "A change is deployed successfully but the service is unavailable. What was missed?"
+    ],
+    "choices": [
+      "Verification of service outcomes",
+      "The ticket number only",
+      "The calendar color",
+      "The project nickname"
+    ],
+    "answer": 0,
+    "explanation": "Successful execution of commands does not prove the intended service remains healthy."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "MANAGEMENT // WHY IT MATTERS",
+      "title": "Change Enablement and Configuration",
+      "body": "A firewall rule change may affect access to several school services. Assess risk, authorization, scheduling, implementation, rollback, and configuration dependencies before making changes.",
+      "visual": "branch"
+    },
+    {
+      "id": "principle",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Understand the decision",
+      "body": "Assess risk, authorization, scheduling, implementation, rollback, and configuration dependencies before making changes.",
+      "callout": "Not every change requires the same approval process; risk-based models are appropriate.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "WORKED SCENARIO",
+      "title": "Follow the workflow",
+      "body": "Read this sequence as a simplified management workflow. Each line represents a decision, task, or state, not a computer command.",
+      "code": [
+        "RECORD proposed firewall change",
+        "ASSESS affected services and risk",
+        "AUTHORIZE appropriate change",
+        "IMPLEMENT with rollback ready",
+        "VERIFY and update configuration records"
+      ],
+      "highlight": 0,
+      "note": "Identify who owns each action, what evidence would confirm it, and what happens next."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best response",
+      "body": "A firewall rule change may affect access to several school services. A change is deployed successfully but the service is unavailable. What was missed?",
+      "code": [
+        "SCENARIO:",
+        "A firewall rule change may affect access to several school services."
+      ],
+      "choices": [
+        "Verification of service outcomes",
+        "The ticket number only",
+        "The calendar color",
+        "The project nickname"
+      ],
+      "answer": 0,
+      "feedback": "Successful execution of commands does not prove the intended service remains healthy."
+    },
+    {
+      "id": "underhood",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD",
+      "title": "What professionals look for",
+      "body": "Management decisions are evaluated against observable outcomes and constraints, not just whether a checklist was completed.",
+      "note": "Not every change requires the same approval process; risk-based models are appropriate.",
+      "facts": [
+        "Identify the intended outcome and affected stakeholders.",
+        "Explain the reasoning and tradeoffs behind the decision.",
+        "Verify the result with evidence and communicate what changed."
+      ]
+    },
+    {
+      "id": "second-example",
+      "type": "code",
+      "eyebrow": "ANALYZE",
+      "title": "Read the evidence",
+      "body": "Imagine you are reviewing this workflow after the fact. Identify one step that needs an owner, one possible risk, and one measure of success.",
+      "code": [
+        "RECORD proposed firewall change",
+        "ASSESS affected services and risk",
+        "AUTHORIZE appropriate change",
+        "IMPLEMENT with rollback ready",
+        "VERIFY and update configuration records"
+      ],
+      "highlight": 4,
+      "note": "A sound management process makes ownership and verification visible."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // TRANSFER",
+      "title": "Apply the principle again",
+      "body": "Which evidence best shows that a management decision was successful?",
+      "code": [
+        "OUTCOME:",
+        "VERIFY and update configuration records",
+        "",
+        "EVIDENCE: what would prove success?"
+      ],
+      "choices": [
+        "The team was busy",
+        "The lead spoke most often",
+        "The intended outcome was verified against agreed criteria",
+        "No one wrote a status report"
+      ],
+      "answer": 2,
+      "feedback": "Verification against agreed outcomes is stronger evidence than activity alone."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Try it with a team",
+      "body": "Write a change record with validation and rollback steps for a lab DNS update.",
+      "note": "Use a fictional scenario or classroom ticket set. Record your decision, the reason for it, and evidence of the outcome.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Assess risk, authorization, scheduling, implementation, rollback, and configuration dependencies before making changes.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

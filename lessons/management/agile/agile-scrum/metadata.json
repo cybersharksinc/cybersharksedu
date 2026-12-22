@@ -1,0 +1,20 @@
+{
+  "id": "management-agile-scrum",
+  "title": "Agile Values and Scrum",
+  "description": "Scrum defines accountabilities, events, and artifacts to support iterative delivery and inspection.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "agile",
+    "capm",
+    "pmp",
+    "project-management"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}

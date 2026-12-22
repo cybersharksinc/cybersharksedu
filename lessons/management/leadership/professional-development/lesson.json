@@ -1,0 +1,171 @@
+{
+  "id": "management-professional-development",
+  "version": "2.0.0",
+  "title": "Professional Development and Career Growth",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "professional-development"
+  ],
+  "prerequisites": [
+    "management-team-leadership"
+  ],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-professional-development",
+    "title": "Warm-Up Challenge: Professional Development and Career Growth",
+    "prompt": "Before the explanation, make your best prediction. Use the scenario to reason about what a professional lead should do. A technician wants to move toward incident response but has no relevant assignments.",
+    "code": [
+      "SCENARIO:",
+      "A technician wants to move toward incident response but has no relevant assignments.",
+      "",
+      "QUESTION:",
+      "What should the lead propose?"
+    ],
+    "choices": [
+      "Promise an immediate promotion",
+      "Agree on a development goal, learning resources, and supervised opportunities",
+      "Assign unrelated busywork",
+      "Discourage specialization"
+    ],
+    "answer": 1,
+    "explanation": "Development plans need attainable experiences and review points, not just course recommendations."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "PEOPLE & LEADERSHIP // PURPOSE",
+      "title": "Professional Development and Career Growth",
+      "body": "Build development plans, learning goals, knowledge transfer, and succession coverage. A technician wants to move toward incident response but has no relevant assignments.",
+      "visual": "branch"
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // CORE IDEA",
+      "title": "What the lead is responsible for",
+      "body": "Build development plans, learning goals, knowledge transfer, and succession coverage.",
+      "callout": "Development plans need attainable experiences and review points, not just course recommendations.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "DEMONSTRATE // DECISION PROCESS",
+      "title": "A repeatable professional approach",
+      "body": "Work through this decision process. The steps are management actions, not terminal commands.",
+      "code": [
+        "DISCUSS interests and organizational needs",
+        "DEFINE measurable learning goals",
+        "SELECT practice and mentorship",
+        "SCHEDULE checkpoints",
+        "DOCUMENT demonstrated growth"
+      ],
+      "highlight": 0,
+      "note": "Consider the information needed at each step and who should be consulted."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best first action",
+      "body": "A technician wants to move toward incident response but has no relevant assignments.",
+      "code": [
+        "SCENARIO:",
+        "A technician wants to move toward incident response but has no relevant assignments."
+      ],
+      "choices": [
+        "Promise an immediate promotion",
+        "Agree on a development goal, learning resources, and supervised opportunities",
+        "Assign unrelated busywork",
+        "Discourage specialization"
+      ],
+      "answer": 1,
+      "feedback": "Development plans need attainable experiences and review points, not just course recommendations."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD // JUDGMENT",
+      "title": "Why context matters",
+      "body": "Certifications may support development, but job-ready competence also requires practice.",
+      "note": "Avoid memorizing one universal answer. Assess urgency, evidence, people, policy, and consequences.",
+      "facts": [
+        "Clarify the facts before assuming intent or choosing a remedy.",
+        "Consider both team well-being and service or project outcomes.",
+        "Document decisions and verify whether the intervention worked."
+      ]
+    },
+    {
+      "id": "case-study",
+      "type": "code",
+      "eyebrow": "ANALYZE // WORKED EXAMPLE",
+      "title": "Trace the decision and its consequences",
+      "body": "Use the steps to predict how a team lead could handle the situation. Identify where new evidence could change the plan.",
+      "code": [
+        "DISCUSS interests and organizational needs",
+        "DEFINE measurable learning goals",
+        "SELECT practice and mentorship",
+        "SCHEDULE checkpoints",
+        "DOCUMENT demonstrated growth"
+      ],
+      "highlight": 3,
+      "note": "Certifications may support development, but job-ready competence also requires practice."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Transfer the skill to a new situation",
+      "body": "The only person who maintains a critical server is leaving next month.",
+      "code": [
+        "NEW SITUATION:",
+        "The only person who maintains a critical server is leaving next month."
+      ],
+      "choices": [
+        "Wait until the last day",
+        "Plan succession and validate knowledge transfer",
+        "Disable the server",
+        "Assume the replacement will learn alone"
+      ],
+      "answer": 1,
+      "feedback": "Arrange documentation, shadowing, and verified handover."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Lead a team exercise",
+      "body": "Write a 30-day development plan and a knowledge-transfer checklist.",
+      "note": "Rotate roles. Record the decision, why it was chosen, the communication made, and evidence of the result.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Build development plans, learning goals, knowledge transfer, and succession coverage.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "management-leadership-styles",
+  "title": "Leadership Styles and Servant Leadership",
+  "description": "Choose a leadership approach based on team capability, urgency, and constraints.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "leadership-styles"
+  ],
+  "version": "2.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP"
+  ]
+}

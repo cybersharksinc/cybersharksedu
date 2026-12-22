@@ -1,0 +1,171 @@
+{
+  "id": "management-remote-teams",
+  "version": "2.0.0",
+  "title": "Remote and Distributed Team Coordination",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "remote-teams"
+  ],
+  "prerequisites": [
+    "management-team-leadership"
+  ],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-remote-teams",
+    "title": "Warm-Up Challenge: Remote and Distributed Team Coordination",
+    "prompt": "Before the explanation, make your best prediction. Use the scenario to reason about what a professional lead should do. A remote teammate misses a decision made in an informal hallway conversation.",
+    "code": [
+      "SCENARIO:",
+      "A remote teammate misses a decision made in an informal hallway conversation.",
+      "",
+      "QUESTION:",
+      "What should the lead change?"
+    ],
+    "choices": [
+      "Exclude the teammate",
+      "Record decisions in a shared channel and clarify ownership",
+      "Require everyone to be online constantly",
+      "Cancel all informal discussions"
+    ],
+    "answer": 1,
+    "explanation": "Distributed teams need explicit, accessible decisions and handoffs."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "PEOPLE & LEADERSHIP // PURPOSE",
+      "title": "Remote and Distributed Team Coordination",
+      "body": "Coordinate time zones, asynchronous work, handoffs, and inclusive communication. A remote teammate misses a decision made in an informal hallway conversation.",
+      "visual": "branch"
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // CORE IDEA",
+      "title": "What the lead is responsible for",
+      "body": "Coordinate time zones, asynchronous work, handoffs, and inclusive communication.",
+      "callout": "Distributed teams need explicit, accessible decisions and handoffs.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "DEMONSTRATE // DECISION PROCESS",
+      "title": "A repeatable professional approach",
+      "body": "Work through this decision process. The steps are management actions, not terminal commands.",
+      "code": [
+        "SET communication norms",
+        "DOCUMENT decisions",
+        "IDENTIFY owners and deadlines",
+        "PLAN time-zone overlap",
+        "VERIFY handoffs"
+      ],
+      "highlight": 0,
+      "note": "Consider the information needed at each step and who should be consulted."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best first action",
+      "body": "A remote teammate misses a decision made in an informal hallway conversation.",
+      "code": [
+        "SCENARIO:",
+        "A remote teammate misses a decision made in an informal hallway conversation."
+      ],
+      "choices": [
+        "Exclude the teammate",
+        "Record decisions in a shared channel and clarify ownership",
+        "Require everyone to be online constantly",
+        "Cancel all informal discussions"
+      ],
+      "answer": 1,
+      "feedback": "Distributed teams need explicit, accessible decisions and handoffs."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD // JUDGMENT",
+      "title": "Why context matters",
+      "body": "Remote participation requires more than video meetings; asynchronous records are essential.",
+      "note": "Avoid memorizing one universal answer. Assess urgency, evidence, people, policy, and consequences.",
+      "facts": [
+        "Clarify the facts before assuming intent or choosing a remedy.",
+        "Consider both team well-being and service or project outcomes.",
+        "Document decisions and verify whether the intervention worked."
+      ]
+    },
+    {
+      "id": "case-study",
+      "type": "code",
+      "eyebrow": "ANALYZE // WORKED EXAMPLE",
+      "title": "Trace the decision and its consequences",
+      "body": "Use the steps to predict how a team lead could handle the situation. Identify where new evidence could change the plan.",
+      "code": [
+        "SET communication norms",
+        "DOCUMENT decisions",
+        "IDENTIFY owners and deadlines",
+        "PLAN time-zone overlap",
+        "VERIFY handoffs"
+      ],
+      "highlight": 3,
+      "note": "Remote participation requires more than video meetings; asynchronous records are essential."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Transfer the skill to a new situation",
+      "body": "Two teams in different time zones keep reopening the same incident.",
+      "code": [
+        "NEW SITUATION:",
+        "Two teams in different time zones keep reopening the same incident."
+      ],
+      "choices": [
+        "Rely on memory",
+        "Document a shared handoff and confirm receipt",
+        "Create duplicate tickets",
+        "Wait for a full-team meeting"
+      ],
+      "answer": 1,
+      "feedback": "Use a structured handoff with status, evidence, owner, and next action."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Lead a team exercise",
+      "body": "Run a shift handoff with one team receiving only written updates.",
+      "note": "Rotate roles. Record the decision, why it was chosen, the communication made, and evidence of the result.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Coordinate time zones, asynchronous work, handoffs, and inclusive communication.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

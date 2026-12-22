@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Incidents, Requests, and Problems | Cybersharks</title>
+  </head>
+  <body>
+    <div id="lesson-root" data-lesson="lesson.json"></div>
+    <script>
+      (() => {
+        'use strict';
+        const marker = '/lessons/';
+        const index = location.pathname.indexOf(marker);
+        const siteRoot = index >= 0 ? location.pathname.slice(0, index + 1) : '/';
+        const loader = document.createElement('script');
+        loader.src = siteRoot + 'assets/lessons/loader.js';
+        document.head.append(loader);
+      })();
+    </script>
+  </body>
+</html>

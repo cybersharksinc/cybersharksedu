@@ -1,0 +1,20 @@
+{
+  "id": "management-performance-feedback",
+  "title": "Performance Management and Feedback",
+  "description": "Provide specific feedback, set expectations, and distinguish performance from system barriers.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "performance-feedback"
+  ],
+  "version": "2.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP"
+  ]
+}

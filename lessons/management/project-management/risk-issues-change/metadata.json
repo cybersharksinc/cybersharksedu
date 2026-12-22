@@ -1,0 +1,20 @@
+{
+  "id": "management-risk-issues-change",
+  "title": "Risks, Issues, and Change Control",
+  "description": "A risk is uncertain; an issue is occurring or has occurred. Evaluate probability and impact, assign owners, and respond to changes deliberately.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "project-management",
+    "capm",
+    "pmp",
+    "project-management"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}

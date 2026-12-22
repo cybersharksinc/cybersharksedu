@@ -1,0 +1,20 @@
+{
+  "id": "management-kanban-flow",
+  "title": "Kanban, WIP, and Flow",
+  "description": "Visualize workflow, limit work in progress, manage flow, and inspect bottlenecks.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "agile",
+    "capm",
+    "pmp",
+    "project-management"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}

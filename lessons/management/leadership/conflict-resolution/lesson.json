@@ -1,0 +1,171 @@
+{
+  "id": "management-conflict-resolution",
+  "version": "2.0.0",
+  "title": "Conflict Resolution and Negotiation",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "conflict-resolution"
+  ],
+  "prerequisites": [
+    "management-team-leadership"
+  ],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-conflict-resolution",
+    "title": "Warm-Up Challenge: Conflict Resolution and Negotiation",
+    "prompt": "Before the explanation, make your best prediction. Use the scenario to reason about what a professional lead should do. Two technicians disagree about whether a recurring outage is caused by DNS or authentication.",
+    "code": [
+      "SCENARIO:",
+      "Two technicians disagree about whether a recurring outage is caused by DNS or authentication.",
+      "",
+      "QUESTION:",
+      "What should the lead do first?"
+    ],
+    "choices": [
+      "Choose the loudest technician",
+      "Gather evidence and hear both perspectives",
+      "Escalate immediately without discussion",
+      "Ignore the dispute"
+    ],
+    "answer": 1,
+    "explanation": "Understand the technical evidence and interests before deciding how to resolve the disagreement."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "PEOPLE & LEADERSHIP // PURPOSE",
+      "title": "Conflict Resolution and Negotiation",
+      "body": "Diagnose disagreement, facilitate collaboration, and escalate appropriately. Two technicians disagree about whether a recurring outage is caused by DNS or authentication.",
+      "visual": "branch"
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // CORE IDEA",
+      "title": "What the lead is responsible for",
+      "body": "Diagnose disagreement, facilitate collaboration, and escalate appropriately.",
+      "callout": "Understand the technical evidence and interests before deciding how to resolve the disagreement.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "DEMONSTRATE // DECISION PROCESS",
+      "title": "A repeatable professional approach",
+      "body": "Work through this decision process. The steps are management actions, not terminal commands.",
+      "code": [
+        "SEPARATE facts from assumptions",
+        "LISTEN to each perspective",
+        "IDENTIFY shared interests",
+        "AGREE on a testable resolution",
+        "DOCUMENT follow-up"
+      ],
+      "highlight": 0,
+      "note": "Consider the information needed at each step and who should be consulted."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best first action",
+      "body": "Two technicians disagree about whether a recurring outage is caused by DNS or authentication.",
+      "code": [
+        "SCENARIO:",
+        "Two technicians disagree about whether a recurring outage is caused by DNS or authentication."
+      ],
+      "choices": [
+        "Choose the loudest technician",
+        "Gather evidence and hear both perspectives",
+        "Escalate immediately without discussion",
+        "Ignore the dispute"
+      ],
+      "answer": 1,
+      "feedback": "Understand the technical evidence and interests before deciding how to resolve the disagreement."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD // JUDGMENT",
+      "title": "Why context matters",
+      "body": "Conflict about a technical approach can be constructive; harassment or safety concerns may require immediate formal escalation.",
+      "note": "Avoid memorizing one universal answer. Assess urgency, evidence, people, policy, and consequences.",
+      "facts": [
+        "Clarify the facts before assuming intent or choosing a remedy.",
+        "Consider both team well-being and service or project outcomes.",
+        "Document decisions and verify whether the intervention worked."
+      ]
+    },
+    {
+      "id": "case-study",
+      "type": "code",
+      "eyebrow": "ANALYZE // WORKED EXAMPLE",
+      "title": "Trace the decision and its consequences",
+      "body": "Use the steps to predict how a team lead could handle the situation. Identify where new evidence could change the plan.",
+      "code": [
+        "SEPARATE facts from assumptions",
+        "LISTEN to each perspective",
+        "IDENTIFY shared interests",
+        "AGREE on a testable resolution",
+        "DOCUMENT follow-up"
+      ],
+      "highlight": 3,
+      "note": "Conflict about a technical approach can be constructive; harassment or safety concerns may require immediate formal escalation."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Transfer the skill to a new situation",
+      "body": "A teammate reports threatening behavior during the dispute.",
+      "code": [
+        "NEW SITUATION:",
+        "A teammate reports threatening behavior during the dispute."
+      ],
+      "choices": [
+        "Insist on informal mediation only",
+        "Follow safeguarding and escalation procedures",
+        "Publish the complaint to the whole team",
+        "Ignore it until delivery"
+      ],
+      "answer": 1,
+      "feedback": "Prioritize safety and use the appropriate reporting process."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Lead a team exercise",
+      "body": "Practice a mediated disagreement about a change window with a neutral observer.",
+      "note": "Rotate roles. Record the decision, why it was chosen, the communication made, and evidence of the result.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Diagnose disagreement, facilitate collaboration, and escalate appropriately.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

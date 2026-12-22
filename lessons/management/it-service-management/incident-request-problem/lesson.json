@@ -1,0 +1,168 @@
+{
+  "id": "management-incident-request-problem",
+  "version": "1.0.0",
+  "title": "Incidents, Requests, and Problems",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "it-service-management",
+    "capm",
+    "pmp",
+    "itil"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-incident-request-problem",
+    "title": "Warm-Up Challenge: Incidents, Requests, and Problems",
+    "prompt": "Before the lesson, use the scenario to make a prediction. You can change your mind after investigating. The service desk receives a password reset, a network outage, and recurring printer failures.",
+    "code": [
+      "SCENARIO:",
+      "The service desk receives a password reset, a network outage, and recurring printer failures.",
+      "",
+      "QUESTION:",
+      "A printer fails repeatedly after temporary fixes. What should happen beyond restoring service?"
+    ],
+    "choices": [
+      "Open a problem investigation",
+      "Delete prior tickets",
+      "Classify every ticket as a request",
+      "Stop documenting"
+    ],
+    "answer": 0,
+    "explanation": "Recurring incidents warrant investigation into underlying causes while service restoration continues."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "MANAGEMENT // WHY IT MATTERS",
+      "title": "Incidents, Requests, and Problems",
+      "body": "The service desk receives a password reset, a network outage, and recurring printer failures. Incidents restore disrupted services; service requests fulfill predefined needs; problem management addresses causes of incidents.",
+      "visual": "branch"
+    },
+    {
+      "id": "principle",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Understand the decision",
+      "body": "Incidents restore disrupted services; service requests fulfill predefined needs; problem management addresses causes of incidents.",
+      "callout": "Priority is not always the same as ticket creation order.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "WORKED SCENARIO",
+      "title": "Follow the workflow",
+      "body": "Read this sequence as a simplified management workflow. Each line represents a decision, task, or state, not a computer command.",
+      "code": [
+        "INCIDENT: restore classroom Wi-Fi",
+        "REQUEST: provision approved account",
+        "PROBLEM: investigate recurring Wi-Fi drops",
+        "KNOWLEDGE: document verified workaround"
+      ],
+      "highlight": 0,
+      "note": "Identify who owns each action, what evidence would confirm it, and what happens next."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best response",
+      "body": "The service desk receives a password reset, a network outage, and recurring printer failures. A printer fails repeatedly after temporary fixes. What should happen beyond restoring service?",
+      "code": [
+        "SCENARIO:",
+        "The service desk receives a password reset, a network outage, and recurring printer failures."
+      ],
+      "choices": [
+        "Open a problem investigation",
+        "Delete prior tickets",
+        "Classify every ticket as a request",
+        "Stop documenting"
+      ],
+      "answer": 0,
+      "feedback": "Recurring incidents warrant investigation into underlying causes while service restoration continues."
+    },
+    {
+      "id": "underhood",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD",
+      "title": "What professionals look for",
+      "body": "Management decisions are evaluated against observable outcomes and constraints, not just whether a checklist was completed.",
+      "note": "Priority is not always the same as ticket creation order.",
+      "facts": [
+        "Identify the intended outcome and affected stakeholders.",
+        "Explain the reasoning and tradeoffs behind the decision.",
+        "Verify the result with evidence and communicate what changed."
+      ]
+    },
+    {
+      "id": "second-example",
+      "type": "code",
+      "eyebrow": "ANALYZE",
+      "title": "Read the evidence",
+      "body": "Imagine you are reviewing this workflow after the fact. Identify one step that needs an owner, one possible risk, and one measure of success.",
+      "code": [
+        "INCIDENT: restore classroom Wi-Fi",
+        "REQUEST: provision approved account",
+        "PROBLEM: investigate recurring Wi-Fi drops",
+        "KNOWLEDGE: document verified workaround"
+      ],
+      "highlight": 3,
+      "note": "A sound management process makes ownership and verification visible."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // TRANSFER",
+      "title": "Apply the principle again",
+      "body": "Which evidence best shows that a management decision was successful?",
+      "code": [
+        "OUTCOME:",
+        "KNOWLEDGE: document verified workaround",
+        "",
+        "EVIDENCE: what would prove success?"
+      ],
+      "choices": [
+        "The team was busy",
+        "The lead spoke most often",
+        "The intended outcome was verified against agreed criteria",
+        "No one wrote a status report"
+      ],
+      "answer": 2,
+      "feedback": "Verification against agreed outcomes is stronger evidence than activity alone."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Try it with a team",
+      "body": "Classify a six-ticket queue and justify priority based on impact and urgency.",
+      "note": "Use a fictional scenario or classroom ticket set. Record your decision, the reason for it, and evidence of the outcome.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Incidents restore disrupted services; service requests fulfill predefined needs; problem management addresses causes of incidents.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

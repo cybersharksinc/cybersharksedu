@@ -1,0 +1,20 @@
+{
+  "id": "management-scope-requirements",
+  "title": "Scope, Requirements, and Acceptance",
+  "description": "Requirements describe needs; scope defines what will be delivered; acceptance criteria specify how completion is verified.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "project-management",
+    "capm",
+    "pmp",
+    "project-management"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}

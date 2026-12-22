@@ -1,0 +1,168 @@
+{
+  "id": "management-service-value",
+  "version": "1.0.0",
+  "title": "IT Services and Value",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "it-service-management",
+    "capm",
+    "pmp",
+    "itil"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-service-value",
+    "title": "Warm-Up Challenge: IT Services and Value",
+    "prompt": "Before the lesson, use the scenario to make a prediction. You can change your mind after investigating. A school provides identity, printing, and classroom Wi-Fi services.",
+    "code": [
+      "SCENARIO:",
+      "A school provides identity, printing, and classroom Wi-Fi services.",
+      "",
+      "QUESTION:",
+      "Wi-Fi has all requested features but fails daily. What is weak?"
+    ],
+    "choices": [
+      "Utility only",
+      "Warranty / fitness for use",
+      "The project title",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "A service can have the right capabilities but still fail to meet availability and reliability needs."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "MANAGEMENT // WHY IT MATTERS",
+      "title": "IT Services and Value",
+      "body": "A school provides identity, printing, and classroom Wi-Fi services. Service management co-creates value with users and stakeholders through outcomes, utility, and warranty.",
+      "visual": "branch"
+    },
+    {
+      "id": "principle",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Understand the decision",
+      "body": "Service management co-creates value with users and stakeholders through outcomes, utility, and warranty.",
+      "callout": "ITIL practices support value streams rather than existing as isolated silos.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "WORKED SCENARIO",
+      "title": "Follow the workflow",
+      "body": "Read this sequence as a simplified management workflow. Each line represents a decision, task, or state, not a computer command.",
+      "code": [
+        "USER OUTCOME: access class materials",
+        "UTILITY: Wi-Fi enables connectivity",
+        "WARRANTY: service is available and secure",
+        "MEASURE: availability and user experience"
+      ],
+      "highlight": 0,
+      "note": "Identify who owns each action, what evidence would confirm it, and what happens next."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best response",
+      "body": "A school provides identity, printing, and classroom Wi-Fi services. Wi-Fi has all requested features but fails daily. What is weak?",
+      "code": [
+        "SCENARIO:",
+        "A school provides identity, printing, and classroom Wi-Fi services."
+      ],
+      "choices": [
+        "Utility only",
+        "Warranty / fitness for use",
+        "The project title",
+        "Nothing"
+      ],
+      "answer": 1,
+      "feedback": "A service can have the right capabilities but still fail to meet availability and reliability needs."
+    },
+    {
+      "id": "underhood",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD",
+      "title": "What professionals look for",
+      "body": "Management decisions are evaluated against observable outcomes and constraints, not just whether a checklist was completed.",
+      "note": "ITIL practices support value streams rather than existing as isolated silos.",
+      "facts": [
+        "Identify the intended outcome and affected stakeholders.",
+        "Explain the reasoning and tradeoffs behind the decision.",
+        "Verify the result with evidence and communicate what changed."
+      ]
+    },
+    {
+      "id": "second-example",
+      "type": "code",
+      "eyebrow": "ANALYZE",
+      "title": "Read the evidence",
+      "body": "Imagine you are reviewing this workflow after the fact. Identify one step that needs an owner, one possible risk, and one measure of success.",
+      "code": [
+        "USER OUTCOME: access class materials",
+        "UTILITY: Wi-Fi enables connectivity",
+        "WARRANTY: service is available and secure",
+        "MEASURE: availability and user experience"
+      ],
+      "highlight": 3,
+      "note": "A sound management process makes ownership and verification visible."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // TRANSFER",
+      "title": "Apply the principle again",
+      "body": "Which evidence best shows that a management decision was successful?",
+      "code": [
+        "OUTCOME:",
+        "MEASURE: availability and user experience",
+        "",
+        "EVIDENCE: what would prove success?"
+      ],
+      "choices": [
+        "The team was busy",
+        "The lead spoke most often",
+        "The intended outcome was verified against agreed criteria",
+        "No one wrote a status report"
+      ],
+      "answer": 2,
+      "feedback": "Verification against agreed outcomes is stronger evidence than activity alone."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Try it with a team",
+      "body": "Map a classroom service to users, outcomes, utility, and warranty.",
+      "note": "Use a fictional scenario or classroom ticket set. Record your decision, the reason for it, and evidence of the outcome.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Service management co-creates value with users and stakeholders through outcomes, utility, and warranty.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

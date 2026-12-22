@@ -1,0 +1,20 @@
+{
+  "id": "management-quality-cost-performance",
+  "title": "Quality, Cost, and Project Performance",
+  "description": "Schedule, budget, scope, and quality are related constraints. Monitor evidence, not just activity counts.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "project-management",
+    "capm",
+    "pmp",
+    "project-management"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}

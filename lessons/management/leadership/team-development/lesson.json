@@ -1,0 +1,171 @@
+{
+  "id": "management-team-development",
+  "version": "2.0.0",
+  "title": "Building High-Performing Teams",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "team-development"
+  ],
+  "prerequisites": [
+    "management-team-leadership"
+  ],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-team-development",
+    "title": "Warm-Up Challenge: Building High-Performing Teams",
+    "prompt": "Before the explanation, make your best prediction. Use the scenario to reason about what a professional lead should do. A new team avoids reporting mistakes because the previous lead punished anyone who spoke up.",
+    "code": [
+      "SCENARIO:",
+      "A new team avoids reporting mistakes because the previous lead punished anyone who spoke up.",
+      "",
+      "QUESTION:",
+      "What should the new lead prioritize?"
+    ],
+    "choices": [
+      "Publicly rank mistakes",
+      "Model respectful incident review and clear reporting norms",
+      "Stop recording incidents",
+      "Promise there will never be consequences"
+    ],
+    "answer": 1,
+    "explanation": "Learning-oriented reviews and clear accountability can coexist."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "PEOPLE & LEADERSHIP // PURPOSE",
+      "title": "Building High-Performing Teams",
+      "body": "Build trust, shared norms, accountability, and psychological safety. A new team avoids reporting mistakes because the previous lead punished anyone who spoke up.",
+      "visual": "branch"
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // CORE IDEA",
+      "title": "What the lead is responsible for",
+      "body": "Build trust, shared norms, accountability, and psychological safety.",
+      "callout": "Learning-oriented reviews and clear accountability can coexist.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "DEMONSTRATE // DECISION PROCESS",
+      "title": "A repeatable professional approach",
+      "body": "Work through this decision process. The steps are management actions, not terminal commands.",
+      "code": [
+        "SET shared purpose and working agreements",
+        "INVITE concerns and questions",
+        "MAKE ownership visible",
+        "REVIEW outcomes without blame",
+        "IMPROVE norms together"
+      ],
+      "highlight": 0,
+      "note": "Consider the information needed at each step and who should be consulted."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best first action",
+      "body": "A new team avoids reporting mistakes because the previous lead punished anyone who spoke up.",
+      "code": [
+        "SCENARIO:",
+        "A new team avoids reporting mistakes because the previous lead punished anyone who spoke up."
+      ],
+      "choices": [
+        "Publicly rank mistakes",
+        "Model respectful incident review and clear reporting norms",
+        "Stop recording incidents",
+        "Promise there will never be consequences"
+      ],
+      "answer": 1,
+      "feedback": "Learning-oriented reviews and clear accountability can coexist."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD // JUDGMENT",
+      "title": "Why context matters",
+      "body": "Psychological safety is the ability to speak up without interpersonal punishment, not freedom from professional standards.",
+      "note": "Avoid memorizing one universal answer. Assess urgency, evidence, people, policy, and consequences.",
+      "facts": [
+        "Clarify the facts before assuming intent or choosing a remedy.",
+        "Consider both team well-being and service or project outcomes.",
+        "Document decisions and verify whether the intervention worked."
+      ]
+    },
+    {
+      "id": "case-study",
+      "type": "code",
+      "eyebrow": "ANALYZE // WORKED EXAMPLE",
+      "title": "Trace the decision and its consequences",
+      "body": "Use the steps to predict how a team lead could handle the situation. Identify where new evidence could change the plan.",
+      "code": [
+        "SET shared purpose and working agreements",
+        "INVITE concerns and questions",
+        "MAKE ownership visible",
+        "REVIEW outcomes without blame",
+        "IMPROVE norms together"
+      ],
+      "highlight": 3,
+      "note": "Psychological safety is the ability to speak up without interpersonal punishment, not freedom from professional standards."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Transfer the skill to a new situation",
+      "body": "The team meets deadlines but hides recurring defects.",
+      "code": [
+        "NEW SITUATION:",
+        "The team meets deadlines but hides recurring defects."
+      ],
+      "choices": [
+        "Reward silence",
+        "Invite evidence and establish transparent corrective action",
+        "Cancel testing",
+        "Assume defects are harmless"
+      ],
+      "answer": 1,
+      "feedback": "Make quality issues safe to surface and track corrective action."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Lead a team exercise",
+      "body": "Draft a team charter and conduct a short blameless retrospective.",
+      "note": "Rotate roles. Record the decision, why it was chosen, the communication made, and evidence of the result.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Build trust, shared norms, accountability, and psychological safety.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

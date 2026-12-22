@@ -1,0 +1,20 @@
+{
+  "id": "management-emotional-intelligence",
+  "title": "Emotional Intelligence and Difficult Conversations",
+  "description": "Practice self-awareness, active listening, empathy, and respectful boundaries.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "emotional-intelligence"
+  ],
+  "version": "2.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP"
+  ]
+}

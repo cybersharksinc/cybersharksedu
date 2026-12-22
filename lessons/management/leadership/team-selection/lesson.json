@@ -1,0 +1,171 @@
+{
+  "id": "management-team-selection",
+  "version": "2.0.0",
+  "title": "Team Selection and Resource Planning",
+  "category": "IT & Project Management",
+  "tags": [
+    "management",
+    "leadership",
+    "people-skills",
+    "capm",
+    "pmp",
+    "team-selection"
+  ],
+  "prerequisites": [
+    "management-team-leadership"
+  ],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-team-selection",
+    "title": "Warm-Up Challenge: Team Selection and Resource Planning",
+    "prompt": "Before the explanation, make your best prediction. Use the scenario to reason about what a professional lead should do. A migration requires Linux, networking, documentation, and user training. One expert is already overloaded.",
+    "code": [
+      "SCENARIO:",
+      "A migration requires Linux, networking, documentation, and user training. One expert is already overloaded.",
+      "",
+      "QUESTION:",
+      "How should the lead staff the project?"
+    ],
+    "choices": [
+      "Assign everything to the expert",
+      "Map skills and capacity, then distribute responsibilities and training",
+      "Assign tasks randomly",
+      "Skip documentation"
+    ],
+    "answer": 1,
+    "explanation": "Capacity and complementary skills matter as much as expertise."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "PEOPLE & LEADERSHIP // PURPOSE",
+      "title": "Team Selection and Resource Planning",
+      "body": "Match capabilities, availability, development needs, and dependencies to assignments. A migration requires Linux, networking, documentation, and user training. One expert is already overloaded.",
+      "visual": "branch"
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // CORE IDEA",
+      "title": "What the lead is responsible for",
+      "body": "Match capabilities, availability, development needs, and dependencies to assignments.",
+      "callout": "Capacity and complementary skills matter as much as expertise.",
+      "visual": "boolean"
+    },
+    {
+      "id": "workflow",
+      "type": "code",
+      "eyebrow": "DEMONSTRATE // DECISION PROCESS",
+      "title": "A repeatable professional approach",
+      "body": "Work through this decision process. The steps are management actions, not terminal commands.",
+      "code": [
+        "LIST required capabilities",
+        "CHECK capacity and constraints",
+        "ASSIGN accountable owners",
+        "PLAN coverage and training",
+        "REBALANCE when conditions change"
+      ],
+      "highlight": 0,
+      "note": "Consider the information needed at each step and who should be consulted."
+    },
+    {
+      "id": "check-1",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Choose the best first action",
+      "body": "A migration requires Linux, networking, documentation, and user training. One expert is already overloaded.",
+      "code": [
+        "SCENARIO:",
+        "A migration requires Linux, networking, documentation, and user training. One expert is already overloaded."
+      ],
+      "choices": [
+        "Assign everything to the expert",
+        "Map skills and capacity, then distribute responsibilities and training",
+        "Assign tasks randomly",
+        "Skip documentation"
+      ],
+      "answer": 1,
+      "feedback": "Capacity and complementary skills matter as much as expertise."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD // JUDGMENT",
+      "title": "Why context matters",
+      "body": "A RACI matrix clarifies accountability but does not replace checking actual capacity.",
+      "note": "Avoid memorizing one universal answer. Assess urgency, evidence, people, policy, and consequences.",
+      "facts": [
+        "Clarify the facts before assuming intent or choosing a remedy.",
+        "Consider both team well-being and service or project outcomes.",
+        "Document decisions and verify whether the intervention worked."
+      ]
+    },
+    {
+      "id": "case-study",
+      "type": "code",
+      "eyebrow": "ANALYZE // WORKED EXAMPLE",
+      "title": "Trace the decision and its consequences",
+      "body": "Use the steps to predict how a team lead could handle the situation. Identify where new evidence could change the plan.",
+      "code": [
+        "LIST required capabilities",
+        "CHECK capacity and constraints",
+        "ASSIGN accountable owners",
+        "PLAN coverage and training",
+        "REBALANCE when conditions change"
+      ],
+      "highlight": 3,
+      "note": "A RACI matrix clarifies accountability but does not replace checking actual capacity."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN // APPLY",
+      "title": "Transfer the skill to a new situation",
+      "body": "A critical skill is held by only one team member.",
+      "code": [
+        "NEW SITUATION:",
+        "A critical skill is held by only one team member."
+      ],
+      "choices": [
+        "Do nothing because the expert is reliable",
+        "Create knowledge transfer and backup coverage",
+        "Remove the skill from scope",
+        "Make every person responsible for everything"
+      ],
+      "answer": 1,
+      "feedback": "Plan cross-training and a backup owner."
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "REAL-WORLD PRACTICE",
+      "title": "Lead a team exercise",
+      "body": "Create a staffing matrix for a four-person help-desk rollout.",
+      "note": "Rotate roles. Record the decision, why it was chosen, the communication made, and evidence of the result.",
+      "url": "/simulators/",
+      "urlLabel": "Explore Simulations"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your warm-up"
+    }
+  ],
+  "completion": {
+    "summary": "Match capabilities, availability, development needs, and dependencies to assignments.",
+    "related": [
+      {
+        "title": "Explore Cybersharks Simulators",
+        "description": "Practice with realistic technical scenarios.",
+        "url": "/simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

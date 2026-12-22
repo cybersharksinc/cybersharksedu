@@ -1,0 +1,20 @@
+{
+  "id": "management-delivery-approaches",
+  "title": "Predictive, Agile, and Hybrid Delivery",
+  "description": "Predictive approaches plan stable work in advance; adaptive approaches deliver iteratively; hybrid combines practices where appropriate.",
+  "category": "Management",
+  "tags": [
+    "management",
+    "project-management",
+    "capm",
+    "pmp",
+    "project-management"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "courses": [
+    "CAPM",
+    "PMP",
+    "ITIL"
+  ]
+}
