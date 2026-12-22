@@ -5,17 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ethernet Cable Fault Diagnosis | Cybersharks</title>
     <meta name="cs-simulator-title" content="Ethernet Cable Fault Diagnosis">
+    <meta name="cs-reference-label" content="Networking Reference">
+    <link rel="stylesheet" id="networking-css">
   </head>
-  <body data-cs-engine="cyber">
-    <main id="cs-cyber-app" data-scenario="scenario.json"></main>
+  <body data-cs-engine="networking" data-scenario="tester">
+    <div id="networking-app"></div>
     <script>
       (() => {
         const marker = '/simulators/';
-        const index = location.pathname.indexOf(marker);
-        const base = index >= 0 ? location.pathname.slice(0, index + 1) : '/';
-        const loader = document.createElement('script');
-        loader.src = base + 'assets/simulators/loader.js';
-        document.head.append(loader);
+        const pos = location.pathname.indexOf(marker);
+        const root = pos >= 0 ? location.pathname.slice(0, pos + 1) : '/';
+        document.getElementById('networking-css').href = root + 'assets/simulators/networking/networking.css';
+        const engine = document.createElement('script');
+        engine.src = root + 'assets/simulators/networking/networking.js';
+        engine.defer = true;
+        document.head.append(engine);
       })();
     </script>
   </body>

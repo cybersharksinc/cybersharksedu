@@ -1,48 +1,7 @@
 {
-  "id": "ethernet-cable-testing",
+  "id": "tester",
   "title": "Ethernet Cable Fault Diagnosis",
-  "description": "Inspect a cable tester and identify the wiring fault.",
-  "course": "Cyber I",
-  "category": "networking",
-  "module": "physical-infrastructure",
-  "choices": [
-    "Inspect wire map",
-    "Open conductor",
-    "Reversed pair",
-    "Reterminate connector",
-    "Replace switch",
-    "Run cable test"
-  ],
-  "objectives": [
-    {
-      "id": "objective-1",
-      "title": "Inspect the cable tester",
-      "hint1": "Observe the wire-map result.",
-      "hint2": "Check which pins are missing or crossed.",
-      "hint3": "Select Open conductor as the diagnosis.",
-      "solution": "An open conductor breaks electrical continuity.",
-      "why": "An open conductor breaks electrical continuity.",
-      "answer": "Open conductor"
-    },
-    {
-      "id": "objective-2",
-      "title": "Choose the repair",
-      "hint1": "Select a safe corrective action.",
-      "hint2": "An open conductor often requires retermination.",
-      "hint3": "Choose Reterminate the affected connector.",
-      "solution": "Reterminate the affected connector",
-      "why": "Correctly terminated pairs restore continuity.",
-      "answer": "Reterminate connector"
-    },
-    {
-      "id": "objective-3",
-      "title": "Verify the repair",
-      "hint1": "Run a new cable test.",
-      "hint2": "A successful wire map shows all eight conductors in sequence.",
-      "hint3": "Select Run cable test after repairing.",
-      "solution": "Run cable test",
-      "why": "Verification confirms the fault is resolved.",
-      "answer": "Run cable test"
-    }
-  ]
+  "description": "Diagnose a faulty cable using a realistic eight-light main and remote wiremap tester.",
+  "engine": "networking",
+  "version": 1
 }

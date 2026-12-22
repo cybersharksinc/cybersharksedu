@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Router LAN and DHCP Configuration | Cybersharks</title>
+    <meta name="cs-simulator-title" content="Router LAN and DHCP Configuration">
+    <meta name="cs-reference-label" content="Networking Reference">
+    <link rel="stylesheet" id="networking-css">
+  </head>
+  <body data-cs-engine="networking" data-scenario="lan">
+    <div id="networking-app"></div>
+    <script>
+      (() => {
+        const marker = '/simulators/';
+        const pos = location.pathname.indexOf(marker);
+        const root = pos >= 0 ? location.pathname.slice(0, pos + 1) : '/';
+        document.getElementById('networking-css').href = root + 'assets/simulators/networking/networking.css';
+        const engine = document.createElement('script');
+        engine.src = root + 'assets/simulators/networking/networking.js';
+        engine.defer = true;
+        document.head.append(engine);
+      })();
+    </script>
+  </body>
+</html>

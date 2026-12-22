@@ -1,0 +1,7 @@
+{
+  "id": "keystone",
+  "title": "Terminate a Keystone Jack",
+  "description": "Prepare and punch down a keystone termination using T568A or T568B.",
+  "engine": "networking",
+  "version": 1
+}

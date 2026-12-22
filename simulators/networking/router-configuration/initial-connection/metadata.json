@@ -1,0 +1,14 @@
+{
+  "title": "Router Initial Connection",
+  "description": "Connect by Wi-Fi or Ethernet and open a simulated router administration panel.",
+  "courses": [
+    "Cyber I",
+    "Cyber II"
+  ],
+  "tags": [
+    "Networking",
+    "Router Configuration",
+    "Interactive Lab"
+  ],
+  "published": true
+}

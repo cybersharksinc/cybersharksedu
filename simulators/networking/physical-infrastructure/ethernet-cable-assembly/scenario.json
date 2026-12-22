@@ -1,0 +1,7 @@
+{
+  "id": "cable",
+  "title": "Build an Ethernet Patch Cable",
+  "description": "Choose the correct tools, arrange conductors and test an RJ45 termination.",
+  "engine": "networking",
+  "version": 1
+}

@@ -1,12 +1,14 @@
 {
   "title": "Ethernet Cable Fault Diagnosis",
-  "description": "Inspect a cable tester and identify the wiring fault.",
+  "description": "Diagnose a faulty cable using a realistic eight-light main and remote wiremap tester.",
   "courses": [
-    "Cyber I"
+    "Cyber I",
+    "Cyber II"
   ],
   "tags": [
     "Networking",
-    "Physical Infrastructure"
+    "Physical Infrastructure",
+    "Interactive Lab"
   ],
   "published": true
 }

@@ -1,0 +1,14 @@
+{
+  "title": "Router LAN and DHCP Configuration",
+  "description": "Configure a router LAN subnet and DHCP pool in a shared simulated network.",
+  "courses": [
+    "Cyber I",
+    "Cyber II"
+  ],
+  "tags": [
+    "Networking",
+    "Router Configuration",
+    "Interactive Lab"
+  ],
+  "published": true
+}

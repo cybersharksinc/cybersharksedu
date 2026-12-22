@@ -1,0 +1,7 @@
+{
+  "id": "connect",
+  "title": "Router Initial Connection",
+  "description": "Connect by Wi-Fi or Ethernet and open a simulated router administration panel.",
+  "engine": "networking",
+  "version": 1
+}
