@@ -1,0 +1,181 @@
+{
+  "id": "programming-c-arrays-strings",
+  "version": "1.0.0",
+  "title": "C Arrays, Characters, and Strings",
+  "category": "Programming: C",
+  "tags": [
+    "c",
+    "arrays",
+    "strings",
+    "null-terminator",
+    "cs50x"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "c"
+  ],
+  "warmup": {
+    "id": "warm-c-arrays-strings",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "Before the explanation, predict what this example does. Choose the most plausible answer; you will revisit the reasoning later.",
+    "code": [
+      "char word[] = \"cat\";",
+      "printf(\"%c\\n\", word[1]);"
+    ],
+    "choices": [
+      "c",
+      "a",
+      "t",
+      "\\0"
+    ],
+    "answer": 1,
+    "explanation": "Index 1 selects the second character, a."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "FOUNDATIONS // INTRO",
+      "title": "C Arrays, Characters, and Strings",
+      "body": "C arrays store elements of one type in consecutive positions. A C string is a sequence of char values ending with a null terminator.",
+      "visual": "boolean",
+      "callout": "Observe → predict → build → test → refine."
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Understand the idea",
+      "body": "C arrays store elements of one type in consecutive positions. A C string is a sequence of char values ending with a null terminator.",
+      "visual": "branch",
+      "callout": "The array contains c, a, t, and a terminating zero byte."
+    },
+    {
+      "id": "example",
+      "type": "code",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": "Read the example",
+      "body": "The array contains c, a, t, and a terminating zero byte.",
+      "code": [
+        "char word[] = \"cat\";",
+        "printf(\"%c\\n\", word[1]);"
+      ],
+      "note": "Trace the instructions in order; identify any values that change."
+    },
+    {
+      "id": "first-check",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN",
+      "title": "Interpret the program",
+      "body": "What character is word[1]?",
+      "code": [
+        "char word[] = \"cat\";",
+        "printf(\"%c\\n\", word[1]);"
+      ],
+      "choices": [
+        "c",
+        "a",
+        "t",
+        "\\0"
+      ],
+      "answer": 1,
+      "feedback": "Index 1 selects the second character, a."
+    },
+    {
+      "id": "deeper",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Look more closely",
+      "body": "Valid indices run from zero to one less than the element count. C does not automatically prevent out-of-bounds access.",
+      "visual": "boolean",
+      "callout": "A program can be correct for one input and incorrect for another."
+    },
+    {
+      "id": "second-example",
+      "type": "code",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": "Apply the idea again",
+      "body": "Follow each line, and note the values before and after the important operation.",
+      "code": [
+        "int values[3] = {2, 4, 6};",
+        "printf(\"%i\\n\", values[2]);"
+      ],
+      "note": "Valid indices run from zero to one less than the element count. C does not automatically prevent out-of-bounds access."
+    },
+    {
+      "id": "underhood",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD",
+      "title": "What the computer does",
+      "body": "The array contains c, a, t, and a terminating zero byte.",
+      "note": "The same algorithm can be expressed in different programming languages.",
+      "facts": [
+        "Instructions have an execution order.",
+        "Values are represented and processed by a runtime or compiled program.",
+        "Testing multiple inputs reveals assumptions."
+      ]
+    },
+    {
+      "id": "construct",
+      "type": "construct",
+      "eyebrow": "YOUR TURN // BUILD",
+      "title": "Put the reasoning in order",
+      "body": "A learner needs to understand this example. Arrange the investigation steps into a useful sequence before implementing the task.",
+      "blocks": [
+        {
+          "id": "a",
+          "text": "Identify the input and desired output"
+        },
+        {
+          "id": "b",
+          "text": "Write a short pseudocode plan"
+        },
+        {
+          "id": "c",
+          "text": "Implement the instructions"
+        },
+        {
+          "id": "d",
+          "text": "Test the result with different inputs"
+        }
+      ],
+      "correctOrder": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "GUIDED PRACTICE",
+      "title": "Practice with a real tool",
+      "body": "Inspect each character of a short string and explain the terminator.",
+      "note": "Use the editor to implement your own solution. The example above is a reference, not a complete project.",
+      "url": "/simulators/programming/",
+      "urlLabel": "Explore Code Lab"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT YOUR PREDICTION",
+      "title": "What do you understand now?"
+    }
+  ],
+  "completion": {
+    "summary": "You practiced c arrays, characters, and strings by reading examples, tracing behavior, and planning your own implementation.",
+    "related": [
+      {
+        "title": "Open Code Lab",
+        "description": "Try the concept in a real code editor.",
+        "url": "/simulators/programming/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

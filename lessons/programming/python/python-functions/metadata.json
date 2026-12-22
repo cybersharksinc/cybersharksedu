@@ -1,0 +1,16 @@
+{
+  "id": "programming-python-functions",
+  "title": "Python Functions and Scope",
+  "description": "A Python function groups reusable behavior. Parameters receive arguments, and return passes a result to the caller.",
+  "category": "Programming",
+  "tags": [
+    "python",
+    "functions",
+    "parameters",
+    "return",
+    "cs50x",
+    "pcep"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

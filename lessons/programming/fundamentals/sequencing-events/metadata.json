@@ -1,0 +1,14 @@
+{
+  "title": "Sequencing and Events",
+  "description": "Explore instruction order, event-driven programming, and Scratch events.",
+  "category": "Programming",
+  "tags": [
+    "sequence",
+    "events",
+    "scratch",
+    "cs50x"
+  ],
+  "id": "programming-sequencing-events",
+  "version": "1.0.0",
+  "type": "lesson"
+}

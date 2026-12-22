@@ -1,0 +1,14 @@
+{
+  "id": "programming-comparisons-boolean",
+  "title": "Comparisons and Boolean Logic",
+  "description": "Comparisons evaluate to TRUE or FALSE. AND requires both conditions; OR requires at least one; NOT reverses a Boolean value.",
+  "category": "Programming",
+  "tags": [
+    "boolean",
+    "comparison",
+    "operators",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

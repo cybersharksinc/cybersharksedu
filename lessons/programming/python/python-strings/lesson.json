@@ -1,0 +1,182 @@
+{
+  "id": "programming-python-strings",
+  "version": "1.0.0",
+  "title": "Python Strings and String Operations",
+  "category": "Programming: Python",
+  "tags": [
+    "python",
+    "strings",
+    "slicing",
+    "methods",
+    "cs50x",
+    "pcep"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "python"
+  ],
+  "warmup": {
+    "id": "warm-python-strings",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "Before the explanation, predict what this example does. Choose the most plausible answer; you will revisit the reasoning later.",
+    "code": [
+      "word = \"shark\"",
+      "print(word[1:4])"
+    ],
+    "choices": [
+      "sha",
+      "har",
+      "ark",
+      "shar"
+    ],
+    "answer": 1,
+    "explanation": "Positions 1, 2, and 3 form har."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "FOUNDATIONS // INTRO",
+      "title": "Python Strings and String Operations",
+      "body": "Strings are sequences of characters. Indexing reads a character, and slicing reads a range of characters.",
+      "visual": "boolean",
+      "callout": "Observe → predict → build → test → refine."
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Understand the idea",
+      "body": "Strings are sequences of characters. Indexing reads a character, and slicing reads a range of characters.",
+      "visual": "branch",
+      "callout": "Slicing includes the start position but excludes the stop position."
+    },
+    {
+      "id": "example",
+      "type": "code",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": "Read the example",
+      "body": "Slicing includes the start position but excludes the stop position.",
+      "code": [
+        "word = \"shark\"",
+        "print(word[1:4])"
+      ],
+      "note": "Trace the instructions in order; identify any values that change."
+    },
+    {
+      "id": "first-check",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN",
+      "title": "Interpret the program",
+      "body": "What does word[1:4] produce?",
+      "code": [
+        "word = \"shark\"",
+        "print(word[1:4])"
+      ],
+      "choices": [
+        "sha",
+        "har",
+        "ark",
+        "shar"
+      ],
+      "answer": 1,
+      "feedback": "Positions 1, 2, and 3 form har."
+    },
+    {
+      "id": "deeper",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Look more closely",
+      "body": "Strings are immutable; methods such as lower return a new string rather than changing the original in place.",
+      "visual": "boolean",
+      "callout": "A program can be correct for one input and incorrect for another."
+    },
+    {
+      "id": "second-example",
+      "type": "code",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": "Apply the idea again",
+      "body": "Follow each line, and note the values before and after the important operation.",
+      "code": [
+        "text = \"Cyber\"",
+        "print(text.lower())"
+      ],
+      "note": "Strings are immutable; methods such as lower return a new string rather than changing the original in place."
+    },
+    {
+      "id": "underhood",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD",
+      "title": "What the computer does",
+      "body": "Slicing includes the start position but excludes the stop position.",
+      "note": "The same algorithm can be expressed in different programming languages.",
+      "facts": [
+        "Instructions have an execution order.",
+        "Values are represented and processed by a runtime or compiled program.",
+        "Testing multiple inputs reveals assumptions."
+      ]
+    },
+    {
+      "id": "construct",
+      "type": "construct",
+      "eyebrow": "YOUR TURN // BUILD",
+      "title": "Put the reasoning in order",
+      "body": "A learner needs to understand this example. Arrange the investigation steps into a useful sequence before implementing the task.",
+      "blocks": [
+        {
+          "id": "a",
+          "text": "Identify the input and desired output"
+        },
+        {
+          "id": "b",
+          "text": "Write a short pseudocode plan"
+        },
+        {
+          "id": "c",
+          "text": "Implement the instructions"
+        },
+        {
+          "id": "d",
+          "text": "Test the result with different inputs"
+        }
+      ],
+      "correctOrder": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "GUIDED PRACTICE",
+      "title": "Practice with a real tool",
+      "body": "Use indexing and slicing to extract part of a username.",
+      "note": "Use the editor to implement your own solution. The example above is a reference, not a complete project.",
+      "url": "/simulators/programming/",
+      "urlLabel": "Explore Code Lab"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT YOUR PREDICTION",
+      "title": "What do you understand now?"
+    }
+  ],
+  "completion": {
+    "summary": "You practiced python strings and string operations by reading examples, tracing behavior, and planning your own implementation.",
+    "related": [
+      {
+        "title": "Open Code Lab",
+        "description": "Try the concept in a real code editor.",
+        "url": "/simulators/programming/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

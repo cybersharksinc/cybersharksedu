@@ -1,0 +1,15 @@
+{
+  "title": "Algorithms and Pseudocode",
+  "description": "Learn to decompose problems, design algorithms, and express solutions with readable pseudocode.",
+  "category": "Programming",
+  "tags": [
+    "algorithms",
+    "pseudocode",
+    "decomposition",
+    "cs50x",
+    "pcep"
+  ],
+  "id": "programming-algorithms",
+  "version": "1.0.0",
+  "type": "lesson"
+}

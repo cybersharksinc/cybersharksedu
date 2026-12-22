@@ -1,0 +1,15 @@
+{
+  "id": "programming-c-functions-scope",
+  "title": "C Functions, Parameters, and Scope",
+  "description": "A function has a return type, a name, and parameters. A local variable is available only within its scope.",
+  "category": "Programming",
+  "tags": [
+    "c",
+    "functions",
+    "parameters",
+    "scope",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

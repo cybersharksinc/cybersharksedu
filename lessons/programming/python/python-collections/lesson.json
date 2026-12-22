@@ -1,0 +1,196 @@
+{
+  "category": "Programming Foundations",
+  "id": "programming-python-collections",
+  "version": "1.0.0",
+  "title": "Python: Lists, Tuples, and Dictionaries",
+  "tags": [
+    "python",
+    "pcep",
+    "collections",
+    "lists",
+    "tuples",
+    "dictionaries"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "python"
+  ],
+  "slides": [
+    {
+      "id": "collections",
+      "type": "explain",
+      "title": "Collections hold multiple values",
+      "body": "A list stores an ordered, changeable sequence. A tuple is ordered but immutable. A dictionary associates keys with values.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "Choose a structure based on how the data will be accessed and updated."
+    },
+    {
+      "id": "list",
+      "type": "code",
+      "title": "Lists use zero-based indexes",
+      "body": "The first element has index 0, not 1.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "scores = [8, 5, 9]",
+        "print(scores[0])",
+        "print(scores[-1])"
+      ],
+      "note": "The output is 8, then 9."
+    },
+    {
+      "id": "listq",
+      "type": "quiz",
+      "title": "Read an index",
+      "body": "What is displayed?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "colors = [\"red\", \"blue\", \"green\"]",
+        "print(colors[1])"
+      ],
+      "choices": [
+        "red",
+        "blue",
+        "green",
+        "1"
+      ],
+      "answer": 1,
+      "feedback": "Index 1 selects the second list element, blue."
+    },
+    {
+      "id": "mutate",
+      "type": "explain",
+      "title": "Lists can change",
+      "body": "Use append to add an item, and assign through an index to replace one. Invalid indexes raise IndexError.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "An index is a position, not the value stored there."
+    },
+    {
+      "id": "dict",
+      "type": "code",
+      "title": "Dictionaries use keys",
+      "body": "A dictionary looks up values by key rather than numeric position.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "user = {\"name\": \"Ari\", \"level\": 2}",
+        "print(user[\"name\"])"
+      ],
+      "note": "The output is Ari."
+    },
+    {
+      "id": "dictq",
+      "type": "quiz",
+      "title": "Read a dictionary",
+      "body": "What is displayed?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "item = {\"type\": \"router\", \"ports\": 4}",
+        "print(item[\"ports\"])"
+      ],
+      "choices": [
+        "router",
+        "ports",
+        "4",
+        "type"
+      ],
+      "answer": 2,
+      "feedback": "The key ports maps to the integer 4."
+    },
+    {
+      "id": "memory",
+      "type": "underhood",
+      "title": "Under the Hood: References and mutability",
+      "body": "A Python variable may refer to a collection object. Two names can refer to the same mutable list; changing it through one name affects what the other sees.",
+      "eyebrow": "UNDER THE HOOD",
+      "facts": [
+        "Lists are mutable.",
+        "Tuples are immutable.",
+        "Dictionaries map hashable keys to values."
+      ],
+      "note": "This differs from copying the contents of a collection."
+    },
+    {
+      "id": "collection-order",
+      "type": "construct",
+      "title": "Build a small inventory",
+      "body": "Create a list, add an item, and display the first item.",
+      "eyebrow": "CONSTRUCT",
+      "blocks": [
+        {
+          "id": "0",
+          "text": "SET inventory TO EMPTY LIST"
+        },
+        {
+          "id": "1",
+          "text": "APPEND \"cable\" TO inventory"
+        },
+        {
+          "id": "2",
+          "text": "OUTPUT inventory[0]"
+        }
+      ],
+      "initialOrder": [
+        "2",
+        "0",
+        "1"
+      ],
+      "correctOrder": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "title": "Practice collections in Python",
+      "body": "Write a program that stores three equipment names in a list, then prints the first and last entries.",
+      "eyebrow": "APPLY",
+      "url": "https://docs.python.org/3/tutorial/",
+      "urlLabel": "Open Python tutorial",
+      "note": "Try an empty list and consider what happens if you access index 0."
+    }
+  ],
+  "completion": {
+    "summary": "You can distinguish list, tuple, and dictionary operations and predict indexing.",
+    "related": [
+      {
+        "title": "Python official tutorial",
+        "description": "Practice collections in a real Python interpreter.",
+        "url": "https://docs.python.org/3/tutorial/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {
+      "cs50x": {
+        "title": "Python Exceptions",
+        "url": "/lessons/programming/python-exceptions/"
+      },
+      "pcep": {
+        "title": "Python Exceptions",
+        "url": "/lessons/programming/python-exceptions/"
+      }
+    },
+    "otherNext": []
+  },
+  "warmup": {
+    "id": "warm-collections",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "Which value is selected?",
+    "code": [
+      "tools = [\"stripper\", \"crimper\", \"tester\"]",
+      "print(tools[2])"
+    ],
+    "choices": [
+      "stripper",
+      "crimper",
+      "tester",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "Index 2 selects the third element."
+  }
+}

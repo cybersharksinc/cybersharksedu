@@ -1,0 +1,17 @@
+{
+  "title": "Variables and Input/Output",
+  "description": "Understand variables, types, input, output, and changing program state.",
+  "category": "Programming",
+  "tags": [
+    "variables",
+    "types",
+    "input",
+    "output",
+    "memory",
+    "cs50x",
+    "pcep"
+  ],
+  "id": "programming-variables",
+  "version": "1.0.0",
+  "type": "lesson"
+}

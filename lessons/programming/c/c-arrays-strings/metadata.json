@@ -1,0 +1,15 @@
+{
+  "id": "programming-c-arrays-strings",
+  "title": "C Arrays, Characters, and Strings",
+  "description": "C arrays store elements of one type in consecutive positions. A C string is a sequence of char values ending with a null terminator.",
+  "category": "Programming",
+  "tags": [
+    "c",
+    "arrays",
+    "strings",
+    "null-terminator",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

@@ -1,0 +1,224 @@
+{
+  "category": "Programming Foundations",
+  "id": "programming-loops",
+  "version": "1.0.0",
+  "title": "Loops and Repetition",
+  "tags": [
+    "loops",
+    "iteration",
+    "nested-loops",
+    "scratch",
+    "cs50x",
+    "pcep"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral",
+    "scratch",
+    "python",
+    "c"
+  ],
+  "slides": [
+    {
+      "id": "repeat",
+      "type": "explain",
+      "title": "A loop repeats instructions",
+      "body": "A loop performs its body more than once. A count-controlled loop repeats a known number of times; a condition-controlled loop continues while or until a condition is met.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "The loop body is the indented section."
+    },
+    {
+      "id": "repeat-code",
+      "type": "code",
+      "title": "Trace three repetitions",
+      "body": "Each repetition increases the counter and displays its new value.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "SET count TO 0",
+        "REPEAT 3 TIMES",
+        "    SET count TO count + 1",
+        "    OUTPUT count",
+        "END REPEAT",
+        "OUTPUT \"Done\""
+      ],
+      "note": "The output is 1, 2, 3, then Done."
+    },
+    {
+      "id": "count",
+      "type": "quiz",
+      "title": "Count iterations",
+      "body": "How many times is Hello displayed?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "REPEAT 4 TIMES",
+        "    OUTPUT \"Hello\"",
+        "END REPEAT"
+      ],
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "Forever"
+      ],
+      "answer": 1,
+      "feedback": "The loop body runs exactly four times."
+    },
+    {
+      "id": "condition",
+      "type": "explain",
+      "title": "A condition can stop repetition",
+      "body": "A WHILE loop checks its condition before each iteration. When the condition becomes false, execution continues after the loop.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "A loop must make progress toward stopping unless repetition is intentionally indefinite."
+    },
+    {
+      "id": "while",
+      "type": "code",
+      "title": "Watch the changing state",
+      "body": "Read the condition and update together.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "SET count TO 1",
+        "WHILE count < 4",
+        "    OUTPUT count",
+        "    SET count TO count + 1",
+        "END WHILE",
+        "OUTPUT \"Finished\""
+      ],
+      "note": "Count takes the values 1, 2, 3 in the loop. At 4, the condition is false."
+    },
+    {
+      "id": "whileq",
+      "type": "quiz",
+      "title": "Predict a stopping point",
+      "body": "Which values appear before Done?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "SET n TO 2",
+        "WHILE n < 5",
+        "    OUTPUT n",
+        "    SET n TO n + 1",
+        "END WHILE",
+        "OUTPUT \"Done\""
+      ],
+      "choices": [
+        "2, 3, 4",
+        "2, 3, 4, 5",
+        "3, 4, 5",
+        "2 only"
+      ],
+      "answer": 0,
+      "feedback": "The body runs at 2, 3, and 4; 5 fails the condition."
+    },
+    {
+      "id": "loop-hood",
+      "type": "underhood",
+      "title": "Under the Hood: State and control flow",
+      "body": "Each iteration returns to a condition or repeat mechanism. The computer updates variables, evaluates conditions, and chooses whether to execute the body again.",
+      "eyebrow": "UNDER THE HOOD",
+      "facts": [
+        "An iteration is one pass through a loop body.",
+        "A counter is a variable tracking progress.",
+        "An infinite loop does not reach its stopping condition."
+      ],
+      "note": "Nested loops add another layer of repetition; each outer iteration can run the inner loop again."
+    },
+    {
+      "id": "loop-order",
+      "type": "construct",
+      "title": "Build a counter loop",
+      "body": "Start at 1, print the value while it is at most 3, and increase it after printing.",
+      "eyebrow": "CONSTRUCT",
+      "blocks": [
+        {
+          "id": "0",
+          "text": "SET n TO 1"
+        },
+        {
+          "id": "1",
+          "text": "WHILE n <= 3"
+        },
+        {
+          "id": "2",
+          "text": "    OUTPUT n"
+        },
+        {
+          "id": "3",
+          "text": "    SET n TO n + 1"
+        },
+        {
+          "id": "4",
+          "text": "END WHILE"
+        }
+      ],
+      "initialOrder": [
+        "3",
+        "0",
+        "4",
+        "1",
+        "2"
+      ],
+      "correctOrder": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "scratch",
+      "type": "apply",
+      "title": "Use repetition in Scratch",
+      "body": "Add a useful repeat or forever loop to your ongoing project. Test whether it stops when expected.",
+      "eyebrow": "APPLY",
+      "url": "https://scratch.mit.edu/projects/editor/",
+      "urlLabel": "Open Scratch",
+      "note": "Use pseudocode to explain what changes each iteration."
+    }
+  ],
+  "completion": {
+    "summary": "You can trace loop variables, predict repetition, and explain loop termination.",
+    "related": [
+      {
+        "title": "Scratch editor",
+        "description": "Build and test the concept in Scratch.",
+        "url": "https://scratch.mit.edu/projects/editor/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {
+      "cs50x": {
+        "title": "Functions",
+        "url": "/lessons/programming/functions/"
+      },
+      "pcep": {
+        "title": "Functions",
+        "url": "/lessons/programming/functions/"
+      }
+    },
+    "otherNext": []
+  },
+  "warmup": {
+    "id": "warm-loops",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "Predict how many stars are displayed.",
+    "code": [
+      "REPEAT 3 TIMES",
+      "    OUTPUT \"*\"",
+      "END REPEAT"
+    ],
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "The body executes three times."
+  }
+}

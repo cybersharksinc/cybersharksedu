@@ -1,0 +1,16 @@
+{
+  "id": "programming-python-dictionaries-tuples",
+  "title": "Tuples, Dictionaries, and Sets",
+  "description": "A tuple is an ordered immutable sequence; a dictionary maps keys to values; a set stores unique elements.",
+  "category": "Programming",
+  "tags": [
+    "python",
+    "tuple",
+    "dict",
+    "set",
+    "cs50x",
+    "pcep"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

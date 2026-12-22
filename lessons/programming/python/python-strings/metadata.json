@@ -1,0 +1,16 @@
+{
+  "id": "programming-python-strings",
+  "title": "Python Strings and String Operations",
+  "description": "Strings are sequences of characters. Indexing reads a character, and slicing reads a range of characters.",
+  "category": "Programming",
+  "tags": [
+    "python",
+    "strings",
+    "slicing",
+    "methods",
+    "cs50x",
+    "pcep"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

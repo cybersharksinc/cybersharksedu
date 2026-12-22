@@ -1,0 +1,14 @@
+{
+  "id": "programming-scratch-project-planning",
+  "title": "Planning a Scratch Project",
+  "description": "Choose a small interactive story, animation, or game. Plan its input, events, state, decisions, and repetition before building.",
+  "category": "Programming",
+  "tags": [
+    "scratch",
+    "project",
+    "pseudocode",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

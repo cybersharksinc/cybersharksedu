@@ -1,0 +1,17 @@
+{
+  "title": "Functions and Abstraction",
+  "description": "Explore reusable procedures, parameters, return values, and abstraction.",
+  "category": "Programming",
+  "tags": [
+    "functions",
+    "parameters",
+    "return",
+    "abstraction",
+    "scratch",
+    "cs50x",
+    "pcep"
+  ],
+  "id": "programming-functions",
+  "version": "1.0.0",
+  "type": "lesson"
+}

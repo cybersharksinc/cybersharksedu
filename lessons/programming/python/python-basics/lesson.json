@@ -1,0 +1,202 @@
+{
+  "category": "Programming Foundations",
+  "id": "programming-python-basics",
+  "version": "1.0.0",
+  "title": "Python: First Programs",
+  "tags": [
+    "python",
+    "pcep",
+    "print",
+    "input",
+    "variables",
+    "types"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "python"
+  ],
+  "slides": [
+    {
+      "id": "pyintro",
+      "type": "explain",
+      "title": "Python is a general-purpose language",
+      "body": "Python uses readable syntax and indentation to group statements. It is widely used for automation, data processing, web services, and security tools.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "Python code can be run through a Python interpreter."
+    },
+    {
+      "id": "print",
+      "type": "code",
+      "title": "Display output with print",
+      "body": "The built-in print function displays values.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "print(\"Hello, world!\")",
+        "print(2 + 3)"
+      ],
+      "note": "The program displays Hello, world! and then 5."
+    },
+    {
+      "id": "pyq1",
+      "type": "quiz",
+      "title": "Predict Python output",
+      "body": "What appears?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "name = \"Kai\"",
+        "print(\"Hi\", name)"
+      ],
+      "choices": [
+        "Hi name",
+        "Hi Kai",
+        "Kai Hi",
+        "Nothing"
+      ],
+      "answer": 1,
+      "feedback": "print displays the literal Hi followed by the value of name."
+    },
+    {
+      "id": "pytypes",
+      "type": "explain",
+      "title": "Python variables refer to objects",
+      "body": "Python names can refer to values of different types. Common beginner types include int, float, str, and bool. Type conversion is sometimes necessary.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "input() returns a string, even if the user types digits."
+    },
+    {
+      "id": "input",
+      "type": "code",
+      "title": "Convert text before arithmetic",
+      "body": "Read the value, convert it to an integer, then calculate.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "age_text = input(\"Age: \")",
+        "age = int(age_text)",
+        "print(age + 1)"
+      ],
+      "note": "If the user enters 12, the result is 13. Invalid numeric text raises ValueError."
+    },
+    {
+      "id": "pyq2",
+      "type": "quiz",
+      "title": "Understand input types",
+      "body": "The user types 7. What does input() return before conversion?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "value = input(\"Number: \")"
+      ],
+      "choices": [
+        "An integer 7",
+        "A float 7.0",
+        "A string \"7\"",
+        "A Boolean True"
+      ],
+      "answer": 2,
+      "feedback": "input returns text, so the value is the string \"7\"."
+    },
+    {
+      "id": "python-runtime",
+      "type": "underhood",
+      "title": "Under the Hood: Python and C differ",
+      "body": "Python typically manages memory and object types automatically. C asks programmers to declare types and handle more details explicitly. Both execute algorithms.",
+      "eyebrow": "UNDER THE HOOD",
+      "facts": [
+        "Python indentation is part of syntax.",
+        "C typically uses braces to delimit blocks.",
+        "Python objects have types even without variable declarations."
+      ],
+      "note": "We will revisit representation and memory as students advance."
+    },
+    {
+      "id": "pyorder",
+      "type": "construct",
+      "title": "Plan a numeric input program",
+      "body": "Put the operations in a logical order before writing Python.",
+      "eyebrow": "CONSTRUCT",
+      "blocks": [
+        {
+          "id": "0",
+          "text": "INPUT age_text"
+        },
+        {
+          "id": "1",
+          "text": "CONVERT age_text TO INTEGER age"
+        },
+        {
+          "id": "2",
+          "text": "SET next_age TO age + 1"
+        },
+        {
+          "id": "3",
+          "text": "OUTPUT next_age"
+        }
+      ],
+      "initialOrder": [
+        "2",
+        "0",
+        "3",
+        "1"
+      ],
+      "correctOrder": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "pyreal",
+      "type": "apply",
+      "title": "Try Python independently",
+      "body": "Open the official Python tutorial or your preferred Python IDE. Write a program that asks for a number and prints the next number.",
+      "eyebrow": "APPLY",
+      "url": "https://docs.python.org/3/tutorial/",
+      "urlLabel": "Open Python tutorial",
+      "note": "Test with at least two valid inputs and one invalid input."
+    }
+  ],
+  "completion": {
+    "summary": "You can read and write basic Python statements, use input, and convert types.",
+    "related": [
+      {
+        "title": "Python official tutorial",
+        "description": "Practice with a real Python interpreter.",
+        "url": "https://docs.python.org/3/tutorial/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {
+      "cs50x": {
+        "title": "Python Collections",
+        "url": "/lessons/programming/python-collections/"
+      },
+      "pcep": {
+        "title": "Python Collections",
+        "url": "/lessons/programming/python-collections/"
+      }
+    },
+    "otherNext": []
+  },
+  "warmup": {
+    "id": "warm-py",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "What is the output?",
+    "code": [
+      "x = 4",
+      "x = x + 2",
+      "print(x)"
+    ],
+    "choices": [
+      "4",
+      "6",
+      "2",
+      "42"
+    ],
+    "answer": 1,
+    "explanation": "x changes from 4 to 6 before it is printed."
+  }
+}

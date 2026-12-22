@@ -1,0 +1,16 @@
+{
+  "id": "programming-python-modules-files",
+  "title": "Python Modules and File Handling",
+  "description": "Modules organize reusable code. import makes module names available. with open manages file closing when the block exits.",
+  "category": "Programming",
+  "tags": [
+    "python",
+    "modules",
+    "imports",
+    "files",
+    "cs50x",
+    "pcep"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

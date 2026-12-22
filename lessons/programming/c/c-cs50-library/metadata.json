@@ -1,0 +1,15 @@
+{
+  "id": "programming-c-cs50-library",
+  "title": "The CS50 Library and Standard C",
+  "description": "CS50 provides beginner-friendly input functions such as get_string and get_int. printf comes from the standard C library, not CS50.",
+  "category": "Programming",
+  "tags": [
+    "c",
+    "cs50",
+    "headers",
+    "library",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

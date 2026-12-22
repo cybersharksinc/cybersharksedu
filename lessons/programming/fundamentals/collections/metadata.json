@@ -1,0 +1,14 @@
+{
+  "id": "programming-collections",
+  "title": "Collections and Indexing",
+  "description": "A collection holds multiple related values. An index identifies a position; many programming languages start indexing at zero.",
+  "category": "Programming",
+  "tags": [
+    "arrays",
+    "lists",
+    "indices",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

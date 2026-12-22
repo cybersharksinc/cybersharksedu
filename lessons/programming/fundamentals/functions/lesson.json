@@ -1,0 +1,221 @@
+{
+  "category": "Programming Foundations",
+  "id": "programming-functions",
+  "version": "1.0.0",
+  "title": "Functions and Abstraction",
+  "tags": [
+    "functions",
+    "parameters",
+    "return",
+    "abstraction",
+    "scratch",
+    "cs50x",
+    "pcep"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral",
+    "scratch",
+    "python",
+    "c"
+  ],
+  "slides": [
+    {
+      "id": "why",
+      "type": "explain",
+      "title": "Functions package reusable work",
+      "body": "A function groups instructions behind a meaningful name. You can call it from multiple places without copying the instructions each time.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "A function definition describes the behavior; a call runs it."
+    },
+    {
+      "id": "definition",
+      "type": "code",
+      "title": "Define, then call",
+      "body": "This function displays a greeting when called.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "DEFINE greet",
+        "    OUTPUT \"Hello\"",
+        "END DEFINE",
+        "",
+        "CALL greet",
+        "CALL greet"
+      ],
+      "note": "The two calls display Hello twice."
+    },
+    {
+      "id": "calls",
+      "type": "quiz",
+      "title": "Count the calls",
+      "body": "How many times is Ready displayed?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "DEFINE ready",
+        "    OUTPUT \"Ready\"",
+        "END DEFINE",
+        "CALL ready",
+        "CALL ready",
+        "CALL ready"
+      ],
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": 2,
+      "feedback": "The function is called three times, so its output appears three times."
+    },
+    {
+      "id": "parameters",
+      "type": "explain",
+      "title": "Parameters customize a function",
+      "body": "A parameter is a named input a function receives. The caller supplies an argument. Different arguments can produce different results.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "Parameter: name. Argument: \"Sam\"."
+    },
+    {
+      "id": "parameter-code",
+      "type": "code",
+      "title": "Pass a value",
+      "body": "This function uses the value it receives.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "DEFINE greet(name)",
+        "    OUTPUT \"Hello \" + name",
+        "END DEFINE",
+        "CALL greet(\"Sam\")",
+        "CALL greet(\"Ari\")"
+      ],
+      "note": "The output is Hello Sam, then Hello Ari."
+    },
+    {
+      "id": "parameterq",
+      "type": "quiz",
+      "title": "Follow the argument",
+      "body": "What is displayed?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "DEFINE double(x)",
+        "    OUTPUT x * 2",
+        "END DEFINE",
+        "CALL double(6)"
+      ],
+      "choices": [
+        "6",
+        "8",
+        "12",
+        "36"
+      ],
+      "answer": 2,
+      "feedback": "The parameter x receives 6, and 6 multiplied by 2 is 12."
+    },
+    {
+      "id": "return",
+      "type": "underhood",
+      "title": "Return values are different from printing",
+      "body": "A function can return a value to its caller. Printing displays information; returning gives a value back to the surrounding program.",
+      "eyebrow": "UNDER THE HOOD",
+      "facts": [
+        "Parameters receive inputs.",
+        "A return value can be used in later calculations.",
+        "Local variables generally belong to a particular function call."
+      ],
+      "note": "In C, return types and parameter types are explicit. In Python, types are typically inferred at runtime."
+    },
+    {
+      "id": "function-order",
+      "type": "construct",
+      "title": "Build a reusable greeting",
+      "body": "Define a function that greets a name, then call it with a value.",
+      "eyebrow": "CONSTRUCT",
+      "blocks": [
+        {
+          "id": "0",
+          "text": "DEFINE greet(name)"
+        },
+        {
+          "id": "1",
+          "text": "    OUTPUT \"Hello \" + name"
+        },
+        {
+          "id": "2",
+          "text": "END DEFINE"
+        },
+        {
+          "id": "3",
+          "text": "CALL greet(\"Sam\")"
+        }
+      ],
+      "initialOrder": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ],
+      "correctOrder": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "scratch",
+      "type": "apply",
+      "title": "Create a custom block in Scratch",
+      "body": "Make a My Blocks custom block that performs a useful action in your project, then call it more than once.",
+      "eyebrow": "APPLY",
+      "url": "https://scratch.mit.edu/projects/editor/",
+      "urlLabel": "Open Scratch",
+      "note": "Avoid creating a block that does nothing or is never called."
+    }
+  ],
+  "completion": {
+    "summary": "You can define, call, and parameterize reusable instructions.",
+    "related": [
+      {
+        "title": "Scratch editor",
+        "description": "Build and test the concept in Scratch.",
+        "url": "https://scratch.mit.edu/projects/editor/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {
+      "cs50x": {
+        "title": "Python Basics",
+        "url": "/lessons/programming/python-basics/"
+      },
+      "pcep": {
+        "title": "Python Basics",
+        "url": "/lessons/programming/python-basics/"
+      }
+    },
+    "otherNext": []
+  },
+  "warmup": {
+    "id": "warm-func",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "Predict the output of two calls.",
+    "code": [
+      "DEFINE ping",
+      "    OUTPUT \"Ping\"",
+      "END DEFINE",
+      "CALL ping",
+      "CALL ping"
+    ],
+    "choices": [
+      "Ping once",
+      "Ping twice",
+      "Nothing",
+      "Ping three times"
+    ],
+    "answer": 1,
+    "explanation": "Each call executes the function body once."
+  }
+}

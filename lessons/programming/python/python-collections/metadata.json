@@ -1,0 +1,16 @@
+{
+  "title": "Python: Lists, Tuples, and Dictionaries",
+  "description": "Explore Python lists, tuples, dictionaries, and indexed data.",
+  "category": "Programming",
+  "tags": [
+    "python",
+    "pcep",
+    "collections",
+    "lists",
+    "tuples",
+    "dictionaries"
+  ],
+  "id": "programming-python-collections",
+  "version": "1.0.0",
+  "type": "lesson"
+}

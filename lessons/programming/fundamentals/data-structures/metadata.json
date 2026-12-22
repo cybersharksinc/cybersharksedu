@@ -1,0 +1,15 @@
+{
+  "id": "programming-c-data-structures",
+  "title": "Linked Lists, Trees, and Hash Tables",
+  "description": "Data structures organize values and connections. A linked list uses nodes and pointers; a hash table maps keys to buckets.",
+  "category": "Programming",
+  "tags": [
+    "c",
+    "data-structures",
+    "linked-lists",
+    "hash-tables",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

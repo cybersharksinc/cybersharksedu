@@ -1,0 +1,17 @@
+{
+  "id": "programming-python-conditionals",
+  "title": "Python Decisions and Boolean Expressions",
+  "description": "Python uses indentation to group the statements belonging to a branch. elif tests another condition only if earlier branches did not match.",
+  "category": "Programming",
+  "tags": [
+    "python",
+    "if",
+    "elif",
+    "else",
+    "boolean",
+    "cs50x",
+    "pcep"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

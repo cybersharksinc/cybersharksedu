@@ -1,0 +1,15 @@
+{
+  "id": "programming-c-program-structure",
+  "title": "C Program Structure and Compilation",
+  "description": "C source files are compiled before execution. Header files declare interfaces; main is the entry point of a hosted C program.",
+  "category": "Programming",
+  "tags": [
+    "c",
+    "compiler",
+    "headers",
+    "main",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

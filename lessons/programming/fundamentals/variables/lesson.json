@@ -1,0 +1,208 @@
+{
+  "category": "Programming Foundations",
+  "id": "programming-variables",
+  "version": "1.0.0",
+  "title": "Variables and Input/Output",
+  "tags": [
+    "variables",
+    "types",
+    "input",
+    "output",
+    "memory",
+    "cs50x",
+    "pcep"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral",
+    "scratch",
+    "python",
+    "c"
+  ],
+  "slides": [
+    {
+      "id": "variable",
+      "type": "explain",
+      "title": "A variable gives data a name",
+      "body": "A variable lets a program refer to a value and update it as the program runs. Names should describe their purpose.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "score is more meaningful than x when tracking points."
+    },
+    {
+      "id": "set",
+      "type": "code",
+      "title": "Assign and update values",
+      "body": "Read the statements in order and track the current value.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "SET score TO 4",
+        "SET score TO score + 3",
+        "OUTPUT score"
+      ],
+      "note": "The second statement replaces the previous value with 7."
+    },
+    {
+      "id": "trace",
+      "type": "quiz",
+      "title": "Track the variable",
+      "body": "What is the final output?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "SET lives TO 3",
+        "SET lives TO lives - 1",
+        "OUTPUT lives"
+      ],
+      "choices": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ],
+      "answer": 1,
+      "feedback": "Subtracting 1 from 3 produces 2."
+    },
+    {
+      "id": "input",
+      "type": "explain",
+      "title": "Input comes from outside the program",
+      "body": "INPUT receives information from a person or another source. OUTPUT communicates a result. A variable can store the input so later instructions can use it.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "INPUT name → OUTPUT greeting."
+    },
+    {
+      "id": "greeting",
+      "type": "code",
+      "title": "Plan a greeting",
+      "body": "A small program can combine user input and fixed text.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "INPUT name",
+        "OUTPUT \"Hello, \" + name"
+      ],
+      "note": "If name is Sam, the output is Hello, Sam."
+    },
+    {
+      "id": "greet",
+      "type": "quiz",
+      "title": "Predict the greeting",
+      "body": "Suppose the user types Kai. What is displayed?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "INPUT name",
+        "OUTPUT \"Welcome \" + name"
+      ],
+      "choices": [
+        "Welcome name",
+        "Kai Welcome",
+        "Welcome Kai",
+        "Nothing"
+      ],
+      "answer": 2,
+      "feedback": "The variable name holds Kai, which is joined to Welcome."
+    },
+    {
+      "id": "types",
+      "type": "underhood",
+      "title": "Under the Hood: Data has representation",
+      "body": "Computers store information in bits. A number, a character, and a Boolean are interpreted differently. C makes types explicit; Python hides some representation details.",
+      "eyebrow": "UNDER THE HOOD",
+      "facts": [
+        "An integer represents a whole-number value.",
+        "A string represents text.",
+        "A Boolean represents true or false."
+      ],
+      "note": "Variables are useful names, not necessarily literal boxes in memory."
+    },
+    {
+      "id": "order",
+      "type": "construct",
+      "title": "Build a score update",
+      "body": "Start at zero, ask for bonus points, add them to the score, and display the total.",
+      "eyebrow": "CONSTRUCT",
+      "blocks": [
+        {
+          "id": "0",
+          "text": "SET score TO 0"
+        },
+        {
+          "id": "1",
+          "text": "INPUT bonus"
+        },
+        {
+          "id": "2",
+          "text": "SET score TO score + bonus"
+        },
+        {
+          "id": "3",
+          "text": "OUTPUT score"
+        }
+      ],
+      "initialOrder": [
+        "1",
+        "3",
+        "0",
+        "2"
+      ],
+      "correctOrder": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "scratch",
+      "type": "apply",
+      "title": "Add a meaningful Scratch variable",
+      "body": "Add a score or counter to your Scratch project. Make an event change it and display the result.",
+      "eyebrow": "APPLY",
+      "url": "https://scratch.mit.edu/projects/editor/",
+      "urlLabel": "Open Scratch",
+      "note": "A variable should affect the project, not merely exist."
+    }
+  ],
+  "completion": {
+    "summary": "You can store, update, and display values, and explain why data types matter.",
+    "related": [
+      {
+        "title": "Scratch editor",
+        "description": "Build and test the concept in Scratch.",
+        "url": "https://scratch.mit.edu/projects/editor/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {
+      "cs50x": {
+        "title": "Conditionals",
+        "url": "/lessons/programming/conditionals/"
+      },
+      "pcep": {
+        "title": "Conditionals",
+        "url": "/lessons/programming/conditionals/"
+      }
+    },
+    "otherNext": []
+  },
+  "warmup": {
+    "id": "warm-vars",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "What value will be displayed?",
+    "code": [
+      "SET coins TO 2",
+      "SET coins TO coins + 4",
+      "OUTPUT coins"
+    ],
+    "choices": [
+      "2",
+      "4",
+      "6",
+      "24"
+    ],
+    "answer": 2,
+    "explanation": "The updated value is 6."
+  }
+}

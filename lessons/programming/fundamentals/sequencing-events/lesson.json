@@ -1,0 +1,211 @@
+{
+  "category": "Programming Foundations",
+  "id": "programming-sequencing-events",
+  "version": "1.0.0",
+  "title": "Sequencing and Events",
+  "tags": [
+    "sequence",
+    "events",
+    "scratch",
+    "cs50x"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral",
+    "scratch",
+    "python",
+    "c"
+  ],
+  "slides": [
+    {
+      "id": "sequence",
+      "type": "explain",
+      "title": "Programs follow an order",
+      "body": "In a sequence, each instruction happens after the previous one. Changing the order can change the result.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "SET before OUTPUT if you want to display the updated value."
+    },
+    {
+      "id": "example",
+      "type": "code",
+      "title": "Order changes the answer",
+      "body": "These instructions produce two different outputs because the value changes between them.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "SET score TO 0",
+        "OUTPUT score",
+        "SET score TO 10",
+        "OUTPUT score"
+      ],
+      "note": "The program displays 0 and then 10."
+    },
+    {
+      "id": "order",
+      "type": "quiz",
+      "title": "Read the sequence",
+      "body": "What is displayed first?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "SET score TO 4",
+        "SET score TO score + 1",
+        "OUTPUT score"
+      ],
+      "choices": [
+        "4",
+        "5",
+        "1",
+        "Nothing"
+      ],
+      "answer": 1,
+      "feedback": "The value increases to 5 before the OUTPUT instruction."
+    },
+    {
+      "id": "event",
+      "type": "explain",
+      "title": "Events tell programs when to begin",
+      "body": "Scratch scripts often begin with an event such as clicking the green flag or pressing a key. The event triggers a sequence; it does not automatically repeat the sequence.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "An event starts a script. A loop repeats instructions."
+    },
+    {
+      "id": "eventcode",
+      "type": "code",
+      "title": "Describe an event in pseudocode",
+      "body": "An event-based plan identifies a trigger and the actions it starts.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "WHEN green flag clicked",
+        "    SET score TO 0",
+        "    SAY \"Ready!\"",
+        "END EVENT"
+      ],
+      "note": "The green flag starts the script; the statements then run in order."
+    },
+    {
+      "id": "eventq",
+      "type": "quiz",
+      "title": "Predict the result",
+      "body": "The flag is clicked once. Which action happens last?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "WHEN green flag clicked",
+        "    SAY \"Starting\"",
+        "    SET points TO 3",
+        "    SAY \"Ready\"",
+        "END EVENT"
+      ],
+      "choices": [
+        "Say Starting",
+        "Set points to 3",
+        "Say Ready",
+        "Wait for another click"
+      ],
+      "answer": 2,
+      "feedback": "The last instruction in the event script says Ready."
+    },
+    {
+      "id": "scheduler",
+      "type": "underhood",
+      "title": "Multiple scripts can run",
+      "body": "Scratch may run more than one script after an event. When scripts affect shared state, the order of interactions can matter.",
+      "eyebrow": "UNDER THE HOOD",
+      "facts": [
+        "Events trigger scripts.",
+        "Sequences execute within each script.",
+        "Shared variables can be read and updated by different scripts."
+      ],
+      "note": "Begin with one script before coordinating multiple sprites."
+    },
+    {
+      "id": "event-order",
+      "type": "construct",
+      "title": "Build an event script",
+      "body": "When the green flag is clicked, reset the score, then tell the player the game is ready. Arrange the steps.",
+      "eyebrow": "CONSTRUCT",
+      "blocks": [
+        {
+          "id": "0",
+          "text": "WHEN green flag clicked"
+        },
+        {
+          "id": "1",
+          "text": "SET score TO 0"
+        },
+        {
+          "id": "2",
+          "text": "SAY \"Ready\""
+        },
+        {
+          "id": "3",
+          "text": "END EVENT"
+        }
+      ],
+      "initialOrder": [
+        "2",
+        "0",
+        "3",
+        "1"
+      ],
+      "correctOrder": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "scratch",
+      "type": "apply",
+      "title": "Build an event in Scratch",
+      "body": "Create a sprite that resets a variable and speaks when the green flag is clicked. Click the flag twice to check the reset.",
+      "eyebrow": "APPLY",
+      "url": "https://scratch.mit.edu/projects/editor/",
+      "urlLabel": "Open Scratch",
+      "note": "Plan → Build → Test → Refine."
+    }
+  ],
+  "completion": {
+    "summary": "You can distinguish an event from a sequence and implement both.",
+    "related": [
+      {
+        "title": "Scratch editor",
+        "description": "Build and test the concept in Scratch.",
+        "url": "https://scratch.mit.edu/projects/editor/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {
+      "cs50x": {
+        "title": "Variables",
+        "url": "/lessons/programming/variables/"
+      },
+      "pcep": {
+        "title": "Variables",
+        "url": "/lessons/programming/variables/"
+      }
+    },
+    "otherNext": []
+  },
+  "warmup": {
+    "id": "warm-events",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "A script runs once. What message appears last?",
+    "code": [
+      "OUTPUT \"A\"",
+      "OUTPUT \"B\"",
+      "OUTPUT \"C\""
+    ],
+    "choices": [
+      "A",
+      "B",
+      "C",
+      "None"
+    ],
+    "answer": 2,
+    "explanation": "Instructions run in sequence, so C is displayed last."
+  }
+}

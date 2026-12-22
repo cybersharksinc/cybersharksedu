@@ -1,0 +1,20 @@
+{
+  "title": "Programming Languages and Tools",
+  "description": "Compare programming languages, compilers, interpreters, and development tools.",
+  "category": "Programming",
+  "tags": [
+    "languages",
+    "compiled",
+    "interpreted",
+    "c",
+    "python",
+    "java",
+    "c++",
+    "c#",
+    "cs50x",
+    "pcep"
+  ],
+  "id": "programming-languages",
+  "version": "1.0.0",
+  "type": "lesson"
+}

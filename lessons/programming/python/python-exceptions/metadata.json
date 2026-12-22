@@ -1,0 +1,16 @@
+{
+  "title": "Python: Errors and Exceptions",
+  "description": "Recognize and handle Python errors and exceptions.",
+  "category": "Programming",
+  "tags": [
+    "python",
+    "pcep",
+    "exceptions",
+    "try",
+    "except",
+    "debugging"
+  ],
+  "id": "programming-python-exceptions",
+  "version": "1.0.0",
+  "type": "lesson"
+}

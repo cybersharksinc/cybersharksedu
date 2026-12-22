@@ -1,0 +1,224 @@
+{
+  "category": "Programming Foundations",
+  "id": "programming-algorithms",
+  "version": "1.0.0",
+  "title": "Algorithms and Pseudocode",
+  "tags": [
+    "algorithms",
+    "pseudocode",
+    "decomposition",
+    "cs50x",
+    "pcep"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral",
+    "scratch",
+    "python",
+    "c"
+  ],
+  "slides": [
+    {
+      "id": "what",
+      "type": "explain",
+      "title": "An algorithm is a plan",
+      "body": "An algorithm is a sequence of unambiguous instructions that solves a defined problem. The instructions can be written in ordinary language, pseudocode, or a programming language.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "A goal says what to accomplish; an algorithm explains how."
+    },
+    {
+      "id": "decompose",
+      "type": "explain",
+      "title": "Break a big task into small decisions",
+      "body": "Before writing instructions, identify the inputs, expected output, and individual tasks. A login process, for example, receives a name and credential, checks them, then reports a result.",
+      "eyebrow": "EXPLAIN",
+      "visual": "branch",
+      "callout": "INPUT → PROCESS → OUTPUT"
+    },
+    {
+      "id": "example",
+      "type": "code",
+      "title": "Write pseudocode before code",
+      "body": "Here is a complete plan for a simple ticket counter. Every step describes an action that can be implemented.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "SET tickets TO 3",
+        "OUTPUT tickets",
+        "SET tickets TO tickets - 1",
+        "OUTPUT tickets"
+      ],
+      "note": "The algorithm produces 3 and then 2. The variable changes between outputs."
+    },
+    {
+      "id": "predict",
+      "type": "quiz",
+      "title": "Trace the plan",
+      "body": "What is the second value displayed?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "SET count TO 5",
+        "OUTPUT count",
+        "SET count TO count + 2",
+        "OUTPUT count"
+      ],
+      "choices": [
+        "5",
+        "6",
+        "7",
+        "2"
+      ],
+      "answer": 2,
+      "feedback": "The first output is 5; after adding 2, count becomes 7."
+    },
+    {
+      "id": "precision",
+      "type": "explain",
+      "title": "Specificity matters",
+      "body": "“Make the program better” is not executable. “If the score is less than zero, ask again” identifies a test and an action. Pseudocode can be flexible in wording while still being precise.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean"
+    },
+    {
+      "id": "branches",
+      "type": "code",
+      "title": "Pseudocode can describe decisions",
+      "body": "A plan may contain branches even before you know the syntax of a programming language.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "INPUT age",
+        "IF age >= 18 THEN",
+        "    OUTPUT \"Adult\"",
+        "ELSE",
+        "    OUTPUT \"Minor\"",
+        "END IF"
+      ],
+      "note": "Indentation reveals which instructions belong to each branch."
+    },
+    {
+      "id": "branchcheck",
+      "type": "quiz",
+      "title": "Interpret a new plan",
+      "body": "Which message appears?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "SET age TO 16",
+        "IF age >= 18 THEN",
+        "    OUTPUT \"Adult\"",
+        "ELSE",
+        "    OUTPUT \"Minor\"",
+        "END IF"
+      ],
+      "choices": [
+        "Adult",
+        "Minor",
+        "Both",
+        "Neither"
+      ],
+      "answer": 1,
+      "feedback": "16 is less than 18, so the ELSE branch outputs Minor."
+    },
+    {
+      "id": "execution",
+      "type": "underhood",
+      "title": "A computer does not guess your intent",
+      "body": "A computer executes the instructions that are actually written. Ambiguous instructions and missing cases create unpredictable or incorrect results.",
+      "eyebrow": "UNDER THE HOOD",
+      "facts": [
+        "Inputs are values supplied to an algorithm.",
+        "State is information retained between steps.",
+        "Outputs are observable results."
+      ],
+      "note": "Trace a plan using concrete example values before translating it into code."
+    },
+    {
+      "id": "order",
+      "type": "construct",
+      "title": "Build a two-step counter",
+      "body": "A counter starts at 1, displays its value, increases by one, then displays its new value. Put these instructions in order.",
+      "eyebrow": "CONSTRUCT",
+      "blocks": [
+        {
+          "id": "0",
+          "text": "SET count TO 1"
+        },
+        {
+          "id": "1",
+          "text": "OUTPUT count"
+        },
+        {
+          "id": "2",
+          "text": "SET count TO count + 1"
+        },
+        {
+          "id": "3",
+          "text": "OUTPUT count"
+        }
+      ],
+      "initialOrder": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "correctOrder": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "scratch",
+      "type": "apply",
+      "title": "Apply: plan a Scratch animation",
+      "body": "Write pseudocode for what happens when the green flag is clicked. Then build the behavior using real Scratch blocks.",
+      "eyebrow": "APPLY",
+      "url": "https://scratch.mit.edu/projects/editor/",
+      "urlLabel": "Open Scratch",
+      "note": "Use the same sequence in your plan and your program."
+    }
+  ],
+  "completion": {
+    "summary": "You can decompose a problem, write a precise plan, and trace changing values.",
+    "related": [
+      {
+        "title": "Scratch editor",
+        "description": "Build and test the concept in Scratch.",
+        "url": "https://scratch.mit.edu/projects/editor/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {
+      "cs50x": {
+        "title": "Sequencing Events",
+        "url": "/lessons/programming/sequencing-events/"
+      },
+      "pcep": {
+        "title": "Sequencing Events",
+        "url": "/lessons/programming/sequencing-events/"
+      }
+    },
+    "otherNext": []
+  },
+  "warmup": {
+    "id": "warm-alg",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "Predict the final output without running the plan.",
+    "code": [
+      "SET points TO 2",
+      "SET points TO points + 3",
+      "OUTPUT points"
+    ],
+    "choices": [
+      "2",
+      "3",
+      "5",
+      "23"
+    ],
+    "answer": 2,
+    "explanation": "Points begins at 2 and increases by 3, so the output is 5."
+  }
+}

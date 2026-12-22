@@ -1,0 +1,16 @@
+{
+  "id": "programming-python-exam-practice",
+  "title": "Python PCEP: Integrated Practice",
+  "description": "PCEP preparation requires tracing small programs, reasoning about types, control flow, collections, functions, and errors.",
+  "category": "Programming",
+  "tags": [
+    "python",
+    "pcep",
+    "review",
+    "assessment",
+    "cs50x",
+    "pcep"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

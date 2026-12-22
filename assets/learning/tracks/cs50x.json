@@ -1,1 +1,343 @@
-{"id":"cs50x","title":"CS50x Companion","description":"Independent supplementary material; not affiliated with Harvard University.","sequence":[{"resourceId":"programming-conditionals","role":"foundations"},{"resourceId":"programming-conditionals-lab","role":"guided-practice"}]}
+{
+  "id": "cs50x",
+  "title": "CS50x Companion",
+  "status": "initial-curated-coverage",
+  "note": "Curriculum companion. Validate against the exact current official syllabus and assignment requirements before claiming exam completeness.",
+  "modules": [
+    {
+      "title": "Before Week 0: Foundations",
+      "resources": [
+        {
+          "resourceId": "programming-languages",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-algorithms",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-sequencing-events",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-variables",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-comparisons-boolean",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-conditionals",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-loops",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-collections",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-functions",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-debugging",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-scratch-project-planning",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Week 0: Scratch",
+      "resources": [
+        {
+          "resourceId": "programming-scratch-project-planning",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-sequencing-events",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-variables",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-conditionals",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-loops",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-functions",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Week 1: C",
+      "resources": [
+        {
+          "resourceId": "programming-c-program-structure",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-c-cs50-library",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-c-types-operators",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-c-control-flow",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Week 2: Arrays",
+      "resources": [
+        {
+          "resourceId": "programming-c-arrays-strings",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-c-command-line",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Week 3: Algorithms",
+      "resources": [
+        {
+          "resourceId": "programming-algorithms-complexity",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-recursion",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Week 4: Memory",
+      "resources": [
+        {
+          "resourceId": "programming-c-memory-pointers",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-c-dynamimemory",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Week 5: Data Structures",
+      "resources": [
+        {
+          "resourceId": "programming-c-data-structures",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Week 6: Python",
+      "resources": [
+        {
+          "resourceId": "programming-python-basics",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-python-types-operators",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-python-conditionals",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-python-loops",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-python-strings",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-python-functions",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Week 7: SQL",
+      "resources": [
+        {
+          "resourceId": "programming-sql-databases",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Week 8: Web",
+      "resources": [
+        {
+          "resourceId": "programming-web-html-css-js",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Week 9: Flask",
+      "resources": [
+        {
+          "resourceId": "programming-python-flask-web-apps",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Final Project",
+      "resources": [
+        {
+          "resourceId": "programming-scratch-project-planning",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-debugging",
+          "status": "available"
+        }
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "resourceId": "programming-languages"
+    },
+    {
+      "resourceId": "programming-algorithms"
+    },
+    {
+      "resourceId": "programming-sequencing-events"
+    },
+    {
+      "resourceId": "programming-variables"
+    },
+    {
+      "resourceId": "programming-comparisons-boolean"
+    },
+    {
+      "resourceId": "programming-conditionals"
+    },
+    {
+      "resourceId": "programming-loops"
+    },
+    {
+      "resourceId": "programming-collections"
+    },
+    {
+      "resourceId": "programming-functions"
+    },
+    {
+      "resourceId": "programming-debugging"
+    },
+    {
+      "resourceId": "programming-scratch-project-planning"
+    },
+    {
+      "resourceId": "programming-scratch-project-planning"
+    },
+    {
+      "resourceId": "programming-sequencing-events"
+    },
+    {
+      "resourceId": "programming-variables"
+    },
+    {
+      "resourceId": "programming-conditionals"
+    },
+    {
+      "resourceId": "programming-loops"
+    },
+    {
+      "resourceId": "programming-functions"
+    },
+    {
+      "resourceId": "programming-c-program-structure"
+    },
+    {
+      "resourceId": "programming-c-cs50-library"
+    },
+    {
+      "resourceId": "programming-c-types-operators"
+    },
+    {
+      "resourceId": "programming-c-control-flow"
+    },
+    {
+      "resourceId": "programming-c-arrays-strings"
+    },
+    {
+      "resourceId": "programming-c-command-line"
+    },
+    {
+      "resourceId": "programming-algorithms-complexity"
+    },
+    {
+      "resourceId": "programming-recursion"
+    },
+    {
+      "resourceId": "programming-c-memory-pointers"
+    },
+    {
+      "resourceId": "programming-c-dynamimemory"
+    },
+    {
+      "resourceId": "programming-c-data-structures"
+    },
+    {
+      "resourceId": "programming-python-basics"
+    },
+    {
+      "resourceId": "programming-python-types-operators"
+    },
+    {
+      "resourceId": "programming-python-conditionals"
+    },
+    {
+      "resourceId": "programming-python-loops"
+    },
+    {
+      "resourceId": "programming-python-strings"
+    },
+    {
+      "resourceId": "programming-python-functions"
+    },
+    {
+      "resourceId": "programming-sql-databases"
+    },
+    {
+      "resourceId": "programming-web-html-css-js"
+    },
+    {
+      "resourceId": "programming-python-flask-web-apps"
+    },
+    {
+      "resourceId": "programming-scratch-project-planning"
+    },
+    {
+      "resourceId": "programming-debugging"
+    }
+  ]
+}

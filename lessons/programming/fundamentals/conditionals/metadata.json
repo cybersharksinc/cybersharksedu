@@ -1,0 +1,16 @@
+{
+  "title": "Conditionals: Making Decisions",
+  "description": "Trace IF, ELSE IF, ELSE, and nested branches with interactive examples and practice.",
+  "category": "Programming",
+  "tags": [
+    "programming",
+    "conditionals",
+    "branching",
+    "pseudocode",
+    "scratch",
+    "control-flow"
+  ],
+  "id": "programming-conditionals",
+  "version": "6.0.0",
+  "type": "lesson"
+}

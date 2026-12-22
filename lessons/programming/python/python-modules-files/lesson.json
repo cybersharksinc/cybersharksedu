@@ -1,0 +1,182 @@
+{
+  "id": "programming-python-modules-files",
+  "version": "1.0.0",
+  "title": "Python Modules and File Handling",
+  "category": "Programming: Python",
+  "tags": [
+    "python",
+    "modules",
+    "imports",
+    "files",
+    "cs50x",
+    "pcep"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "python"
+  ],
+  "warmup": {
+    "id": "warm-python-modules-files",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "Before the explanation, predict what this example does. Choose the most plausible answer; you will revisit the reasoning later.",
+    "code": [
+      "import math",
+      "print(math.sqrt(9))"
+    ],
+    "choices": [
+      "3.0",
+      "9",
+      "81",
+      "An error"
+    ],
+    "answer": 0,
+    "explanation": "The square root of 9 is 3.0."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "FOUNDATIONS // INTRO",
+      "title": "Python Modules and File Handling",
+      "body": "Modules organize reusable code. import makes module names available. with open manages file closing when the block exits.",
+      "visual": "boolean",
+      "callout": "Observe → predict → build → test → refine."
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Understand the idea",
+      "body": "Modules organize reusable code. import makes module names available. with open manages file closing when the block exits.",
+      "visual": "branch",
+      "callout": "Libraries save work, but students should understand what a function does before relying on it."
+    },
+    {
+      "id": "example",
+      "type": "code",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": "Read the example",
+      "body": "Libraries save work, but students should understand what a function does before relying on it.",
+      "code": [
+        "import math",
+        "print(math.sqrt(9))"
+      ],
+      "note": "Trace the instructions in order; identify any values that change."
+    },
+    {
+      "id": "first-check",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN",
+      "title": "Interpret the program",
+      "body": "What does math.sqrt(9) return?",
+      "code": [
+        "import math",
+        "print(math.sqrt(9))"
+      ],
+      "choices": [
+        "3.0",
+        "9",
+        "81",
+        "An error"
+      ],
+      "answer": 0,
+      "feedback": "The square root of 9 is 3.0."
+    },
+    {
+      "id": "deeper",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Look more closely",
+      "body": "File modes distinguish reading, writing, and appending. Opening in write mode can replace existing content.",
+      "visual": "boolean",
+      "callout": "A program can be correct for one input and incorrect for another."
+    },
+    {
+      "id": "second-example",
+      "type": "code",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": "Apply the idea again",
+      "body": "Follow each line, and note the values before and after the important operation.",
+      "code": [
+        "with open(\"notes.txt\", \"r\") as file:",
+        "    contents = file.read()"
+      ],
+      "note": "File modes distinguish reading, writing, and appending. Opening in write mode can replace existing content."
+    },
+    {
+      "id": "underhood",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD",
+      "title": "What the computer does",
+      "body": "Libraries save work, but students should understand what a function does before relying on it.",
+      "note": "The same algorithm can be expressed in different programming languages.",
+      "facts": [
+        "Instructions have an execution order.",
+        "Values are represented and processed by a runtime or compiled program.",
+        "Testing multiple inputs reveals assumptions."
+      ]
+    },
+    {
+      "id": "construct",
+      "type": "construct",
+      "eyebrow": "YOUR TURN // BUILD",
+      "title": "Put the reasoning in order",
+      "body": "A learner needs to understand this example. Arrange the investigation steps into a useful sequence before implementing the task.",
+      "blocks": [
+        {
+          "id": "a",
+          "text": "Identify the input and desired output"
+        },
+        {
+          "id": "b",
+          "text": "Write a short pseudocode plan"
+        },
+        {
+          "id": "c",
+          "text": "Implement the instructions"
+        },
+        {
+          "id": "d",
+          "text": "Test the result with different inputs"
+        }
+      ],
+      "correctOrder": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "GUIDED PRACTICE",
+      "title": "Practice with a real tool",
+      "body": "Read a text file and count its lines; handle a missing file.",
+      "note": "Use the editor to implement your own solution. The example above is a reference, not a complete project.",
+      "url": "/simulators/programming/",
+      "urlLabel": "Explore Code Lab"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT YOUR PREDICTION",
+      "title": "What do you understand now?"
+    }
+  ],
+  "completion": {
+    "summary": "You practiced python modules and file handling by reading examples, tracing behavior, and planning your own implementation.",
+    "related": [
+      {
+        "title": "Open Code Lab",
+        "description": "Try the concept in a real code editor.",
+        "url": "/simulators/programming/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

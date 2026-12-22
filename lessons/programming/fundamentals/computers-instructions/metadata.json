@@ -1,0 +1,14 @@
+{
+  "id": "programming-computers-instructions",
+  "title": "Computers, Programs, and Instructions",
+  "description": "A program is a set of instructions. A processor executes operations, while memory holds information needed during execution.",
+  "category": "Programming",
+  "tags": [
+    "foundations",
+    "algorithm",
+    "hardware",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

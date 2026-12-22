@@ -1,0 +1,16 @@
+{
+  "title": "Python: First Programs",
+  "description": "Get started with Python input, output, values, and type conversion.",
+  "category": "Programming",
+  "tags": [
+    "python",
+    "pcep",
+    "print",
+    "input",
+    "variables",
+    "types"
+  ],
+  "id": "programming-python-basics",
+  "version": "1.0.0",
+  "type": "lesson"
+}

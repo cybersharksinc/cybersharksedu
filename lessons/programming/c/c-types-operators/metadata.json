@@ -1,0 +1,15 @@
+{
+  "id": "programming-c-types-operators",
+  "title": "C Types, Operators, and Numeric Behavior",
+  "description": "C requires declared types for ordinary variables. Integer division discards the fractional part, and arithmetic conversions affect results.",
+  "category": "Programming",
+  "tags": [
+    "c",
+    "types",
+    "operators",
+    "integer-division",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

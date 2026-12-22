@@ -1,0 +1,16 @@
+{
+  "id": "programming-python-types-operators",
+  "title": "Python Types, Operators, and Conversion",
+  "description": "Python values have types. input returns text, even when the user types digits; int and float can convert suitable strings.",
+  "category": "Programming",
+  "tags": [
+    "python",
+    "types",
+    "operators",
+    "casting",
+    "cs50x",
+    "pcep"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

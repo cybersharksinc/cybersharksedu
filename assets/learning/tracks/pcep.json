@@ -1,1 +1,159 @@
-{"id":"pcep","title":"PCEP Preparation","syllabusVersion":"pending-verification","sequence":[{"resourceId":"programming-conditionals","role":"foundations"},{"resourceId":"programming-conditionals-lab","role":"python-practice"}]}
+{
+  "id": "pcep",
+  "title": "PCEP Preparation",
+  "status": "initial-curated-coverage",
+  "note": "Curriculum companion. Validate against the exact current official syllabus and assignment requirements before claiming exam completeness.",
+  "modules": [
+    {
+      "title": "Computer Programming Foundations",
+      "resources": [
+        {
+          "resourceId": "programming-languages",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-algorithms",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-variables",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-conditionals",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-loops",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-functions",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Python Fundamentals",
+      "resources": [
+        {
+          "resourceId": "programming-python-basics",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-python-types-operators",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-python-strings",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Control Flow",
+      "resources": [
+        {
+          "resourceId": "programming-python-conditionals",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-python-loops",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Collections",
+      "resources": [
+        {
+          "resourceId": "programming-python-collections",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-python-dictionaries-tuples",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Functions and Modules",
+      "resources": [
+        {
+          "resourceId": "programming-python-functions",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-python-modules-files",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "title": "Errors and Review",
+      "resources": [
+        {
+          "resourceId": "programming-python-exceptions",
+          "status": "available"
+        },
+        {
+          "resourceId": "programming-python-exam-practice",
+          "status": "available"
+        }
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "resourceId": "programming-languages"
+    },
+    {
+      "resourceId": "programming-algorithms"
+    },
+    {
+      "resourceId": "programming-variables"
+    },
+    {
+      "resourceId": "programming-conditionals"
+    },
+    {
+      "resourceId": "programming-loops"
+    },
+    {
+      "resourceId": "programming-functions"
+    },
+    {
+      "resourceId": "programming-python-basics"
+    },
+    {
+      "resourceId": "programming-python-types-operators"
+    },
+    {
+      "resourceId": "programming-python-strings"
+    },
+    {
+      "resourceId": "programming-python-conditionals"
+    },
+    {
+      "resourceId": "programming-python-loops"
+    },
+    {
+      "resourceId": "programming-python-collections"
+    },
+    {
+      "resourceId": "programming-python-dictionaries-tuples"
+    },
+    {
+      "resourceId": "programming-python-functions"
+    },
+    {
+      "resourceId": "programming-python-modules-files"
+    },
+    {
+      "resourceId": "programming-python-exceptions"
+    },
+    {
+      "resourceId": "programming-python-exam-practice"
+    }
+  ]
+}

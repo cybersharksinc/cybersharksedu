@@ -1,0 +1,14 @@
+{
+  "id": "programming-recursion",
+  "title": "Recursion and the Call Stack",
+  "description": "A recursive function solves a problem by calling itself on a smaller case. It needs a base case to stop.",
+  "category": "Programming",
+  "tags": [
+    "recursion",
+    "functions",
+    "stack",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

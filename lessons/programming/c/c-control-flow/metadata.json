@@ -1,0 +1,16 @@
+{
+  "id": "programming-c-control-flow",
+  "title": "C Decisions and Loops",
+  "description": "C uses braces to group statements and comparison operators such as ==. Assignment = and equality == mean different things.",
+  "category": "Programming",
+  "tags": [
+    "c",
+    "if",
+    "else",
+    "for",
+    "while",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

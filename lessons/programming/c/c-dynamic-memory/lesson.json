@@ -1,0 +1,199 @@
+{
+  "id": "programming-c-dynamimemory",
+  "version": "1.0.0",
+  "title": "Dynamic Allocation and File I/O",
+  "category": "Programming: C",
+  "tags": [
+    "c",
+    "malloc",
+    "free",
+    "files",
+    "cs50x"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "c"
+  ],
+  "warmup": {
+    "id": "warm-c-dynamic-memory",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "Before the explanation, predict what this example does. Choose the most plausible answer; you will revisit the reasoning later.",
+    "code": [
+      "#include <stdlib.h>",
+      "int *p = malloc(sizeof(int));",
+      "if (p != NULL)",
+      "{",
+      "    *p = 5;",
+      "    free(p);",
+      "}"
+    ],
+    "choices": [
+      "printf",
+      "free",
+      "scanf",
+      "make"
+    ],
+    "answer": 1,
+    "explanation": "free releases dynamically allocated memory when it is no longer needed."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "FOUNDATIONS // INTRO",
+      "title": "Dynamic Allocation and File I/O",
+      "body": "malloc requests memory dynamically; free releases it. File APIs open, read, write, and close streams.",
+      "visual": "boolean",
+      "callout": "Observe → predict → build → test → refine."
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Understand the idea",
+      "body": "malloc requests memory dynamically; free releases it. File APIs open, read, write, and close streams.",
+      "visual": "branch",
+      "callout": "Check allocation success before dereferencing a newly allocated pointer."
+    },
+    {
+      "id": "example",
+      "type": "code",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": "Read the example",
+      "body": "Check allocation success before dereferencing a newly allocated pointer.",
+      "code": [
+        "#include <stdlib.h>",
+        "int *p = malloc(sizeof(int));",
+        "if (p != NULL)",
+        "{",
+        "    *p = 5;",
+        "    free(p);",
+        "}"
+      ],
+      "note": "Trace the instructions in order; identify any values that change."
+    },
+    {
+      "id": "first-check",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN",
+      "title": "Interpret the program",
+      "body": "What must follow a successful malloc when the memory is no longer needed?",
+      "code": [
+        "#include <stdlib.h>",
+        "int *p = malloc(sizeof(int));",
+        "if (p != NULL)",
+        "{",
+        "    *p = 5;",
+        "    free(p);",
+        "}"
+      ],
+      "choices": [
+        "printf",
+        "free",
+        "scanf",
+        "make"
+      ],
+      "answer": 1,
+      "feedback": "free releases dynamically allocated memory when it is no longer needed."
+    },
+    {
+      "id": "deeper",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Look more closely",
+      "body": "Leaked memory is not released explicitly. File operations can fail and must be checked.",
+      "visual": "boolean",
+      "callout": "A program can be correct for one input and incorrect for another."
+    },
+    {
+      "id": "second-example",
+      "type": "code",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": "Apply the idea again",
+      "body": "Follow each line, and note the values before and after the important operation.",
+      "code": [
+        "FILE *f = fopen(\"data.txt\", \"r\");",
+        "if (f != NULL)",
+        "{",
+        "    fclose(f);",
+        "}"
+      ],
+      "note": "Leaked memory is not released explicitly. File operations can fail and must be checked."
+    },
+    {
+      "id": "underhood",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD",
+      "title": "What the computer does",
+      "body": "Check allocation success before dereferencing a newly allocated pointer.",
+      "note": "The same algorithm can be expressed in different programming languages.",
+      "facts": [
+        "Instructions have an execution order.",
+        "Values are represented and processed by a runtime or compiled program.",
+        "Testing multiple inputs reveals assumptions."
+      ]
+    },
+    {
+      "id": "construct",
+      "type": "construct",
+      "eyebrow": "YOUR TURN // BUILD",
+      "title": "Put the reasoning in order",
+      "body": "A learner needs to understand this example. Arrange the investigation steps into a useful sequence before implementing the task.",
+      "blocks": [
+        {
+          "id": "a",
+          "text": "Identify the input and desired output"
+        },
+        {
+          "id": "b",
+          "text": "Write a short pseudocode plan"
+        },
+        {
+          "id": "c",
+          "text": "Implement the instructions"
+        },
+        {
+          "id": "d",
+          "text": "Test the result with different inputs"
+        }
+      ],
+      "correctOrder": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "GUIDED PRACTICE",
+      "title": "Practice with a real tool",
+      "body": "Trace allocation and release; inspect an example of fopen failure handling.",
+      "note": "Use the editor to implement your own solution. The example above is a reference, not a complete project.",
+      "url": "/simulators/programming/",
+      "urlLabel": "Explore Code Lab"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT YOUR PREDICTION",
+      "title": "What do you understand now?"
+    }
+  ],
+  "completion": {
+    "summary": "You practiced dynamic allocation and file i/o by reading examples, tracing behavior, and planning your own implementation.",
+    "related": [
+      {
+        "title": "Open Code Lab",
+        "description": "Try the concept in a real code editor.",
+        "url": "/simulators/programming/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "programming-debugging",
+  "title": "Tracing and Debugging",
+  "description": "A syntax error prevents code from being parsed or compiled. A runtime error occurs while running. A logic error produces an unintended result.",
+  "category": "Programming",
+  "tags": [
+    "debugging",
+    "testing",
+    "errors",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

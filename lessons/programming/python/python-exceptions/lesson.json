@@ -1,0 +1,201 @@
+{
+  "category": "Programming Foundations",
+  "id": "programming-python-exceptions",
+  "version": "1.0.0",
+  "title": "Python: Errors and Exceptions",
+  "tags": [
+    "python",
+    "pcep",
+    "exceptions",
+    "try",
+    "except",
+    "debugging"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "python"
+  ],
+  "slides": [
+    {
+      "id": "errors",
+      "type": "explain",
+      "title": "Programs can fail in different ways",
+      "body": "A syntax error prevents a program from being parsed. A runtime exception occurs while a program is executing. A logic error can produce an incorrect result without raising an exception.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "The error message is evidence about what went wrong."
+    },
+    {
+      "id": "valueerror",
+      "type": "code",
+      "title": "Conversion can raise ValueError",
+      "body": "If the user types a word instead of digits, int() cannot convert it.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "age = int(input(\"Age: \"))",
+        "print(age + 1)"
+      ],
+      "note": "Typing twelve causes ValueError; typing 12 succeeds."
+    },
+    {
+      "id": "errq",
+      "type": "quiz",
+      "title": "Identify the likely error",
+      "body": "The user types apple. What happens?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "quantity = int(input(\"Quantity: \"))",
+        "print(quantity * 2)"
+      ],
+      "choices": [
+        "Prints appleapple",
+        "Prints 0",
+        "Raises ValueError",
+        "Prints 2"
+      ],
+      "answer": 2,
+      "feedback": "int cannot convert the text apple to an integer."
+    },
+    {
+      "id": "try",
+      "type": "explain",
+      "title": "Handle expected exceptions",
+      "body": "A try block contains code that may fail. An except clause handles a specified exception so the program can respond appropriately.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "Catch specific exceptions rather than hiding every error."
+    },
+    {
+      "id": "trycode",
+      "type": "code",
+      "title": "Respond to invalid input",
+      "body": "This program displays a useful message for invalid integer text.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "try:",
+        "    n = int(input(\"Number: \"))",
+        "    print(n * 2)",
+        "except ValueError:",
+        "    print(\"Enter a whole number\")"
+      ],
+      "note": "A ValueError transfers execution to the except block."
+    },
+    {
+      "id": "exceptq",
+      "type": "quiz",
+      "title": "Trace an exception handler",
+      "body": "The user types abc. What is displayed?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "try:",
+        "    n = int(input(\"Number: \"))",
+        "    print(n + 1)",
+        "except ValueError:",
+        "    print(\"Invalid number\")"
+      ],
+      "choices": [
+        "abc1",
+        "Invalid number",
+        "1",
+        "Nothing"
+      ],
+      "answer": 1,
+      "feedback": "The conversion raises ValueError and the except branch prints Invalid number."
+    },
+    {
+      "id": "exceptions-hood",
+      "type": "underhood",
+      "title": "Under the Hood: Control flow changes",
+      "body": "Exceptions interrupt ordinary sequential execution. The runtime searches for a matching handler; if none handles the exception, execution typically stops with a traceback.",
+      "eyebrow": "UNDER THE HOOD",
+      "facts": [
+        "A traceback helps locate the failure.",
+        "Specific exception types describe different problems.",
+        "Exception handling is not the same as validating every input."
+      ],
+      "note": "This is one reason a program may not continue after a conditional or function call."
+    },
+    {
+      "id": "handler-order",
+      "type": "construct",
+      "title": "Plan input recovery",
+      "body": "Arrange the plan to try a conversion and report invalid input if conversion fails.",
+      "eyebrow": "CONSTRUCT",
+      "blocks": [
+        {
+          "id": "0",
+          "text": "TRY convert input to integer"
+        },
+        {
+          "id": "1",
+          "text": "IF conversion succeeds OUTPUT number"
+        },
+        {
+          "id": "2",
+          "text": "IF ValueError occurs OUTPUT \"Invalid\""
+        }
+      ],
+      "initialOrder": [
+        "2",
+        "0",
+        "1"
+      ],
+      "correctOrder": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "title": "Test errors in Python",
+      "body": "Write a small program that converts input to an integer and handles ValueError. Test both valid and invalid input.",
+      "eyebrow": "APPLY",
+      "url": "https://docs.python.org/3/tutorial/",
+      "urlLabel": "Open Python tutorial",
+      "note": "Explain what happened in each test."
+    }
+  ],
+  "completion": {
+    "summary": "You can recognize exceptions, read basic error messages, and handle invalid input.",
+    "related": [
+      {
+        "title": "Python official tutorial",
+        "description": "Explore exceptions and error handling.",
+        "url": "https://docs.python.org/3/tutorial/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {
+      "cs50x": {
+        "title": "Python Basics",
+        "url": "/lessons/programming/python-basics/"
+      },
+      "pcep": {
+        "title": "Python Basics",
+        "url": "/lessons/programming/python-basics/"
+      }
+    },
+    "otherNext": []
+  },
+  "warmup": {
+    "id": "warm-errors",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "What happens when a program tries to convert a non-number?",
+    "code": [
+      "n = int(\"fish\")",
+      "print(n)"
+    ],
+    "choices": [
+      "Prints fish",
+      "Prints 0",
+      "Raises ValueError",
+      "Prints 4"
+    ],
+    "answer": 2,
+    "explanation": "The string fish cannot be parsed as an integer."
+  }
+}

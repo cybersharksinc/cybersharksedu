@@ -1,0 +1,213 @@
+{
+  "category": "Programming Foundations",
+  "id": "programming-languages",
+  "version": "1.0.0",
+  "title": "Programming Languages and Tools",
+  "tags": [
+    "languages",
+    "compiled",
+    "interpreted",
+    "c",
+    "python",
+    "java",
+    "c++",
+    "c#",
+    "cs50x",
+    "pcep"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral",
+    "scratch",
+    "python",
+    "c"
+  ],
+  "slides": [
+    {
+      "id": "language",
+      "type": "explain",
+      "title": "Languages express instructions",
+      "body": "Programming languages provide ways to describe algorithms. Some expose hardware details; others provide higher-level abstractions. Different tools are useful for different projects.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "A language is not the same thing as an editor or compiler."
+    },
+    {
+      "id": "levels",
+      "type": "explain",
+      "title": "High-level and low-level are relative",
+      "body": "High-level languages hide many machine details. Low-level languages closely reflect processor operations. C exposes memory and representation details more directly than Python, but C is still a high-level language.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "Assembly is closer to processor instructions than C."
+    },
+    {
+      "id": "example",
+      "type": "code",
+      "title": "Same goal, different syntax",
+      "body": "Here are language-neutral steps for printing a greeting. The algorithm stays the same even when syntax changes.",
+      "eyebrow": "WORKED EXAMPLE",
+      "code": [
+        "INPUT name",
+        "OUTPUT \"Hello \" + name"
+      ],
+      "note": "The next slides distinguish language features from library functions."
+    },
+    {
+      "id": "languageq",
+      "type": "quiz",
+      "title": "Choose a practical tool",
+      "body": "Which technology is the primary choice for interactive behavior inside a normal web browser?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "WEB PAGE",
+        "  NEED interactive behavior"
+      ],
+      "choices": [
+        "C",
+        "JavaScript",
+        "SQL",
+        "Bash"
+      ],
+      "answer": 1,
+      "feedback": "JavaScript is directly supported by browsers for interactive page behavior."
+    },
+    {
+      "id": "compiled",
+      "type": "explain",
+      "title": "Compilation and interpretation are execution strategies",
+      "body": "A compiler translates code into another form before it runs. An interpreter or runtime executes instructions. Real implementations can combine both approaches, including bytecode and just-in-time compilation.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "C is commonly compiled ahead of time; Python typically runs through a runtime."
+    },
+    {
+      "id": "libraries",
+      "type": "underhood",
+      "title": "A language is not its libraries",
+      "body": "C keywords such as if and while are part of the language. printf comes from the standard C library. get_int and get_string come from the CS50 library.",
+      "eyebrow": "UNDER THE HOOD",
+      "facts": [
+        "C and C++ are different languages.",
+        "C# and Java use managed runtimes in common environments.",
+        "Java and JavaScript are distinct languages."
+      ],
+      "note": "Students should identify the source of a function before assuming it works everywhere."
+    },
+    {
+      "id": "libraryq",
+      "type": "quiz",
+      "title": "Classify a feature",
+      "body": "Which item is provided by the CS50 library rather than standard C?",
+      "eyebrow": "YOUR TURN",
+      "code": [
+        "#include <cs50.h>",
+        "#include <stdio.h>"
+      ],
+      "choices": [
+        "while",
+        "printf()",
+        "get_string()",
+        "int"
+      ],
+      "answer": 2,
+      "feedback": "get_string is provided by cs50.h; printf is from stdio.h."
+    },
+    {
+      "id": "ecosystem",
+      "type": "explain",
+      "title": "Language choice depends on the project",
+      "body": "Python is common in automation and data work; C and C++ in systems; C# in .NET and Unity; Java in backend services; JavaScript in browsers; SQL in databases. Every choice has tradeoffs.",
+      "eyebrow": "EXPLAIN",
+      "visual": "boolean",
+      "callout": "Consider platform, libraries, performance, deployment, and your experience."
+    },
+    {
+      "id": "workflow",
+      "type": "construct",
+      "title": "Order the development workflow",
+      "body": "Put the stages in order for a typical compiled C program.",
+      "eyebrow": "CONSTRUCT",
+      "blocks": [
+        {
+          "id": "0",
+          "text": "Write source code"
+        },
+        {
+          "id": "1",
+          "text": "Compile source code"
+        },
+        {
+          "id": "2",
+          "text": "Run the executable"
+        },
+        {
+          "id": "3",
+          "text": "Inspect output and debug"
+        }
+      ],
+      "initialOrder": [
+        "2",
+        "0",
+        "3",
+        "1"
+      ],
+      "correctOrder": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "explore",
+      "type": "apply",
+      "title": "Explore real programming tools",
+      "body": "Open Scratch and identify how its visual blocks express a sequence. Later compare the same algorithm in C and Python.",
+      "eyebrow": "APPLY",
+      "url": "https://scratch.mit.edu/projects/editor/",
+      "urlLabel": "Open Scratch",
+      "note": "Visual programming still expresses algorithms; it does not eliminate the underlying logic."
+    }
+  ],
+  "completion": {
+    "summary": "You can distinguish languages, libraries, tools, and common execution models.",
+    "related": [
+      {
+        "title": "Scratch editor",
+        "description": "Build and test the concept in Scratch.",
+        "url": "https://scratch.mit.edu/projects/editor/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {
+      "cs50x": {
+        "title": "Algorithms",
+        "url": "/lessons/programming/algorithms/"
+      },
+      "pcep": {
+        "title": "Algorithms",
+        "url": "/lessons/programming/algorithms/"
+      }
+    },
+    "otherNext": []
+  },
+  "warmup": {
+    "id": "warm-lang",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "Which is a programming language, rather than a program editor or development tool?",
+    "code": [
+      "Choose the programming language:"
+    ],
+    "choices": [
+      "VSCodium",
+      "C",
+      "make",
+      "Codespaces"
+    ],
+    "answer": 1,
+    "explanation": "C is a programming language; the other options are tools or environments."
+  }
+}

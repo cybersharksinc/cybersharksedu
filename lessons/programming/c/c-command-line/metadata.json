@@ -1,0 +1,15 @@
+{
+  "id": "programming-c-command-line",
+  "title": "Command-Line Arguments in C",
+  "description": "Programs can receive arguments after their executable name. argc counts arguments, and argv provides their text values.",
+  "category": "Programming",
+  "tags": [
+    "c",
+    "argc",
+    "argv",
+    "terminal",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

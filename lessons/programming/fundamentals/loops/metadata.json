@@ -1,0 +1,16 @@
+{
+  "title": "Loops and Repetition",
+  "description": "Understand repetition, iteration, loop conditions, and counters through worked examples.",
+  "category": "Programming",
+  "tags": [
+    "loops",
+    "iteration",
+    "nested-loops",
+    "scratch",
+    "cs50x",
+    "pcep"
+  ],
+  "id": "programming-loops",
+  "version": "1.0.0",
+  "type": "lesson"
+}

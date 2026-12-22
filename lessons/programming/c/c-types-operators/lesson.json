@@ -1,0 +1,187 @@
+{
+  "id": "programming-c-types-operators",
+  "version": "1.0.0",
+  "title": "C Types, Operators, and Numeric Behavior",
+  "category": "Programming: C",
+  "tags": [
+    "c",
+    "types",
+    "operators",
+    "integer-division",
+    "cs50x"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "c"
+  ],
+  "warmup": {
+    "id": "warm-c-types-operators",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Warm-Up Challenge",
+    "prompt": "Before the explanation, predict what this example does. Choose the most plausible answer; you will revisit the reasoning later.",
+    "code": [
+      "int a = 7;",
+      "int b = 2;",
+      "int result = a / b;",
+      "printf(\"%i\\n\", result);"
+    ],
+    "choices": [
+      "3",
+      "3.5",
+      "4",
+      "Compilation fails"
+    ],
+    "answer": 0,
+    "explanation": "Integer division truncates toward zero, producing 3."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "FOUNDATIONS // INTRO",
+      "title": "C Types, Operators, and Numeric Behavior",
+      "body": "C requires declared types for ordinary variables. Integer division discards the fractional part, and arithmetic conversions affect results.",
+      "visual": "boolean",
+      "callout": "Observe → predict → build → test → refine."
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Understand the idea",
+      "body": "C requires declared types for ordinary variables. Integer division discards the fractional part, and arithmetic conversions affect results.",
+      "visual": "branch",
+      "callout": "The result is 3, not 3.5, because both operands are integers."
+    },
+    {
+      "id": "example",
+      "type": "code",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": "Read the example",
+      "body": "The result is 3, not 3.5, because both operands are integers.",
+      "code": [
+        "int a = 7;",
+        "int b = 2;",
+        "int result = a / b;",
+        "printf(\"%i\\n\", result);"
+      ],
+      "note": "Trace the instructions in order; identify any values that change."
+    },
+    {
+      "id": "first-check",
+      "type": "quiz",
+      "eyebrow": "YOUR TURN",
+      "title": "Interpret the program",
+      "body": "What does 7 / 2 produce when both operands are int?",
+      "code": [
+        "int a = 7;",
+        "int b = 2;",
+        "int result = a / b;",
+        "printf(\"%i\\n\", result);"
+      ],
+      "choices": [
+        "3",
+        "3.5",
+        "4",
+        "Compilation fails"
+      ],
+      "answer": 0,
+      "feedback": "Integer division truncates toward zero, producing 3."
+    },
+    {
+      "id": "deeper",
+      "type": "explain",
+      "eyebrow": "EXPLAIN",
+      "title": "Look more closely",
+      "body": "C integer types have finite ranges. Overflow of signed integers is not a safe way to wrap counters.",
+      "visual": "boolean",
+      "callout": "A program can be correct for one input and incorrect for another."
+    },
+    {
+      "id": "second-example",
+      "type": "code",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": "Apply the idea again",
+      "body": "Follow each line, and note the values before and after the important operation.",
+      "code": [
+        "float result = (float) 7 / 2;",
+        "printf(\"%.1f\\n\", result);"
+      ],
+      "note": "C integer types have finite ranges. Overflow of signed integers is not a safe way to wrap counters."
+    },
+    {
+      "id": "underhood",
+      "type": "underhood",
+      "eyebrow": "UNDER THE HOOD",
+      "title": "What the computer does",
+      "body": "The result is 3, not 3.5, because both operands are integers.",
+      "note": "The same algorithm can be expressed in different programming languages.",
+      "facts": [
+        "Instructions have an execution order.",
+        "Values are represented and processed by a runtime or compiled program.",
+        "Testing multiple inputs reveals assumptions."
+      ]
+    },
+    {
+      "id": "construct",
+      "type": "construct",
+      "eyebrow": "YOUR TURN // BUILD",
+      "title": "Put the reasoning in order",
+      "body": "A learner needs to understand this example. Arrange the investigation steps into a useful sequence before implementing the task.",
+      "blocks": [
+        {
+          "id": "a",
+          "text": "Identify the input and desired output"
+        },
+        {
+          "id": "b",
+          "text": "Write a short pseudocode plan"
+        },
+        {
+          "id": "c",
+          "text": "Implement the instructions"
+        },
+        {
+          "id": "d",
+          "text": "Test the result with different inputs"
+        }
+      ],
+      "correctOrder": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "GUIDED PRACTICE",
+      "title": "Practice with a real tool",
+      "body": "Predict division results with integers and floats, then verify in Code Lab.",
+      "note": "Use the editor to implement your own solution. The example above is a reference, not a complete project.",
+      "url": "/simulators/programming/",
+      "urlLabel": "Explore Code Lab"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT YOUR PREDICTION",
+      "title": "What do you understand now?"
+    }
+  ],
+  "completion": {
+    "summary": "You practiced c types, operators, and numeric behavior by reading examples, tracing behavior, and planning your own implementation.",
+    "related": [
+      {
+        "title": "Open Code Lab",
+        "description": "Try the concept in a real code editor.",
+        "url": "/simulators/programming/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

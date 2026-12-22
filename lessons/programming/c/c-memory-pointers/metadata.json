@@ -1,0 +1,15 @@
+{
+  "id": "programming-c-memory-pointers",
+  "title": "C Memory and Pointers",
+  "description": "A pointer stores an address. The address-of operator & obtains an address, while * dereferences a pointer of the appropriate type.",
+  "category": "Programming",
+  "tags": [
+    "c",
+    "memory",
+    "pointers",
+    "address",
+    "cs50x"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

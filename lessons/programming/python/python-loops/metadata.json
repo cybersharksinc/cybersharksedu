@@ -1,0 +1,16 @@
+{
+  "id": "programming-python-loops",
+  "title": "Python for and while Loops",
+  "description": "A for loop visits values from an iterable. A while loop repeats while its condition remains true.",
+  "category": "Programming",
+  "tags": [
+    "python",
+    "loops",
+    "range",
+    "iteration",
+    "cs50x",
+    "pcep"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}
