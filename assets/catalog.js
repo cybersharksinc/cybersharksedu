@@ -17,9 +17,9 @@
   };
   const root = new URL('../', location.href);
   const site = path => new URL(path, root).href;
-  const singular = { simulators: 'simulator', lessons: 'lesson', resources: 'resource', projects: 'project', blog: 'post' };
+  const singular = { simulators: 'simulator', lessons: 'lesson', resources: 'resource', projects: 'project', blog: 'post', about: 'about' };
   const noun = singular[kind] || 'resource';
-  const sectionTitle = { simulators: 'Simulations', lessons: 'Lessons', resources: 'Resources', projects: 'Projects', blog: 'Blog' }[kind] || pretty(kind);
+  const sectionTitle = { simulators: 'Simulations', lessons: 'Lessons', resources: 'Resources', projects: 'Projects', blog: 'Blog', about: 'About' }[kind] || pretty(kind);
 
   if (!document.querySelector('link[data-cs-catalog-icons]')) {
     const css = document.createElement('link');

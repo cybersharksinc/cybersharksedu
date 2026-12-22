@@ -4,7 +4,7 @@ from pathlib import Path
 import json, re, html
 
 ROOT=Path(__file__).resolve().parents[1]
-KINDS=('simulators','blog','lessons','projects','resources')
+KINDS=('simulators','blog','lessons','projects','resources','about')
 IGNORE={'index.html','404.html'}
 INTERNAL_DIRS={'launch'}
 
