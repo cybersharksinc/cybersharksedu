@@ -4,10 +4,23 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Functions and Abstraction | Cybersharks</title>
-    <link rel="stylesheet" href="../../../assets/lessons/lesson.css">
   </head>
   <body>
     <div id="lesson-root" data-lesson="lesson.json"></div>
-    <script src="../../../assets/lessons/lesson.js" defer></script>
+
+    <!-- Load shared assets relative to the site root, not folder depth. -->
+    <script>
+      (() => {
+        'use strict';
+        const marker = '/lessons/';
+        const markerIndex = location.pathname.indexOf(marker);
+        const siteRoot = markerIndex >= 0
+          ? location.pathname.slice(0, markerIndex + 1)
+          : '/';
+        const loader = document.createElement('script');
+        loader.src = siteRoot + 'assets/lessons/loader.js';
+        document.head.append(loader);
+      })();
+    </script>
   </body>
 </html>

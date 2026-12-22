@@ -5,266 +5,266 @@
       "id": "programming-algorithms",
       "type": "lesson",
       "title": "Algorithms and Pseudocode",
-      "url": "/lessons/programming/algorithms/",
+      "url": "/lessons/programming/fundamentals/algorithms/",
       "status": "available"
     },
     {
       "id": "programming-algorithms-complexity",
       "type": "lesson",
       "title": "Searching, Sorting, and Big O",
-      "url": "/lessons/programming/algorithms-complexity/",
+      "url": "/lessons/programming/fundamentals/algorithms-complexity/",
       "status": "available"
     },
     {
       "id": "programming-c-arrays-strings",
       "type": "lesson",
       "title": "C Arrays, Characters, and Strings",
-      "url": "/lessons/programming/c-arrays-strings/",
+      "url": "/lessons/programming/c/c-arrays-strings/",
       "status": "available"
     },
     {
       "id": "programming-c-command-line",
       "type": "lesson",
       "title": "Command-Line Arguments in C",
-      "url": "/lessons/programming/c-command-line/",
+      "url": "/lessons/programming/c/c-command-line/",
       "status": "available"
     },
     {
       "id": "programming-c-control-flow",
       "type": "lesson",
       "title": "C Decisions and Loops",
-      "url": "/lessons/programming/c-control-flow/",
+      "url": "/lessons/programming/c/c-control-flow/",
       "status": "available"
     },
     {
       "id": "programming-c-cs50-library",
       "type": "lesson",
       "title": "The CS50 Library and Standard C",
-      "url": "/lessons/programming/c-cs50-library/",
+      "url": "/lessons/programming/c/c-cs50-library/",
       "status": "available"
     },
     {
       "id": "programming-c-dynamimemory",
       "type": "lesson",
       "title": "Dynamic Allocation and File I/O",
-      "url": "/lessons/programming/c-dynamic-memory/",
+      "url": "/lessons/programming/c/c-dynamic-memory/",
       "status": "available"
     },
     {
       "id": "programming-c-functions-scope",
       "type": "lesson",
       "title": "C Functions, Parameters, and Scope",
-      "url": "/lessons/programming/c-functions-scope/",
+      "url": "/lessons/programming/c/c-functions-scope/",
       "status": "available"
     },
     {
       "id": "programming-c-memory-pointers",
       "type": "lesson",
       "title": "C Memory and Pointers",
-      "url": "/lessons/programming/c-memory-pointers/",
+      "url": "/lessons/programming/c/c-memory-pointers/",
       "status": "available"
     },
     {
       "id": "programming-c-program-structure",
       "type": "lesson",
       "title": "C Program Structure and Compilation",
-      "url": "/lessons/programming/c-program-structure/",
+      "url": "/lessons/programming/c/c-program-structure/",
       "status": "available"
     },
     {
       "id": "programming-c-types-operators",
       "type": "lesson",
       "title": "C Types, Operators, and Numeric Behavior",
-      "url": "/lessons/programming/c-types-operators/",
+      "url": "/lessons/programming/c/c-types-operators/",
       "status": "available"
     },
     {
       "id": "programming-collections",
       "type": "lesson",
       "title": "Collections and Indexing",
-      "url": "/lessons/programming/collections/",
+      "url": "/lessons/programming/fundamentals/collections/",
       "status": "available"
     },
     {
       "id": "programming-comparisons-boolean",
       "type": "lesson",
       "title": "Comparisons and Boolean Logic",
-      "url": "/lessons/programming/comparisons-boolean/",
+      "url": "/lessons/programming/fundamentals/comparisons-boolean/",
       "status": "available"
     },
     {
       "id": "programming-computers-instructions",
       "type": "lesson",
       "title": "Computers, Programs, and Instructions",
-      "url": "/lessons/programming/computers-instructions/",
+      "url": "/lessons/programming/fundamentals/computers-instructions/",
       "status": "available"
     },
     {
       "id": "programming-conditionals",
       "type": "lesson",
       "title": "Conditionals: Making Decisions",
-      "url": "/lessons/programming/conditionals/",
+      "url": "/lessons/programming/fundamentals/conditionals/",
       "status": "available"
     },
     {
       "id": "programming-c-data-structures",
       "type": "lesson",
       "title": "Linked Lists, Trees, and Hash Tables",
-      "url": "/lessons/programming/data-structures/",
+      "url": "/lessons/programming/fundamentals/data-structures/",
       "status": "available"
     },
     {
       "id": "programming-debugging",
       "type": "lesson",
       "title": "Tracing and Debugging",
-      "url": "/lessons/programming/debugging/",
+      "url": "/lessons/programming/fundamentals/debugging/",
       "status": "available"
     },
     {
       "id": "programming-python-flask-web-apps",
       "type": "lesson",
       "title": "Flask Routes and Web Applications",
-      "url": "/lessons/programming/flask-web-apps/",
+      "url": "/lessons/programming/web/flask-web-apps/",
       "status": "available"
     },
     {
       "id": "programming-functions",
       "type": "lesson",
       "title": "Functions and Abstraction",
-      "url": "/lessons/programming/functions/",
+      "url": "/lessons/programming/fundamentals/functions/",
       "status": "available"
     },
     {
       "id": "programming-languages",
       "type": "lesson",
       "title": "Programming Languages and Tools",
-      "url": "/lessons/programming/languages/",
+      "url": "/lessons/programming/fundamentals/languages/",
       "status": "available"
     },
     {
       "id": "programming-loops",
       "type": "lesson",
       "title": "Loops and Repetition",
-      "url": "/lessons/programming/loops/",
+      "url": "/lessons/programming/fundamentals/loops/",
       "status": "available"
     },
     {
       "id": "programming-python-basics",
       "type": "lesson",
       "title": "Python: First Programs",
-      "url": "/lessons/programming/python-basics/",
+      "url": "/lessons/programming/python/python-basics/",
       "status": "available"
     },
     {
       "id": "programming-python-collections",
       "type": "lesson",
       "title": "Python: Lists, Tuples, and Dictionaries",
-      "url": "/lessons/programming/python-collections/",
+      "url": "/lessons/programming/python/python-collections/",
       "status": "available"
     },
     {
       "id": "programming-python-conditionals",
       "type": "lesson",
       "title": "Python Decisions and Boolean Expressions",
-      "url": "/lessons/programming/python-conditionals/",
+      "url": "/lessons/programming/python/python-conditionals/",
       "status": "available"
     },
     {
       "id": "programming-python-dictionaries-tuples",
       "type": "lesson",
       "title": "Tuples, Dictionaries, and Sets",
-      "url": "/lessons/programming/python-dictionaries-tuples/",
+      "url": "/lessons/programming/python/python-dictionaries-tuples/",
       "status": "available"
     },
     {
       "id": "programming-python-exam-practice",
       "type": "lesson",
       "title": "Python PCEP: Integrated Practice",
-      "url": "/lessons/programming/python-exam-practice/",
+      "url": "/lessons/programming/python/python-exam-practice/",
       "status": "available"
     },
     {
       "id": "programming-python-exceptions",
       "type": "lesson",
       "title": "Python: Errors and Exceptions",
-      "url": "/lessons/programming/python-exceptions/",
+      "url": "/lessons/programming/python/python-exceptions/",
       "status": "available"
     },
     {
       "id": "programming-python-functions",
       "type": "lesson",
       "title": "Python Functions and Scope",
-      "url": "/lessons/programming/python-functions/",
+      "url": "/lessons/programming/python/python-functions/",
       "status": "available"
     },
     {
       "id": "programming-python-loops",
       "type": "lesson",
       "title": "Python for and while Loops",
-      "url": "/lessons/programming/python-loops/",
+      "url": "/lessons/programming/python/python-loops/",
       "status": "available"
     },
     {
       "id": "programming-python-modules-files",
       "type": "lesson",
       "title": "Python Modules and File Handling",
-      "url": "/lessons/programming/python-modules-files/",
+      "url": "/lessons/programming/python/python-modules-files/",
       "status": "available"
     },
     {
       "id": "programming-python-strings",
       "type": "lesson",
       "title": "Python Strings and String Operations",
-      "url": "/lessons/programming/python-strings/",
+      "url": "/lessons/programming/python/python-strings/",
       "status": "available"
     },
     {
       "id": "programming-python-types-operators",
       "type": "lesson",
       "title": "Python Types, Operators, and Conversion",
-      "url": "/lessons/programming/python-types-operators/",
+      "url": "/lessons/programming/python/python-types-operators/",
       "status": "available"
     },
     {
       "id": "programming-recursion",
       "type": "lesson",
       "title": "Recursion and the Call Stack",
-      "url": "/lessons/programming/recursion/",
+      "url": "/lessons/programming/fundamentals/recursion/",
       "status": "available"
     },
     {
       "id": "programming-scratch-project-planning",
       "type": "lesson",
       "title": "Planning a Scratch Project",
-      "url": "/lessons/programming/scratch-project-planning/",
+      "url": "/lessons/programming/fundamentals/scratch-project-planning/",
       "status": "available"
     },
     {
       "id": "programming-sequencing-events",
       "type": "lesson",
       "title": "Sequencing and Events",
-      "url": "/lessons/programming/sequencing-events/",
+      "url": "/lessons/programming/fundamentals/sequencing-events/",
       "status": "available"
     },
     {
       "id": "programming-sql-databases",
       "type": "lesson",
       "title": "SQL and Relational Databases",
-      "url": "/lessons/programming/sql-databases/",
+      "url": "/lessons/programming/sql/sql-databases/",
       "status": "available"
     },
     {
       "id": "programming-variables",
       "type": "lesson",
       "title": "Variables and Input/Output",
-      "url": "/lessons/programming/variables/",
+      "url": "/lessons/programming/fundamentals/variables/",
       "status": "available"
     },
     {
       "id": "programming-web-html-css-js",
       "type": "lesson",
       "title": "HTML, CSS, and JavaScript",
-      "url": "/lessons/programming/web-html-css-js/",
+      "url": "/lessons/programming/web/web-html-css-js/",
       "status": "available"
     }
   ]
