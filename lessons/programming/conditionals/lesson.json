@@ -1,0 +1,480 @@
+{
+  "id": "programming-conditionals",
+  "version": "3.0.0",
+  "title": "Conditionals: Making Decisions",
+  "category": "Programming Foundations",
+  "tags": [
+    "programming",
+    "conditionals",
+    "branching",
+    "pseudocode",
+    "scratch",
+    "control-flow"
+  ],
+  "prerequisites": [
+    "programming-variables",
+    "programming-comparisons"
+  ],
+  "languageTags": [
+    "language-neutral",
+    "scratch",
+    "python",
+    "c"
+  ],
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "title": "Programs can make decisions",
+      "body": "Programs run instructions, but they do not always run every instruction. A condition lets a program choose a path based on information available right now.",
+      "eyebrow": "CONDITIONAL LOGIC // 01",
+      "visual": "branch"
+    },
+    {
+      "id": "decisions",
+      "type": "explain",
+      "title": "A decision needs a question",
+      "body": "Imagine a security robot approaching a doorway. It needs to know whether the path is blocked before it moves. That yes-or-no question is the condition.",
+      "eyebrow": "EXPLAIN",
+      "callout": "Condition: Is the doorway blocked? TRUE means stop; FALSE means move.",
+      "visual": "door"
+    },
+    {
+      "id": "booleans",
+      "type": "explain",
+      "title": "Conditions produce TRUE or FALSE",
+      "body": "A Boolean is a value with two possibilities: TRUE or FALSE. A comparison such as score >= 70 evaluates to one of these values. It does not automatically display anything.",
+      "eyebrow": "EXPLAIN",
+      "callout": "The condition selects a path. The instructions in that path perform the action.",
+      "visual": "boolean"
+    },
+    {
+      "id": "if",
+      "type": "code",
+      "title": "IF: Do something only when true",
+      "body": "An IF statement checks a condition. If it is TRUE, the indented instruction executes. If it is FALSE, the instruction is skipped and the program continues.",
+      "eyebrow": "CODE",
+      "code": [
+        "IF doorway_blocked THEN",
+        "    OUTPUT \"Stop!\"",
+        "END IF",
+        "",
+        "OUTPUT \"Check finished\""
+      ],
+      "highlight": 0,
+      "note": "Indentation makes the branch easier to read. The instruction after END IF runs either way."
+    },
+    {
+      "id": "quiz-if",
+      "type": "quiz",
+      "title": "Predict an IF statement",
+      "body": "What messages appear when score is 65?",
+      "eyebrow": "TRY IT // INTERPRET",
+      "code": [
+        "SET score TO 65",
+        "",
+        "IF score >= 70 THEN",
+        "    OUTPUT \"Pass\"",
+        "END IF",
+        "",
+        "OUTPUT \"Finished\""
+      ],
+      "choices": [
+        "Pass, then Finished",
+        "Finished only",
+        "Pass only",
+        "No output"
+      ],
+      "answer": 1,
+      "feedback": "65 is below 70, so Pass is skipped. Finished is outside the IF block and still runs."
+    },
+    {
+      "id": "else",
+      "type": "code",
+      "title": "ELSE: The other possibility",
+      "body": "Use ELSE when there is an action for the FALSE case too. Exactly one branch executes in this IF/ELSE structure, then execution continues below END IF.",
+      "eyebrow": "CODE",
+      "code": [
+        "IF doorway_blocked THEN",
+        "    OUTPUT \"Stop!\"",
+        "ELSE",
+        "    OUTPUT \"Move forward\"",
+        "END IF",
+        "",
+        "OUTPUT \"Check finished\""
+      ],
+      "highlight": 2,
+      "note": "ELSE is not another condition. It handles the case when the preceding IF condition is false."
+    },
+    {
+      "id": "trace",
+      "type": "trace",
+      "title": "Watch both branches execute",
+      "body": "Change the score to choose a different path. Step through the program and watch which instructions execute. The last instruction runs after either branch.",
+      "eyebrow": "TRACE",
+      "variable": "score",
+      "initialValue": 85,
+      "values": [
+        85,
+        65
+      ],
+      "condition": "score >= 70",
+      "threshold": 70,
+      "operator": ">=",
+      "code": [
+        "SET score TO 85",
+        "IF score >= 70 THEN",
+        "    OUTPUT \"Passed\"",
+        "ELSE",
+        "    OUTPUT \"Try again\"",
+        "END IF",
+        "OUTPUT \"Program complete\""
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "label": "Assign value",
+          "explain": "Store the selected score in the variable.",
+          "output": "(nothing yet)"
+        },
+        {
+          "line": 1,
+          "label": "Evaluate condition",
+          "explain": "Check whether the score is at least 70.",
+          "output": "(nothing yet)"
+        },
+        {
+          "line": 2,
+          "label": "TRUE branch",
+          "explain": "The TRUE branch runs only for scores of 70 or higher.",
+          "output": "Passed"
+        },
+        {
+          "line": 4,
+          "label": "FALSE branch",
+          "explain": "The ELSE branch runs only for scores below 70.",
+          "output": "Try again"
+        },
+        {
+          "line": 6,
+          "label": "After END IF",
+          "explain": "Both paths rejoin and execution continues.",
+          "output": "Program complete"
+        }
+      ]
+    },
+    {
+      "id": "quiz-else",
+      "type": "quiz",
+      "title": "Read the full output",
+      "body": "Which two lines appear when temperature is 25?",
+      "eyebrow": "TRY IT // INTERPRET",
+      "code": [
+        "SET temperature TO 25",
+        "",
+        "IF temperature > 30 THEN",
+        "    OUTPUT \"Hot\"",
+        "ELSE",
+        "    OUTPUT \"Not hot\"",
+        "END IF",
+        "",
+        "OUTPUT \"Done\""
+      ],
+      "choices": [
+        "Hot and Done",
+        "Not hot and Done",
+        "Hot and Not hot",
+        "Not hot only"
+      ],
+      "answer": 1,
+      "feedback": "25 is not greater than 30, so the ELSE branch prints Not hot. Done prints afterward."
+    },
+    {
+      "id": "elseif",
+      "type": "code",
+      "title": "ELSE IF: More than two choices",
+      "body": "An ELSE IF chain checks conditions in order. The first condition that is TRUE selects its branch. Later alternatives in the same chain are skipped.",
+      "eyebrow": "CODE",
+      "code": [
+        "IF score >= 90 THEN",
+        "    OUTPUT \"Excellent\"",
+        "ELSE IF score >= 70 THEN",
+        "    OUTPUT \"Passed\"",
+        "ELSE",
+        "    OUTPUT \"Try again\"",
+        "END IF",
+        "",
+        "OUTPUT \"Finished\""
+      ],
+      "highlight": 2,
+      "note": "For score = 95, the first branch wins even though score >= 70 is also true."
+    },
+    {
+      "id": "quiz-elseif",
+      "type": "quiz",
+      "title": "Which branch wins?",
+      "body": "What is printed when score is 95?",
+      "eyebrow": "TRY IT // INTERPRET",
+      "code": [
+        "SET score TO 95",
+        "",
+        "IF score >= 90 THEN",
+        "    OUTPUT \"Excellent\"",
+        "ELSE IF score >= 70 THEN",
+        "    OUTPUT \"Passed\"",
+        "ELSE",
+        "    OUTPUT \"Try again\"",
+        "END IF",
+        "",
+        "OUTPUT \"Finished\""
+      ],
+      "choices": [
+        "Excellent and Passed",
+        "Passed and Finished",
+        "Excellent and Finished",
+        "Try again and Finished"
+      ],
+      "answer": 2,
+      "feedback": "The first condition is true, so Excellent runs. Other branches are skipped; Finished still runs."
+    },
+    {
+      "id": "elseif-order",
+      "type": "code",
+      "title": "Order changes the result",
+      "body": "An ELSE IF chain is not a list of independent IF statements. If a broad condition comes first, it can prevent a more specific condition from ever being reached.",
+      "eyebrow": "CODE",
+      "code": [
+        "IF score >= 70 THEN",
+        "    OUTPUT \"Passed\"",
+        "ELSE IF score >= 90 THEN",
+        "    OUTPUT \"Excellent\"",
+        "END IF"
+      ],
+      "highlight": 0,
+      "note": "With score = 95, this version prints Passed. The second test is never reached."
+    },
+    {
+      "id": "nested",
+      "type": "code",
+      "title": "Nested IF: A decision inside another",
+      "body": "A nested IF is only evaluated if execution enters the branch containing it. Use nesting when one decision depends on another.",
+      "eyebrow": "CODE",
+      "code": [
+        "IF has_ticket THEN",
+        "    IF has_id THEN",
+        "        OUTPUT \"Enter\"",
+        "    ELSE",
+        "        OUTPUT \"Show ID\"",
+        "    END IF",
+        "ELSE",
+        "    OUTPUT \"Buy ticket\"",
+        "END IF",
+        "",
+        "OUTPUT \"Next visitor\""
+      ],
+      "highlight": 1,
+      "note": "When has_ticket is FALSE, the inner has_id condition is not checked at all."
+    },
+    {
+      "id": "quiz-nested",
+      "type": "quiz",
+      "title": "Trace the nested decisions",
+      "body": "What appears when has_ticket is FALSE and has_id is TRUE?",
+      "eyebrow": "TRY IT // INTERPRET",
+      "code": [
+        "SET has_ticket TO FALSE",
+        "SET has_id TO TRUE",
+        "",
+        "IF has_ticket THEN",
+        "    IF has_id THEN",
+        "        OUTPUT \"Enter\"",
+        "    ELSE",
+        "        OUTPUT \"Show ID\"",
+        "    END IF",
+        "ELSE",
+        "    OUTPUT \"Buy ticket\"",
+        "END IF",
+        "",
+        "OUTPUT \"Next visitor\""
+      ],
+      "choices": [
+        "Enter and Next visitor",
+        "Show ID and Next visitor",
+        "Buy ticket and Next visitor",
+        "Buy ticket and Enter"
+      ],
+      "answer": 2,
+      "feedback": "The outer IF is false, so the inner IF is skipped entirely. Buy ticket prints, followed by Next visitor."
+    },
+    {
+      "id": "rejoin",
+      "type": "code",
+      "title": "Every normal branch rejoins the program",
+      "body": "An IF, ELSE IF, or nested IF determines which instructions run inside its branches. After the entire conditional finishes, execution continues with the next instruction.",
+      "eyebrow": "CODE",
+      "code": [
+        "IF battery < 20 THEN",
+        "    OUTPUT \"Low battery\"",
+        "ELSE",
+        "    OUTPUT \"Battery OK\"",
+        "END IF",
+        "",
+        "OUTPUT \"Check complete\""
+      ],
+      "highlight": 6,
+      "note": "Later you will learn about return, exceptions, and other operations that can exit early. This example has none of those."
+    },
+    {
+      "id": "underhood",
+      "type": "underhood",
+      "title": "Under the Hood: Following control flow",
+      "body": "The computer evaluates a condition and follows the selected instruction path. In C, the compiler translates this logic into lower-level operations that control which instruction executes next.",
+      "eyebrow": "UNDERHOOD",
+      "facts": [
+        "The value being tested must already exist or be obtained.",
+        "The unused branch does not execute.",
+        "A program can jump over a branch and then continue after the conditional."
+      ],
+      "note": "This is a conceptual model; real compilers and runtimes can implement the details differently."
+    },
+    {
+      "id": "construct",
+      "type": "construct",
+      "title": "Build a password check",
+      "body": "A program asks for a password. If it equals \"shark123\", display \"Access granted\". Otherwise, display \"Access denied\". Arrange the pseudocode lines into a working algorithm.",
+      "eyebrow": "CONSTRUCT",
+      "blocks": [
+        {
+          "id": "input",
+          "text": "INPUT password"
+        },
+        {
+          "id": "if",
+          "text": "IF password = \"shark123\" THEN"
+        },
+        {
+          "id": "grant",
+          "text": "    OUTPUT \"Access granted\""
+        },
+        {
+          "id": "else",
+          "text": "ELSE"
+        },
+        {
+          "id": "deny",
+          "text": "    OUTPUT \"Access denied\""
+        },
+        {
+          "id": "end",
+          "text": "END IF"
+        }
+      ],
+      "initialOrder": [
+        "deny",
+        "end",
+        "input",
+        "grant",
+        "else",
+        "if"
+      ],
+      "correctOrder": [
+        "input",
+        "if",
+        "grant",
+        "else",
+        "deny",
+        "end"
+      ]
+    },
+    {
+      "id": "warmup-review",
+      "type": "warmup-review",
+      "title": "Revisit your first prediction",
+      "body": "Now trace the original battery-check pseudocode. Compare your first prediction with your understanding after the lesson. You may choose a new answer without changing the original.",
+      "eyebrow": "WARMUP-REVIEW"
+    },
+    {
+      "id": "guided",
+      "type": "apply",
+      "title": "Guided practice: Conditionals Code Lab",
+      "body": "Use the guided simulator to implement decisions, run your program, and use hints if you need them. The simulator provides structured practice before independent coding.",
+      "eyebrow": "APPLY",
+      "url": "/simulators/programming/programming-fundamentals/02-conditionals/",
+      "urlLabel": "Open guided Code Lab",
+      "note": "Plan \u2192 Build \u2192 Test \u2192 Refine. Try different inputs, not just the example input."
+    },
+    {
+      "id": "scratch",
+      "type": "apply",
+      "title": "Apply it in real Scratch",
+      "body": "Before opening Scratch, write a short pseudocode plan. Then build a sprite that checks a condition, performs one of two actions, and continues with a final action. Test both outcomes.",
+      "eyebrow": "APPLY",
+      "url": "https://scratch.mit.edu/projects/editor/",
+      "urlLabel": "Open Scratch editor",
+      "note": "Scratch is the actual programming environment. The lesson and simulator prepare you to use it."
+    }
+  ],
+  "completion": {
+    "summary": "You can describe a decision, trace both branches, and translate IF/ELSE logic into Scratch.",
+    "related": [
+      {
+        "title": "Guided Conditionals Code Lab",
+        "description": "Practice branching in C, Python, or JavaScript.",
+        "url": "/simulators/programming/programming-fundamentals/02-conditionals/",
+        "kind": "simulator"
+      },
+      {
+        "title": "Scratch editor",
+        "description": "Implement and test the logic in a real programming environment.",
+        "url": "https://scratch.mit.edu/projects/editor/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {
+      "cs50x": {
+        "title": "Loops and Repetition",
+        "url": "/lessons/programming/loops/"
+      },
+      "pcep": {
+        "title": "Python Conditionals",
+        "url": "/lessons/programming/python-conditionals/"
+      }
+    },
+    "otherNext": [
+      {
+        "title": "Loops and Repetition",
+        "url": "/lessons/programming/loops/"
+      },
+      {
+        "title": "Choosing a Programming Language",
+        "url": "/lessons/programming/languages/"
+      }
+    ]
+  },
+  "warmup": {
+    "id": "warmup-battery",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Predict the Program",
+    "prompt": "A device checks its battery. Without running the pseudocode, predict every message that appears. We will revisit your prediction later.",
+    "code": [
+      "SET battery TO 15",
+      "",
+      "IF battery < 20 THEN",
+      "    OUTPUT \"Low battery\"",
+      "ELSE",
+      "    OUTPUT \"Battery OK\"",
+      "END IF",
+      "",
+      "OUTPUT \"Check complete\""
+    ],
+    "choices": [
+      "Low battery, then Check complete",
+      "Battery OK, then Check complete",
+      "Both battery messages, then Check complete",
+      "Only Check complete"
+    ],
+    "answer": 0,
+    "explanation": "15 is less than 20, so the IF branch prints Low battery. The program then continues after END IF and prints Check complete."
+  }
+}
