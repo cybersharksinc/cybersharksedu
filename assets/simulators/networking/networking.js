@@ -19,7 +19,7 @@
     student: '', locked: false, evidence: 0,
     tester: { fault: 'open', step: -1, guesses: 0 },
     cabling: { standard: 'B', phase: 0, tool: '', order: Array(8).fill(''), selected: '', end: 0, tested: false },
-    router: { brand: 'opal', connection: '', cablePort: '', adapter: false, ssid: '', key: '', joined: false, browser: '', loggedIn: false, adminPassword: '', page: 'INTERNET', lanIP: '192.168.8.1', mask: '255.255.255.0', dhcp: true, start: '192.168.8.100', end: '192.168.8.249', wifiName: 'GL-SFT1200-845', wifiPassword: 'OpalPractice845', applied: false }
+    router: { brand: 'opal', connection: '', cablePort: '', adapter: false, ssid: '', key: '', joined: false, browser: '', loggedIn: false, adminPassword: '', page: 'INTERNET', lanIP: '192.168.8.1', mask: '255.255.255.0', dhcp: true, start: '192.168.8.100', end: '192.168.8.249', wifiName: 'GL-SFT1200-845', wifiPassword: 'cybersharks', inspected: false, view: 'top', zoom: false, applied: false }
   };
   const objectives = scenario === 'tester' ? [
     ['test', 'Run a complete eight-pin wiremap test'],
@@ -51,8 +51,8 @@
     crimp: ['The connector must be secured after arranging wires.', 'Choose the RJ45 crimping tool.', 'Select Crimper, then Crimp connector.'],
     punch: ['IDC terminals are seated with a punch-down tool.', 'Arrange conductors first, then punch down.', 'Select Punch-down tool, then Terminate jack.'],
     verify: ['A cable tester checks connectivity.', 'Complete termination before running the tester.', 'Select Cable tester and click Verify termination.'],
-    method: ['You can connect through the router LAN or its labeled Wi-Fi network.', 'Wi-Fi uses the SSID and key printed on the simulated device label. Ethernet uses a USB dongle and LAN port.', 'Choose Wi-Fi, select GL-SFT1200-845, and enter OpalPractice845; or select USB Ethernet adapter and LAN 1 or LAN 2.'],
-    address: ['Local router management does not require upstream Internet access.', 'The Opal default administration IP is 192.168.8.1.', 'Enter http://192.168.8.1 in the simulated browser.'],
+    method: ['You can connect through the router LAN or its labeled Wi-Fi network.', 'Wi-Fi uses the SSID and key printed on the simulated device label. Ethernet uses a USB dongle and LAN port.', 'Turn the router over, read the SSID and Wi-Fi key from its label, then connect; or use a USB Ethernet adapter and a LAN port.'],
+    address: ['Local router management does not require upstream Internet access.', 'The management address is printed on the underside of the selected router.', 'Turn over the selected router and enter the Default access address printed on its label.'],
     login: ['The admin password is separate from the Wi-Fi key.', 'Use the training administrator password shown in the simulator.', 'Enter cybersharks in the admin password field.'],
     lan: ['The target LAN is 192.168.20.0/24.', 'Set the router to .1 and the DHCP range from .100 to .199.', 'Router IP: 192.168.20.1; netmask: 255.255.255.0; DHCP on; start: 192.168.20.100; end: 192.168.20.199; then Apply.']
   };
@@ -139,23 +139,83 @@
     $('#terminate').onclick=()=>{if(s.phase<1)return status('Prepare the cable first.');if(s.tool!==(isJack?'punch':'crimper'))return status(`Select the ${isJack?'punch-down tool':'crimper'} first.`);if(s.order.some((w,i)=>w!==standard[i]))return status('Conductor order does not match the selected T568 standard. Check all eight slots.');s.phase=Math.max(s.phase,2);done('order');done(isJack?'punch':'crimp');cabling();status('Termination complete.');};
     $('#verify').onclick=()=>{if(s.phase<2)return status('Terminate the connector first.');if(s.tool!=='tester')return status('Select the cable tester first.');s.phase=3;done('verify');cabling();status('All eight conductors pass the simulated wiremap test.');};
   }
+  const deviceProfiles = {
+    opal: { model: 'GL-SFT1200', maker: 'GL.iNet', ssid: 'GL-SFT1200-845',
+      key: 'cybersharks', address: '192.168.8.1', url: 'http://192.168.8.1',
+      admin: 'Create admin password during initial setup', ports: ['WAN', 'LAN 1', 'LAN 2'],
+      labelClass: 'opal', description: 'AC1200 Wi-Fi 5 Travel Router' },
+    asus: { model: 'RT-AX58U V2', maker: 'ASUS', ssid: 'ASUS_CYBER',
+      key: 'cybersharks', address: '192.168.50.1', url: 'http://router.asus.com',
+      admin: 'Create admin credentials during setup', ports: ['WAN', 'LAN 1', 'LAN 2', 'LAN 3', 'LAN 4'],
+      labelClass: 'asus', description: 'AX3000 Dual Band Wi-Fi Router' },
+    tplink: { model: 'Archer C20', maker: 'TP-Link', ssid: 'TP-Link_CYBER',
+      key: 'cybersharks', address: '192.168.0.1', url: 'http://tplinkwifi.net',
+      admin: 'Training admin password: cybersharks', ports: ['WAN', 'LAN 1', 'LAN 2', 'LAN 3', 'LAN 4'],
+      labelClass: 'tplink', description: 'AC750 Wireless Dual Band Router' }
+  };
+  function routerInspection(r, d) {
+    const label = `<div class="router-sticker ${d.labelClass}" aria-label="Training router underside label">
+      <div class="sticker-top"><strong>${esc(d.maker)}</strong><span>MODEL ${esc(d.model)}</span></div>
+      <div class="sticker-sub">${esc(d.description)}</div>
+      <div class="sticker-row"><span>Default access</span><b>${esc(d.url)}</b></div>
+      <div class="sticker-row"><span>SSID / Wi-Fi Name</span><b>${esc(d.ssid)}</b></div>
+      <div class="sticker-row"><span>Wi-Fi Key / Password</span><b>${esc(d.key)}</b></div>
+      <div class="sticker-row"><span>Admin access</span><b>${esc(d.admin)}</b></div>
+      <div class="sticker-footer"><span>MAC: 02:43:59:8A:12:34</span><span>TRAINING DEVICE · NOT REAL CREDENTIALS</span></div>
+    </div>`;
+    const ports = d.ports.map(port => `<div class="hardware-port ${port==='WAN'?'wan':''}"><span class="jack">▥</span><span>${esc(port)}</span></div>`).join('');
+    return `<section class="inspection" aria-label="Inspect router hardware">
+      <div class="inspection-head"><h3>Inspect the physical router</h3><span class="small muted">Select a view to find its network information</span></div>
+      <div class="hardware-stage ${r.view==='bottom'?'underside':''}">
+        ${r.view==='bottom'?`<div class="router-underside">${label}</div>`:
+          r.view==='ports'?`<div class="router-back"><div class="router-port-row">${ports}<div class="hardware-port"><span class="jack">▯</span><span>POWER</span></div></div><span class="small">Connect your workstation to a LAN port, not WAN.</span></div>`:
+          `<div class="router-top-shell"><div class="antenna left"></div><div class="antenna right"></div><div class="top-logo">${esc(d.maker)}</div><div class="top-model">${esc(d.model)}</div><div class="top-led"></div></div>`}
+      </div>
+      <div class="inspection-controls">
+        <button class="btn ${r.view==='top'?'':'secondary'}" data-view="top">Top</button>
+        <button class="btn ${r.view==='bottom'?'':'secondary'}" data-view="bottom">Turn over · label</button>
+        <button class="btn ${r.view==='ports'?'':'secondary'}" data-view="ports">Rear ports</button>
+        ${r.view==='bottom'?'<button class="btn secondary" id="zoom-label">Enlarge label</button>':''}
+      </div>
+      ${r.zoom && r.view==='bottom'?`<div class="label-overlay" role="dialog" aria-modal="true" aria-label="Enlarged training router label"><div class="label-dialog"><button id="close-label" class="btn secondary">Close enlarged label</button>${label}</div></div>`:''}
+    </section>`;
+  }
   function router() {
     const r=state.router;
     const opal=r.brand==='opal';
+    const device=deviceProfiles[r.brand];
     const nav=opal?['INTERNET','WIRELESS','CLIENTS','VPN','APPLICATIONS','NETWORK','SYSTEM']:r.brand==='asus'?['Network Map','Wireless','LAN','WAN','Administration']:['Network Map','Wireless','Network','DHCP Server','System Tools'];
     const page = r.page;
-    const connected = r.joined || r.cablePort.startsWith('LAN');
-    const linkPanel = `<h2>Connect your workstation</h2><p class="muted">Choose how to reach the router. This is a local connection, not the upstream Internet link.</p><div class="actions"><button class="btn ${r.connection==='wifi'?'':'secondary'}" id="wifi">Wi-Fi</button><button class="btn ${r.connection==='ethernet'?'':'secondary'}" id="ethernet">Ethernet + USB adapter</button></div>${r.connection==='wifi'?`<div class="panel"><p>Router label: SSID <b>GL-SFT1200-845</b> · Wi-Fi key <b>OpalPractice845</b></p><label>Available network <select id="ssid"><option>Choose network</option><option>GL-SFT1200-845</option><option>School-Guest</option></select></label><label>Wi-Fi key <input id="wifi-key" type="text" autocomplete="off"></label><button class="btn" id="join">Connect to Wi-Fi</button></div>`:r.connection==='ethernet'?`<div class="panel"><p>Select the USB Ethernet adapter, then click a physical router port.</p><button class="btn secondary" id="adapter">${r.adapter?'✓ Adapter attached':'Attach USB Ethernet adapter'}</button><div class="portgrid">${['WAN','LAN 1','LAN 2'].map(p=>`<button class="port ${r.cablePort===p?'selected':''}" data-port="${p}">${p}</button>`).join('')}</div></div>`:'<div class="notice">Select a connection method to begin.</div>'}<p class="pill">${connected?'✓ Local link connected':'Local link disconnected'}</p>`;
-    const browser = `<div class="panel"><h3>Simulated browser</h3><div class="inputline"><input id="url" aria-label="Router URL" placeholder="http://192.168.8.1" value="${esc(r.browser)}"><button class="btn" id="browse">Go</button></div>${r.browser==='http://192.168.8.1' && connected ? `<p class="pill">GL.iNet admin panel reachable</p>${!r.loggedIn?`<label>Training admin password <input id="adminpass" type="password" placeholder="cybersharks"></label><p class="small muted">Training-only administrator password: cybersharks</p><button class="btn" id="login">Sign in</button>`:'<p class="pill">✓ Signed in to router administration</p>'}`:''}</div>`;
+    const connected = r.joined || (r.connection==='ethernet' && r.adapter && r.cablePort.startsWith('LAN'));
+    const linkPanel = `<h2>Connect your workstation</h2><p class="muted">Choose how to reach the router. This is a local connection, not the upstream Internet link.</p><div class="actions"><button class="btn ${r.connection==='wifi'?'':'secondary'}" id="wifi">Wi-Fi</button><button class="btn ${r.connection==='ethernet'?'':'secondary'}" id="ethernet">Ethernet + USB adapter</button></div>${r.connection==='wifi'?`<div class="panel"><p class="muted">Inspect the underside label above to find the correct network name and wireless key.</p><label>Available network <select id="ssid"><option>Choose network</option><option>${esc(device.ssid)}</option><option>School-Guest</option><option>Guest-Network</option></select></label><label>Wi-Fi key <input id="wifi-key" type="text" autocomplete="off"></label><button class="btn" id="join">Connect to Wi-Fi</button></div>`:r.connection==='ethernet'?`<div class="panel"><p>Select the USB Ethernet adapter, then click a physical router port.</p><button class="btn secondary" id="adapter">${r.adapter?'✓ Adapter attached':'Attach USB Ethernet adapter'}</button><div class="portgrid">${device.ports.map(p=>`<button class="port ${r.cablePort===p?'selected':''}" data-port="${p}">${p}</button>`).join('')}</div></div>`:'<div class="notice">Select a connection method to begin.</div>'}<p class="pill">${connected?'✓ Local link connected':'Local link disconnected'}</p>`;
+    const browser = `<div class="panel"><h3>Simulated browser</h3><div class="inputline"><input id="url" aria-label="Router URL" placeholder="Enter router address from underside label" value="${esc(r.browser)}"><button class="btn" id="browse">Go</button></div>${(r.browser===device.url || r.browser==='http://'+device.address) && connected ? `<p class="pill">GL.iNet admin panel reachable</p>${!r.loggedIn?`<label>Training admin password <input id="adminpass" type="password" placeholder="cybersharks"></label><p class="small muted">Training-only admin password: cybersharks. This is different from the Wi-Fi key, even if the training values match.</p><button class="btn" id="login">Sign in</button>`:'<p class="pill">✓ Signed in to router administration</p>'}`:''}</div>`;
     const config = `<div class="routerarea"><div class="routerhead"><b>${opal?'GL.iNet | Admin Panel v4.8.3':r.brand==='asus'?'ASUSWRT | Router Administration':'TP-Link | Archer Router'}</b> <span style="float:right">${r.loggedIn?'Administrator':'Login required'}</span></div><div class="routerlayout"><nav class="routernav" aria-label="Router administration">${nav.map(p=>`<button class="${p===page?'active':''}" data-page="${p}">${esc(p)}</button>`).join('')}</nav><div class="routermain">${page==='INTERNET'||page==='Network Map'?`<div class="routerhero"><h2>${opal?'GL-SFT1200':'Network Map'}</h2><p>WAN: disconnected · LAN: ${connected?'connected':'disconnected'}</p><p>Router ${esc(r.lanIP)} · Local clients ${connected?'1':'0'}</p></div><div class="routercard"><h3>Internet connection</h3><p>Ethernet WAN: no upstream cable connected. Local administration is still available.</p></div>`:page==='NETWORK'||page==='LAN'||page==='Network'||page==='DHCP Server'?`<div class="routercard"><h3>${opal?'LAN':'LAN / DHCP'}</h3><label>Router IP address <input id="lanip" value="${esc(r.lanIP)}"></label><label>Netmask <input id="mask" value="${esc(r.mask)}"></label><label><input id="dhcp" type="checkbox" ${r.dhcp?'checked':''} style="display:inline;width:auto"> Enable DHCP server</label><label>Start IP address <input id="start" value="${esc(r.start)}"></label><label>End IP address <input id="end" value="${esc(r.end)}"></label><button id="apply">Apply</button></div>`:page==='WIRELESS'||page==='Wireless'?`<div class="routercard"><h3>Wireless</h3><label>Wi-Fi Name (SSID)<input id="newssid" value="${esc(r.wifiName)}"></label><label>Wi-Fi password<input id="newkey" value="${esc(r.wifiPassword)}"></label><button id="applywifi">Apply</button></div>`:`<div class="routercard"><h3>${esc(page)}</h3><p>This menu is represented in the interface. Advanced controls will be added in later scenarios.</p></div>`}</div></div></div>`;
-    $('#workspace').innerHTML = `<div class="top"><h2>Router configuration workshop</h2><label class="small">Device UI <select id="brand"><option value="opal" ${opal?'selected':''}>GL.iNet Opal · 4.8.3</option><option value="asus" ${r.brand==='asus'?'selected':''}>ASUSWRT · training UI</option><option value="tplink" ${r.brand==='tplink'?'selected':''}>TP-Link Archer · training UI</option></select></label></div><div class="notice small">The Opal layout is based on the supplied firmware 4.8.3 manual. ASUS and TP-Link are introductory UI profiles, not exact firmware replicas.</div>${linkPanel}${connected?browser:''}${r.loggedIn?config:''}${scenario==='lan'?'<div class="notice">Target: router 192.168.20.1 /24; DHCP enabled; pool 192.168.20.100–192.168.20.199.</div>':''}`;
-    $('#brand').onchange=e=>{r.brand=e.target.value;r.page=r.brand==='opal'?'INTERNET':'Network Map';router();};
+    $('#workspace').innerHTML = `<div class="top"><h2>Router configuration workshop</h2><label class="small">Device UI <select id="brand"><option value="opal" ${opal?'selected':''}>GL.iNet Opal · 4.8.3</option><option value="asus" ${r.brand==='asus'?'selected':''}>ASUSWRT · training UI</option><option value="tplink" ${r.brand==='tplink'?'selected':''}>TP-Link Archer · training UI</option></select></label></div><div class="notice small">The Opal layout is based on the supplied firmware 4.8.3 manual. ASUS and TP-Link are introductory UI profiles, not exact firmware replicas.</div>${routerInspection(r,device)}${linkPanel}${connected?browser:''}${r.loggedIn?config:''}${scenario==='lan'?'<div class="notice">Target: router 192.168.20.1 /24; DHCP enabled; pool 192.168.20.100–192.168.20.199.</div>':''}`;
+    $('#brand').onchange=e=>{
+      r.brand=e.target.value;
+      r.page=r.brand==='opal'?'INTERNET':'Network Map';
+      r.connection=''; r.adapter=false; r.cablePort=''; r.ssid=''; r.key='';
+      r.joined=false; r.loggedIn=false; r.browser=''; r.view='top'; r.zoom=false;
+      r.inspected=false; r.wifiName=deviceProfiles[r.brand].ssid;
+      r.wifiPassword=deviceProfiles[r.brand].key;
+      r.lanIP=deviceProfiles[r.brand].address;
+      r.applied=false;
+      state.completed.delete('method'); state.completed.delete('address'); state.completed.delete('login'); state.completed.delete('lan');
+      renderSidebar(); router();
+    };
+    root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+      r.view=b.dataset.view;
+      if(r.view==='bottom'){r.inspected=true;log('Inspected router underside label ('+r.brand+')');}
+      r.zoom=false;router();
+    });
+    if($('#zoom-label')) $('#zoom-label').onclick=()=>{r.zoom=true;router();};
+    if($('#close-label')) $('#close-label').onclick=()=>{r.zoom=false;router();};
     $('#wifi').onclick=()=>{r.connection='wifi';router();};
     $('#ethernet').onclick=()=>{r.connection='ethernet';router();};
     if ($('#adapter')) $('#adapter').onclick=()=>{r.adapter=true;router();};
     root.querySelectorAll('[data-port]').forEach(b=>b.onclick=()=>{if(!r.adapter)return status('Attach the USB Ethernet adapter first.');r.cablePort=b.dataset.port;r.joined=false;r.loggedIn=false;r.browser='';if(r.cablePort.startsWith('LAN')){done('method');status('Connected to the router LAN.');}else status('WAN is an upstream port. Use LAN 1 or LAN 2 for administration.');router();});
-    if ($('#join')) $('#join').onclick=()=>{r.ssid=$('#ssid').value;r.key=$('#wifi-key').value;if(r.ssid===r.wifiName&&r.key===r.wifiPassword){r.joined=true;r.cablePort='';done('method');status('Connected to router Wi-Fi.');router();}else status('Incorrect SSID or key. Read the router label.');};
-    if ($('#browse')) $('#browse').onclick=()=>{const address=$('#url').value.trim().replace(/\/$/,'');r.browser=address;if(address==='http://192.168.8.1'&&connected){done('address');status('Router admin panel loaded.');}else status('Cannot reach this address. Use the router LAN address.');router();};
+    if ($('#join')) $('#join').onclick=()=>{r.ssid=$('#ssid').value;r.key=$('#wifi-key').value;if(r.inspected&&r.ssid===r.wifiName&&r.key===r.wifiPassword){r.joined=true;r.cablePort='';done('method');status('Connected to router Wi-Fi.');router();}else status(r.inspected?'Incorrect SSID or key. Check the router label.':'Turn the router over and inspect its label first.');};
+    if ($('#browse')) $('#browse').onclick=()=>{const address=$('#url').value.trim().replace(/\/$/,'');r.browser=address;if((address===device.url||address==='http://'+device.address)&&connected){done('address');status('Router admin panel loaded.');}else status('Cannot reach this address. Use the router LAN address.');router();};
     if ($('#login')) $('#login').onclick=()=>{if($('#adminpass').value==='cybersharks'){r.loggedIn=true;done('login');r.page=r.brand==='opal'?'INTERNET':'Network Map';status('Authenticated to router.');router();}else status('Incorrect training administrator password.');};
     root.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{r.page=b.dataset.page;router();});
     if ($('#apply')) $('#apply').onclick=()=>{const vals={lanIP:$('#lanip').value.trim(),mask:$('#mask').value.trim(),start:$('#start').value.trim(),end:$('#end').value.trim(),dhcp:$('#dhcp').checked};if(!Object.values(vals).slice(0,4).every(v=>/^\d{1,3}(\.\d{1,3}){3}$/.test(v)&&v.split('.').every(n=>Number(n)<=255)))return status('Enter valid IPv4 addresses.');Object.assign(r,vals);r.applied=true;if(r.lanIP==='192.168.20.1'&&r.mask==='255.255.255.0'&&r.start==='192.168.20.100'&&r.end==='192.168.20.199'&&r.dhcp){done('lan');status('Correct LAN and DHCP configuration applied.');}else status('Settings applied, but they do not meet the target.');router();};
