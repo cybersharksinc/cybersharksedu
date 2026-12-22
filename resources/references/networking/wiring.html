@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ethernet Wiring Reference | Cybersharks</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#070a0e;color:#f0f7ff}
+    body{margin:0}main{max-width:1050px;margin:auto;padding:24px}
+    h1{color:#14d9f4}h2{color:#b8ff36}p{line-height:1.6;color:#d6e2f0}
+    .panel{background:#14202d;border:1px solid #3d586a;padding:18px;margin:16px 0;border-radius:10px}
+    .tabs{display:flex;gap:8px;margin:12px 0}.tabs button{border:1px solid #b69bff;background:#4b2b83;color:#fff;padding:10px 22px;border-radius:7px;cursor:pointer}
+    .tabs button[aria-pressed=true]{background:#a65af5;color:#080b13}
+    .pins{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+    .pin{display:flex;align-items:center;flex-direction:column;gap:5px;min-width:0}
+    .pin strong{font-size:.9rem}.pin small{font-size:.7rem;overflow-wrap:anywhere;text-align:center}
+    .wire{height:90px;width:100%;max-width:58px;border:1px solid #687888;border-radius:3px}
+    table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #3d586a;text-align:left}
+    :focus-visible{outline:3px solid #b8ff36;outline-offset:3px}
+    @media(max-width:600px){.pin small{font-size:.55rem}.wire{height:62px}}
+  </style>
+</head>
+<body><main>
+  <p>CYBERSHARKS / NETWORKING REFERENCE</p>
+  <h1>Ethernet wiring: T568A and T568B</h1>
+  <p>Reference for RJ45 modular plugs and color-coded keystone jacks. Use the physical jack's printed guide for its IDC slots.</p>
+  <section class="panel">
+    <h2>RJ45 plug pinout</h2>
+    <p>Orient the plug so you can see the gold contacts and pin 1 is on your left. Confirm orientation before terminating.</p>
+    <div class="tabs" role="group" aria-label="Wiring standard">
+      <button id="a" type="button" aria-pressed="false">T568A</button>
+      <button id="b" type="button" aria-pressed="true">T568B</button>
+    </div>
+    <div class="pins" id="pins" aria-live="polite"></div>
+    <p id="standard-description"></p>
+  </section>
+  <section class="panel"><h2>Wiring and testing</h2>
+    <table><thead><tr><th>Connection</th><th>Conductor arrangement</th></tr></thead><tbody>
+      <tr><td>Straight-through</td><td>T568A at both ends, or T568B at both ends.</td></tr>
+      <tr><td>Traditional 10/100 crossover</td><td>T568A at one end, T568B at the other. Modern auto-MDI-X ports usually remove the need for this.</td></tr>
+      <tr><td>Keystone jack</td><td>Follow the T568A/B markings printed on that jack; IDC slot positions vary by model.</td></tr>
+      <tr><td>Basic continuity tester</td><td>Check each pin's mapping. A simple LED tester may not detect split pairs.</td></tr>
+    </tbody></table>
+  </section>
+  <script>
+    (()=>{
+      const colors={WO:['White/Orange','#f7f3ed','#e98a26'],O:['Orange','#e98a26'],WG:['White/Green','#f7f3ed','#35a764'],G:['Green','#35a764'],BL:['Blue','#347cdb'],WBL:['White/Blue','#f7f3ed','#347cdb'],WBR:['White/Brown','#f7f3ed','#93603e'],BR:['Brown','#93603e']};
+      const orders={A:['WG','G','WO','BL','WBL','O','WBR','BR'],B:['WO','O','WG','BL','WBL','G','WBR','BR']};
+      function render(type){
+        document.querySelector('#a').setAttribute('aria-pressed',String(type==='A'));
+        document.querySelector('#b').setAttribute('aria-pressed',String(type==='B'));
+        document.querySelector('#pins').replaceChildren(...orders[type].map((key,i)=>{
+          const [name,base,stripe]=colors[key];
+          const el=document.createElement('div');el.className='pin';
+          const num=document.createElement('strong');num.textContent='Pin '+(i+1);
+          const bar=document.createElement('span');bar.className='wire';bar.style.background=stripe?`linear-gradient(90deg,${base} 0 37%,${stripe} 37% 63%,${base} 63%)`:base;
+          const label=document.createElement('small');label.textContent=name;
+          el.append(num,bar,label);return el;
+        }));
+        document.querySelector('#standard-description').textContent='T568'+type+' pin order, left to right.';
+      }
+      document.querySelector('#a').addEventListener('click',()=>render('A'));
+      document.querySelector('#b').addEventListener('click',()=>render('B'));
+      render('B');
+    })();
+  </script>
+</main></body></html>

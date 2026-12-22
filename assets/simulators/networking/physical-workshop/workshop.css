@@ -14,3 +14,21 @@
 .licensed-photo figcaption span {font-size:.85rem;color:#9fb2c6;}
 .licensed-photo figcaption small {font-size:.78rem;line-height:1.5;color:#aebdd0;}
 .licensed-photo a {color:#58e7ff;text-decoration:underline;}
+
+/* Shared T568 pinout and model-specific printed keystone guide */
+.wiring-reference,.jack-reference{margin:14px 0;padding:14px;border:1px solid #53738a;border-radius:10px;background:#101d2b;color:#e8f2ff}
+.wiring-reference h4,.jack-reference h4{margin:0 0 8px;color:#58e7ff}
+.wiring-reference p,.jack-reference p{font-size:.86rem;color:#d3e3f2}
+.pinout-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.pinout-cell{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem}
+.pinout-cell small{font-size:.65rem;text-align:center;overflow-wrap:anywhere}
+.wire-swatch{display:inline-block;flex-shrink:0;width:19px;height:48px;border:1px solid #6c7886;border-radius:3px;background:linear-gradient(90deg,var(--wire-base) 0 38%,var(--wire-stripe) 38% 62%,var(--wire-base) 62% 100%)}
+.jack-banks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.jack-bank{padding:10px;background:#1b2c3d;border:1px solid #547086;border-radius:8px}
+.jack-bank>strong{display:block;margin-bottom:8px}
+.jack-mark{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.75rem;overflow-wrap:anywhere}
+.jack-mark .wire-swatch{height:22px;width:14px}
+.wire-choice{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wire-choice .wire-swatch{height:28px;width:14px}
+.keystone-slots .slot small{display:block;font-size:.65rem;color:#9adff5}
+@media(max-width:650px){.jack-banks{grid-template-columns:1fr}.pinout-cell small{font-size:.55rem}.pinout-row{gap:2px}}
