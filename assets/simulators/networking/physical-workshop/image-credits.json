@@ -140,12 +140,12 @@
     "hosted": "Wikimedia Commons; remote image (not bundled)"
   },
   "ethernet-unprepared": {
-    "title": "Bulk UTP cable before termination",
-    "creator": "EEIM",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Cable_utp_en_caja.jpg",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Cable_utp_en_caja.jpg",
+    "title": "Unterminated UTP Ethernet cable (outer jacket intact)",
+    "creator": "Leon Brooks",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Network_utp_unshielded_twisted_pair_cable.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Network_utp_unshielded_twisted_pair_cable.jpg",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Network_utp_unshielded_twisted_pair_cable.jpg",
     "modifications": "None; displayed at responsive size",
     "hosted": "Wikimedia Commons; remote image (not bundled)"
   }

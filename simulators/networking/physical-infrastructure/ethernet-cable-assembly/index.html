@@ -23,5 +23,19 @@
         document.head.append(script);
       })();
     </script>
+
+    <script>
+      // Shared Framework v2: navigation, glossary, preferences and evidence.
+      // The networking workspace keeps its existing scenario-specific engine.
+      (() => {
+        const marker = '/simulators/';
+        const index = location.pathname.indexOf(marker);
+        const base = index >= 0 ? location.pathname.slice(0, index + 1) : '/';
+        const loader = document.createElement('script');
+        loader.src = base + 'assets/simulators/loader.js';
+        loader.onerror = () => console.error('Shared Cybersharks framework failed to load.');
+        document.head.append(loader);
+      })();
+    </script>
   </body>
 </html>
