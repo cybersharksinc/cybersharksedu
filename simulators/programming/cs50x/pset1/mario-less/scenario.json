@@ -1,0 +1,140 @@
+{
+  "id": "cs50x-pset1-mario-less",
+  "title": "Mario: Less Comfortable",
+  "description": "Build the right-aligned pyramid from the official Mario (less comfortable) assignment. Request a height from 1 through 8, reject invalid heights, and print the pyramid. Use get_int() and your own loops. The editor starts blank; the commented template is optional.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/1/mario/less/",
+  "hideSolution": true,
+  "validationNotice": "Browser tests use a small educational CS50 input compatibility header, not Harvard’s official CS50 library or check50. Verify final behavior with the official CS50 tools in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "C",
+    "Problem Set 1"
+  ],
+  "languages": {
+    "c": {
+      "filename": "mario.c",
+      "starter": "",
+      "template": "// CS50 functions are declared in cs50.h.\n#include <cs50.h>\n// printf is declared in stdio.h.\n#include <stdio.h>\n\n// main is where this program starts.\n// int is the return type; void means no arguments.\nint main(void)\n{\n    // Write your instructions here.\n    return 0;\n}\n",
+      "tests": [
+        {
+          "name": "Height 1",
+          "input": "1\n",
+          "expected": "#"
+        },
+        {
+          "name": "Height 2",
+          "input": "2\n",
+          "expected": " #\n##"
+        },
+        {
+          "name": "Height 4",
+          "input": "4\n",
+          "expected": "   #\n  ##\n ###\n####"
+        },
+        {
+          "name": "Height 8",
+          "input": "8\n",
+          "expected": "       #\n      ##\n     ###\n    ####\n   #####\n  ######\n #######\n########"
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "step-1",
+      "title": "Validate height",
+      "why": "A valid height must be selected before the pyramid is printed.",
+      "hints": {
+        "c": [
+          {
+            "text": "The program needs an integer height between 1 and 8."
+          },
+          {
+            "text": "Repeat the input request until the height is valid."
+          },
+          {
+            "snippet": "int height = get_int(\"Height: \");"
+          },
+          {
+            "text": "A do/while loop can ask again while height < 1 or height > 8."
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-2",
+      "title": "Construct rows",
+      "why": "The outer loop represents successive rows.",
+      "hints": {
+        "c": [
+          {
+            "text": "Think about how many rows a pyramid of height 4 contains."
+          },
+          {
+            "text": "Use an outer loop to track each row."
+          },
+          {
+            "snippet": "for (int row = 1; row <= height; row++)"
+          },
+          {
+            "text": "Each row needs its own spaces, blocks, and newline."
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-3",
+      "title": "Align the blocks",
+      "why": "Each row has fewer spaces and more blocks than the previous row.",
+      "hints": {
+        "c": [
+          {
+            "text": "Compare the first row and final row of a pyramid."
+          },
+          {
+            "text": "Determine the spaces and blocks for a given row."
+          },
+          {
+            "snippet": "int spaces = height - row;"
+          },
+          {
+            "text": "Use separate inner loops for spaces and blocks; avoid hardcoding the height."
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-4",
+      "title": "Test boundary cases",
+      "why": "Output must be correct for all permitted heights.",
+      "hints": {
+        "c": [
+          {
+            "text": "Test the smallest and largest heights."
+          },
+          {
+            "text": "Check both the indentation and the number of blocks."
+          },
+          {
+            "snippet": "printf(\"\\n\");  // move to the next row"
+          },
+          {
+            "text": "An extra space after the blocks can make exact-output tests fail."
+          }
+        ]
+      }
+    }
+  ],
+  "inputPrompts": [
+    "What's your name? ",
+    "Name: ",
+    "Height: ",
+    "Change owed: ",
+    "Change: ",
+    "Cents: "
+  ]
+}

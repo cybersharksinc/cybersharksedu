@@ -1,0 +1,93 @@
+{
+  "id": "cs50x-pset1-me",
+  "title": "Hello, It's Me",
+  "description": "Ask the user for their name and print the personalized greeting described in the official CS50 assignment. Use get_string() and printf(). Open the official instructions for the exact required output.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/1/me/",
+  "hideSolution": true,
+  "validationNotice": "Browser tests use a small educational CS50 input compatibility header, not Harvard’s official CS50 library or check50. Verify final behavior with the official CS50 tools in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "C",
+    "Problem Set 1"
+  ],
+  "languages": {
+    "c": {
+      "filename": "me.c",
+      "starter": "// CS50 functions are declared in cs50.h.\n#include <cs50.h>\n// printf is declared in stdio.h.\n#include <stdio.h>\n\n// main is where this program starts.\n// int is the return type; void means no arguments.\nint main(void)\n{\n    // 1. Ask the user for a name with get_string().\n    // 2. Print a greeting containing that name.\n    return 0;\n}\n",
+      "template": null,
+      "tests": [
+        {
+          "name": "Avery",
+          "input": "Avery\n",
+          "expected": "hello, Avery"
+        },
+        {
+          "name": "Jordan",
+          "input": "Jordan\n",
+          "expected": "hello, Jordan"
+        },
+        {
+          "name": "Sam",
+          "input": "Sam\n",
+          "expected": "hello, Sam"
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "step-1",
+      "title": "Read a name",
+      "why": "Programs should accept different names without editing source.",
+      "hints": {
+        "c": [
+          {
+            "text": "Use the CS50 input function for a line of text."
+          },
+          {
+            "text": "The CS50 library calls text values string."
+          },
+          {
+            "snippet": "string name = get_string(\"What's your name? \");"
+          },
+          {
+            "text": "Declare the name inside main before printing it. The variable contains what the user entered."
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-2",
+      "title": "Produce the greeting",
+      "why": "Output must depend on the input.",
+      "hints": {
+        "c": [
+          {
+            "text": "Use printf to display a greeting that contains the name."
+          },
+          {
+            "text": "The %s placeholder inserts a string value."
+          },
+          {
+            "snippet": "printf(\"hello, %s\\n\", name);"
+          },
+          {
+            "text": "Put the greeting after get_string so the variable has been assigned. Match the official greeting format exactly."
+          }
+        ]
+      }
+    }
+  ],
+  "inputPrompts": [
+    "What's your name? ",
+    "Name: ",
+    "Height: ",
+    "Change owed: ",
+    "Change: ",
+    "Cents: "
+  ]
+}

@@ -75,21 +75,26 @@
     const revealed = state.hintLevels[key] || 0;
     const hints = objective.hints[state.language] || [];
     return `<div class="cs-code-help" role="status">
-      ${hints.slice(0, revealed).map((hint, position) => `
-        <div class="cs-code-hint">
-          <strong>Hint ${position + 1}</strong>
-          ${position === 2 ? `
-            <pre>${escapeHTML(hint)}</pre>
-            <button class="cs-code-button cs-code-secondary"
-              data-action="copy-hint" data-index="${index}">Copy snippet</button>
-          ` : `<p>${escapeHTML(hint)}</p>`}
-        </div>
-      `).join('')}
+      ${hints.slice(0, revealed).map((hint, position) => {
+        const entry = typeof hint === 'string' ? { text: hint } : (hint || {});
+        const snippet = typeof entry.snippet === 'string' ? entry.snippet : '';
+        return `
+          <div class="cs-code-hint">
+            <strong>Hint ${position + 1}</strong>
+            ${entry.text ? `<p>${escapeHTML(entry.text)}</p>` : ''}
+            ${snippet ? `
+              <pre>${escapeHTML(snippet)}</pre>
+              <button class="cs-code-button cs-code-secondary"
+                data-action="copy-hint" data-index="${index}" data-hint-index="${position}">Copy snippet</button>
+            ` : ''}
+          </div>
+        `;
+      }).join('')}
     </div>`;
   }
 
   function fullSolutionHTML() {
-    if (!state.help || state.help.type !== 'solution') return '';
+    if (state.scenario?.hideSolution || !state.help || state.help.type !== 'solution') return '';
     return `<div class="cs-code-help" role="region" aria-label="Complete solution">
       <strong>Complete example: ${escapeHTML(languageNames[state.language])}</strong>
       <p>This is one possible implementation, not the only correct answer.</p>
@@ -110,7 +115,7 @@
         <h3>${allPassed ? '✓' : '○'} Step ${index + 1}: ${escapeHTML(objective.title)}</h3>
         <div class="cs-code-actions">
           <button class="cs-code-button" data-action="hint" data-index="${index}">
-            ${revealed === 3 ? 'Review Hints (3/3)' : `Hint (${revealed}/3)`}
+            ${revealed === (objective.hints[state.language] || []).length ? `Review Hints (${revealed}/${(objective.hints[state.language] || []).length})` : `Hint (${revealed}/${(objective.hints[state.language] || []).length})`}
           </button>
           <button class="cs-code-button cs-code-secondary" data-action="why"
             data-index="${index}">Why?</button>
@@ -137,7 +142,8 @@
         <div class="cs-code-grid">
           <aside class="cs-code-panel">
             <h1>${escapeHTML(scenario.title)}</h1>
-            <p>${escapeHTML(scenario.description)}</p>
+            <p style="white-space:pre-line">${escapeHTML(scenario.description)}</p>
+            ${scenario.officialUrl ? `<p><a href="${escapeHTML(scenario.officialUrl)}" target="_blank" rel="noopener noreferrer">Official CS50 assignment and instructions ↗</a></p>` : ''}
             <p class="cs-code-note">${escapeHTML(scenario.validationNotice || '')}</p>
             ${state.freeMode ? '' : `<p class="cs-code-progress">${passed ? '✓ Tests passed' : '○ Exercise in progress'}</p>`}
             ${state.freeMode ? `
@@ -149,11 +155,11 @@
               <p class="cs-code-note">A passing test set confirms the overall output.
                 Individual steps describe the intended learning process; source structure is not automatically checked.</p>
               ${objectivesHTML()}
-              <div class="cs-code-actions">
+              ${scenario.hideSolution ? '' : `<div class="cs-code-actions">
                 <button class="cs-code-button cs-code-secondary" data-action="full-solution">
                   View Complete Solution
                 </button>
-              </div>
+              </div>`}
               ${fullSolutionHTML()}
               <div class="cs-code-actions">
                 <button class="cs-code-button" data-action="export">Export evidence</button>
@@ -173,10 +179,12 @@
             </div>
             <p class="cs-code-note"><strong>${escapeHTML(entry.filename)}</strong> · ${escapeHTML(supportMessage)}</p>
             <label for="cs-code-editor">Source code</label>
+            <p class="cs-code-note">Tab: indent · Shift+Tab: outdent · Enter: keep indentation · Ctrl+Enter: run · Ctrl+S: keep current edits · Escape then Tab: leave editor</p>
             <textarea id="cs-code-editor" class="cs-code-editor" spellcheck="false" aria-label="Source code editor">${escapeHTML(currentCode())}</textarea>
             ${state.freeMode ? `<label for="cs-code-stdin">Standard input (one value per line)</label>
               <textarea id="cs-code-stdin" class="cs-code-stdin" rows="3" aria-label="Standard input">${escapeHTML(state.stdin[state.language] || '')}</textarea>` : ''}
             <div class="cs-code-actions">
+              ${entry.template ? `<button class="cs-code-button cs-code-secondary" data-action="paste-template">Paste Template</button>` : ''}
               <button class="cs-code-button" data-action="run" ${state.running || !executable.has(state.language) ? 'disabled' : ''}>${state.running ? 'Running…' : (state.freeMode ? 'Run' : 'Run & Check')}</button>
               <button class="cs-code-button cs-code-secondary" data-action="reset-code">Reset code</button>
               <button class="cs-code-button cs-code-secondary" data-action="download">Download source</button>
@@ -336,6 +344,15 @@
     throw new Error(`No real ${state.language} runtime has been configured.`);
   }
 
+  function normalizeOutput(output, scenario) {
+    // Prompt text is part of the real program output, but not of the
+    // assignment's expected answer. Strip only explicitly configured prompts.
+    for (const prompt of scenario.inputPrompts || []) {
+      output = output.split(prompt).join('');
+    }
+    return output;
+  }
+
   async function runTests() {
     if (state.freeMode) return runFree();
     if (state.running || !executable.has(state.language)) return;
@@ -356,7 +373,7 @@
         for (let index = 0; index < tests.length; index += 1) {
           const test = tests[index];
           const execution = batch.results[index];
-          const actual = String(execution.output || '').trim();
+          const actual = normalizeOutput(String(execution.output || ''), state.scenario).trim();
           const expected = String(test.expected || '').trim();
           results.push({
             name: test.name || 'Output test',
@@ -507,6 +524,59 @@
     download(`cybersharks-${state.scenario.id}-evidence.json`, JSON.stringify(report, null, 2), 'application/json');
   }
 
+  // Native-feeling editing without trapping keyboard-only users.
+  // Escape then Tab moves focus to the next control.
+  let exitEditorOnTab = false;
+  mount.addEventListener('keydown', event => {
+    const editor = event.target;
+    if (editor.id !== 'cs-code-editor') return;
+    if (event.key === 'Escape') {
+      exitEditorOnTab = true;
+      return;
+    }
+    if (event.key === 'Tab' && exitEditorOnTab) {
+      exitEditorOnTab = false;
+      return;
+    }
+    exitEditorOnTab = false;
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+      event.preventDefault();
+      state.code[state.language] = editor.value;
+      record('Saved editor contents in current session');
+      return;
+    }
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+      event.preventDefault();
+      state.code[state.language] = editor.value;
+      return state.freeMode ? runFree() : runTests();
+    }
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+    const value = editor.value;
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      const lineStart = value.lastIndexOf('\n', start - 1) + 1;
+      const multiLine = value.slice(start, end).includes('\n');
+      if (!multiLine && !event.shiftKey) {
+        editor.setRangeText('    ', start, end, 'end');
+      } else {
+        const last = value.indexOf('\n', end);
+        const blockEnd = last < 0 ? value.length : last;
+        const block = value.slice(lineStart, blockEnd);
+        const lines = block.split('\n');
+        const updated = lines.map(line => event.shiftKey ? line.replace(/^ {1,4}/, '') : '    ' + line).join('\n');
+        editor.setRangeText(updated, lineStart, blockEnd, 'select');
+      }
+    } else if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      const lineStart = value.lastIndexOf('\n', start - 1) + 1;
+      const indent = (value.slice(lineStart, start).match(/^\s*/) || [''])[0];
+      editor.setRangeText('\n' + indent, start, end, 'end');
+    } else return;
+    state.code[state.language] = editor.value;
+    state.results[state.language] = [];
+  });
+
   mount.addEventListener('input', event => {
     if (event.target.id === 'cs-code-stdin') {
       state.stdin[state.language] = event.target.value;
@@ -529,12 +599,21 @@
     const action = event.target.closest('[data-action]')?.dataset.action;
     if (!action) return;
     if (action === 'run') return runTests();
+    if (action === 'paste-template') {
+      const template = currentEntry().template;
+      if (!template) return;
+      if (currentCode().trim() && !confirm('Replace existing editor contents with the documented template?')) return;
+      state.code[state.language] = template;
+      state.results[state.language] = [];
+      record('Inserted optional starter template');
+      return render();
+    }
     if (action === 'hint') {
       const index = Number(event.target.closest('[data-index]')?.dataset.index);
       if (!Number.isInteger(index) || !state.scenario.objectives[index]) return;
       const key = objectiveKey(index);
       const previous = state.hintLevels[key] || 0;
-      if (previous < 3) {
+      if (previous < (state.scenario.objectives[index].hints[state.language] || []).length) {
         state.hintLevels[key] = previous + 1;
         record(`Revealed hint ${previous + 1} for ${key}`);
       }
@@ -552,7 +631,7 @@
       state.help = { type: 'why', index };
       return render();
     }
-    if (action === 'full-solution') {
+    if (action === 'full-solution' && !state.scenario.hideSolution) {
       if (!state.completeSolutionsViewed[state.language]) {
         state.completeSolutionsViewed[state.language] = true;
         record(`Viewed complete solution for ${state.language}`);
@@ -562,10 +641,15 @@
     }
     if (action === 'copy-hint') {
       const index = Number(event.target.closest('[data-index]')?.dataset.index);
+      const hintIndex = Number(event.target.closest('[data-hint-index]')?.dataset.hintIndex);
       const snippets = state.scenario.objectives[index]?.hints[state.language];
-      if (!snippets || (state.hintLevels[objectiveKey(index)] || 0) < 3) return;
+      const revealed = state.hintLevels[objectiveKey(index)] || 0;
+      if (!snippets || !Number.isInteger(hintIndex) || hintIndex < 0 || hintIndex >= revealed || hintIndex >= snippets.length) return;
+      const hint = snippets[hintIndex];
+      const snippet = hint && typeof hint === 'object' && typeof hint.snippet === 'string' ? hint.snippet : '';
+      if (!snippet) return;
       try {
-        await navigator.clipboard.writeText(snippets[2]);
+        await navigator.clipboard.writeText(snippet);
       } catch (error) {
         state.output = `Copy unavailable: ${error.message}`;
         render();

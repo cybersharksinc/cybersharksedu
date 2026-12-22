@@ -1,19 +1,20 @@
 /* Cybersharks C runtime: compile once, execute each test in a fresh WASI instance. */
+import { runClang } from './vendor/bundle.js';
+import { runWasi } from './wasi-runner.js';
+
 self.addEventListener('message', async event => {
-  const { id, source, tests = [] } = event.data;
-  self.postMessage({ id, type: 'status', message: 'C worker started; loading compiler modules...' });
+  const { id, source, tests } = event.data;
   const decoder = new TextDecoder();
   let diagnostics = '';
 
   try {
-    const [{ runClang }, { runWasi }] = await Promise.all([
-      import('./vendor/bundle.js'),
-      import('./wasi-runner.js')
-    ]);
-    self.postMessage({ id, type: 'status', message: 'Compiler modules loaded; compiling...' });
+    const response = await fetch(new URL('./cs50-compat.h', import.meta.url));
+    if (!response.ok) throw new Error('CS50 compatibility header unavailable.');
+    const compatHeader = await response.text();
+    self.postMessage({ id, type: 'status', message: 'Loading C compiler and compiling...' });
     const files = await runClang(
-      ['clang', '-std=c11', '-Wall', '-Wextra', 'main.c', '-o', 'main.wasm'],
-      { 'main.c': source },
+      ['clang', '-std=c11', '-Wall', '-Wextra', '-I.', 'main.c', '-o', 'main.wasm'],
+      { 'main.c': source, 'cs50.h': compatHeader },
       {
         stdout: chunk => {
           if (chunk) diagnostics += decoder.decode(chunk, { stream: true });

@@ -1,0 +1,145 @@
+{
+  "id": "cs50x-pset1-cash",
+  "title": "Cash: Less Comfortable",
+  "description": "Calculate the minimum number of coins for a nonnegative number of cents using quarters, dimes, nickels and pennies. Use get_int() for input. The editor starts blank and an optional C template is available. Follow the official assignment for the precise requirements.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/1/cash/",
+  "hideSolution": true,
+  "validationNotice": "Browser tests use a small educational CS50 input compatibility header, not Harvard’s official CS50 library or check50. Verify final behavior with the official CS50 tools in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "C",
+    "Problem Set 1"
+  ],
+  "languages": {
+    "c": {
+      "filename": "cash.c",
+      "starter": "",
+      "template": "// CS50 functions are declared in cs50.h.\n#include <cs50.h>\n// printf is declared in stdio.h.\n#include <stdio.h>\n\n// main is where this program starts.\n// int is the return type; void means no arguments.\nint main(void)\n{\n    // Write your instructions here.\n    return 0;\n}\n",
+      "tests": [
+        {
+          "name": "No change",
+          "input": "0\n",
+          "expected": "0"
+        },
+        {
+          "name": "One penny",
+          "input": "1\n",
+          "expected": "1"
+        },
+        {
+          "name": "41 cents",
+          "input": "41\n",
+          "expected": "4"
+        },
+        {
+          "name": "99 cents",
+          "input": "99\n",
+          "expected": "9"
+        },
+        {
+          "name": "75 cents",
+          "input": "75\n",
+          "expected": "3"
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "step-1",
+      "title": "Read and validate change",
+      "why": "Negative change is not valid.",
+      "hints": {
+        "c": [
+          {
+            "text": "Decide what the input represents in this practice lab."
+          },
+          {
+            "text": "Use an integer number of cents to avoid floating-point issues here."
+          },
+          {
+            "snippet": "int cents;"
+          },
+          {
+            "text": "Read the change amount into your existing cents variable, then repeat the prompt if it is negative. Do not declare cents a second time."
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-2",
+      "title": "Choose coins",
+      "why": "Use the largest available coin without exceeding the remaining amount.",
+      "hints": {
+        "c": [
+          {
+            "text": "Try 41 cents by hand using the available denominations."
+          },
+          {
+            "text": "After selecting a coin, subtract its value from the remaining amount."
+          },
+          {
+            "snippet": "int quarters = cents / 25;"
+          },
+          {
+            "text": "You can use integer division and remainder, or a loop."
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-3",
+      "title": "Account for the remainder",
+      "why": "The amount left after one denomination is used for smaller coins.",
+      "hints": {
+        "c": [
+          {
+            "text": "Track the remaining cents after using quarters."
+          },
+          {
+            "text": "The % operator gives a remainder."
+          },
+          {
+            "snippet": "cents = cents % 25;"
+          },
+          {
+            "text": "Repeat the idea with dimes and nickels."
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-4",
+      "title": "Output the minimum count",
+      "why": "The final answer is a single number.",
+      "hints": {
+        "c": [
+          {
+            "text": "Add the number of coins of each denomination."
+          },
+          {
+            "text": "A zero-cent input should need zero coins."
+          },
+          {
+            "snippet": "printf(\"%d\\n\", count);"
+          },
+          {
+            "text": "Check cases where a single large coin is better than several smaller coins."
+          }
+        ]
+      }
+    }
+  ],
+  "inputPrompts": [
+    "What's your name? ",
+    "Name: ",
+    "Height: ",
+    "Change owed: ",
+    "Change: ",
+    "Cents: "
+  ]
+}
