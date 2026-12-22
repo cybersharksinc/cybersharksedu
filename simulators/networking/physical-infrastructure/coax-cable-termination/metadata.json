@@ -1,0 +1,7 @@
+{
+  "id": "coax",
+  "title": "Terminate an RG6 Coax Cable",
+  "category": "Networking",
+  "module": "Physical Infrastructure",
+  "engine": "physical-workshop"
+}

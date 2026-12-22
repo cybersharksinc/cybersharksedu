@@ -1,14 +1,7 @@
 {
+  "id": "cable",
   "title": "Build an Ethernet Patch Cable",
-  "description": "Choose the correct tools, arrange conductors and test an RJ45 termination.",
-  "courses": [
-    "Cyber I",
-    "Cyber II"
-  ],
-  "tags": [
-    "Networking",
-    "Physical Infrastructure",
-    "Interactive Lab"
-  ],
-  "published": true
+  "category": "Networking",
+  "module": "Physical Infrastructure",
+  "engine": "physical-workshop"
 }

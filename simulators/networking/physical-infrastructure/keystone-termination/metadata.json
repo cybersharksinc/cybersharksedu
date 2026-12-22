@@ -1,14 +1,7 @@
 {
+  "id": "keystone",
   "title": "Terminate a Keystone Jack",
-  "description": "Prepare and punch down a keystone termination using T568A or T568B.",
-  "courses": [
-    "Cyber I",
-    "Cyber II"
-  ],
-  "tags": [
-    "Networking",
-    "Physical Infrastructure",
-    "Interactive Lab"
-  ],
-  "published": true
+  "category": "Networking",
+  "module": "Physical Infrastructure",
+  "engine": "physical-workshop"
 }

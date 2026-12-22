@@ -17,9 +17,16 @@
         const root = pos >= 0 ? location.pathname.slice(0, pos + 1) : '/';
         document.getElementById('networking-css').href = root + 'assets/simulators/networking/networking.css';
         const engine = document.createElement('script');
+        const wireless = document.createElement('script');
+        wireless.src = root + 'assets/simulators/networking/wireless-environment.js';
+        wireless.onload = () => document.head.append(engine);
+        wireless.onerror = () => {
+          document.getElementById('networking-app').textContent =
+            'Shared wireless environment could not load.';
+        };
         engine.src = root + 'assets/simulators/networking/networking.js';
         engine.defer = true;
-        document.head.append(engine);
+        document.head.append(wireless);
       })();
     </script>
   </body>

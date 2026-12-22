@@ -21,3 +21,68 @@
 .router-port-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.hardware-port{display:grid;justify-items:center;gap:5px;font:700 11px monospace}.hardware-port .jack{background:#273a4b;border:3px solid #8797a5;color:#c6d8e9;padding:8px 12px;border-radius:3px;font-size:21px}.hardware-port.wan .jack{border-color:#e7a340}
 .inspection-controls{display:flex;gap:8px;flex-wrap:wrap}.label-overlay{position:fixed;inset:0;background:#000c;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}.label-dialog{background:#263747;padding:18px;border-radius:12px;max-width:700px;width:100%;max-height:90vh;overflow:auto}.label-dialog .router-sticker{width:100%;max-width:none;margin-top:12px;font-size:17px}.label-dialog .sticker-row b{font-size:17px}.label-dialog .sticker-top strong{font-size:26px}
 @media(max-width:500px){.sticker-row{grid-template-columns:1fr;gap:2px}.router-underside{padding:12px}.hardware-stage{padding:12px}}
+
+/* Model-specific simulated factory labels. */
+.router-sticker.opal { background:#f1f1ed; color:#222; border:2px solid #c9c9c4; font-family:Arial,sans-serif; }
+.router-sticker.asus { background:#e9e7e2; color:#292929; border:2px solid #aaa; font-family:Arial,sans-serif; }
+.router-sticker.tplink { background:#343a40; color:#f3f5f7; border:2px solid #707780; font-family:Arial,sans-serif; }
+.opal-brand,.asus-brand,.tplink-brand { display:flex; gap:12px; align-items:center; justify-content:space-between; border-bottom:1px solid currentColor; padding-bottom:8px; }
+.opal-brand strong,.asus-brand strong,.tplink-brand strong { font-size:1.35rem; }
+.opal-grid,.asus-cols,.tplink-cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; margin-top:12px; line-height:1.7; overflow-wrap:anywhere; }
+.opal-grid { grid-template-columns:minmax(0,2fr) minmax(50px,1fr); }
+.label-qr { font-size:4rem; text-align:center; align-self:center; }
+.training-marker { display:block; font-size:.68rem; margin-top:14px; padding-top:8px; border-top:1px dashed currentColor; opacity:.8; letter-spacing:.04em; }
+@media (max-width:600px) { .asus-cols,.tplink-cols { grid-template-columns:1fr; } }
+
+/* Device-specific administration surfaces: shared behavior, distinct visual skins. */
+.routerarea { margin-top: 18px; box-shadow: 0 15px 36px #0004; }
+.routerhead { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.routerhead span { color:#66718b; font-size:12px; }
+.ui-breadcrumb { font-size:12px; color:#68788f; margin-bottom:15px; }
+.ui-description { color:#66718b; font-size:13px; line-height:1.6; }
+.ui-field-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.ui-checkbox { display:flex !important; align-items:center; gap:8px; }
+.ui-checkbox input { width:auto !important; margin:0; }
+.ui-summary-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+.ui-kv { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-bottom:1px solid #e5e9ef; padding:10px 0; font-size:13px; }
+.router-opal .routernav { background:#161b30; }
+.router-opal .routernav button.active { background:#292b4a; color:#38ded4; border-left:4px solid #38ded4; }
+.router-opal .routerhead { background:#f9fafc; }
+.router-opal .routermain { background:#f3f3f8; }
+.router-opal .routercard button { background:#6856d7; }
+.router-asus .routerhead { background:linear-gradient(90deg,#17283b,#233f59); color:#f5faff; }
+.router-asus .routerhead span { color:#c7d7e7; }
+.router-asus .routernav { background:linear-gradient(180deg,#203c56,#142b43); color:#dcecfb; }
+.router-asus .routernav button { border-bottom:1px solid #ffffff15; }
+.router-asus .routernav button.active { background:#346388; color:white; border-left:4px solid #5fd3fb; }
+.router-asus .routermain { background:#dce7f0; }
+.router-asus .routercard { border-color:#b5ccdb; }
+.router-asus .routercard button { background:#2771a3; }
+.router-asus .routerhero { background:linear-gradient(110deg,#234b74,#357ca6); }
+.router-tplink .routerhead { background:#12a3ba; color:white; }
+.router-tplink .routerhead span { color:#e5fbff; }
+.router-tplink .routernav { background:#f4f7f8; color:#354a57; border-right:1px solid #d5e3e8; }
+.router-tplink .routernav button { border-bottom:1px solid #e2e9ec; }
+.router-tplink .routernav button.active { background:#d8f5f7; color:#087b8b; border-left:4px solid #09a8bb; }
+.router-tplink .routermain { background:#f8fbfc; }
+.router-tplink .routercard button { background:#09a8bb; }
+.router-tplink .routerhero { background:linear-gradient(110deg,#078b9c,#13b8c7); }
+@media(max-width:650px) { .ui-field-row,.ui-summary-grid { grid-template-columns:1fr; } .routerlayout { grid-template-columns:115px minmax(0,1fr); } .routernav button { padding:10px 8px; font-size:12px; } }
+
+
+/* Shared Wi-Fi discovery panel: authentic network selection with background noise. */
+.wifi-scan-head { display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0; }
+.wifi-scan-list { max-height:340px;overflow-y:auto;border:1px solid #42566d;border-radius:8px;background:#0c1927;padding:5px; }
+.wifi-network { display:flex;align-items:center;gap:11px;cursor:pointer;padding:10px;border:1px solid transparent;border-radius:6px;margin:2px 0;color:#e8f3ff; }
+.wifi-network:hover,.wifi-network.selected { background:#1c3048;border-color:#8b62d6; }
+.wifi-network:focus-within { outline:2px solid #b8ff36;outline-offset:-2px; }
+.wifi-network input { accent-color:#a65af5;flex-shrink:0; }
+.wifi-network-main { display:flex;flex:1;flex-direction:column;min-width:0;overflow-wrap:anywhere; }
+.wifi-network-main small { color:#b2c5d7; }
+.wifi-bars { display:flex;gap:3px;align-items:flex-end;height:22px;flex-shrink:0; }
+.wifi-bars i { display:block;width:5px;height:6px;background:#42546a;border-radius:2px; }
+.wifi-bars i:nth-child(2) { height:10px; }
+.wifi-bars i:nth-child(3) { height:15px; }
+.wifi-bars i:nth-child(4) { height:20px; }
+.wifi-bars i.on { background:#14d9f4; }
+.wifi-lock { font-size:18px;color:#b6c8d8;width:18px;text-align:center; }

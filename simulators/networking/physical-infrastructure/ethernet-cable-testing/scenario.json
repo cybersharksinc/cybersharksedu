@@ -1,7 +1,6 @@
 {
   "id": "tester",
   "title": "Ethernet Cable Fault Diagnosis",
-  "description": "Diagnose a faulty cable using a realistic eight-light main and remote wiremap tester.",
-  "engine": "networking",
-  "version": 1
+  "engine": "physical-workshop",
+  "version": 6
 }

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cable Toner and Tracing | Cybersharks</title>
+    <meta name="cs-simulator-title" content="Cable Toner and Tracing">
+    <meta name="cs-reference-label" content="Networking Reference">
+    <link id="physical-style" rel="stylesheet">
+  </head>
+  <body data-cs-engine="networking" data-scenario="toner">
+    <div id="physical-app"></div>
+    <script>
+      (() => {
+        const index = location.pathname.indexOf('/simulators/');
+        const base = index >= 0 ? location.pathname.slice(0, index + 1) : '/';
+        const shared = base + 'assets/simulators/networking/physical-workshop/';
+        document.body.dataset.assets = shared;
+        document.querySelector('#physical-style').href = shared + 'workshop.css';
+        const script = document.createElement('script');
+        script.src = shared + 'workshop.js';
+        script.onerror = () => document.querySelector('#physical-app').textContent = 'Physical workshop could not load.';
+        document.head.append(script);
+      })();
+    </script>
+  </body>
+</html>
