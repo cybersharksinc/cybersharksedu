@@ -175,8 +175,7 @@
           const itemFolder = folderPath(item);
           const parent = parentPath(item);
 
-          // An index page for the current folder is its landing page, not a
-          // second resource card beside the folder's navigation card.
+          // The current folder's landing page is navigation, not a separate card.
           if (isIndex(item) && itemFolder === path && itemFolder !== scope) {
             continue;
           }
@@ -192,8 +191,14 @@
           }
         }
 
-        // A child folder with an index.html is represented once, by a card
-        // linking to that landing page. Do not also list its index as a file.
+        // Include direct child landing pages in the folder set. Without this,
+        // an index.html appears both as a folder and as a separate resource.
+        for (const item of directFiles) {
+          if (isIndex(item) && folderPath(item) !== path) {
+            childFolders.set(folderPath(item), childFolders.get(folderPath(item)) || 1);
+          }
+        }
+
         const folderCards = [...childFolders.entries()]
           .sort(([left], [right]) => left.localeCompare(right))
           .map(([folder, count]) => {
@@ -201,14 +206,19 @@
             const title = landing?.title || prettyName(folder.split('/').at(-1));
             const description = landing?.description || `${count} ${noun}${count === 1 ? '' : 's'}`;
             const icon = landing?.icon || folderIcons.get(`${kind}/${folder}`) || '';
-            return card(title, description, landing ? `Open ${noun}` : 'Browse',
-              landing ? siteUrl(landing.url) : hashFor(folder), landing?.tags || [], icon);
+            return card(
+              title,
+              description,
+              landing ? `Open ${noun}` : 'Browse',
+              landing ? siteUrl(landing.url) : hashFor(folder),
+              landing?.tags || [],
+              icon
+            );
           });
 
-        const visibleFiles = directFiles.filter(item => {
-          const itemFolder = folderPath(item);
-          return !(isIndex(item) && itemFolder && childFolders.has(itemFolder));
-        });
+        const visibleFiles = directFiles.filter(item =>
+          !(isIndex(item) && childFolders.has(folderPath(item)))
+        );
 
         results.innerHTML = folderCards.concat(visibleFiles.map(item => card(
           item.title,
