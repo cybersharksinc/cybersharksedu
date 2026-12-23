@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
-          for dir in assets simulators lessons blog projects resources about; do
+          for dir in assets simulators lessons blog projects resources about assessments case-studies; do
             if [ -d "$dir" ]; then
               cp -R "$dir" _site/
             fi
