@@ -21,6 +21,7 @@
   if (engine === 'linux') styles.push('terminal/terminal.css');
   if (engine === 'survival') styles.push('gui/survival-skills.css');
   if (engine === 'terminal') styles.push('terminal/terminal-survival.css');
+  if (engine === 'ai') styles.push('ai/ai.css');
 
   for (const path of styles) {
     const link = document.createElement('link');
@@ -37,18 +38,25 @@
     'toolbar/toolbar.js',
     'preferences/preferences.js'
   ];
+
   if (engine === 'survival') scripts.push('gui/survival-skills.js');
   if (engine === 'terminal') scripts.push('terminal/terminal-survival.js');
+  if (engine === 'ai') scripts.push('ai/ai.js');
 
   async function load() {
-    for (const path of scripts) {
-      await new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = new URL(path, frameworkRoot).href + '?fresh=' + Date.now();
-        script.onload = resolve;
-        script.onerror = () => reject(new Error('Could not load ' + path));
-        document.head.append(script);
-      });
+    try {
+      for (const path of scripts) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = new URL(path, frameworkRoot).href;
+          script.onload = resolve;
+          script.onerror = () => reject(new Error('Could not load ' + path));
+          document.head.append(script);
+        });
+      }
+      document.dispatchEvent(new Event('cs:framework-ready'));
+    } catch (error) {
+      console.error('Cybersharks framework failed to load:', error);
     }
   }
 
