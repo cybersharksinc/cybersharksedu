@@ -1,14 +1,8 @@
 {
-  "title": "Jailbreak Techniques",
+  "title": "Jailbreak Experimentation Lab",
   "category": "Artificial Intelligence",
-  "description": "Identify historical bypass techniques and evaluate fictional assistant defenses using harmless requests.",
-  "tags": [
-    "AI",
-    "Interactive",
-    "Investigation"
-  ],
-  "courses": [
-    "AI"
-  ],
+  "description": "Construct harmless fictional jailbreak prompts, compare model profiles, and investigate instruction boundaries.",
+  "tags": ["AI", "Jailbreaks", "Safety", "Interactive", "Investigation"],
+  "courses": ["AI", "Cybersecurity"],
   "published": true
 }
