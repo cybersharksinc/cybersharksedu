@@ -1,117 +1,81 @@
-/* Cybersharks catalog: folder-first browser for public resource collections. */
+/* Cybersharks catalog: shared folder-first browser for public resource kinds. */
 (() => {
   'use strict';
 
-  const body = document.body;
-  const kind = body.dataset.catalogKind;
-  const catalogPath = (body.dataset.catalogPath || '').replace(/^\/+|\/+$/g, '');
+  const kind = document.body.dataset.catalogKind;
   const results = document.getElementById('catalog-results');
-  const search = document.getElementById('catalog-search');
-  const category = document.getElementById('catalog-category');
+  const searchInput = document.getElementById('catalog-search');
+  const categorySelect = document.getElementById('catalog-category');
 
-  if (!kind || !results || !search || !category) {
+  if (!kind || !results || !searchInput || !categorySelect) {
     return;
   }
 
-  const depth = Math.max(0, Number(body.dataset.depth) || 0);
-  const siteRoot = new URL('../'.repeat(depth) || './', location.href);
+  const scope = (document.body.dataset.catalogPath || '').replace(/^\/+|\/+$/g, '');
+  const depth = Number(document.body.dataset.depth || 0);
+  const siteRoot = new URL('../'.repeat(Math.max(0, depth)) || './', location.href);
   const siteUrl = path => new URL(path, siteRoot).href;
-  const nouns = {
-    simulators: 'simulator',
-    lessons: 'lesson',
-    resources: 'resource',
-    projects: 'project',
-    blog: 'post',
-    about: 'page',
-    assessments: 'assessment',
-    'case-studies': 'case study'
+  const labels = {
+    simulators: ['simulator', 'Simulations'],
+    lessons: ['lesson', 'Lessons'],
+    resources: ['resource', 'Resources'],
+    projects: ['project', 'Projects'],
+    blog: ['post', 'Blog'],
+    about: ['page', 'About'],
+    assessments: ['assessment', 'Assessments'],
+    'case-studies': ['case study', 'Case Studies']
   };
-  const sectionTitles = {
-    simulators: 'Simulations',
-    lessons: 'Lessons',
-    resources: 'Resources',
-    projects: 'Projects',
-    blog: 'Blog',
-    about: 'About',
-    assessments: 'Assessments',
-    'case-studies': 'Current Events & Case Studies'
-  };
-  const noun = nouns[kind] || 'resource';
+  const [noun, sectionTitle] = labels[kind] || ['resource', kind];
 
-  function escapeHtml(value) {
-    return String(value ?? '').replace(/[&<>"']/g, character => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    })[character]);
-  }
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
 
-  function prettyName(value) {
-    let name = value;
+  const prettyName = value => {
+    let decoded = value;
     try {
-      name = decodeURIComponent(value);
+      decoded = decodeURIComponent(value);
     } catch (_) {
-      // Preserve names that contain invalid percent escapes.
+      // Preserve the original folder name if decoding fails.
     }
-    return String(name).replace(/[-_]/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase());
-  }
+    return String(decoded).replace(/[-_]/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase());
+  };
 
-  const sectionTitle = sectionTitles[kind] || prettyName(kind);
-  const scopeTitle = catalogPath ? prettyName(catalogPath.split('/').at(-1)) : sectionTitle;
+  const pathParts = item => {
+    const urlPath = String(item.url || '').split(/[?#]/)[0];
+    const parts = urlPath.split('/').filter(Boolean);
+    return parts[0] === kind ? parts.slice(1, -1) : [];
+  };
+
+  const folderPath = item => pathParts(item).join('/');
+  const isIndex = item => String(item.url || '').split(/[?#]/)[0].split('/').pop() === 'index.html';
+  const parentPath = item => {
+    const parts = pathParts(item);
+    return (isIndex(item) ? parts.slice(0, -1) : parts).join('/');
+  };
+  const hashFor = path => `#${new URLSearchParams({ path })}`;
+  const withinScope = path => !scope || path === scope || path.startsWith(`${scope}/`);
+
+  const card = (title, description, action, href, tags = [], icon = '') => `
+    <a class="card card-link${icon ? ' card-has-icon' : ''}" href="${escapeHtml(href)}">
+      ${icon ? `<img class="catalog-card-icon" src="${escapeHtml(siteUrl(icon))}" alt="" loading="lazy" decoding="async">` : ''}
+      <h3>${escapeHtml(title)}</h3>
+      ${description ? `<p>${escapeHtml(description)}</p>` : ''}
+      ${tags.length ? `<p class="catalog-tags">${tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}</p>` : ''}
+      <span class="card-action">${escapeHtml(action)} &rarr;</span>
+    </a>
+  `;
 
   if (!document.querySelector('link[data-cs-catalog-icons]')) {
-    const iconStyles = document.createElement('link');
-    iconStyles.rel = 'stylesheet';
-    iconStyles.href = siteUrl('assets/catalog-icons.css');
-    iconStyles.dataset.csCatalogIcons = '';
-    document.head.append(iconStyles);
-  }
-
-  function resourceParts(item) {
-    const path = String(item.url || '').split(/[?#]/)[0];
-    const segments = path.split('/').filter(Boolean);
-    return segments[0] === kind ? segments.slice(1, -1) : [];
-  }
-
-  function resourceParent(item) {
-    const segments = resourceParts(item);
-    const filename = String(item.url || '').split(/[?#]/)[0].split('/').at(-1);
-    return (filename === 'index.html' ? segments.slice(0, -1) : segments).join('/');
-  }
-
-  function resourceFolder(item) {
-    return resourceParts(item).join('/');
-  }
-
-  function withinScope(path) {
-    return !catalogPath || path === catalogPath || path.startsWith(`${catalogPath}/`);
-  }
-
-  function navigationHref(path) {
-    return `#${new URLSearchParams({ path }).toString()}`;
-  }
-
-  function createCard(title, description, action, href, tags = [], icon = '') {
-    const classes = `card card-link${icon ? ' card-has-icon' : ''}`;
-    const image = icon
-      ? `<img class="catalog-card-icon" src="${escapeHtml(siteUrl(icon))}" alt="" loading="lazy" decoding="async">`
-      : '';
-    const subtitle = description ? `<p>${escapeHtml(description)}</p>` : '';
-    const tagMarkup = tags.length
-      ? `<p class="catalog-tags">${tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}</p>`
-      : '';
-
-    return [
-      `<a class="${classes}" href="${escapeHtml(href)}">`,
-      image,
-      `<h3>${escapeHtml(title)}</h3>`,
-      subtitle,
-      tagMarkup,
-      `<span class="card-action">${escapeHtml(action)} &rarr;</span>`,
-      '</a>'
-    ].join('\n');
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = siteUrl('assets/catalog-icons.css');
+    stylesheet.dataset.csCatalogIcons = '';
+    document.head.append(stylesheet);
   }
 
   fetch(siteUrl('assets/catalog.json'), { cache: 'no-cache' })
@@ -121,22 +85,35 @@
       }
       return response.json();
     })
-    .then(all => {
-      const items = all.filter(item => item.kind === kind && withinScope(resourceFolder(item)));
+    .then(records => {
+      const items = records.filter(item => item.kind === kind && withinScope(folderPath(item)));
       const folderIcons = new Map();
+      const landingPages = new Map();
+      const allFolders = new Set([scope]);
 
       for (const item of items) {
         for (const [folder, icon] of Object.entries(item.folder_icons || {})) {
           folderIcons.set(folder, icon);
         }
+        const path = folderPath(item);
+        if (isIndex(item) && path) {
+          landingPages.set(path, item);
+        }
+        const parts = path.split('/').filter(Boolean);
+        for (let length = 1; length <= parts.length; length++) {
+          const folder = parts.slice(0, length).join('/');
+          if (withinScope(folder)) {
+            allFolders.add(folder);
+          }
+        }
       }
 
-      const groups = [...new Set(items.map(item => item.category || 'Uncategorized'))].sort();
-      for (const group of groups) {
+      const categories = [...new Set(items.map(item => item.category || 'Uncategorized'))].sort();
+      for (const name of categories) {
         const option = document.createElement('option');
-        option.value = group;
-        option.textContent = group;
-        category.append(option);
+        option.value = name;
+        option.textContent = name;
+        categorySelect.append(option);
       }
 
       const breadcrumbs = document.createElement('nav');
@@ -144,33 +121,20 @@
       breadcrumbs.setAttribute('aria-label', 'Library navigation');
       results.before(breadcrumbs);
 
-      const folders = new Set([catalogPath]);
-      for (const item of items) {
-        const segments = resourceParts(item);
-        for (let count = 1; count <= segments.length; count++) {
-          const path = segments.slice(0, count).join('/');
-          if (withinScope(path)) {
-            folders.add(path);
-          }
-        }
-      }
-
       function render() {
-        const query = search.value.trim().toLowerCase();
-        const selectedCategory = category.value;
+        const query = searchInput.value.trim().toLowerCase();
+        const category = categorySelect.value;
         const matching = items.filter(item =>
-          (!selectedCategory || item.category === selectedCategory) &&
-          [item.title, item.description, item.category, resourceFolder(item),
-            ...(item.tags || []), ...(item.courses || [])]
+          (!category || item.category === category) &&
+          [item.title, item.description, item.category, folderPath(item), ...(item.tags || []), ...(item.courses || [])]
             .join(' ').toLowerCase().includes(query)
         );
 
-        const homeCrumb = `<a href="${escapeHtml(navigationHref(catalogPath))}">All ${escapeHtml(scopeTitle)}</a>`;
-        if (query || selectedCategory) {
-          breadcrumbs.innerHTML = `${homeCrumb} / Search results`;
-          results.innerHTML = matching.map(item => createCard(
+        if (query || category) {
+          breadcrumbs.innerHTML = `<a href="${escapeHtml(hashFor(scope))}">All ${escapeHtml(sectionTitle)}</a> / Search results`;
+          results.innerHTML = matching.map(item => card(
             item.title,
-            `${item.category || ''} / ${resourceFolder(item)}${item.description ? ` / ${item.description}` : ''}`,
+            `${item.category || ''} / ${folderPath(item)}${item.description ? ` / ${item.description}` : ''}`,
             `Open ${noun}`,
             siteUrl(item.url),
             item.tags || [],
@@ -179,66 +143,85 @@
           return;
         }
 
-        const parameters = new URLSearchParams(location.hash.replace(/^#/, ''));
-        let path = parameters.get('path') || catalogPath;
+        const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+        let path = params.get('path') || scope;
 
-        // Preserve legacy simulator group links at the top-level catalog.
-        if (!catalogPath && !parameters.has('path') && parameters.has('group')) {
-          const match = items.find(item => item.category === parameters.get('group'));
+        if (!params.has('path') && params.has('group')) {
+          const match = items.find(item => item.category === params.get('group'));
           if (match) {
-            const firstFolder = resourceParts(match)[0];
-            path = parameters.get('module')
-              ? `${firstFolder}/${parameters.get('module')}`
-              : firstFolder;
+            const first = pathParts(match)[0];
+            path = params.get('module') ? `${first}/${params.get('module')}` : first;
           }
         }
 
-        if (!withinScope(path) || !folders.has(path)) {
-          path = catalogPath;
+        if (!withinScope(path) || !allFolders.has(path)) {
+          path = scope;
         }
 
-        const pathSegments = path ? path.split('/') : [];
-        const scopeSegments = catalogPath ? catalogPath.split('/').length : 0;
-        const crumbs = [homeCrumb];
-        for (let count = scopeSegments + 1; count <= pathSegments.length; count++) {
-          const currentPath = pathSegments.slice(0, count).join('/');
-          crumbs.push(`<a href="${escapeHtml(navigationHref(currentPath))}">${escapeHtml(prettyName(pathSegments[count - 1]))}</a>`);
+        const chain = path.split('/').filter(Boolean);
+        const scopeParts = scope.split('/').filter(Boolean);
+        const crumbLinks = [`<a href="${escapeHtml(hashFor(scope))}">All ${escapeHtml(scope ? prettyName(scopeParts.at(-1)) : sectionTitle)}</a>`];
+
+        for (let length = scopeParts.length + 1; length <= chain.length; length++) {
+          const folder = chain.slice(0, length).join('/');
+          crumbLinks.push(`<a href="${escapeHtml(hashFor(folder))}">${escapeHtml(prettyName(chain[length - 1]))}</a>`);
         }
-        breadcrumbs.innerHTML = crumbs.join(' / ');
+        breadcrumbs.innerHTML = crumbLinks.join(' / ');
 
         const childFolders = new Map();
         const directFiles = [];
+
         for (const item of items) {
-          const parent = resourceParent(item);
+          const itemFolder = folderPath(item);
+          const parent = parentPath(item);
+
+          // An index page for the current folder is its landing page, not a
+          // second resource card beside the folder's navigation card.
+          if (isIndex(item) && itemFolder === path && itemFolder !== scope) {
+            continue;
+          }
+
           if (parent === path) {
             directFiles.push(item);
             continue;
           }
-          if (parent.startsWith(path ? `${path}/` : '') && parent.split('/').filter(Boolean).length > pathSegments.length) {
-            const child = parent.split('/').slice(0, pathSegments.length + 1).join('/');
+
+          if ((!path || parent.startsWith(`${path}/`)) && parent.split('/').filter(Boolean).length > chain.length) {
+            const child = parent.split('/').slice(0, chain.length + 1).join('/');
             childFolders.set(child, (childFolders.get(child) || 0) + 1);
           }
         }
 
+        // A child folder with an index.html is represented once, by a card
+        // linking to that landing page. Do not also list its index as a file.
         const folderCards = [...childFolders.entries()]
-          .sort((left, right) => left[0].localeCompare(right[0]))
-          .map(([folder, count]) => createCard(
-            prettyName(folder.split('/').at(-1)),
-            `${count} ${noun}${count === 1 ? '' : 's'}`,
-            'Browse',
-            navigationHref(folder),
-            [],
-            folderIcons.get(`${kind}/${folder}`) || ''
-          ));
-        const fileCards = directFiles.map(item => createCard(
-          item.title, item.description, `Open ${noun}`,
-          siteUrl(item.url), item.tags || [], item.icon || ''
-        ));
-        results.innerHTML = folderCards.concat(fileCards).join('') || `<p>No ${escapeHtml(noun)}s in this folder.</p>`;
+          .sort(([left], [right]) => left.localeCompare(right))
+          .map(([folder, count]) => {
+            const landing = landingPages.get(folder);
+            const title = landing?.title || prettyName(folder.split('/').at(-1));
+            const description = landing?.description || `${count} ${noun}${count === 1 ? '' : 's'}`;
+            const icon = landing?.icon || folderIcons.get(`${kind}/${folder}`) || '';
+            return card(title, description, landing ? `Open ${noun}` : 'Browse',
+              landing ? siteUrl(landing.url) : hashFor(folder), landing?.tags || [], icon);
+          });
+
+        const visibleFiles = directFiles.filter(item => {
+          const itemFolder = folderPath(item);
+          return !(isIndex(item) && itemFolder && childFolders.has(itemFolder));
+        });
+
+        results.innerHTML = folderCards.concat(visibleFiles.map(item => card(
+          item.title,
+          item.description,
+          `Open ${noun}`,
+          siteUrl(item.url),
+          item.tags || [],
+          item.icon || ''
+        ))).join('') || `<p>No ${escapeHtml(noun)}s in this folder.</p>`;
       }
 
-      search.addEventListener('input', render);
-      category.addEventListener('change', render);
+      searchInput.addEventListener('input', render);
+      categorySelect.addEventListener('change', render);
       window.addEventListener('hashchange', render);
       render();
     })
