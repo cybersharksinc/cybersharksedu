@@ -34,6 +34,9 @@ jobs:
       - name: Generate content catalogs
         run: python scripts/build_catalog.py
 
+      - name: Generate project galleries
+        run: python scripts/build_project_galleries.py
+
       - name: Prepare website
         run: |
           mkdir -p _site
