@@ -70,16 +70,16 @@
   align-items: center;
   min-height: 90px;
   padding: 1rem;
-  border: 1px solid #284456;
+  border: 1px solid #743152;
   border-radius: 10px;
-  background: #101923;
+  background: #251624;
   color: #eaf4ff;
   text-decoration: none;
   transition: border-color 150ms ease, transform 150ms ease;
 }
 
 .case-mini-card:hover {
-  border-color: #14d9f4;
+  border-color: #ff4fa3;
   transform: translateY(-2px);
 }
 
@@ -118,4 +118,85 @@
   .case-search-field {
     grid-column: span 1;
   }
+}
+
+/* Featured permanent reference material, visually distinct from article cards. */
+.case-studies-feature {
+  margin: 1.5rem 0 1.8rem;
+}
+
+.case-methodology-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #a65af5;
+  border-left: 5px solid #a65af5;
+  border-radius: 12px;
+  background: #20172f;
+  color: #f5efff;
+  text-decoration: none;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.case-methodology-feature:hover {
+  border-color: #d1a7ff;
+  transform: translateY(-2px);
+}
+
+.case-methodology-feature:focus-visible {
+  outline: 3px solid #b8ff36;
+  outline-offset: 3px;
+}
+
+.case-feature-label {
+  color: #c48bff;
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+}
+
+.case-feature-heading {
+  color: #fff;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.case-feature-description {
+  max-width: 70ch;
+  color: #d0c3df;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.case-feature-action {
+  color: #d1a7ff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Case study reading pages: compact editorial typography. */
+.case-study-article {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.case-study-article h1 {
+  font-size: clamp(1.5rem, 2.7vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0.4rem 0 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.case-study-article > p:first-of-type,
+.case-study-article .case-summary {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.case-study-article h2 {
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.3;
 }
