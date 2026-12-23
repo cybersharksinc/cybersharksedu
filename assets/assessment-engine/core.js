@@ -16,6 +16,25 @@ export function shuffle(values) {
   return copy;
 }
 
+/** Choose at most one question per source group for an assessment attempt. */
+export function selectDistinctQuestions(pool, selection = {}) {
+  const ordered = selection.shuffleQuestions ? shuffle(pool) : [...pool];
+  const selected = [];
+  const usedGroups = new Set();
+  const requested = Math.max(1, selection.count || pool.length);
+
+  for (const question of ordered) {
+    // Ungrouped questions remain independent; an ID is a safe fallback.
+    const group = question.source_group || question.id;
+    if (usedGroups.has(group)) continue;
+    usedGroups.add(group);
+    selected.push(question);
+    if (selected.length >= requested) break;
+  }
+
+  return selected;
+}
+
 export function matchingQuestions(questions, selection = {}) {
   return questions.filter(question => {
     const tags = new Set(question.tags || []);
@@ -34,6 +53,7 @@ export function validateBank(bank) {
   const ids = new Set();
   for (const question of bank.questions) {
     if (!question.id || ids.has(question.id)) throw new Error(`Missing or duplicate question ID: ${question.id}`);
+    if (question.source_group !== undefined && (typeof question.source_group !== 'string' || !question.source_group.trim())) throw new Error(`Invalid source group: ${question.id}`);
     ids.add(question.id);
     if (!question.prompt || !Array.isArray(question.tags) || !question.tags.length) throw new Error(`Invalid question metadata: ${question.id}`);
     if (!['single-choice', 'media-classification', 'text-classification', 'code-classification'].includes(question.type)) throw new Error(`Unsupported type: ${question.id}`);

@@ -1,5 +1,5 @@
 /* Assessment runner v2: investigations, scoring, feedback, timer, and autosave. */
-import { dataRoot, readJson, shuffle, matchingQuestions, validateBank, validateDefinition, safeDownload } from './core.js';
+import { dataRoot, readJson, shuffle, selectDistinctQuestions, matchingQuestions, validateBank, validateDefinition, safeDownload } from './core.js';
 
 const app = document.getElementById('assessment-app');
 const id = app?.dataset.assessmentId;
@@ -80,9 +80,8 @@ function expire() {
 
 function start() {
   const selection = state.definition.selection || {};
-  const count = Math.min(Math.max(1, selection.count || state.pool.length), state.pool.length);
-  const questions = selection.shuffleQuestions ? shuffle(state.pool) : [...state.pool];
-  state.questions = questions.slice(0, count).map(question => ({
+  const questions = selectDistinctQuestions(state.pool, selection);
+  state.questions = questions.map(question => ({
     ...question,
     choices: selection.shuffleChoices ? shuffle(question.choices) : [...question.choices]
   }));
@@ -111,7 +110,7 @@ function renderIntro() {
   const panel = element('section', undefined, 'panel');
   panel.append(element('h2', state.definition.title), element('p', state.definition.description || ''));
   const selection = state.definition.selection || {};
-  const count = Math.min(selection.count || state.pool.length, state.pool.length);
+  const count = selectDistinctQuestions(state.pool, selection).length;
   panel.append(element('p', `${count} questions • ${isInvestigation() ? 'Unscored investigation' : 'Scored assessment'} • Feedback: ${feedbackTiming()}`));
   if (state.definition.timer?.enabled) panel.append(element('p', `Time limit: ${state.definition.timer.durationMinutes} minutes.`));
   const label = element('label', 'Student name (optional for local prototype)');

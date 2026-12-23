@@ -1,0 +1,9 @@
+{
+  "assessments": [
+    {
+      "id": "ai-recognition-pilot",
+      "file": "ai-recognition-pilot.json",
+      "published": true
+    }
+  ]
+}
