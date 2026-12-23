@@ -146,10 +146,7 @@ function renderQuestion() {
   }
   panel.append(element('h2', question.prompt));
   if (question.media) {
-    const img = element('img', undefined, 'question-media');
-    img.src = new URL(question.media.src, state.bankUrl).href;
-    img.alt = question.media.alt;
-    panel.append(img);
+    panel.append(renderMedia(question.media));
   }
   const fieldset = element('fieldset');
   fieldset.append(element('legend', 'Your judgment'));
@@ -209,11 +206,88 @@ function renderQuestion() {
   if (state.deadline !== null) updateTimer();
 }
 
+
+function renderMedia(media) {
+  const container = element('section', undefined, 'assessment-media');
+  if (media.type === 'image') {
+    const link = element('a');
+    link.href = new URL(media.src, state.bankUrl).href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', 'Open image at full resolution');
+    const image = element('img', undefined, 'question-media');
+    image.src = link.href;
+    image.alt = media.alt;
+    image.loading = 'lazy';
+    link.append(image);
+    container.append(link, element('p', 'Select image to inspect at full resolution.', 'muted'));
+  } else if (media.type === 'text') {
+    const passage = element('blockquote', media.content, 'assessment-passage');
+    container.append(passage);
+  } else if (media.type === 'code') {
+    const pre = element('pre', undefined, 'assessment-code');
+    const code = element('code', media.content);
+    pre.append(code);
+    container.append(pre);
+    if (media.language) container.append(element('p', `Language: ${media.language}`, 'muted'));
+  }
+  return container;
+}
+
+function renderEvidenceComparison(comparison) {
+  const section = element('section', undefined, 'evidence-comparison');
+  section.append(element('h4', 'Source comparison'));
+  const grid = element('div', undefined, 'comparison-grid');
+  for (const imageData of comparison) {
+    const figure = element('figure');
+    const image = element('img');
+    image.src = new URL(imageData.src, state.bankUrl).href;
+    image.alt = imageData.alt || imageData.label || 'Comparison image';
+    image.loading = 'lazy';
+    const link = element('a');
+    link.href = image.src;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.append(image);
+    figure.append(link, element('figcaption', imageData.label || 'Comparison'));
+    grid.append(figure);
+  }
+  section.append(grid);
+  return section;
+}
+
 function makeExplanation(question) {
   const article = element('article', undefined, 'review-item');
   article.append(element('h3', 'Evidence and explanation'));
-  if (question.provenance?.certainty) article.append(element('p', `Provenance confidence: ${question.provenance.certainty}`));
-  article.append(element('p', question.explanation || 'No explanation has been provided.'));
+  if (question.provenance?.certainty) {
+    article.append(element('p', `Provenance confidence: ${question.provenance.certainty}`));
+  }
+  const evidence = question.evidence;
+  if (evidence) {
+    const sections = [
+      ['observations', 'What we can observe'],
+      ['alternatives', 'Alternative explanations'],
+      ['verified', 'What is documented'],
+      ['limitations', 'What remains uncertain']
+    ];
+    for (const [key, heading] of sections) {
+      if (!evidence[key]) continue;
+      article.append(element('h4', heading));
+      article.append(element('p', evidence[key]));
+    }
+    if (Array.isArray(evidence.comparison) && evidence.comparison.length) {
+      article.append(renderEvidenceComparison(evidence.comparison));
+    }
+    if (evidence.sourceUrl) {
+      const link = element('a', 'Review source documentation');
+      link.href = evidence.sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      article.append(link);
+    }
+  } else {
+    article.append(element('p', question.explanation || 'No explanation has been provided.'));
+  }
   return article;
 }
 

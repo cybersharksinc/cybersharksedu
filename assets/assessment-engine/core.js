@@ -36,12 +36,25 @@ export function validateBank(bank) {
     if (!question.id || ids.has(question.id)) throw new Error(`Missing or duplicate question ID: ${question.id}`);
     ids.add(question.id);
     if (!question.prompt || !Array.isArray(question.tags) || !question.tags.length) throw new Error(`Invalid question metadata: ${question.id}`);
-    if (!['single-choice', 'media-classification'].includes(question.type)) throw new Error(`Unsupported type: ${question.id}`);
+    if (!['single-choice', 'media-classification', 'text-classification', 'code-classification'].includes(question.type)) throw new Error(`Unsupported type: ${question.id}`);
     if (!Array.isArray(question.choices) || question.choices.length < 2) throw new Error(`Invalid choices: ${question.id}`);
     const choiceIds = question.choices.map(choice => choice.id);
     if (new Set(choiceIds).size !== choiceIds.length || question.choices.some(choice => !choice.id || !choice.text)) throw new Error(`Duplicate or incomplete choices: ${question.id}`);
     if (question.correct && (!Array.isArray(question.correct) || question.correct.length !== 1 || !choiceIds.includes(question.correct[0]))) throw new Error(`Invalid answer key: ${question.id}`);
-    if (question.media && (question.media.type !== 'image' || !question.media.src || !question.media.alt)) throw new Error(`Invalid media: ${question.id}`);
+    if (question.media) {
+      if (!['image', 'text', 'code'].includes(question.media.type)) {
+        throw new Error(`Unsupported media type: ${question.id}`);
+      }
+      if (question.media.type === 'image' && (!question.media.src || !question.media.alt)) {
+        throw new Error(`Invalid image media: ${question.id}`);
+      }
+      if (['text', 'code'].includes(question.media.type) && typeof question.media.content !== 'string') {
+        throw new Error(`Invalid text or code media: ${question.id}`);
+      }
+    }
+    if (question.evidence && (typeof question.evidence !== 'object' || Array.isArray(question.evidence))) {
+      throw new Error(`Invalid evidence object: ${question.id}`);
+    }
   }
 }
 

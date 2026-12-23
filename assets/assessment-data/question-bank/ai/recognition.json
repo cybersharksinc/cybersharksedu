@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "questions": [
     {
       "id": "ai-rec-001",
@@ -144,6 +144,172 @@
       "requiredKnowledge": [
         "general"
       ]
+    },
+    {
+      "id": "ai-rec-media-001",
+      "type": "media-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Photography",
+        "AI edited",
+        "Portrait",
+        "General"
+      ],
+      "difficulty": "beginner",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Examine this portrait. What does the available visual evidence suggest about its creation?",
+      "media": {
+        "type": "image",
+        "src": "media/portrait-assessment.webp",
+        "alt": "Stylized portrait of a person in formal clothing against a gray backdrop."
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "confirmed by contributor",
+        "classification": "AI-altered portrait"
+      },
+      "evidence": {
+        "observations": "The portrait has smooth, stylized textures and painterly details. These are observations, not proof of a particular tool.",
+        "alternatives": "Conventional photo filters, illustration, and retouching can produce similar effects.",
+        "verified": "The contributor identified this as AI-altered and confirmed usage rights. The original supplied version carries a Fotor AI-generation watermark.",
+        "limitations": "The precise transformation workflow and underlying model are not independently documented.",
+        "comparison": [
+          {
+            "src": "media/portrait-original.webp",
+            "label": "Supplied version with watermark",
+            "alt": "Original supplied portrait including the Fotor watermark."
+          }
+        ]
+      },
+      "source": {
+        "type": "user-supplied",
+        "rightsStatus": "permission-confirmed",
+        "note": "Preserve original watermark file for post-response reveal."
+      }
+    },
+    {
+      "id": "ai-rec-media-002",
+      "type": "text-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Text",
+        "Ambiguity",
+        "General"
+      ],
+      "difficulty": "intermediate",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Can you establish how this short announcement was written from the text alone?",
+      "media": {
+        "type": "text",
+        "content": "The computer lab will be closed on Friday for scheduled maintenance. Please save your work and sign out before the end of Thursday."
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "original instructional example",
+        "classification": "authorship not verifiable from text alone"
+      },
+      "evidence": {
+        "observations": "The wording is concise, conventional, and grammatically straightforward.",
+        "alternatives": "A person could write it unaided, or a language model could produce nearly identical wording.",
+        "verified": "This is a constructed classroom example; no independently documented human-versus-AI production history is offered as evidence.",
+        "limitations": "A short generic notice cannot reliably establish authorship from style alone."
+      },
+      "source": {
+        "type": "original-instructional",
+        "note": "Do not claim known AI or human authorship."
+      }
+    },
+    {
+      "id": "ai-rec-media-003",
+      "type": "code-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Code",
+        "Coding",
+        "Ambiguity"
+      ],
+      "difficulty": "intermediate",
+      "requiredKnowledge": [
+        "coding"
+      ],
+      "prompt": "What can you infer about authorship from this short HTML program?",
+      "media": {
+        "type": "code",
+        "language": "HTML",
+        "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <title>Hello</title>\n  </head>\n  <body>\n    <h1>Hello World</h1>\n  </body>\n</html>"
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "original instructional example",
+        "classification": "not inferable from source code"
+      },
+      "evidence": {
+        "observations": "The program uses conventional HTML elements and readable indentation.",
+        "alternatives": "Both human developers and AI systems can generate the same simple markup. Formatting does not establish authorship.",
+        "verified": "This is an instructional example designed to test the limits of authorship inference.",
+        "limitations": "The code alone provides no reliable evidence of who or what wrote it."
+      },
+      "source": {
+        "type": "original-instructional"
+      }
     }
   ]
 }
