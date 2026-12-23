@@ -255,16 +255,67 @@
     }, 65);
   }
 
-  function showComparison(levelIndex) {
+  function showComparison(levelIndex, scrollToResults = false) {
     const level = LEVELS[levelIndex];
-    const rows = ['BFS', 'DFS', 'A*'].map(algorithm => search(level, algorithm));
-    $('comparison').innerHTML = `<table class="ai-table"><thead><tr><th>Algorithm</th><th>Moves</th><th>Path cost</th><th>Explored</th></tr></thead><tbody>${rows.map(row => `<tr><td>${row.algorithm}</td><td>${row.path.length - 1}</td><td>${row.cost}</td><td>${row.explored}</td></tr>`).join('')}</tbody></table>`;
+    const results = ALGORITHMS.map(algorithm => search(level, algorithm));
+    const optimal = results.find(result => result.algorithm === 'A*');
+    const container = $('comparison');
+
+    container.innerHTML = `
+      <p class="ai-muted">Computed preview for ${window.CS_AI.escapeHtml(level.name)}.
+        Select a route to inspect it on the map. Previews do not award XP or complete objectives.</p>
+      <div class="dungeon-comparison-scroll">
+        <table class="ai-table dungeon-comparison-table">
+          <thead>
+            <tr>
+              <th>Algorithm</th><th>Moves</th><th>Path cost</th><th>Explored</th><th>Route efficiency</th><th>Map</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${results.map(result => `
+              <tr>
+                <th scope="row">${result.algorithm}</th>
+                <td>${result.path.length - 1}</td>
+                <td>${result.cost}</td>
+                <td>${result.explored}</td>
+                <td>${Math.round(100 * optimal.cost / result.cost)}%</td>
+                <td><button type="button" class="dungeon-preview-route" data-preview-algorithm="${result.algorithm}"
+                  aria-label="Preview ${result.algorithm} route">View route</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+      <p class="ai-muted">Fewest moves and lowest terrain cost are different measures. Explored cells
+        measure search effort, not the number of moves the hero takes.</p>
+    `;
+
+    container.querySelectorAll('[data-preview-algorithm]').forEach(button => {
+      button.addEventListener('click', () => {
+        if (Number($('level').value) !== levelIndex) return;
+        stopAnimation();
+        $('run-search').disabled = false;
+        const selected = results.find(result => result.algorithm === button.dataset.previewAlgorithm);
+        renderBoard(level, new Set(selected.trace), new Set(selected.path), findTile(level, 'S'));
+        $('status').textContent = `${selected.algorithm} preview: ${selected.path.length - 1} moves, ` +
+          `cost ${selected.cost}, explored ${selected.explored} cells. No campaign credit awarded.`;
+        container.querySelectorAll('[data-preview-algorithm]').forEach(other => {
+          other.setAttribute('aria-pressed', String(other === button));
+        });
+      });
+    });
+
     state.explored = true;
     mission.render();
+    if (scrollToResults) $('comparison-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function compare() {
-    showComparison(Number($('level').value));
+    if (state.animation) {
+      $('status').textContent = 'Finish the current adventure before comparing routes.';
+      return;
+    }
+    showComparison(Number($('level').value), true);
   }
 
   function initialize() {
@@ -275,7 +326,11 @@
       <section class="ai-panel">
         <div class="ai-toolbar">
           <label>Level <select id="level"></select></label>
-          <label>Search algorithm <select id="algorithm"><option>BFS</option><option>DFS</option><option>A*</option></select></label>
+          <label for="algorithm">Search algorithm <select id="algorithm"><option>BFS</option><option>DFS</option><option>A*</option></select></label>
+          <details class="dungeon-algorithm-help" id="algorithm-help">
+            <summary aria-label="Show algorithm explanation">ⓘ How this algorithm works</summary>
+            <p id="algorithm-explanation" role="status"></p>
+          </details>
           <button id="run-search" type="button">Run adventure</button>
           <button id="compare" type="button">Compare all algorithms</button>
         </div>
@@ -300,10 +355,10 @@
         </details>
         <button id="clear-campaign" type="button" class="ai-secondary-action">Clear saved campaign</button>
       </section>
-      <section class="ai-panel">
+      <section class="ai-panel" id="comparison-panel">
         <h3>Compare search methods</h3>
         <div id="comparison"></div>
-        <p class="ai-muted">Finish all three algorithms on one level to complete the final objective. The Compare button is an optional preview and does not count as a completed run.</p>
+        <p class="ai-muted">Finish all three algorithms on one level to complete the final objective. Compare automatically calculates all three routes for the selected level, but previews do not count as completed runs or earn campaign XP.</p>
         <p class="ai-muted">BFS finds the fewest steps on uniform-cost maps. DFS follows a branch deeply and depends on neighbor order. A* uses terrain cost plus an admissible Manhattan-distance heuristic to find the cheapest path.</p>
       </section>
     `;
@@ -331,6 +386,7 @@
       state.last = null;
       $('level').value = '0';
       $('algorithm').value = 'BFS';
+      updateAlgorithmHelp();
       $('comparison').replaceChildren();
       $('score').textContent = '';
       $('status').textContent = 'Reset. Choose a level.';
@@ -341,8 +397,27 @@
       $('run-search').disabled = false;
       const level = LEVELS[Number($('level').value)];
       $('level-description').textContent = `${level.name}: ${level.description}`;
+      $('comparison').replaceChildren();
+      $('status').textContent = 'Choose an algorithm to run, or compare all three routes.';
       renderBoard(level, new Set(), new Set(), findTile(level, 'S'));
     }
+    const algorithmDescriptions = {
+      BFS: 'Breadth-First Search explores nearby cells in layers. On maps where every move has the same cost, it guarantees a route with the fewest steps. It does not account for expensive terrain.',
+      DFS: 'Depth-First Search follows one branch as far as it can before backtracking. Its result depends on exploration order, and the first route it finds may not be the shortest or cheapest.',
+      'A*': 'A-Star Search prioritizes cells using movement cost so far plus an estimate of distance to the exit. With this dungeon’s admissible heuristic, it finds a lowest-cost route even when terrain costs differ.'
+    };
+
+    function updateAlgorithmHelp() {
+      const selected = $('algorithm').value;
+      $('algorithm-explanation').textContent = algorithmDescriptions[selected];
+      $('algorithm').title = algorithmDescriptions[selected];
+    }
+
+    $('algorithm').addEventListener('change', () => {
+      updateAlgorithmHelp();
+      $('algorithm-help').open = true;
+    });
+    updateAlgorithmHelp();
     $('level').addEventListener('change', showLevel);
     $('run-search').addEventListener('click', run);
     $('compare').addEventListener('click', compare);

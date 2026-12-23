@@ -1,0 +1,57 @@
+.dungeon-algorithm-help {
+  max-width: 28rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #14d9f4;
+  border-radius: 0.5rem;
+  background: #11212b;
+  color: #e4f5ff;
+}
+
+.dungeon-algorithm-help summary {
+  color: #14d9f4;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.dungeon-algorithm-help p {
+  margin: 0.65rem 0 0;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.dungeon-algorithm-help:not([open]) {
+  align-self: center;
+}
+
+/* Comparison results are visible and navigable without changing mission progress. */
+#comparison-panel {
+  scroll-margin-top: 5rem;
+}
+
+.dungeon-comparison-scroll {
+  overflow-x: auto;
+}
+
+.dungeon-comparison-table {
+  width: 100%;
+}
+
+.dungeon-preview-route {
+  border: 1px solid #14d9f4;
+  border-radius: 0.45rem;
+  padding: 0.4rem 0.65rem;
+  background: #11212b;
+  color: #14d9f4;
+  cursor: pointer;
+}
+
+.dungeon-preview-route:hover,
+.dungeon-preview-route[aria-pressed="true"] {
+  border-color: #b8ff36;
+  color: #b8ff36;
+}
+
+.dungeon-preview-route:focus-visible {
+  outline: 3px solid #b8ff36;
+  outline-offset: 2px;
+}
