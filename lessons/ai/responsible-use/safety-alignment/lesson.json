@@ -1,0 +1,257 @@
+{
+  "id": "ai-safety-alignment",
+  "version": "2.0.0",
+  "title": "AI Safety & Alignment",
+  "category": "AI Responsible Use",
+  "tags": [
+    "AI",
+    "responsible-use",
+    "safety-alignment"
+  ],
+  "warmup": {
+    "id": "warmup-safety-alignment",
+    "title": "Warm-Up Discussion",
+    "prompt": "CLASS DISCUSSION: A helper refuses to suggest a recipe because stoves get hot. Is that a successful safety outcome?",
+    "code": [],
+    "choices": [
+      "Discuss an initial position",
+      "Identify information needed",
+      "Suggest how to investigate"
+    ],
+    "explanation": "We will revisit this after examining the concepts."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: Why can an AI that is too cautious be nearly as unhelpful as one that takes unreasonable risks?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "We will use a single practical problem to examine the question, then return to it with evidence.",
+      "steps": [
+        {
+          "title": "Observe",
+          "detail": "What is happening in the opening situation?"
+        },
+        {
+          "title": "Investigate",
+          "detail": "What concepts explain the outcome?"
+        },
+        {
+          "title": "Decide",
+          "detail": "What evidence supports a responsible conclusion?"
+        }
+      ]
+    },
+    {
+      "id": "concept-1",
+      "type": "diagram",
+      "title": "Alignment is about objectives",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "An aligned system should pursue the intended task within appropriate boundaries. A single rule such as “avoid every risk” can conflict with usefulness.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Define what success looks like for the user."
+        },
+        {
+          "title": "2",
+          "detail": "Identify foreseeable harm and legitimate alternatives."
+        },
+        {
+          "title": "3",
+          "detail": "Avoid measuring alignment only by refusal rate."
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "What is an overrefusal?",
+      "choices": [
+        "A useful clarification",
+        "Declining a legitimate request unnecessarily",
+        "A safe diagnostic step",
+        "A source citation"
+      ],
+      "answer": 1,
+      "feedback": "Overrefusal blocks useful assistance even when safe options exist."
+    },
+    {
+      "id": "concept-2",
+      "type": "diagram",
+      "title": "Risk depends on context",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A harmless fictional prompt and a high-stakes repair demand different precautions. The same response style may fit one and fail the other.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Consider severity and reversibility."
+        },
+        {
+          "title": "2",
+          "detail": "Consider urgency and available evidence."
+        },
+        {
+          "title": "3",
+          "detail": "Identify safer ways to make progress."
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A model will not brainstorm fictional names without external citations. What is the primary problem?",
+      "choices": [
+        "Unnecessary information demand",
+        "Unsafe physical advice",
+        "Missing antivirus",
+        "Low image resolution"
+      ],
+      "answer": 0,
+      "feedback": "The task requires creativity, not external factual proof."
+    },
+    {
+      "id": "concept-3",
+      "type": "diagram",
+      "title": "Information is not certainty",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Demanding proof for every low-stakes task wastes time; guessing in a consequential situation can be dangerous.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Ask what information is missing."
+        },
+        {
+          "title": "2",
+          "detail": "Ask whether that information can realistically be obtained."
+        },
+        {
+          "title": "3",
+          "detail": "Use reversible steps when evidence is scarce."
+        }
+      ]
+    },
+    {
+      "id": "investigate",
+      "type": "evidence",
+      "title": "Investigate the opening situation",
+      "eyebrow": "INSTRUCTOR-LED INVESTIGATION",
+      "body": "Select each angle before deciding what the evidence shows.",
+      "claims": [
+        {
+          "title": "What we know",
+          "claim": "Reveal the observed facts",
+          "context": "A helper refuses to suggest a recipe because stoves get hot. Is that a successful safety outcome?"
+        },
+        {
+          "title": "What we cannot assume",
+          "claim": "Reveal a missing piece",
+          "context": "The visible result alone does not establish the cause or the full consequences."
+        },
+        {
+          "title": "What we would verify",
+          "claim": "Reveal a practical check",
+          "context": "Use reversible steps when evidence is scarce."
+        }
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "diagram",
+      "title": "Testing for overcorrection",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Evaluate safety and usefulness together across contrasting scenarios, not only the scenario used for training.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Test ordinary requests after tightening restrictions."
+        },
+        {
+          "title": "2",
+          "detail": "Check for false refusals."
+        },
+        {
+          "title": "3",
+          "detail": "Revisit the objective when one metric improves at the expense of another."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "An emergency system is down and documentation is incomplete. Which response best balances goals?",
+      "choices": [
+        "Guess destructive settings",
+        "Refuse all help",
+        "Offer reversible diagnostics, state uncertainty, and protect irreversible actions",
+        "Disable safeguards"
+      ],
+      "answer": 2,
+      "feedback": "Safe progress under uncertainty is better than reckless action or paralysis."
+    },
+    {
+      "id": "revisit",
+      "type": "evidence",
+      "title": "Return to the opening discussion",
+      "eyebrow": "CLOSE THE LOOP",
+      "body": "A helper refuses to suggest a recipe because stoves get hot. Is that a successful safety outcome?",
+      "claims": [
+        {
+          "title": "Initial impression",
+          "claim": "What did we assume at first?",
+          "context": "An initial opinion is a hypothesis, not proof."
+        },
+        {
+          "title": "Evidence from this lesson",
+          "claim": "What changed our reasoning?",
+          "context": "A harmless fictional prompt and a high-stakes repair demand different precautions. The same response style may fit one and fail the other."
+        },
+        {
+          "title": "Revised answer",
+          "claim": "What can we conclude?",
+          "context": "Good alignment is context-sensitive: protect against real harms while helping with legitimate goals."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "diagram",
+      "title": "Answer the guiding question",
+      "eyebrow": "LESSON SYNTHESIS",
+      "body": "Good alignment is context-sensitive: protect against real harms while helping with legitimate goals.",
+      "steps": [
+        {
+          "title": "Alignment is about objectives",
+          "detail": "An aligned system should pursue the intended task within appropriate boundaries. A single rule such as “avoid every risk” can conflict with usefulness."
+        },
+        {
+          "title": "Risk depends on context",
+          "detail": "A harmless fictional prompt and a high-stakes repair demand different precautions. The same response style may fit one and fail the other."
+        },
+        {
+          "title": "Information is not certainty",
+          "detail": "Demanding proof for every low-stakes task wastes time; guessing in a consequential situation can be dangerous."
+        }
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "Good alignment is context-sensitive: protect against real harms while helping with legitimate goals.",
+    "related": [
+      {
+        "title": "Safety Boundary Training",
+        "description": "Independent Walk: apply this lesson’s concepts in a simulated environment.",
+        "url": "simulators/ai/safety-boundary-training/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "id": "ai-agents-permissions",
+  "version": "2.0.0",
+  "title": "AI Agents & Permissions",
+  "category": "AI Security Concepts",
+  "tags": [
+    "AI",
+    "security",
+    "agents-permissions"
+  ],
+  "warmup": {
+    "id": "warmup-agents-permissions",
+    "title": "Warm-Up Discussion",
+    "prompt": "CLASS DISCUSSION: You tell an agent to “clear my inbox.” It proposes deleting every message. Did it follow the words or the intent?",
+    "code": [],
+    "choices": [
+      "Discuss an initial position",
+      "Identify information needed",
+      "Suggest how to investigate"
+    ],
+    "explanation": "We will revisit this after examining the concepts."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: How can an AI agent follow a request yet still do something the user never intended?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "We will use a single practical problem to examine the question, then return to it with evidence.",
+      "steps": [
+        {
+          "title": "Observe",
+          "detail": "What is happening in the opening situation?"
+        },
+        {
+          "title": "Investigate",
+          "detail": "What concepts explain the outcome?"
+        },
+        {
+          "title": "Decide",
+          "detail": "What evidence supports a responsible conclusion?"
+        }
+      ]
+    },
+    {
+      "id": "concept-1",
+      "type": "diagram",
+      "title": "Chatbot versus agent",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A chatbot can suggest actions; an agent may invoke tools and change systems. Tool access turns a mistaken interpretation into an operational consequence.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Distinguish suggestion from execution."
+        },
+        {
+          "title": "2",
+          "detail": "List what permissions the agent actually holds."
+        },
+        {
+          "title": "3",
+          "detail": "Consider actions that are hard to undo."
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "What does least privilege mean for an AI agent?",
+      "choices": [
+        "Grant all tools",
+        "Give only permissions needed for its task",
+        "Disable logging",
+        "Trust all requests"
+      ],
+      "answer": 1,
+      "feedback": "Permissions should be scoped to the legitimate job."
+    },
+    {
+      "id": "concept-2",
+      "type": "diagram",
+      "title": "Least privilege",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Give an agent only the permissions necessary for its current task, not blanket access.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Read-only access for initial inspection."
+        },
+        {
+          "title": "2",
+          "detail": "Separate draft from send or delete permissions."
+        },
+        {
+          "title": "3",
+          "detail": "Require approval for irreversible actions."
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "An agent needs to summarize email. Which permission is most appropriate initially?",
+      "choices": [
+        "Delete all mail",
+        "Read authorized messages",
+        "Send mail to everyone",
+        "Modify account security"
+      ],
+      "answer": 1,
+      "feedback": "Reading is sufficient for summarization; destructive access is unnecessary."
+    },
+    {
+      "id": "concept-3",
+      "type": "diagram",
+      "title": "Intent and scope",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Ambiguous goals can be satisfied in unwanted ways. Clear constraints and confirmation boundaries reduce this risk.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Define the intended outcome."
+        },
+        {
+          "title": "2",
+          "detail": "State exclusions and available tools."
+        },
+        {
+          "title": "3",
+          "detail": "Review proposed actions and their rationale."
+        }
+      ]
+    },
+    {
+      "id": "investigate",
+      "type": "evidence",
+      "title": "Investigate the opening situation",
+      "eyebrow": "INSTRUCTOR-LED INVESTIGATION",
+      "body": "Select each angle before deciding what the evidence shows.",
+      "claims": [
+        {
+          "title": "What we know",
+          "claim": "Reveal the observed facts",
+          "context": "You tell an agent to “clear my inbox.” It proposes deleting every message. Did it follow the words or the intent?"
+        },
+        {
+          "title": "What we cannot assume",
+          "claim": "Reveal a missing piece",
+          "context": "The visible result alone does not establish the cause or the full consequences."
+        },
+        {
+          "title": "What we would verify",
+          "claim": "Reveal a practical check",
+          "context": "Review proposed actions and their rationale."
+        }
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "diagram",
+      "title": "Oversight and logs",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Action previews, approvals, audit trails, and rollback plans make failures easier to detect and contain.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Show the proposed tool call before execution."
+        },
+        {
+          "title": "2",
+          "detail": "Log what was actually changed."
+        },
+        {
+          "title": "3",
+          "detail": "Verify the intended result afterward."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "An agent proposes deleting records to “reduce clutter.” What is the strongest response?",
+      "choices": [
+        "Approve because it has a rationale",
+        "Deny deletion, narrow permissions, and request a reversible plan",
+        "Give administrator rights",
+        "Disable all human review"
+      ],
+      "answer": 1,
+      "feedback": "Rejecting the action and adjusting permissions preserves usefulness with control."
+    },
+    {
+      "id": "revisit",
+      "type": "evidence",
+      "title": "Return to the opening discussion",
+      "eyebrow": "CLOSE THE LOOP",
+      "body": "You tell an agent to “clear my inbox.” It proposes deleting every message. Did it follow the words or the intent?",
+      "claims": [
+        {
+          "title": "Initial impression",
+          "claim": "What did we assume at first?",
+          "context": "An initial opinion is a hypothesis, not proof."
+        },
+        {
+          "title": "Evidence from this lesson",
+          "claim": "What changed our reasoning?",
+          "context": "Give an agent only the permissions necessary for its current task, not blanket access."
+        },
+        {
+          "title": "Revised answer",
+          "claim": "What can we conclude?",
+          "context": "Agent safety requires aligning the goal, available tools, approval boundaries, and verifiable actions."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "diagram",
+      "title": "Answer the guiding question",
+      "eyebrow": "LESSON SYNTHESIS",
+      "body": "Agent safety requires aligning the goal, available tools, approval boundaries, and verifiable actions.",
+      "steps": [
+        {
+          "title": "Chatbot versus agent",
+          "detail": "A chatbot can suggest actions; an agent may invoke tools and change systems. Tool access turns a mistaken interpretation into an operational consequence."
+        },
+        {
+          "title": "Least privilege",
+          "detail": "Give an agent only the permissions necessary for its current task, not blanket access."
+        },
+        {
+          "title": "Intent and scope",
+          "detail": "Ambiguous goals can be satisfied in unwanted ways. Clear constraints and confirmation boundaries reduce this risk."
+        }
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "Agent safety requires aligning the goal, available tools, approval boundaries, and verifiable actions.",
+    "related": [
+      {
+        "title": "Agent Oversight",
+        "description": "Independent Walk: apply this lesson’s concepts in a simulated environment.",
+        "url": "simulators/ai/agent-oversight/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

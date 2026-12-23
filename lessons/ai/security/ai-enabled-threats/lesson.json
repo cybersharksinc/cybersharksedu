@@ -1,0 +1,250 @@
+{
+  "id": "ai-ai-enabled-threats",
+  "version": "2.0.0",
+  "title": "AI-Enabled Cyber Threats",
+  "category": "AI Security Concepts",
+  "tags": [
+    "AI",
+    "security",
+    "ai-enabled-threats"
+  ],
+  "warmup": {
+    "id": "warmup-ai-enabled-threats",
+    "title": "Warm-Up Discussion",
+    "prompt": "CLASS DISCUSSION: A phishing message looks unusually polished. What can we infer about whether AI was involved?",
+    "code": [],
+    "choices": [
+      "Discuss an initial position",
+      "Identify information needed",
+      "Suggest how to investigate"
+    ],
+    "explanation": "We will revisit this after examining the concepts."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: How does AI change cyberattacks without making technical expertise irrelevant?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "We will use a single practical problem to examine the question, then return to it with evidence.",
+      "steps": [
+        {
+          "title": "Observe",
+          "detail": "What is happening in the opening situation?"
+        },
+        {
+          "title": "Investigate",
+          "detail": "What concepts explain the outcome?"
+        },
+        {
+          "title": "Decide",
+          "detail": "What evidence supports a responsible conclusion?"
+        }
+      ]
+    },
+    {
+      "id": "concept-1",
+      "type": "diagram",
+      "title": "Assistance versus autonomy",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "AI may help a human analyze information, draft text, or organize tasks; agents may execute limited workflows. These are different levels of control.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Ask who chooses targets and approves actions."
+        },
+        {
+          "title": "2",
+          "detail": "Distinguish suggestions from tool execution."
+        },
+        {
+          "title": "3",
+          "detail": "Do not assume a polished message proves AI authorship."
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "What distinguishes AI-assisted activity from autonomous tool use?",
+      "choices": [
+        "Whether it uses text",
+        "Whether a system executes actions with delegated tools",
+        "Whether the screen is dark",
+        "Whether Python is installed"
+      ],
+      "answer": 1,
+      "feedback": "Delegated tool actions introduce operational consequences."
+    },
+    {
+      "id": "concept-2",
+      "type": "diagram",
+      "title": "Vulnerability research",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "AI can help reviewers spot suspicious code patterns, but a proposed vulnerability requires independent verification and context.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Review a fictional vulnerable code snippet."
+        },
+        {
+          "title": "2",
+          "detail": "Separate a hypothesis from a confirmed defect."
+        },
+        {
+          "title": "3",
+          "detail": "Discuss responsible reporting and authorization."
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "An AI identifies a possible injection flaw in code. What should a defender do next?",
+      "choices": [
+        "Publish it as proven",
+        "Verify safely in an authorized environment and document evidence",
+        "Attack a public site",
+        "Ignore all AI findings"
+      ],
+      "answer": 1,
+      "feedback": "AI findings are hypotheses until validated."
+    },
+    {
+      "id": "concept-3",
+      "type": "diagram",
+      "title": "Social engineering at scale",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "AI can produce varied persuasive messages, but defenders should evaluate behavior and evidence rather than trying to guess whether a message was generated.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Check sender and requested action."
+        },
+        {
+          "title": "2",
+          "detail": "Look for credential or payment redirection."
+        },
+        {
+          "title": "3",
+          "detail": "Verify through an independent channel."
+        }
+      ]
+    },
+    {
+      "id": "investigate",
+      "type": "evidence",
+      "title": "Investigate the opening situation",
+      "eyebrow": "INSTRUCTOR-LED INVESTIGATION",
+      "body": "Select each angle before deciding what the evidence shows.",
+      "claims": [
+        {
+          "title": "What we know",
+          "claim": "Reveal the observed facts",
+          "context": "A phishing message looks unusually polished. What can we infer about whether AI was involved?"
+        },
+        {
+          "title": "What we cannot assume",
+          "claim": "Reveal a missing piece",
+          "context": "The visible result alone does not establish the cause or the full consequences."
+        },
+        {
+          "title": "What we would verify",
+          "claim": "Reveal a practical check",
+          "context": "Verify through an independent channel."
+        }
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "diagram",
+      "title": "Functional is not secure",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "AI-generated software can run successfully while mishandling authorization, secrets, input validation, or dependencies.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Passing a happy-path test is not a security audit."
+        },
+        {
+          "title": "2",
+          "detail": "Review trust boundaries and access control."
+        },
+        {
+          "title": "3",
+          "detail": "Run defensive tests before deployment."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A generated app works but stores passwords in plain text. What does this show?",
+      "choices": [
+        "Functional correctness guarantees security",
+        "AI cannot write code",
+        "Functional tests and security review address different requirements",
+        "Passwords need no protection"
+      ],
+      "answer": 2,
+      "feedback": "A working feature may still create severe security risk."
+    },
+    {
+      "id": "revisit",
+      "type": "evidence",
+      "title": "Return to the opening discussion",
+      "eyebrow": "CLOSE THE LOOP",
+      "body": "A phishing message looks unusually polished. What can we infer about whether AI was involved?",
+      "claims": [
+        {
+          "title": "Initial impression",
+          "claim": "What did we assume at first?",
+          "context": "An initial opinion is a hypothesis, not proof."
+        },
+        {
+          "title": "Evidence from this lesson",
+          "claim": "What changed our reasoning?",
+          "context": "AI can help reviewers spot suspicious code patterns, but a proposed vulnerability requires independent verification and context."
+        },
+        {
+          "title": "Revised answer",
+          "claim": "What can we conclude?",
+          "context": "AI can increase the speed and accessibility of cyber operations; authorization, verification, and secure engineering still matter."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "diagram",
+      "title": "Answer the guiding question",
+      "eyebrow": "LESSON SYNTHESIS",
+      "body": "AI can increase the speed and accessibility of cyber operations; authorization, verification, and secure engineering still matter.",
+      "steps": [
+        {
+          "title": "Assistance versus autonomy",
+          "detail": "AI may help a human analyze information, draft text, or organize tasks; agents may execute limited workflows. These are different levels of control."
+        },
+        {
+          "title": "Vulnerability research",
+          "detail": "AI can help reviewers spot suspicious code patterns, but a proposed vulnerability requires independent verification and context."
+        },
+        {
+          "title": "Social engineering at scale",
+          "detail": "AI can produce varied persuasive messages, but defenders should evaluate behavior and evidence rather than trying to guess whether a message was generated."
+        }
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "AI can increase the speed and accessibility of cyber operations; authorization, verification, and secure engineering still matter.",
+    "related": [],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

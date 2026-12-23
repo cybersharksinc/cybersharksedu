@@ -1,0 +1,250 @@
+{
+  "id": "ai-ai-law-regulations",
+  "version": "2.0.0",
+  "title": "AI Law & Regulations",
+  "category": "AI Responsible Use",
+  "tags": [
+    "AI",
+    "responsible-use",
+    "ai-law-regulations"
+  ],
+  "warmup": {
+    "id": "warmup-ai-law-regulations",
+    "title": "Warm-Up Discussion",
+    "prompt": "CLASS DISCUSSION: An organization can scrape a site and train a model on its content. Does technical access equal permission?",
+    "code": [],
+    "choices": [
+      "Discuss an initial position",
+      "Identify information needed",
+      "Suggest how to investigate"
+    ],
+    "explanation": "We will revisit this after examining the concepts."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: Why might an AI use be technically possible but still legally restricted?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "We will use a single practical problem to examine the question, then return to it with evidence.",
+      "steps": [
+        {
+          "title": "Observe",
+          "detail": "What is happening in the opening situation?"
+        },
+        {
+          "title": "Investigate",
+          "detail": "What concepts explain the outcome?"
+        },
+        {
+          "title": "Decide",
+          "detail": "What evidence supports a responsible conclusion?"
+        }
+      ]
+    },
+    {
+      "id": "concept-1",
+      "type": "diagram",
+      "title": "Different legal questions",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Copyright, privacy, consumer protection, discrimination, and sector rules address different harms. A single “AI law” does not settle them all.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Separate collecting data from republishing outputs."
+        },
+        {
+          "title": "2",
+          "detail": "Ask whose rights and interests are affected."
+        },
+        {
+          "title": "3",
+          "detail": "Identify the jurisdiction and date."
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "Which source best establishes whether a law is in effect?",
+      "choices": [
+        "An unsourced social post",
+        "The enacted law and official effective-date information",
+        "An AI summary alone",
+        "A marketing brochure"
+      ],
+      "answer": 1,
+      "feedback": "Official primary legal texts and effective dates are stronger than commentary."
+    },
+    {
+      "id": "concept-2",
+      "type": "diagram",
+      "title": "Copyright and originality",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Human-authored material may be protected even when publicly accessible. Training disputes and output similarity raise distinct legal questions.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Do not assume online means public domain."
+        },
+        {
+          "title": "2",
+          "detail": "Differentiate inspiration, attribution, licensing, and copying."
+        },
+        {
+          "title": "3",
+          "detail": "Recognize that litigation and rules vary by jurisdiction."
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A photo is publicly visible online. What follows?",
+      "choices": [
+        "It is automatically public domain",
+        "Anyone can republish it without conditions",
+        "Access alone does not establish reuse permission",
+        "All AI uses are illegal"
+      ],
+      "answer": 2,
+      "feedback": "Availability and licensing are different questions."
+    },
+    {
+      "id": "concept-3",
+      "type": "diagram",
+      "title": "Privacy and personal data",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Permission to view information is not always permission to collect, retain, or disclose it through AI systems.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Identify personal data before uploading."
+        },
+        {
+          "title": "2",
+          "detail": "Check retention and vendor terms."
+        },
+        {
+          "title": "3",
+          "detail": "Limit access and establish deletion processes."
+        }
+      ]
+    },
+    {
+      "id": "investigate",
+      "type": "evidence",
+      "title": "Investigate the opening situation",
+      "eyebrow": "INSTRUCTOR-LED INVESTIGATION",
+      "body": "Select each angle before deciding what the evidence shows.",
+      "claims": [
+        {
+          "title": "What we know",
+          "claim": "Reveal the observed facts",
+          "context": "An organization can scrape a site and train a model on its content. Does technical access equal permission?"
+        },
+        {
+          "title": "What we cannot assume",
+          "claim": "Reveal a missing piece",
+          "context": "The visible result alone does not establish the cause or the full consequences."
+        },
+        {
+          "title": "What we would verify",
+          "claim": "Reveal a practical check",
+          "context": "Limit access and establish deletion processes."
+        }
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "diagram",
+      "title": "Rules change",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "AI regulation and court decisions evolve. Students should consult current primary texts rather than rely on undated summaries.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Look for enacted law or official agency guidance."
+        },
+        {
+          "title": "2",
+          "detail": "Distinguish proposals from effective requirements."
+        },
+        {
+          "title": "3",
+          "detail": "Record the date and place covered by a claim."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A news article says an AI bill “will ban” a practice. What should you verify?",
+      "choices": [
+        "Only its headline",
+        "Whether it passed, when it takes effect, and which jurisdiction it covers",
+        "Whether the author used AI",
+        "The number of ads"
+      ],
+      "answer": 1,
+      "feedback": "Legal claims require status, scope, and timing."
+    },
+    {
+      "id": "revisit",
+      "type": "evidence",
+      "title": "Return to the opening discussion",
+      "eyebrow": "CLOSE THE LOOP",
+      "body": "An organization can scrape a site and train a model on its content. Does technical access equal permission?",
+      "claims": [
+        {
+          "title": "Initial impression",
+          "claim": "What did we assume at first?",
+          "context": "An initial opinion is a hypothesis, not proof."
+        },
+        {
+          "title": "Evidence from this lesson",
+          "claim": "What changed our reasoning?",
+          "context": "Human-authored material may be protected even when publicly accessible. Training disputes and output similarity raise distinct legal questions."
+        },
+        {
+          "title": "Revised answer",
+          "claim": "What can we conclude?",
+          "context": "Legal evaluation requires identifying the activity, jurisdiction, governing rule, and current legal status."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "diagram",
+      "title": "Answer the guiding question",
+      "eyebrow": "LESSON SYNTHESIS",
+      "body": "Legal evaluation requires identifying the activity, jurisdiction, governing rule, and current legal status.",
+      "steps": [
+        {
+          "title": "Different legal questions",
+          "detail": "Copyright, privacy, consumer protection, discrimination, and sector rules address different harms. A single “AI law” does not settle them all."
+        },
+        {
+          "title": "Copyright and originality",
+          "detail": "Human-authored material may be protected even when publicly accessible. Training disputes and output similarity raise distinct legal questions."
+        },
+        {
+          "title": "Privacy and personal data",
+          "detail": "Permission to view information is not always permission to collect, retain, or disclose it through AI systems."
+        }
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "Legal evaluation requires identifying the activity, jurisdiction, governing rule, and current legal status.",
+    "related": [],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

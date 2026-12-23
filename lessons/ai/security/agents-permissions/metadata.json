@@ -1,0 +1,11 @@
+{
+  "title": "AI Agents & Permissions",
+  "description": "Agent safety requires aligning the goal, available tools, approval boundaries, and verifiable actions.",
+  "category": "AI Security Concepts",
+  "tags": [
+    "AI",
+    "security",
+    "Crawl"
+  ],
+  "type": "lesson"
+}

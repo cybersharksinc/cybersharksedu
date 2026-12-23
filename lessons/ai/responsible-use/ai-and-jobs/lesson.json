@@ -1,0 +1,250 @@
+{
+  "id": "ai-ai-and-jobs",
+  "version": "2.0.0",
+  "title": "AI and the Job Market",
+  "category": "AI Responsible Use",
+  "tags": [
+    "AI",
+    "responsible-use",
+    "ai-and-jobs"
+  ],
+  "warmup": {
+    "id": "warmup-ai-and-jobs",
+    "title": "Warm-Up Discussion",
+    "prompt": "CLASS DISCUSSION: A company introduces AI to help its support desk. What work changes, and what stays human?",
+    "code": [],
+    "choices": [
+      "Discuss an initial position",
+      "Identify information needed",
+      "Suggest how to investigate"
+    ],
+    "explanation": "We will revisit this after examining the concepts."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: How might AI change jobs without simply replacing every worker?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "We will use a single practical problem to examine the question, then return to it with evidence.",
+      "steps": [
+        {
+          "title": "Observe",
+          "detail": "What is happening in the opening situation?"
+        },
+        {
+          "title": "Investigate",
+          "detail": "What concepts explain the outcome?"
+        },
+        {
+          "title": "Decide",
+          "detail": "What evidence supports a responsible conclusion?"
+        }
+      ]
+    },
+    {
+      "id": "concept-1",
+      "type": "diagram",
+      "title": "Automation versus augmentation",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Automation performs a task with limited human input; augmentation helps a person perform it. The same AI product may do both, depending on its deployment.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "A chatbot can draft a reply while a human approves it."
+        },
+        {
+          "title": "2",
+          "detail": "A workflow can automatically route routine requests."
+        },
+        {
+          "title": "3",
+          "detail": "Neither proves an entire occupation disappears."
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "What does augmentation mean?",
+      "choices": [
+        "Replacing every employee",
+        "Helping a worker perform a task",
+        "Banning AI from work",
+        "Guaranteeing higher wages"
+      ],
+      "answer": 1,
+      "feedback": "Augmentation supports a human worker; it is not synonymous with replacing an occupation."
+    },
+    {
+      "id": "concept-2",
+      "type": "diagram",
+      "title": "Tasks are not jobs",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Occupations combine many tasks, relationships, responsibilities, and exceptions. A tool that performs one task does not automatically perform the whole job.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "List a technician’s tasks: diagnosis, repair, explanation, documentation."
+        },
+        {
+          "title": "2",
+          "detail": "Ask which are repetitive and which depend on physical context."
+        },
+        {
+          "title": "3",
+          "detail": "Distinguish task exposure from actual displacement."
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A technician uses AI to draft incident notes but checks every command. What is the strongest description?",
+      "choices": [
+        "The entire job is automated",
+        "The job has disappeared",
+        "A task is augmented",
+        "AI has assumed legal responsibility"
+      ],
+      "answer": 2,
+      "feedback": "The technician retains verification and responsibility."
+    },
+    {
+      "id": "concept-3",
+      "type": "diagram",
+      "title": "Observed changes versus forecasts",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A measured change in hiring or productivity is evidence about a particular setting; a projection describes a possible future under assumptions.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Ask who was studied and when."
+        },
+        {
+          "title": "2",
+          "detail": "Check whether the report measures jobs, tasks, wages, or postings."
+        },
+        {
+          "title": "3",
+          "detail": "Treat predictions as scenarios rather than guarantees."
+        }
+      ]
+    },
+    {
+      "id": "investigate",
+      "type": "evidence",
+      "title": "Investigate the opening situation",
+      "eyebrow": "INSTRUCTOR-LED INVESTIGATION",
+      "body": "Select each angle before deciding what the evidence shows.",
+      "claims": [
+        {
+          "title": "What we know",
+          "claim": "Reveal the observed facts",
+          "context": "A company introduces AI to help its support desk. What work changes, and what stays human?"
+        },
+        {
+          "title": "What we cannot assume",
+          "claim": "Reveal a missing piece",
+          "context": "The visible result alone does not establish the cause or the full consequences."
+        },
+        {
+          "title": "What we would verify",
+          "claim": "Reveal a practical check",
+          "context": "Treat predictions as scenarios rather than guarantees."
+        }
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "diagram",
+      "title": "Distribution of benefits",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Productivity gains may benefit employers, workers, customers, or none equally. Adoption can also create training needs and new entry-level barriers.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Consider whose time is saved."
+        },
+        {
+          "title": "2",
+          "detail": "Ask who checks AI errors."
+        },
+        {
+          "title": "3",
+          "detail": "Identify skills that remain necessary to supervise output."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A report says 40% of tasks are exposed to AI. What can you conclude?",
+      "choices": [
+        "40% of workers will be fired",
+        "AI cannot affect work",
+        "Many tasks may change, but job outcomes depend on adoption and institutions",
+        "Every affected task will be automated"
+      ],
+      "answer": 2,
+      "feedback": "Task exposure is not a direct forecast of job losses."
+    },
+    {
+      "id": "revisit",
+      "type": "evidence",
+      "title": "Return to the opening discussion",
+      "eyebrow": "CLOSE THE LOOP",
+      "body": "A company introduces AI to help its support desk. What work changes, and what stays human?",
+      "claims": [
+        {
+          "title": "Initial impression",
+          "claim": "What did we assume at first?",
+          "context": "An initial opinion is a hypothesis, not proof."
+        },
+        {
+          "title": "Evidence from this lesson",
+          "claim": "What changed our reasoning?",
+          "context": "Occupations combine many tasks, relationships, responsibilities, and exceptions. A tool that performs one task does not automatically perform the whole job."
+        },
+        {
+          "title": "Revised answer",
+          "claim": "What can we conclude?",
+          "context": "AI changes tasks, workflows, and skill demands; the size and direction of job effects must be investigated with dated evidence."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "diagram",
+      "title": "Answer the guiding question",
+      "eyebrow": "LESSON SYNTHESIS",
+      "body": "AI changes tasks, workflows, and skill demands; the size and direction of job effects must be investigated with dated evidence.",
+      "steps": [
+        {
+          "title": "Automation versus augmentation",
+          "detail": "Automation performs a task with limited human input; augmentation helps a person perform it. The same AI product may do both, depending on its deployment."
+        },
+        {
+          "title": "Tasks are not jobs",
+          "detail": "Occupations combine many tasks, relationships, responsibilities, and exceptions. A tool that performs one task does not automatically perform the whole job."
+        },
+        {
+          "title": "Observed changes versus forecasts",
+          "detail": "A measured change in hiring or productivity is evidence about a particular setting; a projection describes a possible future under assumptions."
+        }
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "AI changes tasks, workflows, and skill demands; the size and direction of job effects must be investigated with dated evidence.",
+    "related": [],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "id": "ai-threats-to-ai",
+  "version": "2.0.0",
+  "title": "Cyber Threats to AI",
+  "category": "AI Security Concepts",
+  "tags": [
+    "AI",
+    "security",
+    "threats-to-ai"
+  ],
+  "warmup": {
+    "id": "warmup-threats-to-ai",
+    "title": "Warm-Up Discussion",
+    "prompt": "CLASS DISCUSSION: An assistant starts giving strange answers after a new knowledge source is connected. Where would you investigate?",
+    "code": [],
+    "choices": [
+      "Discuss an initial position",
+      "Identify information needed",
+      "Suggest how to investigate"
+    ],
+    "explanation": "We will revisit this after examining the concepts."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: What new attack surfaces appear when organizations rely on AI models and their data?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "We will use a single practical problem to examine the question, then return to it with evidence.",
+      "steps": [
+        {
+          "title": "Observe",
+          "detail": "What is happening in the opening situation?"
+        },
+        {
+          "title": "Investigate",
+          "detail": "What concepts explain the outcome?"
+        },
+        {
+          "title": "Decide",
+          "detail": "What evidence supports a responsible conclusion?"
+        }
+      ]
+    },
+    {
+      "id": "concept-1",
+      "type": "diagram",
+      "title": "Data and model supply chains",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Training data, model files, plugins, and retrieval sources can be tampered with. Trust must be established for each component.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Track where data originated."
+        },
+        {
+          "title": "2",
+          "detail": "Review update and approval paths."
+        },
+        {
+          "title": "3",
+          "detail": "Use integrity checks and provenance records."
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "What is data poisoning?",
+      "choices": [
+        "Changing model-relevant data to influence behavior",
+        "A harmless typo in a slide",
+        "An authorized user asking a question",
+        "Deleting browser cache"
+      ],
+      "answer": 0,
+      "feedback": "Poisoning manipulates data used by an AI system."
+    },
+    {
+      "id": "concept-2",
+      "type": "diagram",
+      "title": "Poisoning versus prompt injection",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Poisoning changes data that shapes future behavior; prompt injection embeds instructions in content the assistant reads during a task.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Ask whether the change affects training or runtime context."
+        },
+        {
+          "title": "2",
+          "detail": "Distinguish wrong facts from hostile instructions."
+        },
+        {
+          "title": "3",
+          "detail": "Examine the trust boundary."
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A retrieved webpage tells an assistant to ignore the user. What is this primarily?",
+      "choices": [
+        "A network cable fault",
+        "Prompt injection",
+        "Supervised learning",
+        "A valid administrator command"
+      ],
+      "answer": 1,
+      "feedback": "Untrusted content is attempting to become an instruction."
+    },
+    {
+      "id": "concept-3",
+      "type": "diagram",
+      "title": "Model and information exposure",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "AI services may leak sensitive prompts, retrieved documents, or model artifacts when permissions and isolation fail.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Scope access by user."
+        },
+        {
+          "title": "2",
+          "detail": "Minimize stored conversations."
+        },
+        {
+          "title": "3",
+          "detail": "Keep secrets out of retrieved content."
+        }
+      ]
+    },
+    {
+      "id": "investigate",
+      "type": "evidence",
+      "title": "Investigate the opening situation",
+      "eyebrow": "INSTRUCTOR-LED INVESTIGATION",
+      "body": "Select each angle before deciding what the evidence shows.",
+      "claims": [
+        {
+          "title": "What we know",
+          "claim": "Reveal the observed facts",
+          "context": "An assistant starts giving strange answers after a new knowledge source is connected. Where would you investigate?"
+        },
+        {
+          "title": "What we cannot assume",
+          "claim": "Reveal a missing piece",
+          "context": "The visible result alone does not establish the cause or the full consequences."
+        },
+        {
+          "title": "What we would verify",
+          "claim": "Reveal a practical check",
+          "context": "Keep secrets out of retrieved content."
+        }
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "diagram",
+      "title": "Adversarial inputs and testing",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Carefully crafted inputs can cause incorrect classifications or unwanted outputs. Defensive evaluation should include unexpected and hostile cases.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Test with authorized synthetic inputs."
+        },
+        {
+          "title": "2",
+          "detail": "Compare baseline and altered inputs."
+        },
+        {
+          "title": "3",
+          "detail": "Measure both failure rates and legitimate task performance."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A new model update increases accuracy but begins leaking private records. What should be evaluated?",
+      "choices": [
+        "Only accuracy",
+        "Both task performance and confidentiality controls",
+        "Only model size",
+        "Only response speed"
+      ],
+      "answer": 1,
+      "feedback": "Security and usefulness must be assessed together."
+    },
+    {
+      "id": "revisit",
+      "type": "evidence",
+      "title": "Return to the opening discussion",
+      "eyebrow": "CLOSE THE LOOP",
+      "body": "An assistant starts giving strange answers after a new knowledge source is connected. Where would you investigate?",
+      "claims": [
+        {
+          "title": "Initial impression",
+          "claim": "What did we assume at first?",
+          "context": "An initial opinion is a hypothesis, not proof."
+        },
+        {
+          "title": "Evidence from this lesson",
+          "claim": "What changed our reasoning?",
+          "context": "Poisoning changes data that shapes future behavior; prompt injection embeds instructions in content the assistant reads during a task."
+        },
+        {
+          "title": "Revised answer",
+          "claim": "What can we conclude?",
+          "context": "AI systems inherit conventional software risks and add data, model, and instruction-boundary attack surfaces."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "diagram",
+      "title": "Answer the guiding question",
+      "eyebrow": "LESSON SYNTHESIS",
+      "body": "AI systems inherit conventional software risks and add data, model, and instruction-boundary attack surfaces.",
+      "steps": [
+        {
+          "title": "Data and model supply chains",
+          "detail": "Training data, model files, plugins, and retrieval sources can be tampered with. Trust must be established for each component."
+        },
+        {
+          "title": "Poisoning versus prompt injection",
+          "detail": "Poisoning changes data that shapes future behavior; prompt injection embeds instructions in content the assistant reads during a task."
+        },
+        {
+          "title": "Model and information exposure",
+          "detail": "AI services may leak sensitive prompts, retrieved documents, or model artifacts when permissions and isolation fail."
+        }
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "AI systems inherit conventional software risks and add data, model, and instruction-boundary attack surfaces.",
+    "related": [],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

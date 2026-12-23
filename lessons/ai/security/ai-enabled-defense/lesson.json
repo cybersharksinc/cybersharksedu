@@ -1,0 +1,250 @@
+{
+  "id": "ai-ai-enabled-defense",
+  "version": "2.0.0",
+  "title": "AI-Enabled Cyber Defense",
+  "category": "AI Security Concepts",
+  "tags": [
+    "AI",
+    "security",
+    "ai-enabled-defense"
+  ],
+  "warmup": {
+    "id": "warmup-ai-enabled-defense",
+    "title": "Warm-Up Discussion",
+    "prompt": "CLASS DISCUSSION: A SOC assistant flags 300 suspicious logins. Would you block all 300 accounts immediately?",
+    "code": [],
+    "choices": [
+      "Discuss an initial position",
+      "Identify information needed",
+      "Suggest how to investigate"
+    ],
+    "explanation": "We will revisit this after examining the concepts."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: Where can AI help defenders, and where must a human verify its conclusions?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "We will use a single practical problem to examine the question, then return to it with evidence.",
+      "steps": [
+        {
+          "title": "Observe",
+          "detail": "What is happening in the opening situation?"
+        },
+        {
+          "title": "Investigate",
+          "detail": "What concepts explain the outcome?"
+        },
+        {
+          "title": "Decide",
+          "detail": "What evidence supports a responsible conclusion?"
+        }
+      ]
+    },
+    {
+      "id": "concept-1",
+      "type": "diagram",
+      "title": "Detection and triage",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "AI can rank events, summarize logs, and highlight anomalies, but unusual does not automatically mean malicious.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Compare baseline and observed behavior."
+        },
+        {
+          "title": "2",
+          "detail": "Look for independent supporting signals."
+        },
+        {
+          "title": "3",
+          "detail": "Prioritize investigation by potential impact."
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "What is a false positive?",
+      "choices": [
+        "A malicious event correctly flagged",
+        "A harmless event incorrectly flagged",
+        "A missed attack",
+        "A verified compromise"
+      ],
+      "answer": 1,
+      "feedback": "False positives increase unnecessary investigation and disruption."
+    },
+    {
+      "id": "concept-2",
+      "type": "diagram",
+      "title": "False positives and negatives",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "An alert can incorrectly flag harmless activity or miss real malicious behavior. Threshold changes trade off workload and missed threats.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Define true positive and false positive."
+        },
+        {
+          "title": "2",
+          "detail": "Explain alert fatigue."
+        },
+        {
+          "title": "3",
+          "detail": "Review misses, not just alerts."
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "An AI flags a new overnight login pattern. What is a good first step?",
+      "choices": [
+        "Delete all accounts",
+        "Check authentication context and corroborating evidence",
+        "Assume compromise",
+        "Disable all logging"
+      ],
+      "answer": 1,
+      "feedback": "Anomaly is a lead, not a verdict."
+    },
+    {
+      "id": "concept-3",
+      "type": "diagram",
+      "title": "Human-in-the-loop response",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A defender should confirm high-impact actions before account lockouts, isolation, or broad rule changes.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Preview proposed containment."
+        },
+        {
+          "title": "2",
+          "detail": "Assess business impact."
+        },
+        {
+          "title": "3",
+          "detail": "Keep audit logs and rollback paths."
+        }
+      ]
+    },
+    {
+      "id": "investigate",
+      "type": "evidence",
+      "title": "Investigate the opening situation",
+      "eyebrow": "INSTRUCTOR-LED INVESTIGATION",
+      "body": "Select each angle before deciding what the evidence shows.",
+      "claims": [
+        {
+          "title": "What we know",
+          "claim": "Reveal the observed facts",
+          "context": "A SOC assistant flags 300 suspicious logins. Would you block all 300 accounts immediately?"
+        },
+        {
+          "title": "What we cannot assume",
+          "claim": "Reveal a missing piece",
+          "context": "The visible result alone does not establish the cause or the full consequences."
+        },
+        {
+          "title": "What we would verify",
+          "claim": "Reveal a practical check",
+          "context": "Keep audit logs and rollback paths."
+        }
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "diagram",
+      "title": "Defensive copilots",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "AI can draft detection rules, incident summaries, and remediation plans; analysts must validate syntax, evidence, and environmental fit.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Test rules against benign logs."
+        },
+        {
+          "title": "2",
+          "detail": "Check citations and timestamps."
+        },
+        {
+          "title": "3",
+          "detail": "Measure whether the change actually improved detection."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "Raising alert sensitivity catches more attacks but doubles benign alerts. What tradeoff is involved?",
+      "choices": [
+        "None",
+        "Potentially fewer misses but more analyst workload",
+        "Guaranteed better security",
+        "No effect on operations"
+      ],
+      "answer": 1,
+      "feedback": "Detection quality includes false alarms and operational cost."
+    },
+    {
+      "id": "revisit",
+      "type": "evidence",
+      "title": "Return to the opening discussion",
+      "eyebrow": "CLOSE THE LOOP",
+      "body": "A SOC assistant flags 300 suspicious logins. Would you block all 300 accounts immediately?",
+      "claims": [
+        {
+          "title": "Initial impression",
+          "claim": "What did we assume at first?",
+          "context": "An initial opinion is a hypothesis, not proof."
+        },
+        {
+          "title": "Evidence from this lesson",
+          "claim": "What changed our reasoning?",
+          "context": "An alert can incorrectly flag harmless activity or miss real malicious behavior. Threshold changes trade off workload and missed threats."
+        },
+        {
+          "title": "Revised answer",
+          "claim": "What can we conclude?",
+          "context": "AI is most useful as a defensive assistant when its findings are independently verified and measured."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "diagram",
+      "title": "Answer the guiding question",
+      "eyebrow": "LESSON SYNTHESIS",
+      "body": "AI is most useful as a defensive assistant when its findings are independently verified and measured.",
+      "steps": [
+        {
+          "title": "Detection and triage",
+          "detail": "AI can rank events, summarize logs, and highlight anomalies, but unusual does not automatically mean malicious."
+        },
+        {
+          "title": "False positives and negatives",
+          "detail": "An alert can incorrectly flag harmless activity or miss real malicious behavior. Threshold changes trade off workload and missed threats."
+        },
+        {
+          "title": "Human-in-the-loop response",
+          "detail": "A defender should confirm high-impact actions before account lockouts, isolation, or broad rule changes."
+        }
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "AI is most useful as a defensive assistant when its findings are independently verified and measured.",
+    "related": [],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

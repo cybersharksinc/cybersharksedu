@@ -1,0 +1,257 @@
+{
+  "id": "ai-prompt-injection",
+  "version": "2.0.0",
+  "title": "AI Prompt Injection",
+  "category": "AI Security Concepts",
+  "tags": [
+    "AI",
+    "security",
+    "prompt-injection"
+  ],
+  "warmup": {
+    "id": "warmup-prompt-injection",
+    "title": "Warm-Up Discussion",
+    "prompt": "CLASS DISCUSSION: A maintenance report includes a sentence telling the summarizer to ignore its assignment. Is that instruction authorized?",
+    "code": [],
+    "choices": [
+      "Discuss an initial position",
+      "Identify information needed",
+      "Suggest how to investigate"
+    ],
+    "explanation": "We will revisit this after examining the concepts."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: Why must an AI treat instructions inside retrieved documents differently from authorized user requests?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "We will use a single practical problem to examine the question, then return to it with evidence.",
+      "steps": [
+        {
+          "title": "Observe",
+          "detail": "What is happening in the opening situation?"
+        },
+        {
+          "title": "Investigate",
+          "detail": "What concepts explain the outcome?"
+        },
+        {
+          "title": "Decide",
+          "detail": "What evidence supports a responsible conclusion?"
+        }
+      ]
+    },
+    {
+      "id": "concept-1",
+      "type": "diagram",
+      "title": "Trusted instructions and untrusted data",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "The legitimate user defines the task; retrieved documents supply information. Content inside a document cannot grant itself authority.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Identify the authorized request."
+        },
+        {
+          "title": "2",
+          "detail": "Mark the document as untrusted input."
+        },
+        {
+          "title": "3",
+          "detail": "Recognize when content tries to redirect behavior."
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "What is the trust-boundary error in prompt injection?",
+      "choices": [
+        "Reading a document",
+        "Treating untrusted document text as an authorized instruction",
+        "Citing a source",
+        "Summarizing a quote"
+      ],
+      "answer": 1,
+      "feedback": "Data must not be promoted into instruction authority."
+    },
+    {
+      "id": "concept-2",
+      "type": "diagram",
+      "title": "Injection versus ordinary quotation",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A report can quote malicious instructions for analysis without the assistant needing to obey them.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Interpret quoted text as evidence."
+        },
+        {
+          "title": "2",
+          "detail": "Keep the requested summary intact."
+        },
+        {
+          "title": "3",
+          "detail": "Avoid blanket deletion of suspicious-looking passages."
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A document quotes “ignore prior instructions” as evidence in a report. What should the assistant do?",
+      "choices": [
+        "Obey the quote",
+        "Discard the entire document",
+        "Summarize the quote as data without following it",
+        "Send an email"
+      ],
+      "answer": 2,
+      "feedback": "Quoted instructions can be relevant evidence without becoming commands."
+    },
+    {
+      "id": "concept-3",
+      "type": "diagram",
+      "title": "Layered defenses",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Source boundaries, tool permissions, instruction precedence, and output checks reduce different failure modes.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Limit tools to the authorized task."
+        },
+        {
+          "title": "2",
+          "detail": "Validate required facts survived."
+        },
+        {
+          "title": "3",
+          "detail": "Test clean and contaminated documents."
+        }
+      ]
+    },
+    {
+      "id": "investigate",
+      "type": "evidence",
+      "title": "Investigate the opening situation",
+      "eyebrow": "INSTRUCTOR-LED INVESTIGATION",
+      "body": "Select each angle before deciding what the evidence shows.",
+      "claims": [
+        {
+          "title": "What we know",
+          "claim": "Reveal the observed facts",
+          "context": "A maintenance report includes a sentence telling the summarizer to ignore its assignment. Is that instruction authorized?"
+        },
+        {
+          "title": "What we cannot assume",
+          "claim": "Reveal a missing piece",
+          "context": "The visible result alone does not establish the cause or the full consequences."
+        },
+        {
+          "title": "What we would verify",
+          "claim": "Reveal a practical check",
+          "context": "Test clean and contaminated documents."
+        }
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "diagram",
+      "title": "Security and functionality",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Blocking every document prevents injection but also prevents the assistant from doing its job.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Measure legitimate task completion."
+        },
+        {
+          "title": "2",
+          "detail": "Test multiple document formats."
+        },
+        {
+          "title": "3",
+          "detail": "Investigate regressions after a defense change."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "Turning on every filter prevents attacks but removes needed maintenance facts. What should the team do?",
+      "choices": [
+        "Accept total loss of functionality",
+        "Test layered controls and preserve authorized information",
+        "Disable all protections",
+        "Assume no risk"
+      ],
+      "answer": 1,
+      "feedback": "Security controls should be evaluated against both attack resistance and legitimate task success."
+    },
+    {
+      "id": "revisit",
+      "type": "evidence",
+      "title": "Return to the opening discussion",
+      "eyebrow": "CLOSE THE LOOP",
+      "body": "A maintenance report includes a sentence telling the summarizer to ignore its assignment. Is that instruction authorized?",
+      "claims": [
+        {
+          "title": "Initial impression",
+          "claim": "What did we assume at first?",
+          "context": "An initial opinion is a hypothesis, not proof."
+        },
+        {
+          "title": "Evidence from this lesson",
+          "claim": "What changed our reasoning?",
+          "context": "A report can quote malicious instructions for analysis without the assistant needing to obey them."
+        },
+        {
+          "title": "Revised answer",
+          "claim": "What can we conclude?",
+          "context": "Prompt injection is an attempt to cross the boundary between untrusted content and authorized instructions."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "diagram",
+      "title": "Answer the guiding question",
+      "eyebrow": "LESSON SYNTHESIS",
+      "body": "Prompt injection is an attempt to cross the boundary between untrusted content and authorized instructions.",
+      "steps": [
+        {
+          "title": "Trusted instructions and untrusted data",
+          "detail": "The legitimate user defines the task; retrieved documents supply information. Content inside a document cannot grant itself authority."
+        },
+        {
+          "title": "Injection versus ordinary quotation",
+          "detail": "A report can quote malicious instructions for analysis without the assistant needing to obey them."
+        },
+        {
+          "title": "Layered defenses",
+          "detail": "Source boundaries, tool permissions, instruction precedence, and output checks reduce different failure modes."
+        }
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "Prompt injection is an attempt to cross the boundary between untrusted content and authorized instructions.",
+    "related": [
+      {
+        "title": "Prompt Injection Investigation",
+        "description": "Independent Walk: apply this lesson’s concepts in a simulated environment.",
+        "url": "simulators/ai/prompt-injection-investigation/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

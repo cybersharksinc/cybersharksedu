@@ -1,0 +1,250 @@
+{
+  "id": "ai-ethics-bias-governance",
+  "version": "2.0.0",
+  "title": "AI Ethics, Bias & Governance",
+  "category": "AI Responsible Use",
+  "tags": [
+    "AI",
+    "responsible-use",
+    "ethics-bias-governance"
+  ],
+  "warmup": {
+    "id": "warmup-ethics-bias-governance",
+    "title": "Warm-Up Discussion",
+    "prompt": "CLASS DISCUSSION: Two equally qualified applicants receive different automated rankings. What would you investigate first?",
+    "code": [],
+    "choices": [
+      "Discuss an initial position",
+      "Identify information needed",
+      "Suggest how to investigate"
+    ],
+    "explanation": "We will revisit this after examining the concepts."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: How can an AI system produce unfair outcomes without being explicitly programmed to discriminate?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "We will use a single practical problem to examine the question, then return to it with evidence.",
+      "steps": [
+        {
+          "title": "Observe",
+          "detail": "What is happening in the opening situation?"
+        },
+        {
+          "title": "Investigate",
+          "detail": "What concepts explain the outcome?"
+        },
+        {
+          "title": "Decide",
+          "detail": "What evidence supports a responsible conclusion?"
+        }
+      ]
+    },
+    {
+      "id": "concept-1",
+      "type": "diagram",
+      "title": "Historical data becomes a target",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Models trained to imitate past decisions can reproduce past patterns, including patterns unrelated to merit.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Past selections are not automatically objective labels."
+        },
+        {
+          "title": "2",
+          "detail": "Correlated features can act as proxies."
+        },
+        {
+          "title": "3",
+          "detail": "A model can optimize the wrong target very successfully."
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "What is a proxy feature?",
+      "choices": [
+        "A variable correlated with another attribute",
+        "A guaranteed fair label",
+        "A student citation",
+        "A backup server"
+      ],
+      "answer": 0,
+      "feedback": "A proxy can indirectly carry information about an attribute not explicitly supplied."
+    },
+    {
+      "id": "concept-2",
+      "type": "diagram",
+      "title": "Bias and measurement",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A dataset can underrepresent groups, use flawed labels, or omit relevant context. Accuracy alone can conceal unequal errors.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Compare false rejection rates across groups."
+        },
+        {
+          "title": "2",
+          "detail": "Ask whether labels measure job performance or prior hiring choices."
+        },
+        {
+          "title": "3",
+          "detail": "Check performance on new, representative cases."
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A hiring model omits gender but uses past hiring outcomes as labels. What risk remains?",
+      "choices": [
+        "No risk",
+        "Historical bias may persist through labels and proxies",
+        "The model becomes sentient",
+        "Accuracy must be zero"
+      ],
+      "answer": 1,
+      "feedback": "Removing one column does not remove patterns learned from biased labels."
+    },
+    {
+      "id": "concept-3",
+      "type": "diagram",
+      "title": "Privacy and consent",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A system may process personal data even when its final output seems harmless. Ethical review includes collection, retention, access, and secondary uses.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Collect only information necessary for the task."
+        },
+        {
+          "title": "2",
+          "detail": "Separate permission to access data from permission to repurpose it."
+        },
+        {
+          "title": "3",
+          "detail": "Explain who can review or correct a decision."
+        }
+      ]
+    },
+    {
+      "id": "investigate",
+      "type": "evidence",
+      "title": "Investigate the opening situation",
+      "eyebrow": "INSTRUCTOR-LED INVESTIGATION",
+      "body": "Select each angle before deciding what the evidence shows.",
+      "claims": [
+        {
+          "title": "What we know",
+          "claim": "Reveal the observed facts",
+          "context": "Two equally qualified applicants receive different automated rankings. What would you investigate first?"
+        },
+        {
+          "title": "What we cannot assume",
+          "claim": "Reveal a missing piece",
+          "context": "The visible result alone does not establish the cause or the full consequences."
+        },
+        {
+          "title": "What we would verify",
+          "claim": "Reveal a practical check",
+          "context": "Explain who can review or correct a decision."
+        }
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "diagram",
+      "title": "Academic integrity and attribution",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Using AI to brainstorm, proofread, or draft can be acceptable or unacceptable depending on assignment rules. Cite the sources you actually verified, and disclose AI assistance when required.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Do not present generated claims as primary evidence."
+        },
+        {
+          "title": "2",
+          "detail": "Do not submit copied work as original."
+        },
+        {
+          "title": "3",
+          "detail": "Distinguish attribution, copyright permission, and school policy."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A model scores 95% overall but wrongly rejects many qualified applicants in one group. What should the team do?",
+      "choices": [
+        "Deploy because accuracy is high",
+        "Hide subgroup results",
+        "Audit group-specific errors and training labels before deployment",
+        "Remove all evaluation"
+      ],
+      "answer": 2,
+      "feedback": "Aggregate accuracy can hide harmful disparities."
+    },
+    {
+      "id": "revisit",
+      "type": "evidence",
+      "title": "Return to the opening discussion",
+      "eyebrow": "CLOSE THE LOOP",
+      "body": "Two equally qualified applicants receive different automated rankings. What would you investigate first?",
+      "claims": [
+        {
+          "title": "Initial impression",
+          "claim": "What did we assume at first?",
+          "context": "An initial opinion is a hypothesis, not proof."
+        },
+        {
+          "title": "Evidence from this lesson",
+          "claim": "What changed our reasoning?",
+          "context": "A dataset can underrepresent groups, use flawed labels, or omit relevant context. Accuracy alone can conceal unequal errors."
+        },
+        {
+          "title": "Revised answer",
+          "claim": "What can we conclude?",
+          "context": "Responsible AI requires examining data, objectives, impacts, accountability, and the rules for using generated work."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "diagram",
+      "title": "Answer the guiding question",
+      "eyebrow": "LESSON SYNTHESIS",
+      "body": "Responsible AI requires examining data, objectives, impacts, accountability, and the rules for using generated work.",
+      "steps": [
+        {
+          "title": "Historical data becomes a target",
+          "detail": "Models trained to imitate past decisions can reproduce past patterns, including patterns unrelated to merit."
+        },
+        {
+          "title": "Bias and measurement",
+          "detail": "A dataset can underrepresent groups, use flawed labels, or omit relevant context. Accuracy alone can conceal unequal errors."
+        },
+        {
+          "title": "Privacy and consent",
+          "detail": "A system may process personal data even when its final output seems harmless. Ethical review includes collection, retention, access, and secondary uses."
+        }
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "Responsible AI requires examining data, objectives, impacts, accountability, and the rules for using generated work.",
+    "related": [],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

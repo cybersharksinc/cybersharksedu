@@ -1,0 +1,11 @@
+{
+  "title": "Cyber Threats to AI",
+  "description": "AI systems inherit conventional software risks and add data, model, and instruction-boundary attack surfaces.",
+  "category": "AI Security Concepts",
+  "tags": [
+    "AI",
+    "security",
+    "Crawl"
+  ],
+  "type": "lesson"
+}

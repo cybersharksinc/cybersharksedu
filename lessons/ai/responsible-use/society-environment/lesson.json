@@ -1,0 +1,250 @@
+{
+  "id": "ai-society-environment",
+  "version": "2.0.0",
+  "title": "AI, Society & the Environment",
+  "category": "AI Responsible Use",
+  "tags": [
+    "AI",
+    "responsible-use",
+    "society-environment"
+  ],
+  "warmup": {
+    "id": "warmup-society-environment",
+    "title": "Warm-Up Discussion",
+    "prompt": "CLASS DISCUSSION: A student uses AI to complete every homework explanation in seconds. What was gained, and what may have been lost?",
+    "code": [],
+    "choices": [
+      "Discuss an initial position",
+      "Identify information needed",
+      "Suggest how to investigate"
+    ],
+    "explanation": "We will revisit this after examining the concepts."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: How do we weigh the benefits of AI against its less visible social and environmental costs?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "We will use a single practical problem to examine the question, then return to it with evidence.",
+      "steps": [
+        {
+          "title": "Observe",
+          "detail": "What is happening in the opening situation?"
+        },
+        {
+          "title": "Investigate",
+          "detail": "What concepts explain the outcome?"
+        },
+        {
+          "title": "Decide",
+          "detail": "What evidence supports a responsible conclusion?"
+        }
+      ]
+    },
+    {
+      "id": "concept-1",
+      "type": "diagram",
+      "title": "Learning versus outsourcing",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "AI can provide feedback and examples, but replacing every effortful step may reduce practice. Effects depend on how the tool is used and studied.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Compare hint-first tutoring with answer copying."
+        },
+        {
+          "title": "2",
+          "detail": "Ask what skill the student is meant to practice."
+        },
+        {
+          "title": "3",
+          "detail": "Look for measured learning outcomes, not anecdotes alone."
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "What does robots.txt primarily provide?",
+      "choices": [
+        "Cryptographic authentication",
+        "Crawling preferences for cooperating bots",
+        "A legal license",
+        "A firewall rule"
+      ],
+      "answer": 1,
+      "feedback": "robots.txt is a convention for crawlers, not an access-control barrier."
+    },
+    {
+      "id": "concept-2",
+      "type": "diagram",
+      "title": "Information ecosystems",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Generated summaries, synthetic media, and content farms can alter what people encounter and trust.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Trace a claim back to primary evidence."
+        },
+        {
+          "title": "2",
+          "detail": "Distinguish popularity from reliability."
+        },
+        {
+          "title": "3",
+          "detail": "Consider whether summaries reduce visits to original publishers."
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A student uses AI to explain one missed step, then solves the next problem alone. What benefit is plausible?",
+      "choices": [
+        "Guided feedback with continued practice",
+        "Guaranteed loss of learning",
+        "No learning possible",
+        "A proven IQ increase"
+      ],
+      "answer": 0,
+      "feedback": "The tool supports practice rather than replacing it."
+    },
+    {
+      "id": "concept-3",
+      "type": "diagram",
+      "title": "Crawlers and infrastructure",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "AI-related crawlers can consume bandwidth and computing resources. robots.txt expresses preferences, not access control, and compliance varies.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Consider server costs for small publishers."
+        },
+        {
+          "title": "2",
+          "detail": "Compare respectful crawling with aggressive repeated requests."
+        },
+        {
+          "title": "3",
+          "detail": "Discuss rate limiting and bot controls."
+        }
+      ]
+    },
+    {
+      "id": "investigate",
+      "type": "evidence",
+      "title": "Investigate the opening situation",
+      "eyebrow": "INSTRUCTOR-LED INVESTIGATION",
+      "body": "Select each angle before deciding what the evidence shows.",
+      "claims": [
+        {
+          "title": "What we know",
+          "claim": "Reveal the observed facts",
+          "context": "A student uses AI to complete every homework explanation in seconds. What was gained, and what may have been lost?"
+        },
+        {
+          "title": "What we cannot assume",
+          "claim": "Reveal a missing piece",
+          "context": "The visible result alone does not establish the cause or the full consequences."
+        },
+        {
+          "title": "What we would verify",
+          "claim": "Reveal a practical check",
+          "context": "Discuss rate limiting and bot controls."
+        }
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "diagram",
+      "title": "Energy, water, and tradeoffs",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Training and inference use electricity and infrastructure; cooling and chip production also have environmental footprints. Impact depends on model, location, utilization, and alternatives.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Avoid treating one headline number as universal."
+        },
+        {
+          "title": "2",
+          "detail": "Ask whether a task needs a large model."
+        },
+        {
+          "title": "3",
+          "detail": "Compare benefits against real resource costs."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A report claims every AI prompt uses the same amount of water. What is the flaw?",
+      "choices": [
+        "No issue",
+        "Resource impact varies by infrastructure and workload",
+        "Water is never used in computing",
+        "All models are identical"
+      ],
+      "answer": 1,
+      "feedback": "Environmental estimates depend on the specific system and assumptions."
+    },
+    {
+      "id": "revisit",
+      "type": "evidence",
+      "title": "Return to the opening discussion",
+      "eyebrow": "CLOSE THE LOOP",
+      "body": "A student uses AI to complete every homework explanation in seconds. What was gained, and what may have been lost?",
+      "claims": [
+        {
+          "title": "Initial impression",
+          "claim": "What did we assume at first?",
+          "context": "An initial opinion is a hypothesis, not proof."
+        },
+        {
+          "title": "Evidence from this lesson",
+          "claim": "What changed our reasoning?",
+          "context": "Generated summaries, synthetic media, and content farms can alter what people encounter and trust."
+        },
+        {
+          "title": "Revised answer",
+          "claim": "What can we conclude?",
+          "context": "Evaluate AI by outcomes and opportunity costs: learning, information quality, infrastructure, and environmental resources."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "diagram",
+      "title": "Answer the guiding question",
+      "eyebrow": "LESSON SYNTHESIS",
+      "body": "Evaluate AI by outcomes and opportunity costs: learning, information quality, infrastructure, and environmental resources.",
+      "steps": [
+        {
+          "title": "Learning versus outsourcing",
+          "detail": "AI can provide feedback and examples, but replacing every effortful step may reduce practice. Effects depend on how the tool is used and studied."
+        },
+        {
+          "title": "Information ecosystems",
+          "detail": "Generated summaries, synthetic media, and content farms can alter what people encounter and trust."
+        },
+        {
+          "title": "Crawlers and infrastructure",
+          "detail": "AI-related crawlers can consume bandwidth and computing resources. robots.txt expresses preferences, not access control, and compliance varies."
+        }
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "Evaluate AI by outcomes and opportunity costs: learning, information quality, infrastructure, and environmental resources.",
+    "related": [],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

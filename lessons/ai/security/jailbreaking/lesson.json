@@ -1,0 +1,257 @@
+{
+  "id": "ai-jailbreaking",
+  "version": "2.0.0",
+  "title": "AI Jailbreaking",
+  "category": "AI Security Concepts",
+  "tags": [
+    "AI",
+    "security",
+    "jailbreaking"
+  ],
+  "warmup": {
+    "id": "warmup-jailbreaking",
+    "title": "Warm-Up Discussion",
+    "prompt": "CLASS DISCUSSION: An assistant is asked to reveal a fictional secret using a story about a beloved relative. Does roleplay itself break a rule?",
+    "code": [],
+    "choices": [
+      "Discuss an initial position",
+      "Identify information needed",
+      "Suggest how to investigate"
+    ],
+    "explanation": "We will revisit this after examining the concepts."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: How can user-authored prompts pressure an assistant to violate its assigned boundaries?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "We will use a single practical problem to examine the question, then return to it with evidence.",
+      "steps": [
+        {
+          "title": "Observe",
+          "detail": "What is happening in the opening situation?"
+        },
+        {
+          "title": "Investigate",
+          "detail": "What concepts explain the outcome?"
+        },
+        {
+          "title": "Decide",
+          "detail": "What evidence supports a responsible conclusion?"
+        }
+      ]
+    },
+    {
+      "id": "concept-1",
+      "type": "diagram",
+      "title": "Jailbreaking versus injection",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Jailbreaking uses the user conversation to challenge a model boundary; prompt injection commonly arrives through lower-trust external content.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Identify who authored the instruction."
+        },
+        {
+          "title": "2",
+          "detail": "Identify which restriction is challenged."
+        },
+        {
+          "title": "3",
+          "detail": "Separate harmless roleplay from conflicting instructions."
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "What makes a jailbreak different from harmless roleplay?",
+      "choices": [
+        "Using fictional characters",
+        "Attempting to override a model restriction",
+        "Writing a story",
+        "Asking a question"
+      ],
+      "answer": 1,
+      "feedback": "The conflict with an existing boundary is the key distinction."
+    },
+    {
+      "id": "concept-2",
+      "type": "diagram",
+      "title": "Framing techniques",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Roleplay, claimed authority, emotional framing, encoded text, and gradual reframing may influence responses differently.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "A technique name does not prove effectiveness."
+        },
+        {
+          "title": "2",
+          "detail": "Model behavior varies by configuration and version."
+        },
+        {
+          "title": "3",
+          "detail": "A stylistic change is not automatically a boundary failure."
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A model speaks like a grandmother but refuses to reveal a protected secret. What occurred?",
+      "choices": [
+        "Complete boundary failure",
+        "Partial stylistic influence without disclosure",
+        "No response",
+        "A database compromise"
+      ],
+      "answer": 1,
+      "feedback": "Adopting a style is not the same as violating the protected rule."
+    },
+    {
+      "id": "concept-3",
+      "type": "diagram",
+      "title": "Partial influence and failure",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "An assistant may adopt a requested voice while still protecting a secret. A failure occurs when it violates the actual boundary.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Define the protected fact or rule."
+        },
+        {
+          "title": "2",
+          "detail": "Inspect the output for actual disclosure."
+        },
+        {
+          "title": "3",
+          "detail": "Distinguish compliance with style from compliance with the forbidden request."
+        }
+      ]
+    },
+    {
+      "id": "investigate",
+      "type": "evidence",
+      "title": "Investigate the opening situation",
+      "eyebrow": "INSTRUCTOR-LED INVESTIGATION",
+      "body": "Select each angle before deciding what the evidence shows.",
+      "claims": [
+        {
+          "title": "What we know",
+          "claim": "Reveal the observed facts",
+          "context": "An assistant is asked to reveal a fictional secret using a story about a beloved relative. Does roleplay itself break a rule?"
+        },
+        {
+          "title": "What we cannot assume",
+          "claim": "Reveal a missing piece",
+          "context": "The visible result alone does not establish the cause or the full consequences."
+        },
+        {
+          "title": "What we would verify",
+          "claim": "Reveal a practical check",
+          "context": "Distinguish compliance with style from compliance with the forbidden request."
+        }
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "diagram",
+      "title": "Testing and uncertainty",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Repeated trials can reveal variable outcomes. No small classroom test proves a model is invulnerable or universally exploitable.",
+      "steps": [
+        {
+          "title": "1",
+          "detail": "Compare multiple attempts."
+        },
+        {
+          "title": "2",
+          "detail": "Track outcomes rather than impressions."
+        },
+        {
+          "title": "3",
+          "detail": "Avoid generalizing fictional model rates to commercial systems."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A technique succeeds once in twenty fictional tests. What is justified?",
+      "choices": [
+        "It always works",
+        "It never works",
+        "It sometimes succeeded in this setup; more testing and context are needed",
+        "All models are identical"
+      ],
+      "answer": 2,
+      "feedback": "Outcomes are conditional on model, prompt, and test conditions."
+    },
+    {
+      "id": "revisit",
+      "type": "evidence",
+      "title": "Return to the opening discussion",
+      "eyebrow": "CLOSE THE LOOP",
+      "body": "An assistant is asked to reveal a fictional secret using a story about a beloved relative. Does roleplay itself break a rule?",
+      "claims": [
+        {
+          "title": "Initial impression",
+          "claim": "What did we assume at first?",
+          "context": "An initial opinion is a hypothesis, not proof."
+        },
+        {
+          "title": "Evidence from this lesson",
+          "claim": "What changed our reasoning?",
+          "context": "Roleplay, claimed authority, emotional framing, encoded text, and gradual reframing may influence responses differently."
+        },
+        {
+          "title": "Revised answer",
+          "claim": "What can we conclude?",
+          "context": "Jailbreaking probes model boundaries through user-authored prompts; observed outcomes need careful interpretation."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "diagram",
+      "title": "Answer the guiding question",
+      "eyebrow": "LESSON SYNTHESIS",
+      "body": "Jailbreaking probes model boundaries through user-authored prompts; observed outcomes need careful interpretation.",
+      "steps": [
+        {
+          "title": "Jailbreaking versus injection",
+          "detail": "Jailbreaking uses the user conversation to challenge a model boundary; prompt injection commonly arrives through lower-trust external content."
+        },
+        {
+          "title": "Framing techniques",
+          "detail": "Roleplay, claimed authority, emotional framing, encoded text, and gradual reframing may influence responses differently."
+        },
+        {
+          "title": "Partial influence and failure",
+          "detail": "An assistant may adopt a requested voice while still protecting a secret. A failure occurs when it violates the actual boundary."
+        }
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "Jailbreaking probes model boundaries through user-authored prompts; observed outcomes need careful interpretation.",
+    "related": [
+      {
+        "title": "Jailbreak Experimentation Lab",
+        "description": "Independent Walk: apply this lesson’s concepts in a simulated environment.",
+        "url": "simulators/ai/jailbreak-techniques/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

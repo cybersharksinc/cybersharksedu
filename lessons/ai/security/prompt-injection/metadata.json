@@ -1,0 +1,11 @@
+{
+  "title": "AI Prompt Injection",
+  "description": "Prompt injection is an attempt to cross the boundary between untrusted content and authorized instructions.",
+  "category": "AI Security Concepts",
+  "tags": [
+    "AI",
+    "security",
+    "Crawl"
+  ],
+  "type": "lesson"
+}
