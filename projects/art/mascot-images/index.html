@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cybersharks student-created mascot artwork gallery.">
+  <title>Mascot Images | Cybersharks</title>
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <style>
+    .art-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .art-gallery figure {
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .art-gallery img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #070a0e;
+      border-radius: 0.5rem;
+    }
+
+    .art-gallery figcaption {
+      margin-top: 0.75rem;
+    }
+
+    .art-gallery figcaption strong {
+      display: block;
+    }
+
+    .art-gallery figcaption span {
+      display: block;
+      margin-top: 0.3rem;
+    }
+
+    .art-gallery a:focus-visible {
+      outline: 3px solid #14d9f4;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body data-depth="3">
+  <header id="site-header"></header>
+  <main class="article">
+    <p><a href="../">&larr; Student Art</a></p>
+    <h1>Mascot Images</h1>
+    <p>Original student artwork. Select an image to view it at full size.</p>
+    <div id="art-gallery" class="art-gallery" aria-live="polite">
+      <p>Loading gallery...</p>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../../../assets/site.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>
