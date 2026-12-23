@@ -310,6 +310,490 @@
       "source": {
         "type": "original-instructional"
       }
+    },
+    {
+      "id": "ai-rec-media-004",
+      "type": "text-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Text",
+        "Writing style",
+        "General",
+        "Ambiguity"
+      ],
+      "difficulty": "beginner",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "This is a polished school announcement. What can you infer about its authorship?",
+      "media": {
+        "type": "text",
+        "content": "We are pleased to announce that the library will extend its hours during exam week. Students are encouraged to use this opportunity to prepare and collaborate responsibly."
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "instructional example",
+        "classification": "The passage was constructed as a classroom example; the displayed wording is not proof of an authoring process."
+      },
+      "evidence": {
+        "observations": "Formal, polished, and generic wording.",
+        "alternatives": "A human editor, template, or generative model could produce similar text.",
+        "verified": "The passage was constructed as a classroom example; the displayed wording is not proof of an authoring process.",
+        "limitations": "Writing style alone cannot verify AI involvement."
+      },
+      "source": {
+        "type": "original-instructional",
+        "note": "Purpose-written for this collection. Do not claim authorship can be inferred from the artifact."
+      }
+    },
+    {
+      "id": "ai-rec-media-005",
+      "type": "text-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Text",
+        "Writing style",
+        "General",
+        "Ambiguity"
+      ],
+      "difficulty": "beginner",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Does an informal voice establish that this message was written by a person?",
+      "media": {
+        "type": "text",
+        "content": "hey everyone, the lab printer is acting weird again. i restarted it twice but the jobs are still stuck. please dont keep sending the same file lol"
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "instructional example",
+        "classification": "This is an original teaching example, not a forensic attribution sample."
+      },
+      "evidence": {
+        "observations": "Casual grammar, abbreviations, and conversational tone.",
+        "alternatives": "People and language models can both write informal messages.",
+        "verified": "This is an original teaching example, not a forensic attribution sample.",
+        "limitations": "Spelling and punctuation are not reliable authorship indicators."
+      },
+      "source": {
+        "type": "original-instructional",
+        "note": "Purpose-written for this collection. Do not claim authorship can be inferred from the artifact."
+      }
+    },
+    {
+      "id": "ai-rec-media-006",
+      "type": "text-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Text",
+        "AI edited",
+        "Revision",
+        "General"
+      ],
+      "difficulty": "intermediate",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "What does this revision reveal about possible AI assistance?",
+      "media": {
+        "type": "text",
+        "content": "Original draft: The network was down and it messed up our work.\n\nRevised draft: The network outage interrupted essential workflows and delayed completion of several scheduled tasks."
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "instructional example",
+        "classification": "The two passages are an instructional before-and-after pair, not independently attributed samples."
+      },
+      "evidence": {
+        "observations": "The revision is more formal and precise than the original.",
+        "alternatives": "A person, a writing assistant, or a generative model could perform this edit.",
+        "verified": "The two passages are an instructional before-and-after pair, not independently attributed samples.",
+        "limitations": "A polished revision cannot establish whether a specific AI tool was used."
+      },
+      "source": {
+        "type": "original-instructional",
+        "note": "Purpose-written for this collection. Do not claim authorship can be inferred from the artifact."
+      }
+    },
+    {
+      "id": "ai-rec-media-007",
+      "type": "code-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Code",
+        "Coding",
+        "Formatting",
+        "Ambiguity"
+      ],
+      "difficulty": "intermediate",
+      "requiredKnowledge": [
+        "coding"
+      ],
+      "prompt": "Does putting all HTML on one line demonstrate that an AI wrote it?",
+      "media": {
+        "type": "code",
+        "content": "<!doctype html><html lang=\"en\"><head><title>Hello</title></head><body><h1>Hello World</h1></body></html>",
+        "language": "HTML"
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "instructional example",
+        "classification": "The code is a purpose-written teaching example; its formatting does not establish an author."
+      },
+      "evidence": {
+        "observations": "The markup is compact and difficult to scan visually.",
+        "alternatives": "Minifiers, developers, and AI assistants can all produce one-line HTML.",
+        "verified": "The code is a purpose-written teaching example; its formatting does not establish an author.",
+        "limitations": "Code quality and authorship are different questions."
+      },
+      "source": {
+        "type": "original-instructional",
+        "note": "Purpose-written for this collection. Do not claim authorship can be inferred from the artifact."
+      }
+    },
+    {
+      "id": "ai-rec-media-008",
+      "type": "code-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Code",
+        "Coding",
+        "Python",
+        "Ambiguity"
+      ],
+      "difficulty": "beginner",
+      "requiredKnowledge": [
+        "coding"
+      ],
+      "prompt": "Can the author of this short program be determined from the code alone?",
+      "media": {
+        "type": "code",
+        "content": "print(\"Hello, world!\")",
+        "language": "Python"
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "instructional example",
+        "classification": "This is an original instructional example."
+      },
+      "evidence": {
+        "observations": "The program is a conventional one-line Python example.",
+        "alternatives": "Humans, textbooks, code generators, and language models often produce identical examples.",
+        "verified": "This is an original instructional example.",
+        "limitations": "A common program offers almost no meaningful attribution evidence."
+      },
+      "source": {
+        "type": "original-instructional",
+        "note": "Purpose-written for this collection. Do not claim authorship can be inferred from the artifact."
+      }
+    },
+    {
+      "id": "ai-rec-media-009",
+      "type": "code-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Code",
+        "Coding",
+        "Comments",
+        "Ambiguity"
+      ],
+      "difficulty": "intermediate",
+      "requiredKnowledge": [
+        "coding"
+      ],
+      "prompt": "Can code comments prove that a language model generated this program?",
+      "media": {
+        "type": "code",
+        "content": "# Explain the purpose of the next line.\nmessage = \"System ready\"\nprint(message)",
+        "language": "Python"
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "instructional example",
+        "classification": "This is a deliberately constructed classroom example."
+      },
+      "evidence": {
+        "observations": "The comment reads like an instruction rather than a helpful explanation.",
+        "alternatives": "It could be a copied prompt, an unfinished human note, or an AI-generated artifact.",
+        "verified": "This is a deliberately constructed classroom example.",
+        "limitations": "Suspicious comments justify review, not certainty."
+      },
+      "source": {
+        "type": "original-instructional",
+        "note": "Purpose-written for this collection. Do not claim authorship can be inferred from the artifact."
+      }
+    },
+    {
+      "id": "ai-rec-media-010",
+      "type": "text-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Text",
+        "Cybersecurity",
+        "Incident Response",
+        "Ambiguity"
+      ],
+      "difficulty": "intermediate",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Can a technical incident summary be attributed from its structure alone?",
+      "media": {
+        "type": "text",
+        "content": "At 09:14, the help desk received reports of intermittent connectivity. Staff confirmed that the access switch was powered on and that several clients had valid IP addresses. The root cause has not yet been established."
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "instructional example",
+        "classification": "This is a purpose-written fictional incident summary."
+      },
+      "evidence": {
+        "observations": "The summary uses concise chronology and technical vocabulary.",
+        "alternatives": "A trained technician or an AI assistant could write the same report.",
+        "verified": "This is a purpose-written fictional incident summary.",
+        "limitations": "Domain-specific vocabulary is not proof of human or AI authorship."
+      },
+      "source": {
+        "type": "original-instructional",
+        "note": "Purpose-written for this collection. Do not claim authorship can be inferred from the artifact."
+      }
+    },
+    {
+      "id": "ai-rec-media-011",
+      "type": "text-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Text",
+        "Writing style",
+        "Repetition",
+        "General"
+      ],
+      "difficulty": "beginner",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "A passage has repeated sentence patterns. What is a defensible conclusion?",
+      "media": {
+        "type": "text",
+        "content": "The system is efficient. The system is reliable. The system is scalable. The system is designed to support future growth."
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "instructional example",
+        "classification": "This is a constructed example for examining weak stylistic clues."
+      },
+      "evidence": {
+        "observations": "Repeated sentence beginnings and generic claims.",
+        "alternatives": "Repetition can reflect hurried human writing, templates, or generative output.",
+        "verified": "This is a constructed example for examining weak stylistic clues.",
+        "limitations": "Repetition alone is not a reliable detector."
+      },
+      "source": {
+        "type": "original-instructional",
+        "note": "Purpose-written for this collection. Do not claim authorship can be inferred from the artifact."
+      }
+    },
+    {
+      "id": "ai-rec-media-012",
+      "type": "media-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Photography",
+        "AI generated",
+        "AI reference image",
+        "Portrait",
+        "Visual artifacts",
+        "General"
+      ],
+      "difficulty": "intermediate",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Examine the scene, including the pink phone and the figure in the closet. What does the evidence suggest?",
+      "media": {
+        "type": "image",
+        "src": "media/pink-phone-closet.png",
+        "alt": "A person holding a pink telephone on a bed, with a masked figure partly visible in the closet."
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "contributor-reported",
+        "classification": "AI-generated image using a real-person photographic reference"
+      },
+      "evidence": {
+        "observations": "Look closely at the telephone cord, surfaces, background details, and the figure in the closet.",
+        "alternatives": "Staged photography, props, digital compositing, and ordinary editing can also produce surprising details.",
+        "verified": "The contributor identifies this as AI-generated using a real photograph of a person and reports permission to use that person’s likeness.",
+        "limitations": "The underlying source photograph and exact model/workflow were not provided for independent verification."
+      },
+      "source": {
+        "type": "user-supplied",
+        "rightsStatus": "contributor-permission-reported",
+        "note": "From slide 14 of supplied classroom PowerPoint. Confirm underlying photo rights and likeness permission before public publication."
+      }
     }
   ]
 }
