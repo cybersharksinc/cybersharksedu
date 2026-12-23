@@ -1,0 +1,13 @@
+.case-studies-page { max-width: 1120px; margin: 0 auto; }
+.case-studies-feature { border: 1px solid #284456; border-left: 4px solid #14d9f4; border-radius: 12px; background: #101923; padding: 1.5rem; margin: 1.5rem 0 2rem; }
+.case-studies-feature h2 { margin: .4rem 0; }
+.case-studies-feature p { color: #c2cfdb; }
+.case-studies-eyebrow { color: #b8ff36 !important; font-size: .78rem; font-weight: 700; letter-spacing: .08em; }
+.case-studies-feature-link { display: inline-block; margin-top: .4rem; color: #14d9f4; font-weight: 700; }
+.case-studies-filters { display: grid; grid-template-columns: 1fr; gap: .55rem; max-width: 650px; margin: 1rem 0 1.5rem; }
+.case-studies-filters input, .case-studies-filters select { padding: .7rem; border-radius: 8px; border: 1px solid #536b7e; background: #101923; color: #f3f6fc; font: inherit; }
+.case-studies-filters :is(input,select):focus-visible, .case-studies-feature-link:focus-visible { outline: 3px solid #b8ff36; outline-offset: 3px; }
+.case-methodology { max-width: 900px; margin: 0 auto; }
+.case-methodology h2 { margin-top: 1.7rem; }
+.case-methodology li { margin-bottom: .65rem; }
+.case-methodology .case-download { display: inline-block; padding: .8rem 1rem; border-radius: 9px; background: #a65af5; color: #fff; font-weight: 700; }

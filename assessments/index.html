@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assessments | Cybersharks</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/assessment-engine/assessment.css">
+</head>
+<body data-depth="1" data-catalog-kind="assessments">
+  <header id="site-header"></header>
+  <main class="assessment-shell">
+    <p class="eyebrow">CYBERSHARKS / ASSESSMENTS</p>
+    <h1>Assessment Library</h1>
+    <p>Practice, investigations, quizzes, and exams.</p>
+    <div class="assessment-filters">
+      <label for="catalog-search">Search assessments</label>
+      <input id="catalog-search" type="search" placeholder="Search by topic or course">
+      <label for="catalog-category">Category</label>
+      <select id="catalog-category"><option value="">All categories</option></select>
+    </div>
+    <div id="catalog-results" class="cards" aria-live="polite">Loading assessments...</div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../assets/site.js"></script>
+  <script src="../assets/catalog.js"></script>
+</body>
+</html>

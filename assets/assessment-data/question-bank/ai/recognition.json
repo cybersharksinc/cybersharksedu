@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "ai-rec-001",
+      "type": "single-choice",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Provenance"
+      ],
+      "difficulty": "beginner",
+      "prompt": "A photograph looks perfectly realistic. Can its appearance alone establish that it was not AI-generated?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, if there are no visible artifacts."
+        },
+        {
+          "id": "b",
+          "text": "No, appearance alone cannot establish provenance."
+        },
+        {
+          "id": "c",
+          "text": "Yes, if the resolution is high enough."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Visual inspection may reveal suspicious details, but a convincing image can still be synthetic. Reliable provenance requires stronger evidence.",
+      "source": {
+        "type": "original-instructional",
+        "note": "Written for this pilot; no third-party media."
+      },
+      "requiredKnowledge": [
+        "general"
+      ]
+    },
+    {
+      "id": "ai-rec-002",
+      "type": "single-choice",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Detection"
+      ],
+      "difficulty": "beginner",
+      "prompt": "An AI-text detector labels a student's paragraph as 95% AI-written. What is the best interpretation?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The detector has conclusively proven AI authorship."
+        },
+        {
+          "id": "b",
+          "text": "The result is a signal to investigate, not proof of authorship."
+        },
+        {
+          "id": "c",
+          "text": "The student must have copied from an AI chatbot."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "AI-text detectors can produce false positives and should not be treated as definitive evidence of authorship.",
+      "source": {
+        "type": "original-instructional",
+        "note": "Written for this pilot."
+      },
+      "requiredKnowledge": [
+        "general"
+      ]
+    },
+    {
+      "id": "ai-rec-003",
+      "type": "single-choice",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Technical accuracy"
+      ],
+      "difficulty": "beginner",
+      "prompt": "An image of an Ethernet connector shows a subtly incorrect contact layout. What conclusion is best supported?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The image is definitely AI-generated."
+        },
+        {
+          "id": "b",
+          "text": "The image has a technical inconsistency worth investigating, but that alone does not prove its origin."
+        },
+        {
+          "id": "c",
+          "text": "Technical errors never appear in real photographs."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Technical anomalies can be useful clues, but edited images, unusual hardware, and ordinary photographic issues can also explain inconsistencies.",
+      "source": {
+        "type": "original-instructional",
+        "note": "Text-only placeholder; original Ethernet cable image not supplied."
+      },
+      "requiredKnowledge": [
+        "general"
+      ]
+    },
+    {
+      "id": "ai-rec-004",
+      "type": "single-choice",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Verification"
+      ],
+      "difficulty": "beginner",
+      "prompt": "Which evidence would most directly support a claim about where an image came from?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A viewer's confidence that it looks authentic."
+        },
+        {
+          "id": "b",
+          "text": "A reliable original-source record and verifiable creation history."
+        },
+        {
+          "id": "c",
+          "text": "The absence of strange-looking fingers."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Documented source and creation history provide stronger evidence of provenance than subjective visual impressions.",
+      "source": {
+        "type": "original-instructional",
+        "note": "Written for this pilot."
+      },
+      "requiredKnowledge": [
+        "general"
+      ]
+    }
+  ]
+}

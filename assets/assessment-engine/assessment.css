@@ -1,0 +1,26 @@
+/* Cybersharks assessment components: Noir Pulse v3 */
+.assessment-shell { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: #eef4fa; }
+.assessment-shell .eyebrow { color: #14d9f4; letter-spacing: .14em; font-size: .8rem; }
+.assessment-shell .panel { background: #101820; border: 1px solid #334454; border-radius: 14px; padding: 1.4rem; margin: 1rem 0; }
+.assessment-shell button, .assessment-shell input, .assessment-shell select, .assessment-shell textarea { font: inherit; }
+.assessment-shell input:not([type="checkbox"]):not([type="radio"]), .assessment-shell select, .assessment-shell textarea { background: #0b121a; color: #eef4fa; border: 1px solid #5b7183; border-radius: 8px; padding: .7rem; max-width: 100%; }
+.assessment-shell label { display: block; margin: .6rem 0; }
+.assessment-shell button { background: #a65af5; color: #fff; border: 0; border-radius: 8px; padding: .7rem 1rem; cursor: pointer; margin: .3rem .3rem .3rem 0; }
+.assessment-shell button:disabled { opacity: .45; cursor: not-allowed; }
+.assessment-shell button.secondary { background: #263746; }
+.assessment-shell button:focus-visible, .assessment-shell input:focus-visible, .assessment-shell select:focus-visible, .assessment-shell a:focus-visible { outline: 3px solid #b8ff36; outline-offset: 3px; }
+.assessment-shell .choice { padding: .65rem; border: 1px solid #34495b; border-radius: 8px; display: flex; align-items: start; gap: .6rem; }
+.assessment-shell .choice:has(input:checked) { border-color: #14d9f4; background: #102734; }
+.assessment-shell fieldset { border: 0; padding: 0; }
+.assessment-shell legend { font-weight: 700; margin-bottom: .6rem; }
+.assessment-shell .question-media { display: block; max-width: min(100%, 750px); max-height: 450px; object-fit: contain; margin: 1rem auto; }
+.assessment-shell .muted { color: #adbdcb; }
+.assessment-shell .verified { color: #b8ff36; }
+.assessment-shell .review-item { border-top: 1px solid #34495b; padding: 1rem 0; }
+.assessment-shell .assessment-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: 1.5rem 0; }
+.assessment-shell .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.assessment-shell .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.assessment-shell .field-grid > label { display: flex; flex-direction: column; gap: .4rem; }
+.assessment-shell .notice { border-left: 3px solid #14d9f4; padding-left: 1rem; }
+.assessment-shell progress { width: 100%; accent-color: #b8ff36; }
+@media (prefers-reduced-motion: reduce) { .assessment-shell * { scroll-behavior: auto !important; } }

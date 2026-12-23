@@ -1,0 +1,29 @@
+{
+  "id": "ai-recognition-pilot",
+  "title": "AI Recognition: Evidence Investigation",
+  "description": "Explore claims about AI and evaluate the evidence. Your judgments are recorded without right-or-wrong grading.",
+  "mode": "investigation",
+  "bank": "../question-bank/ai/recognition.json",
+  "selection": {
+    "includeAllTags": [
+      "AI",
+      "AI recognition"
+    ],
+    "includeAnyTags": [],
+    "difficulty": [],
+    "requiredKnowledge": [],
+    "count": 4,
+    "shuffleQuestions": true,
+    "shuffleChoices": true
+  },
+  "feedback": {
+    "timing": "immediate",
+    "showScore": false,
+    "showExplanations": true
+  },
+  "timer": {
+    "enabled": false,
+    "durationMinutes": 30,
+    "onExpiry": "submit"
+  }
+}
