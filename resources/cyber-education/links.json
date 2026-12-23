@@ -1,0 +1,193 @@
+[
+  {
+    "name": "CYBER.ORG",
+    "url": "https://cyber.org/",
+    "category": "Curriculum & Teaching",
+    "description": "K-12 cybersecurity curricula, activities, and educator resources.",
+    "tags": [
+      "Cybersecurity",
+      "K-12"
+    ]
+  },
+  {
+    "name": "Code.org",
+    "url": "https://code.org/",
+    "category": "Curriculum & Teaching",
+    "description": "Computer science and AI lessons, activities, and teacher resources.",
+    "tags": [
+      "Computer Science",
+      "AI"
+    ]
+  },
+  {
+    "name": "Cisco Networking Academy",
+    "url": "https://www.netacad.com/",
+    "category": "Curriculum & Teaching",
+    "description": "Networking, cybersecurity, and IT learning pathways.",
+    "tags": [
+      "Networking",
+      "Cybersecurity"
+    ]
+  },
+  {
+    "name": "CS50",
+    "url": "https://cs50.harvard.edu/",
+    "category": "Programming & Computer Science",
+    "description": "Harvard introductory computer science courses and learning materials.",
+    "tags": [
+      "Programming",
+      "Computer Science"
+    ]
+  },
+  {
+    "name": "picoCTF",
+    "url": "https://picoctf.org/",
+    "category": "Hands-On Labs & Competitions",
+    "description": "Cybersecurity challenges and competition-based learning.",
+    "tags": [
+      "Cybersecurity",
+      "CTF"
+    ]
+  },
+  {
+    "name": "CyberPatriot",
+    "url": "https://www.uscyberpatriot.org/",
+    "category": "Hands-On Labs & Competitions",
+    "description": "Youth cybersecurity competition and educational program.",
+    "tags": [
+      "Cybersecurity",
+      "Competition"
+    ]
+  },
+  {
+    "name": "TryHackMe",
+    "url": "https://tryhackme.com/",
+    "category": "Hands-On Labs & Competitions",
+    "description": "Guided, hands-on cybersecurity learning environments.",
+    "tags": [
+      "Cybersecurity",
+      "Labs"
+    ]
+  },
+  {
+    "name": "CompTIA",
+    "url": "https://www.comptia.org/",
+    "category": "Certification Preparation",
+    "description": "Official information about IT certifications and exam objectives.",
+    "tags": [
+      "Certification",
+      "IT Support"
+    ]
+  },
+  {
+    "name": "Linux Professional Institute",
+    "url": "https://www.lpi.org/",
+    "category": "Certification Preparation",
+    "description": "Official Linux and open-source certification information.",
+    "tags": [
+      "Linux",
+      "Certification"
+    ]
+  },
+  {
+    "name": "MagicSchool AI",
+    "url": "https://www.magicschool.ai/",
+    "category": "AI Tools for Educators",
+    "description": "AI tools designed for planning, teaching, and classroom workflows.",
+    "tags": [
+      "AI",
+      "Educators"
+    ]
+  },
+  {
+    "name": "ChatGPT for Teachers",
+    "url": "https://chatgpt.com/k12",
+    "category": "AI Tools for Educators",
+    "description": "OpenAI educator-focused AI workspace and account information.",
+    "tags": [
+      "AI",
+      "Educators"
+    ]
+  },
+  {
+    "name": "Claude for Teachers",
+    "url": "https://claude.com/solutions/teachers",
+    "category": "AI Tools for Educators",
+    "description": "Anthropic educator-focused AI workspace and account information.",
+    "tags": [
+      "AI",
+      "Educators"
+    ]
+  },
+  {
+    "name": "Center for Development of Security Excellence (CDSE)",
+    "url": "https://www.cdse.edu/",
+    "category": "Certification Preparation",
+    "description": "Federal security education, including Risk Management Framework training and professional development.",
+    "tags": [
+      "Cybersecurity",
+      "RMF",
+      "Risk Management",
+      "Government Training"
+    ]
+  },
+  {
+    "name": "CISA Learning (formerly FedVTE)",
+    "url": "https://niccs.cisa.gov/education-training/cisa-learning",
+    "category": "Certification Preparation",
+    "description": "Cybersecurity courses and professional learning from CISA; eligibility varies by offering.",
+    "tags": [
+      "Cybersecurity",
+      "Government Training",
+      "Professional Development"
+    ]
+  },
+  {
+    "name": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/",
+    "category": "Programming & Computer Science",
+    "description": "Open course materials from MIT, including computer science, mathematics, and engineering.",
+    "tags": [
+      "Computer Science",
+      "Programming",
+      "Open Courseware"
+    ]
+  },
+  {
+    "name": "edX",
+    "url": "https://www.edx.org/",
+    "category": "Programming & Computer Science",
+    "description": "Online courses from universities and other institutions across computing and technology subjects.",
+    "tags": [
+      "Computer Science",
+      "Professional Development",
+      "Online Courses"
+    ]
+  },
+  {
+    "name": "HarvardX",
+    "url": "https://www.edx.org/school/harvardx",
+    "category": "Programming & Computer Science",
+    "description": "Harvard online courses on edX, including computing and related subjects.",
+    "tags": [
+      "Computer Science",
+      "Online Courses",
+      "Harvard"
+    ]
+  },
+  {
+    "name": "freeCodeCamp",
+    "url": "https://www.freecodecamp.org/",
+    "category": "Programming & Computer Science",
+    "description": "Free self-paced coding lessons, interactive challenges, and project-based certifications in web development, Python, JavaScript, and more.",
+    "tags": [
+      "Programming",
+      "Web Development",
+      "Python",
+      "JavaScript",
+      "Projects",
+      "Certifications",
+      "Self-Paced"
+    ]
+  }
+]
