@@ -1,4 +1,4 @@
-/* Cybersharks catalog: shared folder-first browser for public resource kinds. */
+/* Cybersharks catalog: folder-first browsing for public resources. */
 (() => {
   'use strict';
 
@@ -40,26 +40,20 @@
     try {
       decoded = decodeURIComponent(value);
     } catch (_) {
-      // Preserve the original folder name if decoding fails.
+      // Keep the original folder name.
     }
     return String(decoded).replace(/[-_]/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase());
   };
 
   const pathParts = item => {
-    const urlPath = String(item.url || '').split(/[?#]/)[0];
-    const parts = urlPath.split('/').filter(Boolean);
+    const path = String(item.url || '').split(/[?#]/)[0];
+    const parts = path.split('/').filter(Boolean);
     return parts[0] === kind ? parts.slice(1, -1) : [];
   };
-
   const folderPath = item => pathParts(item).join('/');
   const isIndex = item => String(item.url || '').split(/[?#]/)[0].split('/').pop() === 'index.html';
-  const parentPath = item => {
-    const parts = pathParts(item);
-    return (isIndex(item) ? parts.slice(0, -1) : parts).join('/');
-  };
   const hashFor = path => `#${new URLSearchParams({ path })}`;
   const withinScope = path => !scope || path === scope || path.startsWith(`${scope}/`);
-
   const card = (title, description, action, href, tags = [], icon = '') => `
     <a class="card card-link${icon ? ' card-has-icon' : ''}" href="${escapeHtml(href)}">
       ${icon ? `<img class="catalog-card-icon" src="${escapeHtml(siteUrl(icon))}" alt="" loading="lazy" decoding="async">` : ''}
@@ -95,10 +89,12 @@
         for (const [folder, icon] of Object.entries(item.folder_icons || {})) {
           folderIcons.set(folder, icon);
         }
+
         const path = folderPath(item);
         if (isIndex(item) && path) {
           landingPages.set(path, item);
         }
+
         const parts = path.split('/').filter(Boolean);
         for (let length = 1; length <= parts.length; length++) {
           const folder = parts.slice(0, length).join('/');
@@ -160,7 +156,9 @@
 
         const chain = path.split('/').filter(Boolean);
         const scopeParts = scope.split('/').filter(Boolean);
-        const crumbLinks = [`<a href="${escapeHtml(hashFor(scope))}">All ${escapeHtml(scope ? prettyName(scopeParts.at(-1)) : sectionTitle)}</a>`];
+        const crumbLinks = [
+          `<a href="${escapeHtml(hashFor(scope))}">All ${escapeHtml(scope ? prettyName(scopeParts.at(-1)) : sectionTitle)}</a>`
+        ];
 
         for (let length = scopeParts.length + 1; length <= chain.length; length++) {
           const folder = chain.slice(0, length).join('/');
@@ -173,29 +171,35 @@
 
         for (const item of items) {
           const itemFolder = folderPath(item);
-          const parent = parentPath(item);
 
-          // The current folder's landing page is navigation, not a separate card.
-          if (isIndex(item) && itemFolder === path && itemFolder !== scope) {
+          // Index pages represent their own folder and are rendered as folder
+          // cards by their parent, never as an additional direct resource.
+          if (isIndex(item)) {
             continue;
           }
 
-          if (parent === path) {
+          if (itemFolder === path) {
             directFiles.push(item);
             continue;
           }
 
-          if ((!path || parent.startsWith(`${path}/`)) && parent.split('/').filter(Boolean).length > chain.length) {
-            const child = parent.split('/').slice(0, chain.length + 1).join('/');
+          if ((!path || itemFolder.startsWith(`${path}/`)) && itemFolder.split('/').filter(Boolean).length > chain.length) {
+            const child = itemFolder.split('/').slice(0, chain.length + 1).join('/');
             childFolders.set(child, (childFolders.get(child) || 0) + 1);
           }
         }
 
-        // Include direct child landing pages in the folder set. Without this,
-        // an index.html appears both as a folder and as a separate resource.
-        for (const item of directFiles) {
-          if (isIndex(item) && folderPath(item) !== path) {
-            childFolders.set(folderPath(item), childFolders.get(folderPath(item)) || 1);
+        // Include folders represented only by their own index.html.
+        for (const folder of landingPages.keys()) {
+          if (!withinScope(folder) || folder === path) {
+            continue;
+          }
+          if (path && !folder.startsWith(`${path}/`)) {
+            continue;
+          }
+          const child = folder.split('/').slice(0, chain.length + 1).join('/');
+          if (child && child !== path && !childFolders.has(child)) {
+            childFolders.set(child, 1);
           }
         }
 
@@ -216,11 +220,7 @@
             );
           });
 
-        const visibleFiles = directFiles.filter(item =>
-          !(isIndex(item) && childFolders.has(folderPath(item)))
-        );
-
-        results.innerHTML = folderCards.concat(visibleFiles.map(item => card(
+        results.innerHTML = folderCards.concat(directFiles.map(item => card(
           item.title,
           item.description,
           `Open ${noun}`,
