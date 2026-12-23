@@ -4,10 +4,39 @@
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-GALLERIES = (ROOT / 'projects' / 'art' / 'mascot-images',)
-IMAGE_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif'}
 
+ROOT = Path(__file__).resolve().parents[1]
+ART_ROOT = ROOT / 'projects' / 'art'
+
+IMAGE_EXTENSIONS = {
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.webp',
+  '.gif',
+  '.avif'
+}
+
+def discover_galleries():
+  """Find every art directory containing supported images."""
+  galleries = []
+
+  for folder in sorted([ART_ROOT, *ART_ROOT.rglob('*')]):
+    if not folder.is_dir():
+      continue
+
+    images = [
+      path
+      for path in folder.iterdir()
+      if path.is_file()
+      and path.suffix.lower() in IMAGE_EXTENSIONS
+    ]
+
+    if images:
+      galleries.append(folder)
+
+  return galleries
+  
 
 def build_gallery(folder):
   if not folder.is_dir():
@@ -42,7 +71,7 @@ def build_gallery(folder):
 
 
 def main():
-  for folder in GALLERIES:
+  for gallery in discover_galleries():
     build_gallery(folder)
 
 
