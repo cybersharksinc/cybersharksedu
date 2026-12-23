@@ -1,0 +1,13 @@
+{
+  "title": "Cloudflare explains an accidental IPv6 routing disruption",
+  "category": "Networking",
+  "tags": [
+    "Networking",
+    "IPv6",
+    "Incident Response",
+    "Availability"
+  ],
+  "description": "Cloudflare reported that an automated routing change sent some internet traffic through the wrong location. The resulting congestion caused delays and dropped traffic for some networks, including outside Cloudflare’s own customer base. It is an example of how a local configuration error can affect unrelated services.",
+  "date": "2026-01-23",
+  "published": true
+}

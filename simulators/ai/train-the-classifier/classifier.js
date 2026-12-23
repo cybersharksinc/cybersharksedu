@@ -1,182 +1,225 @@
-/* Miniature supervised classifier: predictions are derived from student labels. */
+/* Interactive multi-label training: every round represents all shapes and colors. */
 (() => {
   'use strict';
 
   function start() {
     if (!window.CS_AI) return;
-    const $ = id => document.getElementById(id);
+
+    const element = id => document.getElementById(id);
     const colors = ['Red', 'Blue', 'Green'];
     const shapes = ['Circle', 'Square', 'Triangle'];
-    const tags = [...colors, ...shapes];
-    const samples = [];
-    const testSet = [];
-    const state = { index: 0, trained: false, tests: 0, errorsViewed: false, improved: false, baseline: null, rounds: [] };
+    const tags = [...shapes, ...colors];
+    const training = [];
+    const counts = Object.fromEntries(tags.map(tag => [tag, 0]));
+    const state = { trained: false, tests: 0, inspected: false, revised: false, retrained: false, before: null, after: null, round: 0 };
+    let current = [];
+    let selected = new Set();
     let mission;
 
-    function sample(index) {
-      // A deterministic sequence ensures broad coverage without external images.
-      return {
-        color: colors[(index * 2 + Math.floor(index / 3)) % 3],
-        shape: shapes[(index + Math.floor(index / 2)) % 3],
-        id: index
-      };
+    function shuffle(items) {
+      for (let index = items.length - 1; index > 0; index--) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [items[index], items[other]] = [items[other], items[index]];
+      }
+      return items;
+    }
+
+    function createRound() {
+      // A complete 3x3 cross-product guarantees every shape and color appears.
+      const items = shapes.flatMap(shape => colors.map(color => ({
+        shape,
+        color,
+        size: 0.75 + Math.random() * 0.35,
+        rotation: Math.floor(Math.random() * 4) * 15,
+        offsetX: Math.floor(Math.random() * 13) - 6,
+        offsetY: Math.floor(Math.random() * 13) - 6,
+        shade: Math.floor(Math.random() * 19) - 9
+      })));
+      return shuffle(items);
     }
 
     function drawing(item) {
-      const color = { Red: '#ff5a70', Blue: '#4d9fff', Green: '#b8ff36' }[item.color];
-      const element = item.shape === 'Circle'
-        ? `<circle cx="100" cy="100" r="66" fill="${color}"/>`
+      const base = { Red: [235, 75, 92], Blue: [65, 143, 233], Green: [65, 200, 112] }[item.color];
+      const color = `rgb(${base.map(value => Math.max(0, Math.min(255, value + item.shade))).join(',')})`;
+      const shape = item.shape === 'Circle'
+        ? '<circle cx="50" cy="50" r="29" />'
         : item.shape === 'Square'
-          ? `<rect x="37" y="37" width="126" height="126" rx="4" fill="${color}"/>`
-          : `<polygon points="100,25 177,169 23,169" fill="${color}"/>`;
-      return `<svg viewBox="0 0 200 200" role="img" aria-label="A colored shape">${element}</svg>`;
+          ? '<rect x="22" y="22" width="56" height="56" />'
+          : '<polygon points="50,15 84,79 16,79" />';
+      return `<svg viewBox="0 0 100 100" role="img" aria-label="Training shape">
+        <g fill="${color}" transform="translate(${item.offsetX} ${item.offsetY}) rotate(${item.rotation} 50 50) translate(${50 * (1 - item.size)} ${50 * (1 - item.size)}) scale(${item.size})">${shape}</g>
+      </svg>`;
     }
 
-    function model() {
-      // For each feature/tag pair, estimate P(tag | feature) with Laplace smoothing.
-      const counts = {};
-      for (const tag of tags) {
-        counts[tag] = {};
-        for (const feature of [...colors, ...shapes]) {
-          const relevant = samples.filter(entry => entry.item.color === feature || entry.item.shape === feature);
-          const positive = relevant.filter(entry => entry.labels.includes(tag)).length;
-          counts[tag][feature] = (positive + 1) / (relevant.length + 2);
-        }
-      }
-      return item => tags.filter(tag => {
-        const colorEvidence = counts[tag][item.color];
-        const shapeEvidence = counts[tag][item.shape];
-        // Both features contribute. This intentionally simple model can learn spurious correlations.
-        return (colorEvidence + shapeEvidence) / 2 >= 0.51;
+    function coverage() {
+      element('training-count').textContent = `${training.length} labeled samples`;
+      element('coverage').innerHTML = tags.map(tag => `
+        <span class="ai-coverage-item">${tag}: <strong>${counts[tag]}/3 rounds</strong></span>
+      `).join('');
+    }
+
+    function renderRound() {
+      current = createRound();
+      selected = new Set();
+      const target = element('target-select').value;
+      state.round++;
+      element('sample-number').textContent = `Round ${state.round}: Find every ${target.toLowerCase()}`;
+      element('shape-display').innerHTML = current.map((item, index) => `
+        <button type="button" class="ai-shape-tile" data-tile="${index}" aria-pressed="false" aria-label="Select shape ${index + 1}">
+          ${drawing(item)}
+          <span>Sample ${index + 1}</span>
+        </button>
+      `).join('');
+      element('shape-display').querySelectorAll('[data-tile]').forEach(button => {
+        button.addEventListener('click', () => {
+          const index = Number(button.dataset.tile);
+          if (selected.has(index)) selected.delete(index);
+          else selected.add(index);
+          button.setAttribute('aria-pressed', String(selected.has(index)));
+        });
+      });
+      coverage();
+      element('train-button').disabled = training.length === 0;
+      element('run-button').disabled = !state.trained;
+      element('repair-button').disabled = training.length === 0;
+      mission.render();
+    }
+
+    function saveRound() {
+      const target = element('target-select').value;
+      current.forEach((item, index) => {
+        training.push({ ...item, target, selected: selected.has(index) });
+      });
+      counts[target]++;
+      state.trained = false;
+      window.CS_AI.record('training-round', { target, selected: [...selected], samples: current.length });
+      element('status').textContent = `Saved nine labeled examples for ${target}. Your choices, including mistakes, are training data.`;
+      renderRound();
+    }
+
+    function predict(item) {
+      // A small nearest-neighbor learner. It sees measurements, not the true tags.
+      // For each target, nearby examples vote using geometric and color measurements.
+      const geometry = { Circle: 0, Square: 1, Triangle: 2 };
+      const palette = { Red: 0, Blue: 1, Green: 2 };
+      return tags.filter(target => {
+        const records = training.filter(row => row.target === target);
+        if (!records.length) return false;
+        const ranked = records.map(row => {
+          const shapeDistance = Math.abs(geometry[row.shape] - geometry[item.shape]);
+          const colorDistance = Math.abs(palette[row.color] - palette[item.color]);
+          const distance = target === 'Circle' || target === 'Square' || target === 'Triangle'
+            ? shapeDistance * 3 + colorDistance * 0.2 + Math.abs(row.size - item.size) * 0.2
+            : colorDistance * 3 + shapeDistance * 0.2 + Math.abs(row.size - item.size) * 0.2;
+          return { distance, selected: row.selected };
+        }).sort((a, b) => a.distance - b.distance);
+        const neighbors = ranked.slice(0, Math.min(5, ranked.length));
+        const votes = neighbors.reduce((sum, row) => sum + (row.selected ? 1 : 0), 0);
+        return votes > neighbors.length / 2;
       });
     }
 
-    function renderSample() {
-      const item = sample(state.index);
-      $('sample-number').textContent = `Training example ${state.index + 1}`;
-      $('shape-display').innerHTML = drawing(item);
-      $('tag-controls').innerHTML = tags.map(tag => `
-        <label><input type="checkbox" value="${tag}"> ${tag}</label>
-      `).join('');
-      $('training-count').textContent = String(samples.length);
-      $('train-button').disabled = samples.length < 6;
-      $('run-button').disabled = !state.trained;
-      $('repair-button').disabled = !state.errorsViewed;
-      mission.render();
-    }
-
-    function labelSample() {
-      const labels = [...$('tag-controls').querySelectorAll('input:checked')].map(input => input.value);
-      samples.push({ item: sample(state.index), labels });
-      window.CS_AI.record('training-label', { sample: state.index, labels });
-      state.index++;
-      state.trained = false;
-      $('status').textContent = `Saved ${labels.length} labels. These become training data, even when incorrect.`;
-      renderSample();
-    }
-
-    function train() {
+    function trainModel() {
       state.trained = true;
-      window.CS_AI.record('model-trained', { examples: samples.length });
-      $('status').textContent = `Model trained on ${samples.length} student-labeled examples.`;
-      renderSample();
+      if (state.tests) state.retrained = true;
+      element('status').textContent = `Model trained using ${training.length} labeled samples across ${tags.filter(tag => counts[tag]).length} categories.`;
+      window.CS_AI.record('classifier-trained', { samples: training.length, counts: { ...counts } });
+      renderRound();
     }
 
-    function test() {
-      const predict = model();
-      testSet.length = 0;
-      for (let i = 0; i < 12; i++) {
-        const item = { color: colors[i % 3], shape: shapes[Math.floor(i / 3) % 3], id: `test-${i}` };
+    function testModel() {
+      const examples = createRound();
+      const results = examples.map(item => {
         const predicted = predict(item);
-        const actual = [item.color, item.shape];
-        const correct = tags.every(tag => predicted.includes(tag) === actual.includes(tag));
-        testSet.push({ item, predicted, actual, correct });
-      }
-      const accurate = testSet.filter(entry => entry.correct).length;
+        const actual = [item.shape, item.color];
+        return { item, predicted, actual, correct: tags.every(tag => predicted.includes(tag) === actual.includes(tag)) };
+      });
+      const accurate = results.filter(row => row.correct).length;
       state.tests++;
-      state.errorsViewed = false;
-      if (state.baseline === null) state.baseline = accurate;
-      if (state.rounds.length && samples.length > state.rounds.at(-1).trainingCount) state.improved = true;
-      state.rounds.push({ trainingCount: samples.length, accurate });
-      $('results').innerHTML = `
-        <h3>Test run ${state.tests}: ${accurate} / 12 fully correct</h3>
-        <p class="ai-muted">All color and shape tags must match to count as fully correct.</p>
-        <div class="ai-scroll"><table class="ai-table"><thead><tr><th>Sample</th><th>Model labels</th><th>Actual labels</th><th>Result</th></tr></thead><tbody>
-          ${testSet.map((entry, index) => `<tr><td>${index + 1}: ${entry.item.color} ${entry.item.shape}</td><td>${entry.predicted.join(', ') || '(none)'}</td><td>${entry.actual.join(', ')}</td><td>${entry.correct ? 'Match' : 'Mismatch'}</td></tr>`).join('')}
-        </tbody></table></div>
+      if (state.before === null) state.before = accurate;
+      if (state.retrained && state.tests > 1) state.after = accurate;
+      state.inspected = false;
+      element('results').innerHTML = `
+        <h3>Test ${state.tests}: ${accurate} / 9 fully correct</h3>
+        <p class="ai-muted">Unseen variations of all nine shape/color combinations.</p>
+        <div class="ai-scroll"><table class="ai-table">
+          <thead><tr><th>Sample</th><th>Predicted tags</th><th>Actual tags</th><th>Match</th></tr></thead>
+          <tbody>${results.map(row => `<tr>
+            <td>${row.item.color} ${row.item.shape}</td>
+            <td>${row.predicted.join(', ') || '(none)'}</td>
+            <td>${row.actual.join(', ')}</td>
+            <td>${row.correct ? 'Yes' : 'No'}</td>
+          </tr>`).join('')}</tbody>
+        </table></div>
+        <p>${state.after === null ? 'Train more categories and compare another test.' : `First test: ${state.before}/9. Latest test: ${state.after}/9. Improvement is not guaranteed.`}</p>
       `;
-      window.CS_AI.record('classifier-tested', { accurate, total: 12, trainingCount: samples.length });
-      $('status').textContent = 'Review the test results to investigate errors.';
+      element('status').textContent = 'Inspect your predictions, then add or correct training records.';
+      window.CS_AI.record('classifier-test', { accurate, total: 9, counts: { ...counts } });
       mission.render();
     }
 
-    function inspect() {
+    function inspectErrors() {
       if (!state.tests) return;
-      state.errorsViewed = true;
-      const errors = testSet.filter(entry => !entry.correct);
-      $('status').textContent = errors.length
-        ? `${errors.length} mismatches. Look for incorrect labels, missing combinations, and repeated color/shape associations.`
-        : 'No mismatches in this test. Try training with deliberately inconsistent labels to explore failure modes.';
-      window.CS_AI.record('errors-reviewed', { mismatches: errors.length });
-      renderSample();
+      state.inspected = true;
+      element('status').textContent = 'Compare predicted and actual labels. Missing or incorrectly trained categories can explain mistakes.';
+      window.CS_AI.record('classifier-errors-inspected', { tests: state.tests });
+      mission.render();
     }
 
-    function repair() {
-      // Students inspect and correct their actual recorded labels; no automatic repair.
-      $('training-records').innerHTML = samples.map((entry, index) => `
-        <tr><td>${index + 1}</td><td>${entry.item.color} ${entry.item.shape}</td><td>${tags.map(tag => `
-          <label><input type="checkbox" data-row="${index}" value="${tag}" ${entry.labels.includes(tag) ? 'checked' : ''}>${tag}</label>
-        `).join(' ')}</td></tr>
+    function reviewTraining() {
+      element('training-records').innerHTML = training.map((row, index) => `
+        <tr><td>${index + 1}</td><td>${row.color} ${row.shape}</td><td>${row.target}</td>
+          <td><label><input type="checkbox" data-row="${index}" ${row.selected ? 'checked' : ''}> Matches category</label></td></tr>
       `).join('');
-      $('repair-panel').hidden = false;
-      $('status').textContent = 'Edit labels in the training table, then save and retrain.';
+      element('repair-panel').hidden = false;
     }
 
-    function saveRepairs() {
-      for (let index = 0; index < samples.length; index++) {
-        samples[index].labels = [...$('training-records').querySelectorAll(`input[data-row="${index}"]:checked`)]
-          .map(input => input.value);
-      }
+    function saveCorrections() {
+      training.forEach((row, index) => {
+        row.selected = element('training-records').querySelector(`[data-row="${index}"]`).checked;
+      });
+      state.revised = true;
       state.trained = false;
-      $('repair-panel').hidden = true;
-      $('status').textContent = 'Corrections saved. Train again, then run another test.';
-      window.CS_AI.record('training-records-edited', { count: samples.length });
-      renderSample();
+      element('repair-panel').hidden = true;
+      element('status').textContent = 'Corrections saved. Retrain and test again.';
+      window.CS_AI.record('classifier-labels-revised', { count: training.length });
+      renderRound();
     }
 
     function reset() {
-      samples.length = 0;
-      testSet.length = 0;
-      Object.assign(state, { index: 0, trained: false, tests: 0, errorsViewed: false, improved: false, baseline: null, rounds: [] });
-      $('results').replaceChildren();
-      $('repair-panel').hidden = true;
-      $('status').textContent = 'Start by labeling the displayed shape.';
-      renderSample();
+      training.length = 0;
+      tags.forEach(tag => { counts[tag] = 0; });
+      Object.assign(state, { trained: false, tests: 0, inspected: false, revised: false, retrained: false, before: null, after: null, round: 0 });
+      element('results').replaceChildren();
+      element('repair-panel').hidden = true;
+      element('status').textContent = 'Choose a category, then select all matching samples.';
+      renderRound();
     }
 
     const tasks = [
-      { label: 'Label at least six training examples', hint: 'Choose all tags that describe each shape.', why: 'A supervised model learns from the labels supplied by people.' },
-      { label: 'Train a model using your labels', hint: 'After six examples, use Train model.', why: 'Training summarizes patterns in the examples, including mistakes.' },
-      { label: 'Run a test on unseen combinations', hint: 'Train first, then use Run test.', why: 'A separate test set checks generalization rather than memorization.' },
-      { label: 'Inspect the model predictions and mismatches', hint: 'Select Inspect errors after a test.', why: 'Error analysis identifies gaps or misleading associations.' },
-      { label: 'Edit training labels, retrain, and test again', hint: 'Open training records, save corrections, train, and run another test.', why: 'Improving the training dataset can change what the model learns.' }
+      { label: 'Train at least one shape and one color category', hint: 'Use the category selector to train both types of labels.', why: 'A multi-label classifier needs examples for each type of property.' },
+      { label: 'Train all six categories for three rounds each', hint: 'The coverage panel shows rounds completed for each category.', why: 'Balanced category coverage reduces gaps in training.' },
+      { label: 'Train and test the classifier', hint: 'Train model, then run a test on unseen shapes.', why: 'Testing measures generalization, not just memorization.' },
+      { label: 'Inspect prediction mismatches', hint: 'Review the results and select Inspect errors.', why: 'Error analysis reveals missing or misleading training examples.' },
+      { label: 'Retrain and compare a second test', hint: 'Add more examples or correct labels, retrain, and run another test.', why: 'Model behavior should change in response to revised training data.' }
     ];
 
     mission = window.CS_AI.createMission(tasks, index => [
-      samples.length >= 6,
-      state.rounds.length > 0 || state.trained,
-      state.tests >= 1,
-      state.errorsViewed || state.improved,
-      state.improved && state.tests >= 2
+      shapes.some(tag => counts[tag] > 0) && colors.some(tag => counts[tag] > 0),
+      tags.every(tag => counts[tag] >= 3),
+      state.tests > 0,
+      state.inspected || state.tests > 1,
+      state.after !== null
     ][index], reset);
 
-    $('save-label').addEventListener('click', labelSample);
-    $('train-button').addEventListener('click', train);
-    $('run-button').addEventListener('click', test);
-    $('inspect-button').addEventListener('click', inspect);
-    $('repair-button').addEventListener('click', repair);
-    $('save-repairs').addEventListener('click', saveRepairs);
-    renderSample();
+    element('save-label').addEventListener('click', saveRound);
+    element('target-select').addEventListener('change', renderRound);
+    element('train-button').addEventListener('click', trainModel);
+    element('run-button').addEventListener('click', testModel);
+    element('inspect-button').addEventListener('click', inspectErrors);
+    element('repair-button').addEventListener('click', reviewTraining);
+    element('save-repairs').addEventListener('click', saveCorrections);
+    reset();
   }
 
   if (window.CS_AI) start();

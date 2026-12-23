@@ -1,0 +1,12 @@
+{
+  "title": "Cloudflare announces withdrawal of its public DNS resolver in Belgium",
+  "category": "Networking",
+  "tags": [
+    "Networking",
+    "Technology Policy",
+    "Availability"
+  ],
+  "description": "Cloudflare said it would stop serving its public 1.1.1.1 DNS resolver to clients with Belgian IP addresses starting January 9, 2027, in response to a copyright-related court order it was appealing. The announcement shows why websites can be online yet still fail to load when name resolution stops working.",
+  "date": "2026-12-10",
+  "published": true
+}

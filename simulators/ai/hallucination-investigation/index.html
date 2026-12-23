@@ -20,7 +20,7 @@
     </aside>
     <article>
       <h2>Assistant investigation console</h2>
-      <p class="ai-muted">Teaching model: the assistant retrieves the highest-ranked active source. This models retrieval contamination, not every cause of hallucination in language models.</p>
+      <p class="ai-muted">Teaching model: the assistant samples active source records and varies its wording. This models retrieval contamination, not every cause of hallucination in language models.</p>
       <section class="ai-panel">
         <h3>Ask the assistant</h3>
         <select id="question-select" aria-label="Select a question">
@@ -28,10 +28,10 @@
           <option value="remote">Which protocol is preferred for encrypted remote administration?</option>
           <option value="https">Which TCP port does HTTPS normally use?</option>
         </select>
-        <div class="ai-toolbar"><button id="ask-button">Ask</button><button id="evaluate-button">Evaluate knowledge base</button></div>
-        <div id="answer" class="ai-output" aria-live="polite">Choose a question to query the assistant.</div>
+        <div class="ai-toolbar"><button id="ask-button">Ask</button><button id="evaluate-button">Show test summary</button></div>
+        <div id="answer" class="ai-output" aria-live="polite">Choose a question to generate ten varied answers.</div>
         <h3>Evaluation</h3>
-        <div id="evaluation" class="ai-output">Run a baseline evaluation before modifying sources.</div>
+        <div id="evaluation" class="ai-output">Review the first batch to establish a baseline.</div>
       </section>
       <section class="ai-panel">
         <h3>Inspect source evidence</h3>

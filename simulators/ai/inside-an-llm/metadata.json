@@ -1,0 +1,16 @@
+{
+  "title": "Inside an LLM",
+  "description": "Train a miniature trigram language model and generate text from your own sentences.",
+  "category": "Artificial Intelligence",
+  "tags": [
+    "AI",
+    "Language model training",
+    "Interactive",
+    "Walk"
+  ],
+  "courses": [
+    "AI",
+    "Computer Science"
+  ],
+  "published": true
+}

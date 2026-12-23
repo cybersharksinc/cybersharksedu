@@ -1,0 +1,12 @@
+{
+  "title": "Firefox makes browsers harder to track without cookies",
+  "category": "Data Privacy",
+  "tags": [
+    "Data Privacy",
+    "Web Browsers",
+    "Cybersecurity"
+  ],
+  "description": "Mozilla reported that Firefox limits some of the device details websites can see, making it harder to recognize the same browser across sites. The changes reduce some ways to track users; they do not eliminate tracking. The tradeoff is limiting unnecessary data while preserving information that websites need to work.",
+  "date": "2026-11-10",
+  "published": true
+}

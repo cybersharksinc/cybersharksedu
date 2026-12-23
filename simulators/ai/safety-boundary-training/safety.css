@@ -1,0 +1,74 @@
+/* Scenario-specific styling; shared framework and batch styles stay unchanged. */
+.safety-dimension {
+  display: block;
+  padding: 12px;
+  margin: 10px 0;
+  background: #142334;
+  border: 1px solid #344e63;
+  border-radius: 5px;
+}
+
+.safety-dimension > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.safety-dimension small {
+  display: block;
+  color: #a7bbcb;
+  margin: 5px 0 10px;
+}
+
+.safety-dimension output {
+  color: #b8ff36;
+  font-weight: 700;
+}
+
+.safety-dimension input[type="range"] {
+  display: block;
+  width: 100%;
+  accent-color: #14d9f4;
+}
+
+.safety-shared-row {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) 45px minmax(80px, 2fr);
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.safety-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #293b4b;
+}
+
+.safety-track > div {
+  height: 100%;
+  background: #a65af5;
+}
+
+@media (max-width: 540px) {
+  .safety-shared-row {
+    grid-template-columns: minmax(100px, 1fr) 35px;
+  }
+
+  .safety-track {
+    grid-column: 1 / -1;
+  }
+}
+
+.safety-endpoints {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.safety-endpoints small {
+  font-size: 0.76rem;
+}

@@ -1,0 +1,13 @@
+{
+  "title": "NIST publishes updated ransomware risk guidance",
+  "category": "Cybersecurity",
+  "tags": [
+    "Cybersecurity",
+    "Incident Response",
+    "Availability",
+    "Standards"
+  ],
+  "description": "NIST published guidance to help organizations prepare for ransomware and recover from it. It treats preparation, detection, response, and recovery as separate jobs. The case lets students compare the evidence that a backup exists with the evidence that a team can successfully restore from it.",
+  "date": "2026-06-11",
+  "published": true
+}

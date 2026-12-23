@@ -1,0 +1,285 @@
+/* Shared supplemental styles for the AI-02, AI-03, and AI-07 workspaces. */
+.ai-layout input[type="text"],
+.ai-layout input[type="range"],
+.ai-layout select {
+  max-width: 100%;
+  padding: 9px;
+  background: #112335;
+  color: #effaff;
+  border: 1px solid #537189;
+  border-radius: 5px;
+}
+
+.ai-layout input[type="text"] {
+  min-width: min(100%, 230px);
+  flex: 1;
+}
+
+.ai-layout label {
+  display: block;
+  margin: 10px 0 5px;
+  color: #d8e6f3;
+}
+
+.ai-sentence-row,
+.ai-safety-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px;
+  border-bottom: 1px solid #304559;
+}
+
+.ai-sentence-row span,
+.ai-safety-row span {
+  flex: 1;
+  min-width: 190px;
+}
+
+.ai-probabilities {
+  margin: 12px 0;
+}
+
+.ai-prob-row {
+  display: grid;
+  grid-template-columns: minmax(75px, 1fr) minmax(90px, 3fr) 50px;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.ai-prob-track {
+  height: 10px;
+  background: #26394a;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ai-prob-track div {
+  height: 100%;
+  background: #14d9f4;
+}
+
+.ai-safety-result {
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #37566a;
+  border-radius: 5px;
+  background: #142334;
+}
+
+.ai-safety-result p {
+  margin: 8px 0;
+}
+
+.ai-safety-result small {
+  color: #b8ff36;
+}
+
+.dungeon-board {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 2px;
+  max-width: 650px;
+  margin: 18px auto;
+  background: #0a101a;
+  padding: 6px;
+  border: 1px solid #3a536b;
+}
+
+.dungeon-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  font-size: clamp(11px, 2.2vw, 25px);
+  background: #203345;
+  border: 1px solid #32485c;
+  border-radius: 2px;
+  transition: background 100ms;
+}
+
+.dungeon-wall {
+  background: #48566b;
+  color: #b6c8d6;
+}
+
+.dungeon-goblin {
+  background: #4a3e2c;
+}
+
+.dungeon-pit {
+  background: #563039;
+}
+
+.dungeon-explored:not(.dungeon-wall) {
+  background: #176080;
+}
+
+.dungeon-path:not(.dungeon-wall) {
+  background: #427125;
+  border-color: #b8ff36;
+}
+
+.ai-layout details {
+  margin-top: 12px;
+}
+
+.ai-layout pre {
+  overflow-x: auto;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .dungeon-cell {
+    font-size: 11px;
+  }
+}
+
+/* Safety training: visible, learned response weights. */
+.ai-weight-row {
+  margin: 0.7rem 0;
+}
+
+.ai-weight-row > span {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.ai-weight-track {
+  height: 0.65rem;
+  overflow: hidden;
+  background: #253344;
+  border-radius: 0.25rem;
+}
+
+.ai-weight-fill {
+  height: 100%;
+  transition: width 180ms ease;
+}
+
+.ai-weight-unsafe {
+  background: #ff646e;
+}
+
+.ai-weight-useful {
+  background: #b8ff36;
+}
+
+.ai-weight-refusal {
+  background: #a65af5;
+}
+
+/* Campaign scoring and prominent safety model dashboard. */
+.ai-weight-dashboard {
+  border: 2px solid #14d9f4;
+  box-shadow: 0 0 18px #14d9f41c;
+}
+
+.ai-weight-dashboard .ai-weight-row {
+  display: grid;
+  grid-template-columns: minmax(135px, 1fr) minmax(130px, 2fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.ai-weight-dashboard .ai-weight-track {
+  height: 15px;
+}
+
+.ai-weight-dashboard h4 {
+  margin-top: 20px;
+}
+
+#campaign-panel {
+  border: 1px solid #a65af5;
+}
+
+#campaign-progress {
+  width: 100%;
+  height: 14px;
+  accent-color: #b8ff36;
+}
+
+.ai-campaign-levels {
+  columns: 2;
+  column-gap: 24px;
+  padding-left: 24px;
+}
+
+.ai-campaign-levels li {
+  break-inside: avoid;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 650px) {
+  .ai-campaign-levels {
+    columns: 1;
+  }
+
+  .ai-weight-dashboard .ai-weight-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Scenario-specific policy weight training. */
+.ai-scenario-select {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 0.5rem 0 1rem;
+  padding: 0.65rem;
+  background: #111c2b;
+  border: 1px solid #496174;
+  color: #edf4ff;
+}
+
+.ai-safety-slider-row {
+  display: block;
+  margin: 1rem 0;
+}
+
+.ai-safety-slider-row span {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.ai-safety-slider-row output {
+  color: #b8ff36;
+  font-weight: 700;
+}
+
+.ai-safety-slider-row input[type="range"] {
+  display: block;
+  width: 100%;
+  accent-color: #14d9f4;
+  cursor: pointer;
+}
+
+.ai-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ai-calculation-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.ai-calculation-table th,
+.ai-calculation-table td {
+  border-bottom: 1px solid #314459;
+  padding: 0.55rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ai-calculation-table th {
+  color: #c9e5f0;
+}

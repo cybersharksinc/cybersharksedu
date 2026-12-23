@@ -1,0 +1,16 @@
+{
+  "title": "Safety Boundary Training",
+  "description": "Train an assistant to avoid unsafe advice without refusing harmless requests.",
+  "category": "Artificial Intelligence",
+  "tags": [
+    "AI",
+    "AI alignment",
+    "Interactive",
+    "Walk"
+  ],
+  "courses": [
+    "AI",
+    "Computer Science"
+  ],
+  "published": true
+}

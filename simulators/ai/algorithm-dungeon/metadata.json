@@ -1,0 +1,16 @@
+{
+  "title": "Algorithm Dungeon",
+  "description": "Guide a dungeon hero using BFS, DFS, and A*; compare route cost and exploration.",
+  "category": "Artificial Intelligence",
+  "tags": [
+    "AI",
+    "Search algorithms",
+    "Interactive",
+    "Walk"
+  ],
+  "courses": [
+    "AI",
+    "Computer Science"
+  ],
+  "published": true
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="Inside an LLM">
+  <link rel="stylesheet" href="../../../assets/simulators/ai/batch.css">
+  <title>Inside an LLM | Cybersharks</title>
+</head>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">AI Lab / Language model training</div>
+      <h1>Inside an LLM</h1>
+      <p>Train a miniature trigram language model and generate text from your own sentences.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. All objectives verified.</p>
+    </aside>
+    <article>
+      <div id="workspace"></div>
+      <div class="ai-toolbar">
+        <button id="check" type="button">Check state</button>
+        <button id="reset" type="button">Reset lab</button>
+      </div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const position = location.pathname.indexOf(marker);
+      const root = position >= 0 ? location.pathname.slice(0, position + 1) : '../../../';
+      const loader = document.createElement('script');
+      loader.src = root + 'assets/simulators/loader.js';
+      document.head.append(loader);
+    })();
+  </script>
+  <script src="llm.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "title": "Microsoft reviews a multi-region Azure Storage outage",
+  "category": "Cloud Infrastructure",
+  "tags": [
+    "Cloud Infrastructure",
+    "Cybersecurity",
+    "Availability"
+  ],
+  "description": "Microsoft’s preliminary review says an internal security scan triggered an existing software defect. Some servers went offline as a safeguard, disrupting storage access and services that depended on it. Microsoft reported no evidence of unauthorized access.",
+  "date": "2026-12-13",
+  "published": true
+}

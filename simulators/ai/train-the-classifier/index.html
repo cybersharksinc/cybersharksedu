@@ -11,7 +11,7 @@
     <aside>
       <div class="ai-eyebrow">AI Fundamentals / Supervised Learning</div>
       <h1>Train the Classifier</h1>
-      <p>You're training a miniature vision model. Label colored shapes one at a time, then test what the model learned.</p>
+      <p>You're training a miniature vision model. Choose a category and label nine varied examples in each round. Train, test, and improve your model.</p>
       <div class="progress"><div id="bar"></div></div>
       <small id="progress"></small>
       <h2>Mission checklist</h2>
@@ -22,13 +22,25 @@
       <h2>Training workspace</h2>
       <p class="ai-muted">The model learns from your labels, including incorrect labels. This simplified model uses feature-to-tag associations, not a neural network.</p>
       <section class="ai-panel">
-        <h3 id="sample-number">Training example 1</h3>
-        <div id="shape-display" class="ai-shape"></div>
-        <p>Select every tag that applies to this image:</p>
-        <div id="tag-controls" class="ai-tags"></div>
-        <div class="ai-toolbar"><button id="save-label">Save labels and next example</button></div>
+        <h3 id="sample-number">Round 1</h3>
+        <label for="target-select">Choose the category to train</label>
+        <select id="target-select">
+          <option>Square</option>
+          <option>Circle</option>
+          <option>Triangle</option>
+          <option>Red</option>
+          <option>Blue</option>
+          <option>Green</option>
+        </select>
+        <p>Select every matching sample. Every round contains all three shapes and colors.</p>
+        <div id="shape-display" class="ai-shape-grid"></div>
+        <div class="ai-toolbar"><button id="save-label">Save this training round</button></div>
       </section>
-      <div class="ai-metrics"><span>Examples recorded: <strong id="training-count">0</strong></span></div>
+      <section class="ai-panel">
+        <h3>Training coverage</h3>
+        <div class="ai-metrics"><span>Examples recorded: <strong id="training-count">0</strong></span></div>
+        <div id="coverage" class="ai-coverage"></div>
+      </section>
       <div class="ai-toolbar">
         <button id="train-button" disabled>Train model</button>
         <button id="run-button" disabled>Run test</button>
@@ -40,7 +52,7 @@
       <section id="repair-panel" class="ai-panel" hidden>
         <h3>Edit your training data</h3>
         <p>Check or uncheck the labels you want the model to learn.</p>
-        <div class="ai-scroll"><table class="ai-table"><thead><tr><th>#</th><th>Sample</th><th>Assigned tags</th></tr></thead><tbody id="training-records"></tbody></table></div>
+        <div class="ai-scroll"><table class="ai-table"><thead><tr><th>#</th><th>Sample</th><th>Target</th><th>Selected</th></tr></thead><tbody id="training-records"></tbody></table></div>
         <div class="ai-toolbar"><button id="save-repairs">Save corrections</button></div>
       </section>
       <div class="ai-toolbar"><button id="check">Check state</button><button id="reset">Reset lab</button></div>
