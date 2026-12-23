@@ -1,15 +1,8 @@
 {
   "title": "Train the Classifier",
-  "description": "Investigate training data, bias, and generalization.",
   "category": "AI Fundamentals",
-  "tags": [
-    "AI",
-    "Simulator",
-    "AI Fundamentals"
-  ],
-  "courses": [
-    "Computer Science",
-    "Cybersecurity"
-  ],
+  "description": "Label individual colored shapes, train a simplified model, test predictions, and repair training data.",
+  "tags": ["AI", "Machine Learning", "Supervised Learning", "Training Data"],
+  "courses": ["AI", "Computer Science", "Cybersecurity"],
   "published": true
 }

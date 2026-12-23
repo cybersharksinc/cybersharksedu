@@ -1,0 +1,8 @@
+{
+  "title": "AI Hallucination Investigation",
+  "category": "AI Security and Reliability",
+  "description": "Investigate incorrect AI answers by tracing, quarantining, and retesting source records.",
+  "tags": ["AI", "Hallucinations", "Source Evaluation", "Retrieval", "Data Quality"],
+  "courses": ["AI", "Cybersecurity", "Computer Science"],
+  "published": true
+}

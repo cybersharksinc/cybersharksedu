@@ -3,24 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Interactive Cybersharks AI classroom simulator.">
+  <meta name="cs-simulator-title" content="Train the Classifier">
   <title>Train the Classifier | Cybersharks</title>
-  <link rel="stylesheet" href="../../../assets/ai-sim.css">
 </head>
-<body>
-  <header>
-    <div class="header-inner">
-      <a class="brand" href="../../../">CYBERSHARKS INC.</a>
-      <nav aria-label="Simulator navigation">
-        <a href="../../">All simulations</a>
-        <a href="../">AI simulations</a>
-      </nav>
-    </div>
-  </header>
-  <main id="simulator" aria-label="AI simulation workspace">
-    <p>Loading simulator...</p>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">AI Fundamentals / Supervised Learning</div>
+      <h1>Train the Classifier</h1>
+      <p>You're training a miniature vision model. Label colored shapes one at a time, then test what the model learned.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. All objectives verified.</p>
+    </aside>
+    <article>
+      <h2>Training workspace</h2>
+      <p class="ai-muted">The model learns from your labels, including incorrect labels. This simplified model uses feature-to-tag associations, not a neural network.</p>
+      <section class="ai-panel">
+        <h3 id="sample-number">Training example 1</h3>
+        <div id="shape-display" class="ai-shape"></div>
+        <p>Select every tag that applies to this image:</p>
+        <div id="tag-controls" class="ai-tags"></div>
+        <div class="ai-toolbar"><button id="save-label">Save labels and next example</button></div>
+      </section>
+      <div class="ai-metrics"><span>Examples recorded: <strong id="training-count">0</strong></span></div>
+      <div class="ai-toolbar">
+        <button id="train-button" disabled>Train model</button>
+        <button id="run-button" disabled>Run test</button>
+        <button id="inspect-button">Inspect errors</button>
+        <button id="repair-button" disabled>Review training records</button>
+      </div>
+      <p id="status" class="ai-status" aria-live="polite">Start by labeling the displayed shape.</p>
+      <section id="results" class="ai-panel" aria-live="polite"></section>
+      <section id="repair-panel" class="ai-panel" hidden>
+        <h3>Edit your training data</h3>
+        <p>Check or uncheck the labels you want the model to learn.</p>
+        <div class="ai-scroll"><table class="ai-table"><thead><tr><th>#</th><th>Sample</th><th>Assigned tags</th></tr></thead><tbody id="training-records"></tbody></table></div>
+        <div class="ai-toolbar"><button id="save-repairs">Save corrections</button></div>
+      </section>
+      <div class="ai-toolbar"><button id="check">Check state</button><button id="reset">Reset lab</button></div>
+    </article>
   </main>
-  <footer>Cybersharks Inc. | Think Critically. Act Technically.</footer>
-  <script src="../../../assets/ai-sim.js"></script>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const position = location.pathname.indexOf(marker);
+      const root = position >= 0 ? location.pathname.slice(0, position + 1) : '../../../';
+      const script = document.createElement('script');
+      script.src = root + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="classifier.js"></script>
 </body>
 </html>

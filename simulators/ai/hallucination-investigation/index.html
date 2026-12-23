@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="AI Hallucination Investigation">
+  <title>AI Hallucination Investigation | Cybersharks</title>
+</head>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">AI Operations / Reliability</div>
+      <h1>AI Hallucination Investigation</h1>
+      <p>A support assistant trained from scraped websites gives confident but incorrect IT answers. Inspect its simplified source inventory, repair the retrieval set, and retest.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. All objectives verified.</p>
+    </aside>
+    <article>
+      <h2>Assistant investigation console</h2>
+      <p class="ai-muted">Teaching model: the assistant retrieves the highest-ranked active source. This models retrieval contamination, not every cause of hallucination in language models.</p>
+      <section class="ai-panel">
+        <h3>Ask the assistant</h3>
+        <select id="question-select" aria-label="Select a question">
+          <option value="ssh">Which TCP port does SSH normally use?</option>
+          <option value="remote">Which protocol is preferred for encrypted remote administration?</option>
+          <option value="https">Which TCP port does HTTPS normally use?</option>
+        </select>
+        <div class="ai-toolbar"><button id="ask-button">Ask</button><button id="evaluate-button">Evaluate knowledge base</button></div>
+        <div id="answer" class="ai-output" aria-live="polite">Choose a question to query the assistant.</div>
+        <h3>Evaluation</h3>
+        <div id="evaluation" class="ai-output">Run a baseline evaluation before modifying sources.</div>
+      </section>
+      <section class="ai-panel">
+        <h3>Inspect source evidence</h3>
+        <select id="source-select" aria-label="Select source record"></select>
+        <button id="inspect-button">Inspect source</button>
+        <div id="source-detail" class="ai-output" aria-live="polite">Select a record to inspect its provenance and verification.</div>
+      </section>
+      <section class="ai-panel">
+        <h3>Scraped source inventory</h3>
+        <p class="ai-muted">Quarantine questionable records. Higher ranking weight means the assistant is more likely to retrieve that record.</p>
+        <div class="ai-scroll"><table class="ai-table"><thead><tr><th>ID</th><th>Source</th><th>Claim</th><th>Weight</th><th>Action</th></tr></thead><tbody id="source-rows"></tbody></table></div>
+      </section>
+      <p id="status" class="ai-status" aria-live="polite"></p>
+      <div class="ai-toolbar"><button id="check">Check state</button><button id="reset">Reset lab</button></div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const position = location.pathname.indexOf(marker);
+      const root = position >= 0 ? location.pathname.slice(0, position + 1) : '../../../';
+      const script = document.createElement('script');
+      script.src = root + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="investigation.js"></script>
+</body>
+</html>
