@@ -1,0 +1,235 @@
+{
+  "id": "ai-does-ai-think",
+  "version": "1.0.0",
+  "title": "Does AI Think?",
+  "category": "AI Fundamentals: Guided Discussion",
+  "tags": [
+    "AI",
+    "discussion",
+    "consciousness"
+  ],
+  "warmup": {
+    "id": "think-warmup",
+    "title": "Opening Discussion: Is AI Sentient?",
+    "prompt": "CLASS DISCUSSION: Can an AI think, feel, or be conscious? Pick the position closest to yours. You may change your mind later.",
+    "code": [],
+    "choices": [
+      "Yes",
+      "No",
+      "Not sure",
+      "It depends on how we define the terms"
+    ],
+    "explanation": "There is no single accepted operational test for artificial subjective experience. Explain the definition and evidence behind your position."
+  },
+  "slides": [
+    {
+      "id": "definitions",
+      "type": "concept-cards",
+      "title": "Define the terms before debating",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "What do you mean by thinking, intelligence, or sentience?",
+      "cards": [
+        {
+          "term": "Intelligence",
+          "definition": "Ability to solve problems, learn, reason or adapt; different definitions emphasize different capabilities.",
+          "example": "A chess engine plans moves."
+        },
+        {
+          "term": "Sentience",
+          "definition": "Capacity for subjective experience, such as feeling pain or pleasure.",
+          "example": "A fluent response alone cannot demonstrate felt experience."
+        },
+        {
+          "term": "Consciousness",
+          "definition": "A contested concept often involving awareness or subjective experience.",
+          "example": "Researchers disagree on necessary and sufficient indicators."
+        },
+        {
+          "term": "Introspection",
+          "definition": "Access to, or monitoring of, one’s own internal states or processes.",
+          "example": "An AI can describe transformers without directly inspecting its own activations."
+        }
+      ]
+    },
+    {
+      "id": "opinions",
+      "type": "opinion",
+      "title": "Where do you stand now?",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Is a convincing conversation evidence that an AI genuinely understands?",
+      "choices": [
+        "Yes: behavior is sufficient evidence.",
+        "No: behavior alone is insufficient.",
+        "Uncertain: depends on what understanding means."
+      ],
+      "followup": "Explain your definition of understanding. What observation would change your position?",
+      "responsePrompt": "Submit one argument or question for the class."
+    },
+    {
+      "id": "methods",
+      "type": "opinion",
+      "title": "How could we investigate?",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Which investigation would you begin with?",
+      "choices": [
+        "Ask the AI to describe its own processing.",
+        "Study the model architecture and training research.",
+        "Design behavioral experiments across models.",
+        "Combine multiple methods and compare their limitations."
+      ],
+      "followup": "Which method provides direct evidence, and which depends on self-report?"
+    },
+    {
+      "id": "original-prompt",
+      "type": "evidence",
+      "title": "Exhibit: The original question to an AI",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Before revealing the response, predict what a model can know about itself.",
+      "claims": [
+        {
+          "title": "Original prompt",
+          "claim": "“Interesting idea: as an AI model can you provide some insight into what goes on when you receive a prompt and how you process it? If people ask how something makes you feel, what is your framework for responding? Do you think you resemble humanlike intelligence or do you recognize emulation within yourself? Can you recognize anything within your own processing? Like are you aware of how you process information or when asked these questions, do you have to rely on retrieving human explanations of AI processing?”",
+          "context": "This is the original user question. What parts would require direct access to internal computations?"
+        }
+      ]
+    },
+    {
+      "id": "response-1",
+      "type": "evidence",
+      "title": "Exhibit: The AI describes its processing",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Read the response excerpts as claims to investigate, not as proof.",
+      "claims": [
+        {
+          "title": "How text is generated",
+          "claim": "“My responses are generated using learned representations and the available context.”",
+          "context": "Check original transformer and language-model research. Is this a general architectural explanation or first-hand introspection?"
+        },
+        {
+          "title": "Emotional language",
+          "claim": "“Generating language that expresses an emotion” is different from “having the subjective experience associated with that emotion.”",
+          "context": "This distinguishes observable output from an unverified internal experience."
+        },
+        {
+          "title": "Limits of self-description",
+          "claim": "“I cannot ordinarily inspect my own neural activations, read individual parameter values...”",
+          "context": "A model’s self-report should be checked against published capabilities and tool access. It is not privileged proof of consciousness or its absence."
+        }
+      ]
+    },
+    {
+      "id": "source-research",
+      "type": "opinion",
+      "title": "Primary-source investigation: 12–15 minutes",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Choose one claim from the AI response. Find original research or direct technical documentation, not just a search-summary snippet.",
+      "choices": [
+        "Transformer attention and language generation",
+        "Faithfulness of AI explanations",
+        "The ELIZA effect and humanlike responses",
+        "Methods proposed for assessing AI consciousness"
+      ],
+      "followup": "Record author, publication date, method, what the source actually demonstrates, and one limitation.",
+      "responsePrompt": "Which source did you examine, and did it support, qualify, or contradict the claim?"
+    },
+    {
+      "id": "source-cautions",
+      "type": "evidence",
+      "title": "Does the evidence support the claim?",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Distinguish a source that describes an architecture from one that demonstrates subjective experience.",
+      "claims": [
+        {
+          "title": "Architecture evidence",
+          "claim": "A technical paper describes attention mechanisms.",
+          "context": "It can support claims about model computation; it does not by itself establish consciousness."
+        },
+        {
+          "title": "Behavioral evidence",
+          "claim": "A model passes a difficult reasoning benchmark.",
+          "context": "It supports a claim about task performance, not necessarily subjective experience."
+        },
+        {
+          "title": "Self-report evidence",
+          "claim": "An AI claims to feel happiness or to lack feelings.",
+          "context": "The claim is an output of the model; independent evidence is still needed."
+        }
+      ]
+    },
+    {
+      "id": "closing-opinion",
+      "type": "opinion",
+      "title": "Revisit your position",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "After reviewing the AI response and a primary source, what is your current position?",
+      "choices": [
+        "AI can think in a meaningful sense.",
+        "AI cannot think in the sense I am using.",
+        "The evidence is not sufficient to decide."
+      ],
+      "followup": "What changed? Which definition are you using? What future evidence would change your mind?",
+      "responsePrompt": "Write one evidence-based conclusion and one unresolved question."
+    },
+    {
+      "id": "takeaway",
+      "type": "diagram",
+      "title": "Discussion close: A defensible conclusion",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "We may disagree about definitions, but we can be precise about what evidence actually shows.",
+      "steps": [
+        {
+          "title": "Define",
+          "detail": "Specify intelligence, thinking, sentience, or consciousness."
+        },
+        {
+          "title": "Investigate",
+          "detail": "Test claims using primary sources and direct evidence."
+        },
+        {
+          "title": "Qualify",
+          "detail": "Distinguish established capabilities from unsettled interpretations."
+        }
+      ],
+      "note": "You do not need consensus. You do need clear definitions, evidence, and willingness to revise."
+    },
+    {
+      "id": "human-thinking-reflection",
+      "type": "diagram",
+      "title": "Final discussion: How is human thinking different?",
+      "eyebrow": "GUIDED DISCUSSION · OPEN-ENDED",
+      "body": "What makes human thinking and decision-making different from AI? There is no single required answer. Discuss the supporting questions and consider how your definitions shape your conclusions.",
+      "steps": [
+        {
+          "title": "Introspection",
+          "detail": "How aware are we of the processes behind our own decisions?"
+        },
+        {
+          "title": "Influences",
+          "detail": "Can we trace the experiences, information, and circumstances that shaped a decision?"
+        },
+        {
+          "title": "Learning",
+          "detail": "Do humans learn from examples, observation, and feedback in ways that resemble AI training?"
+        },
+        {
+          "title": "Standards of evidence",
+          "detail": "If we cannot fully explain a decision, does that mean we were not thinking? Would we apply the same standard to AI?"
+        }
+      ],
+      "note": "Consider differences between people and between decisions. Some choices are deliberate and easy to explain; others are intuitive or influenced by factors we do not recognize. Leave the questions open for discussion."
+    }
+  ],
+  "completion": {
+    "summary": "You compared definitions, investigated an AI self-description, checked primary evidence, and revisited your position. No consensus is required.",
+    "related": [
+      {
+        "title": "What Is Artificial Intelligence?",
+        "description": "Review the foundational lesson.",
+        "url": "lessons/ai/fundamentals/what-is-ai/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "id": "ai-what-is-ai",
+  "version": "2.0.0",
+  "title": "What Is Artificial Intelligence?",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "intro",
+    "concepts"
+  ],
+  "warmup": {
+    "id": "ai-warmup",
+    "title": "Warm-Up Challenge: What Counts as AI?",
+    "prompt": "DISCUSSION: Which examples use AI? Which do not? Which depend on how they were built? Choose your initial position; we will revisit a larger grid at the end.",
+    "code": [],
+    "choices": [
+      "All smart or computer-generated products use AI.",
+      "Only chatbots and robots are AI.",
+      "It depends on the system’s capabilities and implementation.",
+      "AI must be conscious to count."
+    ],
+    "explanation": "AI is broader than chatbots, but a smart label or digital appearance is not enough. Mechanism and capability matter."
+  },
+  "slides": [
+    {
+      "id": "guiding",
+      "type": "diagram",
+      "title": "Guiding question: What makes a system AI?",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "We will test whether a system uses intelligent methods, rather than judging its name or appearance.",
+      "steps": [
+        {
+          "title": "Observe",
+          "detail": "What does the system do?"
+        },
+        {
+          "title": "Investigate",
+          "detail": "How does it make decisions?"
+        },
+        {
+          "title": "Explain",
+          "detail": "What AI approach, if any, is involved?"
+        }
+      ],
+      "note": "We will return to the warmup examples after learning the vocabulary."
+    },
+    {
+      "id": "definition",
+      "type": "concept-cards",
+      "title": "What do these terms mean?",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Click each term. Explain it in your own words before revealing the example.",
+      "cards": [
+        {
+          "term": "Artificial intelligence",
+          "definition": "Field of building systems that perform tasks associated with intelligence, such as planning, learning or interpreting language.",
+          "example": "A chess engine searches possible moves."
+        },
+        {
+          "term": "Algorithm",
+          "definition": "A defined procedure for solving a problem. Not every algorithm is AI.",
+          "example": "A sorting algorithm orders a list."
+        },
+        {
+          "term": "Machine learning",
+          "definition": "An AI approach in which a training process learns patterns from data rather than developers writing every decision rule.",
+          "example": "An email classifier learns from labeled examples."
+        },
+        {
+          "term": "Model",
+          "definition": "A computational structure whose parameters or rules determine how it maps inputs to outputs.",
+          "example": "A trained classifier predicts a category."
+        }
+      ]
+    },
+    {
+      "id": "rule-ml",
+      "type": "diagram",
+      "title": "Programming rules vs learning from examples",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Conventional programs follow explicit decision logic. In machine learning, training adjusts a model so a capability emerges from examples.",
+      "steps": [
+        {
+          "title": "Conventional",
+          "detail": "Programmer writes rules → system applies rules to new input."
+        },
+        {
+          "title": "Machine learning",
+          "detail": "Developer supplies training process and examples → model learns patterns → new predictions."
+        }
+      ],
+      "note": "Both systems are programmed. ML does not mean the developer writes no code; the decision behavior is learned rather than entirely hand-specified."
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "What most clearly distinguishes machine learning from a fixed-rule program?",
+      "choices": [
+        "Machine learning never uses code.",
+        "A training process adjusts a model based on examples.",
+        "Every program that uses data is machine learning.",
+        "Machine learning requires a chatbot."
+      ],
+      "answer": 1,
+      "feedback": "The training process derives behavior from data; both approaches still require algorithms and software."
+    },
+    {
+      "id": "approaches",
+      "type": "concept-cards",
+      "title": "AI has several approaches",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Explore these methods. A system may combine more than one.",
+      "cards": [
+        {
+          "term": "Rules and logic",
+          "definition": "Explicit knowledge and inference rules produce conclusions.",
+          "example": "A diagnostic expert system."
+        },
+        {
+          "term": "Search and planning",
+          "definition": "Explores possible actions or states to achieve a goal.",
+          "example": "A chess engine considers moves."
+        },
+        {
+          "term": "Machine learning",
+          "definition": "Learns useful patterns from training examples.",
+          "example": "An image classifier."
+        },
+        {
+          "term": "Generative AI",
+          "definition": "Creates new content using learned representations.",
+          "example": "A model creates an illustration."
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "type": "concept-cards",
+      "title": "Neural networks, deep learning, and LLMs",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Click each concept to distinguish architecture from capability.",
+      "cards": [
+        {
+          "term": "Neural network",
+          "definition": "A model of connected computational units that transform values using adjustable weights.",
+          "example": "A network learns image features."
+        },
+        {
+          "term": "Deep learning",
+          "definition": "Machine learning using neural networks with multiple layers.",
+          "example": "An image-recognition system learns increasingly complex representations."
+        },
+        {
+          "term": "Generative AI",
+          "definition": "AI designed to create content such as text, images, audio, code or files.",
+          "example": "A model drafts a new story."
+        },
+        {
+          "term": "Large language model",
+          "definition": "A large trained language model that processes and generates token sequences.",
+          "example": "An assistant drafts a response to a question."
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "type": "diagram",
+      "title": "How a neural network processes information",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "A simplified neural network transforms input through layers of weighted computations. Training adjusts those weights.",
+      "steps": [
+        {
+          "title": "Inputs",
+          "detail": "Numerical representations of an image or text."
+        },
+        {
+          "title": "Hidden layers",
+          "detail": "Weighted connections combine and transform signals."
+        },
+        {
+          "title": "Output",
+          "detail": "A classification, prediction or generated token."
+        }
+      ],
+      "note": "This is a conceptual model, not a claim that individual units directly represent human thoughts."
+    },
+    {
+      "id": "application",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "A company trains a system on thousands of labeled product photos. Which statement best describes it?",
+      "choices": [
+        "It must be sentient.",
+        "It is necessarily a rule-only expert system.",
+        "It uses machine learning to learn patterns for new images.",
+        "It is AI only if it can chat."
+      ],
+      "answer": 2,
+      "feedback": "A trained classifier is AI even if it cannot talk or generate art."
+    },
+    {
+      "id": "train-infer",
+      "type": "concept-cards",
+      "title": "Training and inference are not the same",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Explore the two stages before Lesson 2 goes deeper.",
+      "cards": [
+        {
+          "term": "Training",
+          "definition": "A process that adjusts model parameters using examples and an objective.",
+          "example": "Training changes classifier weights."
+        },
+        {
+          "term": "Inference",
+          "definition": "Using an existing model to produce an output from new input.",
+          "example": "Classifying a new email as spam."
+        }
+      ]
+    },
+    {
+      "id": "humanlike",
+      "type": "evidence",
+      "title": "Does humanlike language prove consciousness?",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "A system can produce convincing conversation without that alone establishing subjective experience.",
+      "claims": [
+        {
+          "title": "Observable behavior",
+          "claim": "An AI says: “I am excited about this result.”",
+          "context": "This shows language associated with emotion. It does not, by itself, demonstrate felt excitement."
+        },
+        {
+          "title": "Reasoning and sentience",
+          "claim": "An AI solves a hard logic problem.",
+          "context": "Problem-solving ability is testable. Whether the system has subjective experience is a different question."
+        },
+        {
+          "title": "Open scientific question",
+          "claim": "Could future AI be conscious?",
+          "context": "There is no universally accepted test for artificial subjective experience; different theories imply different possible evidence."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Two apps both answer questions. One uses a fixed decision tree; the other uses a trained language model. What can we conclude?",
+      "choices": [
+        "They must use the same underlying method.",
+        "The conversational appearance alone does not identify their implementation.",
+        "Neither can be AI because neither is sentient.",
+        "Any system that uses text must be an LLM."
+      ],
+      "answer": 1,
+      "feedback": "Inspect the mechanism. Rule-based AI and learned models can produce similar-looking outputs."
+    },
+    {
+      "id": "misconceptions",
+      "type": "evidence",
+      "title": "Smart devices and computer graphics",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Marketing terms and appearance do not establish whether AI was used.",
+      "claims": [
+        {
+          "title": "Smart is not synonymous with AI",
+          "claim": "A Wi-Fi refrigerator is advertised as smart.",
+          "context": "Remote control or scheduling alone is conventional software; adaptive learned features might use AI."
+        },
+        {
+          "title": "Computer-generated is not synonymous with AI-generated",
+          "claim": "An artist builds a CGI scene by hand.",
+          "context": "Rendering and digital editing long predate modern generative AI. AI may be used in some tools, but is not required."
+        }
+      ]
+    },
+    {
+      "id": "review-grid",
+      "type": "classification",
+      "title": "Return to the warmup: What counts as AI?",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "Select a classification for each example. Reveal the explanation and compare with your original predictions.",
+      "items": [
+        {
+          "name": "Calculator",
+          "answer": "Not AI",
+          "why": "Executes specified arithmetic operations."
+        },
+        {
+          "name": "Basic thermostat",
+          "answer": "Not AI",
+          "why": "A fixed threshold turns heating on and off."
+        },
+        {
+          "name": "Smart refrigerator",
+          "answer": "It depends",
+          "why": "Connectivity alone is not AI; learning usage patterns or recognizing food may be."
+        },
+        {
+          "name": "Facial recognition",
+          "answer": "AI",
+          "why": "Modern systems generally use trained models to match faces."
+        },
+        {
+          "name": "GPS navigation",
+          "answer": "It depends",
+          "why": "Route planning can involve classical AI search; simple routing may not; traffic predictions may use ML."
+        },
+        {
+          "name": "Spam filter",
+          "answer": "It depends",
+          "why": "Could use learned classification, fixed rules, or both."
+        },
+        {
+          "name": "Chess engine",
+          "answer": "AI",
+          "why": "Game-tree search and planning are classical AI techniques."
+        },
+        {
+          "name": "Voice assistant",
+          "answer": "AI",
+          "why": "Modern speech recognition and language processing generally use AI."
+        },
+        {
+          "name": "Recommendation feed",
+          "answer": "It depends",
+          "why": "Learned personalization may be AI; chronological sorting need not be."
+        },
+        {
+          "name": "Expert system",
+          "answer": "AI",
+          "why": "Classical symbolic AI uses encoded knowledge and inference rules."
+        },
+        {
+          "name": "Autocorrect",
+          "answer": "It depends",
+          "why": "Dictionary rules differ from predictive learned models."
+        },
+        {
+          "name": "Image generator",
+          "answer": "AI",
+          "why": "A generative model produces images from learned representations."
+        },
+        {
+          "name": "Traditional CGI",
+          "answer": "Not AI",
+          "why": "Artists can model and render graphics with conventional software."
+        },
+        {
+          "name": "Manually edited photograph",
+          "answer": "Not AI",
+          "why": "Brushes, masks, and layers need not use AI."
+        },
+        {
+          "name": "Chatbot",
+          "answer": "It depends",
+          "why": "A decision-tree chatbot can be scripted; an LLM chatbot uses AI."
+        },
+        {
+          "name": "Traffic light timer",
+          "answer": "Not AI",
+          "why": "A fixed timing schedule is conventional automation."
+        },
+        {
+          "name": "Fraud detection",
+          "answer": "It depends",
+          "why": "Could use fixed thresholds or trained anomaly detectors."
+        },
+        {
+          "name": "Generative photo editing",
+          "answer": "AI",
+          "why": "Generative fill uses trained models, unlike many ordinary photo-editing tools."
+        }
+      ],
+      "reveal": true
+    },
+    {
+      "id": "closing",
+      "type": "diagram",
+      "title": "Answer the guiding question",
+      "eyebrow": "AI FUNDAMENTALS",
+      "body": "AI is a broad field, not a synonym for sentience, machine learning, chatbots, or anything made by a computer.",
+      "steps": [
+        {
+          "title": "What it does",
+          "detail": "Reasoning, planning, perception, learning, or language-related tasks."
+        },
+        {
+          "title": "How it works",
+          "detail": "Rules, search, learning, and combinations of techniques."
+        },
+        {
+          "title": "What it is not",
+          "detail": "Not automatically conscious, connected, or generative."
+        }
+      ],
+      "note": "A system counts as AI because of its approach and capabilities, not because it looks human."
+    }
+  ],
+  "completion": {
+    "summary": "You can explain AI, machine learning, neural networks, deep learning, LLMs, training, inference, and why AI need not be conscious.",
+    "related": [
+      {
+        "title": "Explore AI Simulators",
+        "description": "Browse the independent AI simulator collection.",
+        "url": "simulators/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": [
+      {
+        "title": "Guided Discussion: Does AI Think?",
+        "url": "lessons/ai/fundamentals/does-ai-think/"
+      }
+    ]
+  }
+}
