@@ -17,9 +17,13 @@ IMAGE_EXTENSIONS = {
   '.avif'
 }
 
+
 def discover_galleries():
   """Find every art directory containing supported images."""
   galleries = []
+
+  if not ART_ROOT.is_dir():
+    return galleries
 
   for folder in sorted([ART_ROOT, *ART_ROOT.rglob('*')]):
     if not folder.is_dir():
@@ -36,20 +40,23 @@ def discover_galleries():
       galleries.append(folder)
 
   return galleries
-  
+
 
 def build_gallery(folder):
+  """Write a JSON manifest for images in a gallery folder."""
   if not folder.is_dir():
     return
 
   captions_path = folder / 'captions.json'
   captions = {}
+
   if captions_path.exists():
     captions = json.loads(captions_path.read_text(encoding='utf-8'))
     if not isinstance(captions, dict):
       raise ValueError(f'{captions_path} must contain a JSON object')
 
   images = []
+
   for path in sorted(folder.iterdir(), key=lambda entry: entry.name.lower()):
     if not path.is_file() or path.suffix.lower() not in IMAGE_EXTENSIONS:
       continue
@@ -66,13 +73,21 @@ def build_gallery(folder):
     })
 
   manifest = folder / 'gallery.json'
-  manifest.write_text(json.dumps(images, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+  manifest.write_text(
+    json.dumps(images, ensure_ascii=False, indent=2) + '\n',
+    encoding='utf-8'
+  )
   print(f'Generated {manifest.relative_to(ROOT)}: {len(images)} images')
 
 
 def main():
-  for gallery in discover_galleries():
-    build_gallery(folder)
+  """Generate manifests for all discovered art galleries."""
+  galleries = discover_galleries()
+
+  for gallery in galleries:
+    build_gallery(gallery)
+
+  print(f'Generated {len(galleries)} art galleries.')
 
 
 if __name__ == '__main__':
