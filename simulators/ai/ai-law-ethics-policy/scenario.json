@@ -1,0 +1,85 @@
+{
+  "id": "ai-law-ethics-policy",
+  "title": "AI Law, Ethics & Policy",
+  "group": "AI Security & Safety",
+  "type": "ethics",
+  "description": "Analyze privacy, fairness, accountability, and human oversight.",
+  "workspaceTitle": "Policy impact review",
+  "brief": "Examine a proposed AI deployment and identify safeguards. This is a policy analysis, not legal advice.",
+  "actionLabel": "Review deployment scenario",
+  "fields": [
+    {
+      "id": "use",
+      "label": "Proposed use",
+      "type": "select",
+      "options": [
+        {
+          "value": "school",
+          "label": "School writing feedback tool"
+        },
+        {
+          "value": "hiring",
+          "label": "Automated hiring screening"
+        },
+        {
+          "value": "security",
+          "label": "AI-assisted security triage"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Data handled",
+      "type": "select",
+      "options": [
+        {
+          "value": "public",
+          "label": "Public or synthetic information"
+        },
+        {
+          "value": "personal",
+          "label": "Identifiable personal information"
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "label": "Governance",
+      "type": "select",
+      "options": [
+        {
+          "value": "none",
+          "label": "No documented oversight"
+        },
+        {
+          "value": "human",
+          "label": "Human review and appeal process"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "identify",
+      "label": "Examine a use case",
+      "hints": [
+        "Choose any deployment scenario."
+      ]
+    },
+    {
+      "id": "privacy",
+      "label": "Consider personal data",
+      "hints": [
+        "Select identifiable personal information."
+      ]
+    },
+    {
+      "id": "mitigate",
+      "label": "Propose meaningful oversight",
+      "hints": [
+        "Choose human review and appeal."
+      ]
+    }
+  ],
+  "explanation": "Legal rules vary by location, sector, and date. Ethical analysis should consider consent, privacy, discrimination, transparency, accessibility, accountability, and opportunities to contest decisions."
+}

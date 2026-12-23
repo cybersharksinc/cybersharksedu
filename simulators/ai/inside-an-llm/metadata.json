@@ -1,0 +1,15 @@
+{
+  "title": "Inside an LLM",
+  "description": "Explore tokenization, context windows, and sampling.",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "Simulator",
+    "AI Fundamentals"
+  ],
+  "courses": [
+    "Computer Science",
+    "Cybersecurity"
+  ],
+  "published": true
+}

@@ -1,0 +1,71 @@
+{
+  "id": "search-algorithm-explorer",
+  "title": "Search Algorithm Explorer",
+  "group": "AI Development",
+  "type": "search",
+  "description": "Compare breadth-first, depth-first, and heuristic search.",
+  "workspaceTitle": "Search strategy laboratory",
+  "brief": "Explore how a simplified search workload changes with strategy and branching factor.",
+  "actionLabel": "Explore graph",
+  "fields": [
+    {
+      "id": "algorithm",
+      "label": "Algorithm",
+      "type": "select",
+      "options": [
+        {
+          "value": "bfs",
+          "label": "Breadth-first search"
+        },
+        {
+          "value": "dfs",
+          "label": "Depth-first search"
+        },
+        {
+          "value": "astar",
+          "label": "A* heuristic search"
+        }
+      ]
+    },
+    {
+      "id": "nodes",
+      "label": "Total nodes",
+      "type": "number",
+      "default": 24,
+      "min": 4,
+      "max": 100
+    },
+    {
+      "id": "branching",
+      "label": "Branching factor",
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 6
+    }
+  ],
+  "objectives": [
+    {
+      "id": "explore",
+      "label": "Run a search strategy",
+      "hints": [
+        "Start with BFS or DFS."
+      ]
+    },
+    {
+      "id": "heuristic",
+      "label": "Investigate A*",
+      "hints": [
+        "Choose A* heuristic search."
+      ]
+    },
+    {
+      "id": "compare",
+      "label": "Compare larger branching",
+      "hints": [
+        "Increase branching factor to 4 or more."
+      ]
+    }
+  ],
+  "explanation": "This lab illustrates algorithm tradeoffs using a simplified exploration estimate, not an actual graph traversal. BFS explores by depth, DFS pursues a branch, and A* prioritizes estimated path cost."
+}

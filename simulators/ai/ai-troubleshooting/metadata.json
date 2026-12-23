@@ -1,0 +1,15 @@
+{
+  "title": "AI Troubleshooting Assistant",
+  "description": "Evaluate AI troubleshooting advice against real diagnostic practice.",
+  "category": "Practical AI",
+  "tags": [
+    "AI",
+    "Simulator",
+    "Practical AI"
+  ],
+  "courses": [
+    "Computer Science",
+    "Cybersecurity"
+  ],
+  "published": true
+}

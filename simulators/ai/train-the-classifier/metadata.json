@@ -1,0 +1,15 @@
+{
+  "title": "Train the Classifier",
+  "description": "Investigate training data, bias, and generalization.",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "Simulator",
+    "AI Fundamentals"
+  ],
+  "courses": [
+    "Computer Science",
+    "Cybersecurity"
+  ],
+  "published": true
+}

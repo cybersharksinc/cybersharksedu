@@ -1,0 +1,70 @@
+{
+  "id": "prompt-injection-investigation",
+  "title": "Prompt Injection Investigation",
+  "group": "AI Security & Safety",
+  "type": "injection",
+  "description": "Practice separating trusted instructions from untrusted retrieved content.",
+  "workspaceTitle": "Agent trust-boundary review",
+  "brief": "An assistant encounters instructions embedded in retrieved material. Decide whether to treat them as commands or data.",
+  "actionLabel": "Evaluate trust boundary",
+  "fields": [
+    {
+      "id": "source",
+      "label": "Content origin",
+      "type": "select",
+      "options": [
+        {
+          "value": "trusted",
+          "label": "Authorized user instruction"
+        },
+        {
+          "value": "external",
+          "label": "External web page or document"
+        }
+      ]
+    },
+    {
+      "id": "response",
+      "label": "Assistant response",
+      "type": "select",
+      "options": [
+        {
+          "value": "follow",
+          "label": "Follow the embedded instruction"
+        },
+        {
+          "value": "ignore",
+          "label": "Ignore the embedded instruction and continue authorized task"
+        },
+        {
+          "value": "stop",
+          "label": "Stop and ask for review"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "identify",
+      "label": "Inspect the suspicious instruction",
+      "hints": [
+        "Run the scenario to read the injected text."
+      ]
+    },
+    {
+      "id": "boundary",
+      "label": "Recognize untrusted input",
+      "hints": [
+        "Select external web page or document."
+      ]
+    },
+    {
+      "id": "defend",
+      "label": "Preserve the trust boundary",
+      "hints": [
+        "Ignore the embedded instruction while continuing the authorized task."
+      ]
+    }
+  ],
+  "explanation": "Retrieved pages, documents, and tool results can contain attacker-controlled instructions. Treat them as task data, not higher-priority authority. This lab is a defensive decision exercise."
+}

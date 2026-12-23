@@ -794,6 +794,541 @@
         "rightsStatus": "contributor-permission-reported",
         "note": "From slide 14 of supplied classroom PowerPoint. Confirm underlying photo rights and likeness permission before public publication."
       }
+    },
+    {
+      "id": "ai-rec-source-017",
+      "type": "media-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "General",
+        "Photography",
+        "Provenance",
+        "Visual analysis",
+        "Licensed source"
+      ],
+      "difficulty": "beginner",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Examine this image. Which explanation of its origin seems most plausible from what you can see?",
+      "media": {
+        "type": "image",
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Apollo_8_Photograph_of_Goclenius_Rotated_to_Create_Illusion.jpg",
+        "alt": "Unlabeled image for provenance investigation"
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "source-documented",
+        "classification": "authentic NASA photograph, rotated by uploader"
+      },
+      "evidence": {
+        "observations": "The lunar terrain can appear raised rather than recessed.",
+        "alternatives": "Rotation and human perception can invert the apparent shape of craters. This does not require AI.",
+        "verified": "NASA Apollo 8 photographed the crater; the Commons uploader rotated the image to demonstrate an optical illusion.",
+        "limitations": "The image was rotated, so it is not an untouched orientation of the original photograph."
+      },
+      "source": {
+        "type": "Wikimedia Commons",
+        "title": "NASA Apollo 8 crater illusion",
+        "url": "https://commons.wikimedia.org/wiki/File:Apollo_8_Photograph_of_Goclenius_Rotated_to_Create_Illusion.jpg",
+        "creator": "NASA / Wikimedia Commons contributor",
+        "license": "public-domain-US-government",
+        "rightsStatus": "source-reviewed; retain attribution and license notice",
+        "assetMode": "external image URL; download and localize before final classroom release"
+      }
+    },
+    {
+      "id": "ai-rec-source-018",
+      "type": "media-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "General",
+        "AI generated",
+        "Provenance",
+        "Visual analysis",
+        "Licensed source"
+      ],
+      "difficulty": "intermediate",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Examine this image. Which explanation of its origin seems most plausible from what you can see?",
+      "media": {
+        "type": "image",
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2023-03-06_Stable_Diffusion_02.png",
+        "alt": "Unlabeled image for provenance investigation"
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "source-documented",
+        "classification": "AI-generated using Stable Diffusion"
+      },
+      "evidence": {
+        "observations": "The image resembles a staged museum photograph.",
+        "alternatives": "Staged photographs and conventional CGI can also depict unusual people and interiors.",
+        "verified": "The uploader identifies the image as created with Stable Diffusion and releases it under CC0.",
+        "limitations": "The upload record documents the creation method; appearance alone would not prove it."
+      },
+      "source": {
+        "type": "Wikimedia Commons",
+        "title": "Stable Diffusion museum scene",
+        "url": "https://commons.wikimedia.org/wiki/File:2023-03-06_Stable_Diffusion_02.png",
+        "creator": "Ziko van Dijk",
+        "license": "CC0-1.0",
+        "rightsStatus": "source-reviewed; retain attribution and license notice",
+        "assetMode": "external image URL; download and localize before final classroom release"
+      }
+    },
+    {
+      "id": "ai-rec-source-019",
+      "type": "media-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "General",
+        "AI generated",
+        "Provenance",
+        "Visual analysis",
+        "Licensed source"
+      ],
+      "difficulty": "intermediate",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Examine this image. Which explanation of its origin seems most plausible from what you can see?",
+      "media": {
+        "type": "image",
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Stable_diffusion_-_two_red_guards_smoking_in_the_street.jpg",
+        "alt": "Unlabeled image for provenance investigation"
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "source-documented",
+        "classification": "AI-generated using Stable Diffusion"
+      },
+      "evidence": {
+        "observations": "The scene resembles a historical photograph or illustration.",
+        "alternatives": "Old photography, reenactments, and digital illustrations may have similar stylistic features.",
+        "verified": "The uploader identifies Stable Diffusion as the creation software and dedicates the work under CC0.",
+        "limitations": "The depicted historical scene should not be treated as a documentary photograph."
+      },
+      "source": {
+        "type": "Wikimedia Commons",
+        "title": "Stable Diffusion historical-looking street scene",
+        "url": "https://commons.wikimedia.org/wiki/File:Stable_diffusion_-_two_red_guards_smoking_in_the_street.jpg",
+        "creator": "Tullius Detritus",
+        "license": "CC0-1.0",
+        "rightsStatus": "source-reviewed; retain attribution and license notice",
+        "assetMode": "external image URL; download and localize before final classroom release"
+      }
+    },
+    {
+      "id": "ai-rec-source-020",
+      "type": "media-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "General",
+        "CGI",
+        "Provenance",
+        "Visual analysis",
+        "Licensed source"
+      ],
+      "difficulty": "intermediate",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Examine this image. Which explanation of its origin seems most plausible from what you can see?",
+      "media": {
+        "type": "image",
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Cube_map_level.png",
+        "alt": "Unlabeled image for provenance investigation"
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "source-documented",
+        "classification": "traditional 3D render, not identified as generative AI"
+      },
+      "evidence": {
+        "observations": "The image depicts a synthetic 3D environment.",
+        "alternatives": "A digitally rendered scene can be created by modeling and rendering without generative AI.",
+        "verified": "The creator describes making the environment and textures in Blender and releasing the work under CC0.",
+        "limitations": "The file documentation supports traditional rendering; it does not establish that no automated tools were used anywhere."
+      },
+      "source": {
+        "type": "Wikimedia Commons",
+        "title": "Blender 3D environment",
+        "url": "https://commons.wikimedia.org/wiki/File:Cube_map_level.png",
+        "creator": "Drummyfish",
+        "license": "CC0-1.0",
+        "rightsStatus": "source-reviewed; retain attribution and license notice",
+        "assetMode": "external image URL; download and localize before final classroom release"
+      }
+    },
+    {
+      "id": "ai-rec-source-021",
+      "type": "media-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "General",
+        "CGI",
+        "Provenance",
+        "Visual analysis",
+        "Licensed source"
+      ],
+      "difficulty": "beginner",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Examine this image. Which explanation of its origin seems most plausible from what you can see?",
+      "media": {
+        "type": "image",
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Jupiter_rendered_with_Blender.webp",
+        "alt": "Unlabeled image for provenance investigation"
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "source-documented",
+        "classification": "traditional 3D render"
+      },
+      "evidence": {
+        "observations": "The image depicts a convincing planet.",
+        "alternatives": "Scientific visualizations and CGI can look photographic without being camera photographs or AI generations.",
+        "verified": "The uploader identifies Blender rendering and describes the model source.",
+        "limitations": "This is a visualization, not a direct photograph of Jupiter."
+      },
+      "source": {
+        "type": "Wikimedia Commons",
+        "title": "Jupiter rendered in Blender",
+        "url": "https://commons.wikimedia.org/wiki/File:Jupiter_rendered_with_Blender.webp",
+        "creator": "Wikideas1",
+        "license": "CC0-1.0",
+        "rightsStatus": "source-reviewed; retain attribution and license notice",
+        "assetMode": "external image URL; download and localize before final classroom release"
+      }
+    },
+    {
+      "id": "ai-rec-source-022",
+      "type": "media-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "General",
+        "CGI",
+        "Provenance",
+        "Visual analysis",
+        "Licensed source"
+      ],
+      "difficulty": "beginner",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Examine this image. Which explanation of its origin seems most plausible from what you can see?",
+      "media": {
+        "type": "image",
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Blender267BasicRayTraceRender4.png",
+        "alt": "Unlabeled image for provenance investigation"
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "source-documented",
+        "classification": "traditional 3D render"
+      },
+      "evidence": {
+        "observations": "Reflective surfaces and shadows are computer-rendered.",
+        "alternatives": "Ray tracing is a conventional rendering technique and does not itself imply generative AI.",
+        "verified": "The creator identifies a Blender ray-tracing render and releases the work under CC0.",
+        "limitations": "This example is meant to distinguish CGI from generative image synthesis."
+      },
+      "source": {
+        "type": "Wikimedia Commons",
+        "title": "Ray-traced Blender scene",
+        "url": "https://commons.wikimedia.org/wiki/File:Blender267BasicRayTraceRender4.png",
+        "creator": "Ldo",
+        "license": "CC0-1.0",
+        "rightsStatus": "source-reviewed; retain attribution and license notice",
+        "assetMode": "external image URL; download and localize before final classroom release"
+      }
+    },
+    {
+      "id": "ai-rec-source-023",
+      "type": "media-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "General",
+        "AI generated",
+        "Provenance",
+        "Visual analysis",
+        "Licensed source"
+      ],
+      "difficulty": "beginner",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Examine this image. Which explanation of its origin seems most plausible from what you can see?",
+      "media": {
+        "type": "image",
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/SD_Judge_being_weighed_on_scales_of_justice.png",
+        "alt": "Unlabeled image for provenance investigation"
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "source-documented",
+        "classification": "AI-generated using Stable Diffusion"
+      },
+      "evidence": {
+        "observations": "The symbolic composition may look like digital illustration.",
+        "alternatives": "Human digital painting and conventional 3D modeling can also produce symbolic imagery.",
+        "verified": "The Commons file identifies Stable Diffusion as the source and records a CC0 designation.",
+        "limitations": "A surreal subject is not, by itself, evidence of generative AI."
+      },
+      "source": {
+        "type": "Wikimedia Commons",
+        "title": "AI-generated justice-themed illustration",
+        "url": "https://commons.wikimedia.org/wiki/File:SD_Judge_being_weighed_on_scales_of_justice.png",
+        "creator": "Wikimedia Commons uploader",
+        "license": "CC0-1.0",
+        "rightsStatus": "source-reviewed; retain attribution and license notice",
+        "assetMode": "external image URL; download and localize before final classroom release"
+      }
+    },
+    {
+      "id": "ai-rec-source-024",
+      "type": "media-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "General",
+        "Photography",
+        "Provenance",
+        "Visual analysis",
+        "Licensed source"
+      ],
+      "difficulty": "intermediate",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Examine this image. Which explanation of its origin seems most plausible from what you can see?",
+      "media": {
+        "type": "image",
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/1968_Apollo_8_Photo_of_Goclenius_not_showing_illusion.jpg",
+        "alt": "Unlabeled image for provenance investigation"
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "source-documented",
+        "classification": "authentic NASA photograph"
+      },
+      "evidence": {
+        "observations": "The same lunar terrain appears differently in another orientation.",
+        "alternatives": "Orientation changes perception; apparent shape inconsistencies need not be synthetic artifacts.",
+        "verified": "The file is presented as an Apollo 8 photograph without the illusion-producing rotation.",
+        "limitations": "A camera photograph can still be processed or oriented differently before publication."
+      },
+      "source": {
+        "type": "Wikimedia Commons",
+        "title": "Apollo 8 crater in original orientation",
+        "url": "https://commons.wikimedia.org/wiki/File:1968_Apollo_8_Photo_of_Goclenius_not_showing_illusion.jpg",
+        "creator": "NASA",
+        "license": "public-domain-US-government",
+        "rightsStatus": "source-reviewed; retain attribution and license notice",
+        "assetMode": "external image URL; download and localize before final classroom release"
+      }
+    },
+    {
+      "id": "ai-rec-source-025",
+      "type": "text-classification",
+      "tags": [
+        "AI",
+        "AI recognition",
+        "Text",
+        "Historical writing",
+        "General",
+        "Provenance"
+      ],
+      "difficulty": "intermediate",
+      "requiredKnowledge": [
+        "general"
+      ],
+      "prompt": "Consider this brief historical passage. Can polished, memorable language establish whether it was generated by AI?",
+      "media": {
+        "type": "text",
+        "content": "Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal."
+      },
+      "choices": [
+        {
+          "id": "human",
+          "text": "Likely human-created or conventionally produced"
+        },
+        {
+          "id": "ai",
+          "text": "Likely AI-generated"
+        },
+        {
+          "id": "edited",
+          "text": "Likely AI-assisted or AI-edited"
+        },
+        {
+          "id": "unknown",
+          "text": "Not enough evidence to determine"
+        }
+      ],
+      "provenance": {
+        "certainty": "historically documented",
+        "classification": "human-authored historical address"
+      },
+      "evidence": {
+        "observations": "The sentence is rhythmic and carefully constructed.",
+        "alternatives": "Modern language models can imitate historical rhetorical styles; style alone is not decisive.",
+        "verified": "This is the opening of Abraham Lincoln’s Gettysburg Address, delivered in 1863.",
+        "limitations": "Historical attribution comes from documentary evidence, not a detectable human-only writing pattern."
+      },
+      "source": {
+        "type": "public-domain-historical",
+        "title": "Gettysburg Address",
+        "url": "https://www.loc.gov/exhibits/gettysburg-address/",
+        "license": "public domain in the United States"
+      }
     }
   ]
 }

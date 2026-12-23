@@ -1,0 +1,15 @@
+{
+  "title": "Prompt Injection Investigation",
+  "description": "Practice separating trusted instructions from untrusted retrieved content.",
+  "category": "AI Security & Safety",
+  "tags": [
+    "AI",
+    "Simulator",
+    "AI Security & Safety"
+  ],
+  "courses": [
+    "Computer Science",
+    "Cybersecurity"
+  ],
+  "published": true
+}

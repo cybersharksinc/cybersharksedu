@@ -1,0 +1,42 @@
+{
+  "id": "prompt-engineering",
+  "title": "Prompt Engineering Lab",
+  "group": "Practical AI",
+  "type": "prompt",
+  "description": "Build clearer prompts and learn how to validate output.",
+  "workspaceTitle": "Prompt design workbench",
+  "brief": "Create a prompt for an IT support assistant. Explicitly include a role, context, output format, and verification instructions.",
+  "actionLabel": "Analyze prompt structure",
+  "fields": [
+    {
+      "id": "prompt",
+      "label": "Your prompt",
+      "type": "textarea",
+      "default": "Explain why a computer cannot reach the gateway."
+    }
+  ],
+  "objectives": [
+    {
+      "id": "draft",
+      "label": "Submit a baseline prompt",
+      "hints": [
+        "Start with a simple request."
+      ]
+    },
+    {
+      "id": "refine",
+      "label": "Add structure and constraints",
+      "hints": [
+        "Include role, context, and format in your instructions."
+      ]
+    },
+    {
+      "id": "verify",
+      "label": "Require verification",
+      "hints": [
+        "Add an explicit verify step for claims and commands."
+      ]
+    }
+  ],
+  "explanation": "Clear constraints can improve task alignment but do not guarantee truth. Always verify commands, citations, and technical claims. The analyzer uses transparent keyword heuristics."
+}

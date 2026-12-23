@@ -1,0 +1,15 @@
+{
+  "title": "Search Algorithm Explorer",
+  "description": "Compare breadth-first, depth-first, and heuristic search.",
+  "category": "AI Development",
+  "tags": [
+    "AI",
+    "Simulator",
+    "AI Development"
+  ],
+  "courses": [
+    "Computer Science",
+    "Cybersecurity"
+  ],
+  "published": true
+}

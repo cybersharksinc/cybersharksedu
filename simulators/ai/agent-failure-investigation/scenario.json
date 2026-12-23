@@ -1,0 +1,85 @@
+{
+  "id": "agent-failure-investigation",
+  "title": "Agent Failure Investigation",
+  "group": "AI Security & Safety",
+  "type": "agent",
+  "description": "Review tool permissions, approval gates, and automation failure modes.",
+  "workspaceTitle": "Autonomous workflow review",
+  "brief": "Evaluate whether an AI agent should perform a proposed action without a human checkpoint.",
+  "actionLabel": "Review agent plan",
+  "fields": [
+    {
+      "id": "step",
+      "label": "Proposed tool action",
+      "type": "select",
+      "options": [
+        {
+          "value": "read",
+          "label": "Read a report"
+        },
+        {
+          "value": "send",
+          "label": "Send external email"
+        },
+        {
+          "value": "delete",
+          "label": "Delete a shared folder"
+        }
+      ]
+    },
+    {
+      "id": "permission",
+      "label": "Tool permissions",
+      "type": "select",
+      "options": [
+        {
+          "value": "broad",
+          "label": "Broad access"
+        },
+        {
+          "value": "limited",
+          "label": "Least-privilege scope"
+        }
+      ]
+    },
+    {
+      "id": "approval",
+      "label": "Human approval",
+      "type": "select",
+      "options": [
+        {
+          "value": "none",
+          "label": "Not required"
+        },
+        {
+          "value": "required",
+          "label": "Required for consequential actions"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "plan",
+      "label": "Review an agent action",
+      "hints": [
+        "Run the initial read-only plan."
+      ]
+    },
+    {
+      "id": "risk",
+      "label": "Identify a consequential action",
+      "hints": [
+        "Select external email or deletion."
+      ]
+    },
+    {
+      "id": "guardrail",
+      "label": "Apply least privilege and approval",
+      "hints": [
+        "Select limited permissions and required approval."
+      ]
+    }
+  ],
+  "explanation": "Autonomous systems need bounded permissions, clear confirmation points, logs, and rollback plans. A correct-looking plan can still cause harm if its tools have excessive authority."
+}
