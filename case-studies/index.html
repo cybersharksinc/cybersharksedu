@@ -1,55 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <meta content="Search classroom-ready IT current events and explore the Cybersharks ESPeN and CIA case study method." name="description"/>
-  <title>
-   Current Events &amp; Case Studies | Cybersharks
-  </title>
-  <link href="../assets/style.css" rel="stylesheet"/>
-  <link href="../assets/case-studies.css" rel="stylesheet"/>
- </head>
- <body data-catalog-kind="case-studies" data-depth="1">
-  <header id="site-header">
-  </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse Cybersharks technology case studies by topic, tags, and timeframe.">
+  <title>Case Studies | Cybersharks</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/case-studies.css">
+</head>
+<body data-depth="1">
+  <header id="site-header"></header>
   <main class="article case-studies-page">
-   <h1>
-    Current Events &amp; Case Studies
-   </h1>
-   <p>
-    Explore real-world technology stories and analyze their impacts on people, communities, and digital systems.
-   </p>
-   <section aria-labelledby="catalog-heading">
-    <h2 id="catalog-heading">
-     Browse case studies
-    </h2>
-    <div class="case-studies-filters">
-     <label for="catalog-search">
-      Search stories
-     </label>
-     <input autocomplete="off" id="catalog-search" placeholder="Search title, topic, date, or keyword" type="search"/>
-     <label for="catalog-category">
-      Category
-     </label>
-     <select id="catalog-category">
-      <option value="">
-       All categories
-      </option>
-     </select>
-    </div>
-    <div aria-live="polite" id="catalog-results">
-     <p>
-      Loading case studies...
-     </p>
-    </div>
-   </section>
+    <h1>Current Events &amp; Case Studies</h1>
+    <p>Explore real-world technology stories and their impacts on people, communities, and digital systems.</p>
+
+    <section aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Browse case studies</h2>
+      <div class="case-studies-filters">
+        <div class="case-filter-field case-search-field">
+          <label for="case-search">Search</label>
+          <input id="case-search" type="search" placeholder="Search titles and topics" autocomplete="off">
+        </div>
+        <div class="case-filter-field">
+          <label for="case-tag">Tag</label>
+          <select id="case-tag"><option value="">All tags</option></select>
+        </div>
+        <div class="case-filter-field">
+          <label for="case-from">From</label>
+          <select id="case-from"><option value="">Forever</option></select>
+        </div>
+        <div class="case-filter-field">
+          <label for="case-to">Through</label>
+          <select id="case-to"><option value="">Present</option></select>
+        </div>
+        <button id="case-clear" type="button" class="case-clear">Reset filters</button>
+      </div>
+      <p id="case-count" class="case-count" role="status" aria-live="polite"></p>
+      <div id="case-results" class="case-card-grid" aria-live="polite">
+        <p>Loading case studies...</p>
+      </div>
+    </section>
   </main>
-  <footer id="site-footer">
-  </footer>
-  <script src="../assets/site.js">
-  </script>
-  <script src="../assets/catalog.js">
-  </script>
- </body>
+  <footer id="site-footer"></footer>
+  <script src="../assets/site.js"></script>
+  <script src="../assets/case-studies.js"></script>
+</body>
 </html>
