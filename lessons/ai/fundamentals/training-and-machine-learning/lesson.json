@@ -1,0 +1,338 @@
+{
+  "id": "ai-training-and-machine-learning",
+  "version": "2.0.0",
+  "title": "Training & Machine Learning",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "fundamentals",
+    "training-and-machine-learning"
+  ],
+  "warmup": {
+    "id": "warmup-training-and-machine-learning",
+    "title": "Warm-Up Challenge: Can a model get 100% and still be bad?",
+    "prompt": "CLASS DISCUSSION: A wildlife classifier recognizes every photo it trained on. Does that prove it can recognize new photos? Explain why.",
+    "code": [],
+    "choices": [
+      "Yes, 100% means it learned everything.",
+      "No, it could have memorized or missed important variations.",
+      "Only if it uses a neural network.",
+      "We cannot evaluate it at all."
+    ],
+    "explanation": "Training accuracy and performance on unseen examples are different questions."
+  },
+  "slides": [
+    {
+      "id": "guiding",
+      "type": "diagram",
+      "title": "Guiding question: How does a model learn?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Our goal is to explain how examples change a model, how we test whether it generalizes, and why training success is not proof of reliability.",
+      "steps": [
+        {
+          "title": "Input",
+          "detail": "Collect representative examples."
+        },
+        {
+          "title": "Training",
+          "detail": "Adjust parameters using feedback."
+        },
+        {
+          "title": "Evaluation",
+          "detail": "Test predictions on examples the model has not trained on."
+        }
+      ],
+      "note": "Return to the warmup at the end: can a model memorize its practice set and still fail?"
+    },
+    {
+      "id": "terms",
+      "type": "concept-cards",
+      "title": "Features, labels, and models",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "Open each card and identify its role in a simple classifier.",
+      "cards": [
+        {
+          "term": "Feature",
+          "definition": "A measurable property of an example that the model can use.",
+          "example": "An email contains a link, an attachment, and certain words."
+        },
+        {
+          "term": "Label",
+          "definition": "The known target or correct category for a supervised example.",
+          "example": "A message is marked spam or legitimate."
+        },
+        {
+          "term": "Parameter",
+          "definition": "A numerical value adjusted during training.",
+          "example": "A model increases the influence of suspicious-link patterns."
+        },
+        {
+          "term": "Prediction",
+          "definition": "The output produced when the model processes a new example.",
+          "example": "The model predicts spam with a probability of 0.82."
+        }
+      ]
+    },
+    {
+      "id": "learn-cycle",
+      "type": "diagram",
+      "title": "A model does not receive a rulebook",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A training algorithm compares a model prediction with a target and changes parameters to reduce errors. The precise update depends on the learning method.",
+      "steps": [
+        {
+          "title": "Example",
+          "detail": "A message has a known spam label."
+        },
+        {
+          "title": "Predict",
+          "detail": "The model initially calls it legitimate."
+        },
+        {
+          "title": "Compare",
+          "detail": "The training process calculates an error."
+        },
+        {
+          "title": "Adjust",
+          "detail": "Model parameters change; repeat with many examples."
+        }
+      ],
+      "note": "The model is not storing a perfect list of answers. It is developing a function that can be applied to unseen inputs."
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "In supervised learning, what is a label?",
+      "choices": [
+        "A hardware component",
+        "A known target outcome attached to a training example",
+        "The model’s confidence",
+        "A collection of unrelated data"
+      ],
+      "answer": 1,
+      "feedback": "Labels provide the target against which supervised predictions can be compared."
+    },
+    {
+      "id": "paradigms",
+      "type": "concept-cards",
+      "title": "Three different ways to learn",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "Click each method. Ask: where does feedback come from?",
+      "cards": [
+        {
+          "term": "Supervised learning",
+          "definition": "Uses examples paired with known targets.",
+          "example": "Learn to classify messages from labeled spam and legitimate emails."
+        },
+        {
+          "term": "Unsupervised learning",
+          "definition": "Looks for structure in data without supplied target labels.",
+          "example": "Group customers with similar purchasing patterns."
+        },
+        {
+          "term": "Reinforcement learning",
+          "definition": "Learns strategies from rewards or penalties associated with actions.",
+          "example": "A simulated robot learns to navigate by earning rewards for reaching a goal."
+        }
+      ]
+    },
+    {
+      "id": "paradigms-practice",
+      "type": "classification",
+      "title": "Identify the learning method",
+      "eyebrow": "INTERACTIVE CLASSIFICATION",
+      "body": "For each situation, identify the most fitting learning paradigm. Explain your evidence.",
+      "items": [
+        {
+          "answer": "AI",
+          "name": "Pictures already labeled cat or dog",
+          "why": "Supervised learning: known categories guide training."
+        },
+        {
+          "answer": "It Depends",
+          "name": "Grouping unlabeled network traffic by similarity",
+          "why": "An unsupervised clustering task; the label AI depends on the implementation."
+        },
+        {
+          "answer": "AI",
+          "name": "Game agent receives points for winning moves",
+          "why": "Reinforcement learning: feedback is tied to actions and outcomes."
+        },
+        {
+          "answer": "Not AI",
+          "name": "A fixed spreadsheet formula",
+          "why": "A predetermined calculation does not learn from examples."
+        }
+      ],
+      "reveal": true
+    },
+    {
+      "id": "split",
+      "type": "diagram",
+      "title": "Training, validation, and testing serve different jobs",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Reusing the same examples for every stage can create a misleading impression of performance.",
+      "steps": [
+        {
+          "title": "Training set",
+          "detail": "Used to fit model parameters."
+        },
+        {
+          "title": "Validation set",
+          "detail": "Used to compare designs and tune settings."
+        },
+        {
+          "title": "Test set",
+          "detail": "Held aside for a final estimate on unseen examples."
+        }
+      ],
+      "note": "The test set must remain independent of the choices made during training and tuning."
+    },
+    {
+      "id": "apply",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A classifier scores 100% on the examples it trained on, but 58% on new examples. What is the strongest explanation?",
+      "choices": [
+        "It has learned perfectly",
+        "It may have overfit or the new examples differ from training",
+        "The labels are automatically wrong",
+        "Inference has stopped working"
+      ],
+      "answer": 1,
+      "feedback": "Memorization and overfitting can produce strong training scores without reliable generalization."
+    },
+    {
+      "id": "evaluation",
+      "type": "diagram",
+      "title": "Why accuracy alone can mislead",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Imagine 95 routine messages and 5 phishing messages. A model calls every message routine. It is 95% accurate but misses every phishing attempt.",
+      "steps": [
+        {
+          "title": "95 routine messages",
+          "detail": "All 95 are correctly classified."
+        },
+        {
+          "title": "5 phishing messages",
+          "detail": "All 5 are missed."
+        },
+        {
+          "title": "Accuracy",
+          "detail": "95 correct / 100 total = 95%."
+        },
+        {
+          "title": "Phishing recall",
+          "detail": "0 detected / 5 actual phishing = 0%."
+        }
+      ],
+      "note": "Always inspect the errors that matter for the intended task."
+    },
+    {
+      "id": "quality",
+      "type": "concept-cards",
+      "title": "What makes training data useful?",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "Inspect the risks and predict the consequence before opening the example.",
+      "cards": [
+        {
+          "term": "Coverage",
+          "definition": "The examples represent important real-world variations.",
+          "example": "Training only on daytime photos may fail at night."
+        },
+        {
+          "term": "Label quality",
+          "definition": "Targets are consistently and correctly assigned.",
+          "example": "Conflicting spam labels confuse the model."
+        },
+        {
+          "term": "Class imbalance",
+          "definition": "Some categories appear much more often than others.",
+          "example": "A model rarely encounters the failure cases we care about."
+        },
+        {
+          "term": "Data leakage",
+          "definition": "Information from evaluation accidentally influences training.",
+          "example": "Duplicate records appear in both train and test sets."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A wildlife classifier recognizes deer in summer but often misses them in snow. Which response best addresses the underlying problem?",
+      "choices": [
+        "Add more summer deer photos",
+        "Add representative winter examples and evaluate on unseen winter photos",
+        "Only increase the displayed confidence",
+        "Retest the same training images"
+      ],
+      "answer": 1,
+      "feedback": "The model needs representative examples and independent evaluation of the missing conditions."
+    },
+    {
+      "id": "revisit",
+      "type": "evidence",
+      "title": "Return to the opening challenge",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "Can a model memorize its practice examples and still fail in the real world? Reveal the reasoning in stages.",
+      "claims": [
+        {
+          "title": "Training performance",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "A high score on examples already seen is evidence of fitting, not necessarily generalization."
+        },
+        {
+          "title": "Unseen examples",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Different lighting, rare categories, or changed conditions can expose missing coverage."
+        },
+        {
+          "title": "Answer",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Yes. Reliable models must be evaluated on independent, representative examples."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "type": "diagram",
+      "title": "Answer: How does a model learn?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Training adjusts model parameters from data and feedback. Evaluation checks whether the learned behavior works beyond the training examples.",
+      "steps": [
+        {
+          "title": "Learn",
+          "detail": "Training examples influence model parameters."
+        },
+        {
+          "title": "Generalize",
+          "detail": "The model applies learned patterns to new examples."
+        },
+        {
+          "title": "Verify",
+          "detail": "Independent tests reveal strengths and failures."
+        }
+      ],
+      "note": "Next: use Train the Classifier to observe how choices in the dataset change predictions."
+    }
+  ],
+  "completion": {
+    "summary": "Explain supervised, unsupervised, and reinforcement learning; describe training, validation, testing, and why representative data matters.",
+    "related": [
+      {
+        "title": "Train the Classifier",
+        "description": "Independent Walk simulator: apply the concepts and test your understanding.",
+        "url": "simulators/ai/train-the-classifier/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

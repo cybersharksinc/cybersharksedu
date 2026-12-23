@@ -1,0 +1,11 @@
+{
+  "title": "Language Models & Generation",
+  "description": "Explain tokens, context, probabilistic generation, multimodal output, and the difference between generated content and a real created file.",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "Fundamentals",
+    "Crawl"
+  ],
+  "type": "lesson"
+}

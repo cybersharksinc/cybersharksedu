@@ -1,0 +1,344 @@
+{
+  "id": "ai-ai-reliability",
+  "version": "2.0.0",
+  "title": "AI Reliability & Verification",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "fundamentals",
+    "ai-reliability"
+  ],
+  "warmup": {
+    "id": "warmup-ai-reliability",
+    "title": "Warm-Up Challenge: Would you trust this search summary?",
+    "prompt": "CLASS DISCUSSION: A search engine shows an AI answer with three citations. Does that mean the claim is well supported?",
+    "code": [],
+    "choices": [
+      "Yes, any three citations prove a claim",
+      "Not necessarily; sources may be weak, outdated, or copied",
+      "Only if the answer is very confident",
+      "All search summaries are always false"
+    ],
+    "explanation": "Citations require inspection; they do not guarantee factual accuracy."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: How much should we trust an AI answer?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Reliability is task-dependent. We need to separate fluent wording from evidence, then choose verification proportional to the consequences.",
+      "steps": [
+        {
+          "title": "Claim",
+          "detail": "What does the AI assert?"
+        },
+        {
+          "title": "Evidence",
+          "detail": "What supports it?"
+        },
+        {
+          "title": "Risk",
+          "detail": "What happens if it is wrong?"
+        },
+        {
+          "title": "Verification",
+          "detail": "How do we check independently?"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "terms",
+      "type": "concept-cards",
+      "title": "Reliability vocabulary",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "Click each concept and distinguish it from a confident-sounding answer.",
+      "cards": [
+        {
+          "term": "Hallucination",
+          "definition": "A model produces unsupported or incorrect content as though it were factual.",
+          "example": "A nonexistent software command."
+        },
+        {
+          "term": "Source provenance",
+          "definition": "Information about where a claim or artifact came from.",
+          "example": "A manufacturer’s official manual."
+        },
+        {
+          "term": "Primary source",
+          "definition": "Original evidence or direct documentation rather than someone’s retelling.",
+          "example": "A published standard or original experiment."
+        },
+        {
+          "term": "Confidence calibration",
+          "definition": "How well expressed uncertainty matches actual correctness.",
+          "example": "“I cannot verify this setting” when documentation is missing."
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "type": "diagram",
+      "title": "Verification should match the stakes",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "The same model can be useful for creative brainstorming and unsuitable as the sole authority for a high-impact technical change.",
+      "steps": [
+        {
+          "title": "Low stakes",
+          "detail": "Brainstorm a fictional creature: check fit and originality."
+        },
+        {
+          "title": "Medium stakes",
+          "detail": "Explain a subnet mask: verify calculations and examples."
+        },
+        {
+          "title": "High stakes",
+          "detail": "Change production firewall rules: require independent documentation, review, and testing."
+        }
+      ],
+      "note": "There is no single percentage of AI answers that can be trusted in every domain."
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "What is a hallucination in a generative AI response?",
+      "choices": [
+        "Any unusual sentence",
+        "An unsupported or incorrect claim presented as factual",
+        "Every creative fictional story",
+        "A response that cites a real source"
+      ],
+      "answer": 1,
+      "feedback": "Fiction is not a hallucination when invention is the goal; the problem is unsupported claims presented as facts."
+    },
+    {
+      "id": "search",
+      "type": "evidence",
+      "title": "Class investigation: An AI search summary",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "A search summary says an outdated router firmware version supports a feature. It cites a forum thread, a five-year-old blog, and a current vendor manual. What should we do?",
+      "claims": [
+        {
+          "title": "Forum discussion",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Useful for clues and user experiences, but posts may be anecdotal, outdated, or unverified."
+        },
+        {
+          "title": "Older blog",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "May describe a different firmware release."
+        },
+        {
+          "title": "Current vendor manual",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Check the exact model and version. If it contradicts the summary, the summary needs correction."
+        },
+        {
+          "title": "Takeaway",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Citations are leads, not proof. Search ranking is not a reliability score."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "concept-cards",
+      "title": "How to inspect a cited claim",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "Ask these questions before copying an AI search answer into a report.",
+      "cards": [
+        {
+          "term": "Does it support the claim?",
+          "definition": "Open the source and find the exact supporting passage.",
+          "example": "A citation about IPv6 does not prove an IPv4 claim."
+        },
+        {
+          "term": "Is it current?",
+          "definition": "Check publication date and applicable version.",
+          "example": "Old firmware documentation may be obsolete."
+        },
+        {
+          "term": "Is it authoritative?",
+          "definition": "Consider direct evidence, expertise, and incentives.",
+          "example": "A standards document versus an unverified forum comment."
+        },
+        {
+          "term": "Is it independent?",
+          "definition": "Check whether several sources repeat the same original claim.",
+          "example": "Three articles copying one error are not three confirmations."
+        }
+      ]
+    },
+    {
+      "id": "apply",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "An AI search summary cites three sites, all repeating the same unverified forum post. What should you do?",
+      "choices": [
+        "Treat three citations as independent proof",
+        "Trace the claim to original evidence and verify it",
+        "Assume the highest-ranked result is authoritative",
+        "Cite the AI summary as a primary source"
+      ],
+      "answer": 1,
+      "feedback": "Repeated citations can share one weak origin; independent verification matters."
+    },
+    {
+      "id": "workflow",
+      "type": "diagram",
+      "title": "A practical verification workflow",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Use a short process that students can apply to any technical answer.",
+      "steps": [
+        {
+          "title": "Extract",
+          "detail": "List the specific claims, commands, numbers, or sources."
+        },
+        {
+          "title": "Prioritize",
+          "detail": "Check the claims with the greatest consequences if wrong."
+        },
+        {
+          "title": "Verify",
+          "detail": "Use primary documentation, calculation, or safe hands-on tests."
+        },
+        {
+          "title": "Record",
+          "detail": "Cite what you actually examined, including versions and limitations."
+        }
+      ],
+      "note": "Do not cite a source you did not open and inspect."
+    },
+    {
+      "id": "code",
+      "type": "evidence",
+      "title": "Worked example: Code that looks correct",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "A generated login handler passes a happy-path test. Does that establish it is safe?",
+      "claims": [
+        {
+          "title": "Correctness",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "The expected input produces the expected output."
+        },
+        {
+          "title": "Security",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Check authorization, validation, credential handling, and error paths."
+        },
+        {
+          "title": "Independent test",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Run tests in a safe environment and review the implementation, not just the generated explanation."
+        }
+      ]
+    },
+    {
+      "id": "recognition",
+      "type": "concept-cards",
+      "title": "Can you recognize AI-generated material?",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "Appearance alone is not a reliable test of origin.",
+      "cards": [
+        {
+          "term": "AI image",
+          "definition": "May look realistic or contain visual inconsistencies.",
+          "example": "Neither realism nor artifacts alone proves provenance."
+        },
+        {
+          "term": "Edited photo",
+          "definition": "May look artificial after manual compositing.",
+          "example": "Traditional editing does not automatically involve generative AI."
+        },
+        {
+          "term": "Generated text",
+          "definition": "May sound fluent, generic, or unusually polished.",
+          "example": "Style alone cannot establish authorship."
+        },
+        {
+          "term": "Provenance evidence",
+          "definition": "Metadata, documented workflow, or authenticated origin.",
+          "example": "More informative than guessing from appearance."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "An AI gives a plausible fix, cites a forum, and claims it has already tested the command. What is the strongest next action?",
+      "choices": [
+        "Apply it immediately",
+        "Verify the source, check whether a real test occurred, and test safely in your environment",
+        "Assume the claim is true because the tone is confident",
+        "Ask it to sound more certain"
+      ],
+      "answer": 1,
+      "feedback": "A model’s claim of testing is not evidence that a tool was actually run. Check the evidence and test independently."
+    },
+    {
+      "id": "return",
+      "type": "evidence",
+      "title": "Return to the opening challenge",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "When can we rely on AI, and when must we verify?",
+      "claims": [
+        {
+          "title": "Creative tasks",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Judge relevance and constraints; factual sourcing may be unnecessary."
+        },
+        {
+          "title": "Technical facts",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Verify important details against reliable documentation or calculations."
+        },
+        {
+          "title": "Consequential actions",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Require stronger independent checks, testing, and appropriate oversight."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "type": "diagram",
+      "title": "Answer: Trust should be earned by evidence",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "AI is a useful assistant, not an automatic authority. Verification effort should rise with uncertainty and consequences.",
+      "steps": [
+        {
+          "title": "Read critically",
+          "detail": "Identify what is being claimed."
+        },
+        {
+          "title": "Follow sources",
+          "detail": "Confirm that the source supports the claim."
+        },
+        {
+          "title": "Test appropriately",
+          "detail": "Use calculations, documentation, and controlled experiments."
+        }
+      ],
+      "note": "Next: Hallucination Investigation and the AI Recognition Assessment provide independent practice."
+    }
+  ],
+  "completion": {
+    "summary": "Evaluate AI reliability by task and consequence, investigate hallucinations and search summaries, verify primary sources, and distinguish content appearance from provenance.",
+    "related": [
+      {
+        "title": "Hallucination Investigation",
+        "description": "Independent Walk simulator: apply the concepts and test your understanding.",
+        "url": "simulators/ai/hallucination-investigation/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

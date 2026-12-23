@@ -1,0 +1,337 @@
+{
+  "id": "ai-language-models-and-generation",
+  "version": "2.0.0",
+  "title": "Language Models & Generation",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "fundamentals",
+    "language-models-and-generation"
+  ],
+  "warmup": {
+    "id": "warmup-language-models-and-generation",
+    "title": "Warm-Up Challenge: Why do AI answers vary?",
+    "prompt": "CLASS DISCUSSION: Two students ask the same chatbot for a firewall definition. They get different wording. Does that prove one answer is wrong?",
+    "code": [],
+    "choices": [
+      "Yes, identical prompts require identical text.",
+      "No, different wording can communicate the same accurate idea.",
+      "The model must have been retrained.",
+      "A chatbot cannot explain networking."
+    ],
+    "explanation": "Generated language may vary; accuracy is a separate question."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: How does generative AI produce new content?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "We will follow information from a user prompt through a trained model to a new output, and distinguish generating text from exporting a file.",
+      "steps": [
+        {
+          "title": "Input",
+          "detail": "Prompt, context, and optional reference material."
+        },
+        {
+          "title": "Generation",
+          "detail": "A model chooses successive output units."
+        },
+        {
+          "title": "Product",
+          "detail": "Text, code, or a structured artifact that software may save as a file."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "vocab",
+      "type": "concept-cards",
+      "title": "Vocabulary: What does the model process?",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "Click each term for its meaning and an example.",
+      "cards": [
+        {
+          "term": "Token",
+          "definition": "A unit of text represented by the tokenizer; not always a whole word.",
+          "example": "“unbelievable” might be represented by multiple tokens."
+        },
+        {
+          "term": "Context window",
+          "definition": "The information available to the model during a response, subject to size limits.",
+          "example": "Current question, relevant conversation, and retrieved notes."
+        },
+        {
+          "term": "Probability distribution",
+          "definition": "A set of likelihoods assigned to possible next tokens.",
+          "example": "One next word may be more likely than another."
+        },
+        {
+          "term": "Temperature",
+          "definition": "A sampling control that can make output more or less varied.",
+          "example": "A lower setting often favors more probable tokens."
+        }
+      ]
+    },
+    {
+      "id": "sequence",
+      "type": "diagram",
+      "title": "Text is generated step by step",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A language model predicts a distribution over possible next tokens given the context, selects a token, then repeats with the expanded context.",
+      "steps": [
+        {
+          "title": "Prompt",
+          "detail": "“The router forwards packets using a…”"
+        },
+        {
+          "title": "Possible next tokens",
+          "detail": "“routing” is likely; other tokens remain possible."
+        },
+        {
+          "title": "Selection",
+          "detail": "A decoding method chooses the next token."
+        },
+        {
+          "title": "Repeat",
+          "detail": "New tokens become part of the context."
+        }
+      ],
+      "note": "This is a simplified model of generation, not a complete account of the network’s internal representations."
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "What is a token in a language model?",
+      "choices": [
+        "Always one complete word",
+        "A unit of text represented for model processing",
+        "A source citation",
+        "A verified fact"
+      ],
+      "answer": 1,
+      "feedback": "Tokens can be words, parts of words, punctuation, or other text units."
+    },
+    {
+      "id": "context",
+      "type": "concept-cards",
+      "title": "Why context changes an answer",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "Explore the information a model can use and what it cannot automatically know.",
+      "cards": [
+        {
+          "term": "Prompt context",
+          "definition": "Information supplied in the current request.",
+          "example": "“Explain VLANs to a beginner.”"
+        },
+        {
+          "term": "Conversation context",
+          "definition": "Earlier turns still available to the model.",
+          "example": "“Use the same switch diagram as before.”"
+        },
+        {
+          "term": "Retrieved context",
+          "definition": "Relevant reference passages added by an application.",
+          "example": "A tutor retrieves the VLAN lesson."
+        },
+        {
+          "term": "Missing context",
+          "definition": "Facts not supplied or accessible to the model.",
+          "example": "The model does not know a student’s physical switch configuration."
+        }
+      ]
+    },
+    {
+      "id": "variety",
+      "type": "diagram",
+      "title": "Why the same prompt can produce different answers",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Generation may involve sampling among plausible next tokens. Different wording does not necessarily mean different facts.",
+      "steps": [
+        {
+          "title": "Prompt",
+          "detail": "“Explain a firewall in one sentence.”"
+        },
+        {
+          "title": "Response A",
+          "detail": "“A firewall filters traffic according to security rules.”"
+        },
+        {
+          "title": "Response B",
+          "detail": "“A firewall controls which network connections are allowed.”"
+        }
+      ],
+      "note": "Both can be useful. Evaluate factual claims and completeness, not exact wording."
+    },
+    {
+      "id": "apply",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "An AI explains DNS accurately twice using different wording. What is the best conclusion?",
+      "choices": [
+        "One response must be a hallucination",
+        "Variation in wording is compatible with accurate generation",
+        "The model has retrained itself",
+        "The second response is a copy of the first"
+      ],
+      "answer": 1,
+      "feedback": "Different token sequences can express the same correct idea."
+    },
+    {
+      "id": "modalities",
+      "type": "diagram",
+      "title": "Generative AI is more than chat text",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Different generative systems produce different representations. A language model may produce code or document content as text; another program turns that content into a downloadable file.",
+      "steps": [
+        {
+          "title": "Text",
+          "detail": "Generated explanations, stories, and summaries."
+        },
+        {
+          "title": "Code",
+          "detail": "Generated source text that still needs testing."
+        },
+        {
+          "title": "Documents",
+          "detail": "Text or structured data packaged by software into DOCX, PDF, CSV, etc."
+        },
+        {
+          "title": "Images and audio",
+          "detail": "Often require specialized multimodal models and output pipelines."
+        }
+      ],
+      "note": "A model that describes a PDF has not necessarily created a real PDF file."
+    },
+    {
+      "id": "file",
+      "type": "evidence",
+      "title": "Worked example: A generated file is not just a paragraph",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "A student asks for a CSV of equipment inventory. What must happen for the file to exist?",
+      "claims": [
+        {
+          "title": "Generate content",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "The model can produce rows and comma-separated values."
+        },
+        {
+          "title": "Create an artifact",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "A tool or application must write bytes to a .csv file and provide access to it."
+        },
+        {
+          "title": "Verify",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Open the file and check rows, escaping, encoding, and required fields."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "type": "concept-cards",
+      "title": "Where generation can go wrong",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "Each failure follows from the gap between plausible output and verified reality.",
+      "cards": [
+        {
+          "term": "Hallucination",
+          "definition": "An unsupported or incorrect claim presented as an answer.",
+          "example": "An invented RFC number."
+        },
+        {
+          "term": "Context loss",
+          "definition": "Relevant earlier information is unavailable or not used.",
+          "example": "The answer ignores a constraint from a long conversation."
+        },
+        {
+          "term": "Format failure",
+          "definition": "Output does not meet the requested structure.",
+          "example": "Malformed JSON."
+        },
+        {
+          "term": "Tool confusion",
+          "definition": "The model claims an external action happened when it was not performed.",
+          "example": "“I saved the file” without a created file."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A chatbot prints a table and says “Your Excel file is ready,” but no file exists. What should you conclude?",
+      "choices": [
+        "The file is stored in the model’s weights",
+        "The response is text; an application must actually create and verify the file",
+        "All LLMs are incapable of spreadsheets",
+        "The table must be factually wrong"
+      ],
+      "answer": 1,
+      "feedback": "Content generation and file creation are separate operations. A real artifact requires a successful tool or application action."
+    },
+    {
+      "id": "return",
+      "type": "evidence",
+      "title": "Return to the opening question",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "How does generative AI produce new content, and when does that become a file?",
+      "claims": [
+        {
+          "title": "Language generation",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "The model generates token sequences conditioned on available context."
+        },
+        {
+          "title": "Other modalities",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Specialized models or systems can generate images, audio, and other content."
+        },
+        {
+          "title": "Actual files",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Software writes and validates the output in the required format."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "type": "diagram",
+      "title": "Answer: Generation is a pipeline",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "The model produces content from learned patterns and context. The surrounding application determines what tools, file formats, and verification are available.",
+      "steps": [
+        {
+          "title": "Prompt",
+          "detail": "Define the goal and provide context."
+        },
+        {
+          "title": "Model",
+          "detail": "Generate content."
+        },
+        {
+          "title": "Application",
+          "detail": "Display, validate, or save the result."
+        }
+      ],
+      "note": "Next: Inside an LLM lets students explore how output probabilities affect generated text."
+    }
+  ],
+  "completion": {
+    "summary": "Explain tokens, context, probabilistic generation, multimodal output, and the difference between generated content and a real created file.",
+    "related": [
+      {
+        "title": "Inside an LLM",
+        "description": "Independent Walk simulator: apply the concepts and test your understanding.",
+        "url": "simulators/ai/inside-an-llm/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

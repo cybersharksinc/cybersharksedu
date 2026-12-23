@@ -1,0 +1,11 @@
+{
+  "title": "Training & Machine Learning",
+  "description": "Explain supervised, unsupervised, and reinforcement learning; describe training, validation, testing, and why representative data matters.",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "Fundamentals",
+    "Crawl"
+  ],
+  "type": "lesson"
+}

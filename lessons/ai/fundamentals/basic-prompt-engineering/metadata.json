@@ -1,0 +1,11 @@
+{
+  "title": "Basic Prompt Engineering",
+  "description": "Construct clear prompts with Task, Context, Constraints, Output, and Verification, and refine responses against real requirements.",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "Fundamentals",
+    "Crawl"
+  ],
+  "type": "lesson"
+}

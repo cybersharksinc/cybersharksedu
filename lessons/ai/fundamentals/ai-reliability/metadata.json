@@ -1,0 +1,11 @@
+{
+  "title": "AI Reliability & Verification",
+  "description": "Evaluate AI reliability by task and consequence, investigate hallucinations and search summaries, verify primary sources, and distinguish content appearance from provenance.",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "Fundamentals",
+    "Crawl"
+  ],
+  "type": "lesson"
+}

@@ -1,0 +1,309 @@
+{
+  "id": "ai-basic-prompt-engineering",
+  "version": "2.0.0",
+  "title": "Basic Prompt Engineering",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "fundamentals",
+    "basic-prompt-engineering"
+  ],
+  "warmup": {
+    "id": "warmup-basic-prompt-engineering",
+    "title": "Warm-Up Challenge: Why did the chatbot misunderstand?",
+    "prompt": "CLASS DISCUSSION: A student says “make me a study plan” and receives a plan requiring two hours every day. What information was missing?",
+    "code": [],
+    "choices": [
+      "The student’s available study time",
+      "The chatbot’s parameter count",
+      "The model’s training date only",
+      "The student’s IP address"
+    ],
+    "explanation": "A clear goal still needs relevant context, such as time limits and priorities."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: What makes a prompt effective?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A useful prompt communicates a goal and enough context for the assistant to produce a usable response. Refinement is part of the process.",
+      "steps": [
+        {
+          "title": "Ask",
+          "detail": "State the task."
+        },
+        {
+          "title": "Inspect",
+          "detail": "Compare the response with your real need."
+        },
+        {
+          "title": "Refine",
+          "detail": "Supply missing information or correct a misunderstanding."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "framework",
+      "type": "concept-cards",
+      "title": "Five tools for clearer prompting",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "These are optional ingredients, not mandatory boxes. Click to explore when each is useful.",
+      "cards": [
+        {
+          "term": "Task",
+          "definition": "State what you want accomplished.",
+          "example": "“Explain what a VLAN does.”"
+        },
+        {
+          "term": "Context",
+          "definition": "Supply background the model would not know.",
+          "example": "“I am new to switching.”"
+        },
+        {
+          "term": "Constraints",
+          "definition": "Define important limits and available resources.",
+          "example": "“Use only examples with two switches.”"
+        },
+        {
+          "term": "Output",
+          "definition": "Specify useful presentation or structure.",
+          "example": "“Use a comparison table.”"
+        },
+        {
+          "term": "Verification",
+          "definition": "Explain how claims or results should be checked.",
+          "example": "“Identify which claims need confirmation.”"
+        }
+      ]
+    },
+    {
+      "id": "beforeafter",
+      "type": "diagram",
+      "title": "A vague request leaves decisions to the model",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Consider the request “Help me study networking.” It does not identify the concept, level, or desired kind of help.",
+      "steps": [
+        {
+          "title": "Initial",
+          "detail": "“Help me study networking.”"
+        },
+        {
+          "title": "Add task and context",
+          "detail": "“Quiz me on IPv4 subnet masks. I know CIDR notation but struggle with host counts.”"
+        },
+        {
+          "title": "Add output",
+          "detail": "“Ask one question at a time and explain mistakes after I answer.”"
+        }
+      ],
+      "note": "The improved prompt does not require a role or elaborate formatting to be useful."
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "Which prompt component tells the model what work to perform?",
+      "choices": [
+        "Task",
+        "Temperature",
+        "Training set",
+        "Citation"
+      ],
+      "answer": 0,
+      "feedback": "The task states the goal. Other details can make the task more actionable."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "concept-cards",
+      "title": "More words are not always better",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "Some additions help; others introduce conflict or unnecessary complexity.",
+      "cards": [
+        {
+          "term": "Relevant context",
+          "definition": "Information that changes the answer.",
+          "example": "The student uses Ubuntu rather than Windows."
+        },
+        {
+          "term": "Unnecessary role",
+          "definition": "A persona that adds no useful constraint.",
+          "example": "“Pretend to be a pirate” for a simple unit conversion."
+        },
+        {
+          "term": "Conflicting requirements",
+          "definition": "Instructions that cannot both be satisfied.",
+          "example": "“One sentence only” and “write a 500-word explanation.”"
+        },
+        {
+          "term": "Unknown information",
+          "definition": "A constraint referring to facts not supplied.",
+          "example": "“Only use tools I own” without listing the tools."
+        }
+      ]
+    },
+    {
+      "id": "constraints",
+      "type": "diagram",
+      "title": "Make constraints specific enough to use",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Compare an ambiguous instruction with one that gives the model the information it needs.",
+      "steps": [
+        {
+          "title": "Weak",
+          "detail": "“Only use the resources available to me.”"
+        },
+        {
+          "title": "Improved",
+          "detail": "“I have a browser, a text editor, and no administrator permissions.”"
+        },
+        {
+          "title": "Result",
+          "detail": "The assistant can avoid suggesting tools or privileges the student lacks."
+        }
+      ],
+      "note": "Constraints should be explicit when the model cannot infer them."
+    },
+    {
+      "id": "apply",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "Which prompt best supports a beginner who wants to practice binary conversion?",
+      "choices": [
+        "“Teach me everything about computers.”",
+        "“Ask me one 8-bit binary conversion question at a time; wait for my answer before explaining.”",
+        "“You know what I need.”",
+        "“Give the answer to every question immediately.”"
+      ],
+      "answer": 1,
+      "feedback": "The request specifies the task, scope, interaction, and feedback timing."
+    },
+    {
+      "id": "loop",
+      "type": "diagram",
+      "title": "Prompt refinement is a conversation",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Do not treat the first response as a final product. Identify the mismatch and supply targeted new information.",
+      "steps": [
+        {
+          "title": "Prompt",
+          "detail": "Ask for a study plan."
+        },
+        {
+          "title": "Inspect",
+          "detail": "Notice it assumes two hours of study per day."
+        },
+        {
+          "title": "Refine",
+          "detail": "“I have only 20 minutes daily; revise the plan.”"
+        },
+        {
+          "title": "Verify",
+          "detail": "Check whether the revised plan fits the actual schedule."
+        }
+      ],
+      "note": "A good first prompt can reduce iterations, but real tasks often reveal new requirements."
+    },
+    {
+      "id": "quality",
+      "type": "evidence",
+      "title": "Worked discussion: Two useful prompts",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "Which is better? The answer depends on the user’s goal.",
+      "claims": [
+        {
+          "title": "Prompt A",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "“Define DHCP in one sentence.” Good for quick recall."
+        },
+        {
+          "title": "Prompt B",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "“Explain DHCP to a beginner using a home-router example, then ask one check question.” Better for deeper learning."
+        },
+        {
+          "title": "Conclusion",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Prompt quality depends on the task, not a universal formula."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A detailed prompt produces an answer with an invented citation. What should the student do?",
+      "choices": [
+        "Assume detail guarantees accuracy",
+        "Verify the source independently and refine the request to distinguish confirmed from uncertain claims",
+        "Add more adjectives",
+        "Repeat the identical prompt until the citation changes"
+      ],
+      "answer": 1,
+      "feedback": "Prompting improves communication but does not replace independent verification."
+    },
+    {
+      "id": "return",
+      "type": "evidence",
+      "title": "Return to the warmup",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "Why might two prompts on the same subject lead to very different quality?",
+      "claims": [
+        {
+          "title": "Clarity",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "A clear task reduces ambiguity."
+        },
+        {
+          "title": "Context",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Relevant constraints and audience details make output usable."
+        },
+        {
+          "title": "Iteration",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Inspecting and refining helps correct omissions or wrong assumptions."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "type": "diagram",
+      "title": "Answer: Effective prompts communicate requirements",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "State the goal clearly, provide relevant information, inspect the result, and refine when needed.",
+      "steps": [
+        {
+          "title": "Task",
+          "detail": "What do you need?"
+        },
+        {
+          "title": "Context and constraints",
+          "detail": "What must the model know or respect?"
+        },
+        {
+          "title": "Review",
+          "detail": "Did the answer actually satisfy the need?"
+        }
+      ],
+      "note": "Next: practice iterative prompt construction in Prompt Engineering Lab."
+    }
+  ],
+  "completion": {
+    "summary": "Construct clear prompts with Task, Context, Constraints, Output, and Verification, and refine responses against real requirements.",
+    "related": [
+      {
+        "title": "Prompt Engineering Lab",
+        "description": "Independent Walk simulator: apply the concepts and test your understanding.",
+        "url": "simulators/ai/prompt-engineering/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

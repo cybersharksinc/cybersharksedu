@@ -1,0 +1,318 @@
+{
+  "id": "ai-prompt-engineering-technical-tasks",
+  "version": "2.0.0",
+  "title": "Prompt Engineering for Technical Tasks",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "fundamentals",
+    "prompt-engineering-technical-tasks"
+  ],
+  "warmup": {
+    "id": "warmup-prompt-engineering-technical-tasks",
+    "title": "Warm-Up Challenge: Would you run this command?",
+    "prompt": "CLASS DISCUSSION: An AI recommends reinstalling a printer driver because a multifunction printer cannot scan to a network folder, even though printing works. What should you ask or verify first?",
+    "code": [],
+    "choices": [
+      "Reinstall immediately",
+      "Investigate the scanning path and gather evidence",
+      "Factory-reset the entire network",
+      "Trust the answer because it sounds technical"
+    ],
+    "explanation": "Printing and scanning can fail for different reasons; diagnose the actual symptom."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: How do we use AI safely in technical work?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Technical answers must fit the actual system, available tools, and evidence. A plausible recommendation is not a verified repair.",
+      "steps": [
+        {
+          "title": "Describe",
+          "detail": "Report symptoms and environment."
+        },
+        {
+          "title": "Investigate",
+          "detail": "Ask for feasible, testable next steps."
+        },
+        {
+          "title": "Verify",
+          "detail": "Confirm results in the real system."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "context",
+      "type": "concept-cards",
+      "title": "What technical context changes an answer?",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "Click to see how a missing detail can make otherwise sensible advice unusable.",
+      "cards": [
+        {
+          "term": "Environment",
+          "definition": "Operating system, version, hardware, network, or application.",
+          "example": "A Windows command will not necessarily work in Ubuntu."
+        },
+        {
+          "term": "Tools and permissions",
+          "definition": "Available equipment, accounts, and administrative rights.",
+          "example": "A student has no root access."
+        },
+        {
+          "term": "Symptoms",
+          "definition": "What was observed, including exact errors and timing.",
+          "example": "The printer is reachable but scan-to-folder fails."
+        },
+        {
+          "term": "Recent changes",
+          "definition": "What changed before the issue appeared.",
+          "example": "A firewall rule was enabled yesterday."
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "type": "diagram",
+      "title": "Use AI within the troubleshooting process",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "The CompTIA troubleshooting sequence still governs the technician’s work. AI can help suggest hypotheses, but observations decide what happens next.",
+      "steps": [
+        {
+          "title": "Identify",
+          "detail": "Collect symptoms and establish the problem."
+        },
+        {
+          "title": "Hypothesize",
+          "detail": "Consider probable causes."
+        },
+        {
+          "title": "Test",
+          "detail": "Test a theory safely."
+        },
+        {
+          "title": "Plan and implement",
+          "detail": "Choose a suitable solution and apply it."
+        },
+        {
+          "title": "Verify",
+          "detail": "Confirm functionality and prevent recurrence."
+        },
+        {
+          "title": "Document",
+          "detail": "Record findings, actions, and results."
+        }
+      ],
+      "note": "An AI recommendation is a candidate action, not a completed diagnostic step."
+    },
+    {
+      "id": "recall",
+      "type": "quiz",
+      "title": "Check on learning: Recall",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "Which detail is essential when asking an AI for a command to fix a service?",
+      "choices": [
+        "The student’s favorite color",
+        "Operating system and relevant service name",
+        "The number of AI users worldwide",
+        "The model’s personality"
+      ],
+      "answer": 1,
+      "feedback": "Commands and service-management methods vary by platform and configuration."
+    },
+    {
+      "id": "example",
+      "type": "evidence",
+      "title": "Worked example: A printer cannot scan",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "An AI proposes reinstalling the printer driver. What should the technician check before acting?",
+      "claims": [
+        {
+          "title": "Observed symptom",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Printing works, but scan-to-folder fails."
+        },
+        {
+          "title": "Question the hypothesis",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Does a printing driver explain a network-folder authentication failure?"
+        },
+        {
+          "title": "Better next step",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Check the scan destination, permissions, connectivity, and error logs before reinstalling unrelated software."
+        }
+      ]
+    },
+    {
+      "id": "prompt-tech",
+      "type": "concept-cards",
+      "title": "Four useful technical prompt patterns",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "These are different strategies for different stages, not a single perfect template.",
+      "cards": [
+        {
+          "term": "Ask for hypotheses",
+          "definition": "Request possible causes ranked by supporting symptoms.",
+          "example": "“List likely causes and the evidence for each.”"
+        },
+        {
+          "term": "Request non-destructive checks",
+          "definition": "Prefer observations before changes.",
+          "example": "“Start with read-only diagnostics.”"
+        },
+        {
+          "term": "State available tools",
+          "definition": "Make feasible suggestions possible.",
+          "example": "“I have ping, ip, and journalctl; no GUI access.”"
+        },
+        {
+          "term": "Request verification",
+          "definition": "Define what would confirm success.",
+          "example": "“For each action, explain the expected result.”"
+        }
+      ]
+    },
+    {
+      "id": "apply",
+      "type": "quiz",
+      "title": "Check on learning: Application",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "The AI recommends a cable tester, but the technician only has a known-good cable. What is the best refinement?",
+      "choices": [
+        "Pretend the tester exists",
+        "Provide the actual tool list and request an alternative test",
+        "Ignore all troubleshooting",
+        "Ask for the same answer again"
+      ],
+      "answer": 1,
+      "feedback": "A useful constraint identifies the available resources and requests a feasible alternative."
+    },
+    {
+      "id": "code",
+      "type": "diagram",
+      "title": "Functional code can still be insecure",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "AI-generated code must be reviewed for correctness, security, and environment compatibility.",
+      "steps": [
+        {
+          "title": "Functional",
+          "detail": "The page displays a login form."
+        },
+        {
+          "title": "Security review",
+          "detail": "Check authentication, authorization, validation, and secret handling."
+        },
+        {
+          "title": "Testing",
+          "detail": "Exercise normal cases and failures in an authorized test environment."
+        },
+        {
+          "title": "Deployment",
+          "detail": "Confirm dependencies and configuration before release."
+        }
+      ],
+      "note": "Never equate “it runs” with “it is safe to deploy.”"
+    },
+    {
+      "id": "verify",
+      "type": "evidence",
+      "title": "Worked example: “I fixed it” is not evidence",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "An assistant claims a configuration change solved a problem. What would count as verification?",
+      "claims": [
+        {
+          "title": "Claim",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "“The DNS issue is resolved.”"
+        },
+        {
+          "title": "Required observation",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Run a real lookup from the affected client and inspect the result."
+        },
+        {
+          "title": "Record",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Document the command, observed output, and whether the original symptom is gone."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "quiz",
+      "title": "Check on learning: Analysis",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "An AI suggests disabling the firewall to fix a connection problem. What is the best technical response?",
+      "choices": [
+        "Disable it permanently because AI recommended it",
+        "Investigate the relevant rule, scope a safe test, and preserve required protections",
+        "Ignore all firewall logs",
+        "Assume the network is healthy"
+      ],
+      "answer": 1,
+      "feedback": "Use evidence to isolate the cause and avoid broad changes that create unnecessary exposure."
+    },
+    {
+      "id": "return",
+      "type": "evidence",
+      "title": "Return to the warmup",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "What separates a plausible AI answer from a usable technical plan?",
+      "claims": [
+        {
+          "title": "Feasibility",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "The plan fits the actual environment, permissions, and tools."
+        },
+        {
+          "title": "Safety",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Actions are proportionate, reversible when possible, and supported by evidence."
+        },
+        {
+          "title": "Verification",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "The technician observes results rather than trusting the model’s claim."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "type": "diagram",
+      "title": "Answer: AI assists; technicians verify",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "AI can organize possibilities and explain commands, but responsibility for testing and confirming changes remains with the technician.",
+      "steps": [
+        {
+          "title": "Ask clearly",
+          "detail": "Provide symptoms and constraints."
+        },
+        {
+          "title": "Challenge",
+          "detail": "Reject unsupported or impractical recommendations."
+        },
+        {
+          "title": "Confirm",
+          "detail": "Test the system and document outcomes."
+        }
+      ],
+      "note": "Next: AI-Assisted Troubleshooting provides an independent scenario with changing evidence."
+    }
+  ],
+  "completion": {
+    "summary": "Use AI within a structured troubleshooting process, specify tools and environment, challenge advice, and verify technical outcomes.",
+    "related": [
+      {
+        "title": "AI-Assisted Troubleshooting",
+        "description": "Independent Walk simulator: apply the concepts and test your understanding.",
+        "url": "simulators/ai/ai-assisted-troubleshooting/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}
