@@ -31,11 +31,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Generate content catalogs
-        run: python scripts/build_catalog.py
-
       - name: Generate project galleries
         run: python scripts/build_project_galleries.py
+        
+      - name: Generate content catalogs
+        run: python scripts/build_catalog.py
 
       - name: Prepare website
         run: |
