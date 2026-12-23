@@ -1,0 +1,14 @@
+{
+  "title": "Prompt Engineering Lab",
+  "category": "Artificial Intelligence",
+  "description": "Iteratively construct and refine prompts across troubleshooting, incident reporting, and coding tasks using new evidence and simulated AI feedback.",
+  "tags": [
+    "AI",
+    "Interactive",
+    "Investigation"
+  ],
+  "courses": [
+    "AI"
+  ],
+  "published": true
+}

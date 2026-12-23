@@ -1,0 +1,14 @@
+{
+  "title": "Prompt Injection Investigation",
+  "category": "Artificial Intelligence",
+  "description": "Defend a document assistant against instructions hidden in lower-trust content.",
+  "tags": [
+    "AI",
+    "Interactive",
+    "Investigation"
+  ],
+  "courses": [
+    "AI"
+  ],
+  "published": true
+}

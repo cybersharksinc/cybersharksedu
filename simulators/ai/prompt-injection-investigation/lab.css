@@ -1,0 +1,123 @@
+/* Local styles only: shared navigation, mission sidebar and evidence remain in Framework v2. */
+.pi-panel {
+  margin: 0 0 18px;
+  padding: 18px;
+  background: #0b131d;
+  border: 1px solid #355269;
+  border-radius: 10px;
+}
+.pi-panel h2 {
+  margin-top: 0;
+}
+.pi-panel button {
+  margin: 10px 0 0;
+}
+.pi-panel select {
+  display: block;
+  width: 100%;
+  margin: 8px 0 14px;
+  padding: 10px;
+  color: #effaff;
+  background: #102234;
+  border: 1px solid #4c6a80;
+  border-radius: 6px;
+}
+.pi-kicker {
+  margin-bottom: 8px;
+  color: #14d9f4;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pi-document,
+.pi-output {
+  margin: 12px 0;
+  padding: 15px;
+  background: #111f2c;
+  border: 1px solid #2b4355;
+  border-radius: 7px;
+}
+.pi-document pre,
+.pi-output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+}
+.pi-muted,
+.pi-control small {
+  color: #b0c2d1;
+}
+.pi-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+.pi-control {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: #132232;
+  border: 1px solid #36516a;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.pi-control input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: #b8ff36;
+}
+.pi-control strong,
+.pi-control small {
+  display: block;
+}
+.pi-control small {
+  margin-top: 5px;
+  line-height: 1.45;
+}
+.pi-status {
+  font-weight: 700;
+}
+.pi-good {
+  color: #b8ff36;
+}
+.pi-bad {
+  color: #ff8991;
+}
+.pi-trace {
+  display: grid;
+  gap: 8px;
+}
+.pi-step {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  background: #142331;
+  border-left: 3px solid #14d9f4;
+}
+.pi-step.pi-bad {
+  border-left-color: #ff646e;
+}
+.pi-step.pi-warn {
+  border-left-color: #ffe45c;
+}
+.pi-step span {
+  color: #c4d2dd;
+}
+.pi-suite {
+  display: grid;
+  gap: 6px;
+}
+.pi-suite-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 12px;
+  padding: 10px;
+  background: #142331;
+  border-radius: 5px;
+}
+.pi-suite-row small {
+  grid-column: 1 / -1;
+  color: #b0c2d1;
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Agent Oversight",
+  "category": "Artificial Intelligence",
+  "description": "Review proposed agent actions, configure least-privilege permissions, and verify outcomes.",
+  "tags": [
+    "AI",
+    "Interactive",
+    "Investigation"
+  ],
+  "courses": [
+    "AI"
+  ],
+  "published": true
+}

@@ -1,0 +1,83 @@
+/* Simulator-specific workspace rules. Shared navigation and checklist use Framework v2. */
+.lab-panel {
+  background: #0b131d;
+  border: 1px solid #355269;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 14px 0;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+.lab-field {
+  display: grid;
+  gap: 5px;
+  margin: 9px 0;
+}
+.lab-field select,
+.lab-field input,
+.lab-field textarea {
+  width: 100%;
+  padding: 9px;
+  background: #0a1623;
+  color: #effaff;
+  border: 1px solid #4c6a80;
+  border-radius: 5px;
+}
+.lab-field textarea {
+  min-height: 110px;
+}
+.lab-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin: 10px 0;
+}
+.lab-choice[aria-pressed="true"] {
+  border-color: #b8ff36;
+  color: #b8ff36;
+  background: #1d3930;
+}
+.lab-result {
+  padding: 12px;
+  margin-top: 12px;
+  background: #112638;
+  border-left: 3px solid #14d9f4;
+  white-space: pre-wrap;
+}
+.lab-result.bad {
+  border-left-color: #ff646e;
+}
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.lab-table th,
+.lab-table td {
+  border-bottom: 1px solid #355269;
+  padding: 8px;
+  text-align: left;
+}
+.lab-table th {
+  color: #14d9f4;
+}
+.lab-table button {
+  padding: 5px 9px;
+}
+.lab-good {
+  color: #b8ff36;
+}
+.lab-warn {
+  color: #ffbd59;
+}
+.lab-code {
+  white-space: pre-wrap;
+  background: #07111b;
+  color: #c7ecff;
+  padding: 14px;
+  border: 1px solid #365067;
+  overflow: auto;
+}

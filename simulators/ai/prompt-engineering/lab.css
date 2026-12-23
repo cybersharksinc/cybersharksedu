@@ -1,0 +1,119 @@
+/* Prompt Engineering Lab: local styles only. Shared chrome comes from Framework v2. */
+.lab-panel {
+  background: #0b131d;
+  border: 1px solid #355269;
+  border-radius: 10px;
+  padding: 18px;
+  margin: 14px 0;
+}
+
+.lab-panel h2,
+.lab-panel h3 {
+  margin-top: 0;
+}
+
+.lab-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.lab-field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lab-field select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #49667a;
+  border-radius: 6px;
+  color: #e8f7ff;
+  background: #101f2c;
+}
+
+.fragment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.fragment {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid #355269;
+  border-radius: 8px;
+  background: #101e2b;
+  color: #e5f1f9;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.fragment:hover,
+.fragment:focus-within {
+  border-color: #14d9f4;
+}
+
+.fragment-selected {
+  border-color: #b8ff36;
+  background: #1b342b;
+}
+
+.fragment input {
+  margin-top: 3px;
+  accent-color: #b8ff36;
+}
+
+.lab-code,
+.assistant-output {
+  background: #07111b;
+  border: 1px solid #365067;
+  border-radius: 6px;
+  padding: 14px;
+  color: #c7ecff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+
+.assistant-output {
+  border-left: 3px solid #14d9f4;
+  margin: 10px 0;
+}
+
+.conversation-turn {
+  border-bottom: 1px solid #355269;
+  margin: 14px 0;
+  padding-bottom: 12px;
+}
+
+.conversation-turn summary {
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.new-evidence {
+  border-left: 4px solid #ffe45c;
+  background: #302b1c;
+  padding: 14px;
+  margin: 14px 0;
+}
+
+.lab-muted {
+  color: #b1c6d5;
+}
+
+.lab-good {
+  color: #b8ff36;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
