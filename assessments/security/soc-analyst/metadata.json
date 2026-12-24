@@ -1,0 +1,12 @@
+{
+  "title": "SOC Analyst: Assessment Console",
+  "description": "Randomized security operations assessment with evidence correlation, scoring and downloadable report.",
+  "category": "Security Operations",
+  "tags": [
+    "soc",
+    "assessment",
+    "incident-response",
+    "forensics"
+  ],
+  "type": "assessment"
+}

@@ -1,0 +1,733 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "soc-scan-v1",
+      "family": "scan",
+      "title": "Unusual service probes",
+      "ticket": "You are the on-call analyst. Review the alert queue and determine what evidence supports the activity involving 10.42.7.10. Do not assume that an alert proves compromise.",
+      "classification": "reconnaissance",
+      "confidence": "not-confirmed",
+      "sourceIp": "10.42.7.81",
+      "targetIp": "10.42.7.10",
+      "recommendedAction": "Investigate source and confirm whether scanning was authorized.",
+      "interpretation": "Observed connection attempts across many destination ports; no authenticated access demonstrated.",
+      "records": [
+        {
+          "id": "A1",
+          "source": "Alerts",
+          "time": "09:02",
+          "event": "Unusual service probes",
+          "detail": "Alert on 10.42.7.81 involving 10.42.7.10. Detection requires investigation.",
+          "relevant": true
+        },
+        {
+          "id": "A2",
+          "source": "Alerts",
+          "time": "09:03",
+          "event": "Scheduled endpoint scan",
+          "detail": "Normal antivirus check on 10.42.7.90.",
+          "relevant": false
+        },
+        {
+          "id": "A3",
+          "source": "Alerts",
+          "time": "09:07",
+          "event": "Network time sync",
+          "detail": "Expected NTP synchronization.",
+          "relevant": false
+        },
+        {
+          "id": "N1",
+          "source": "Network",
+          "time": "09:04",
+          "event": "Correlated flow",
+          "detail": "Flow metadata 10.42.7.81 -> 10.42.7.10; investigate context for port scan.",
+          "relevant": true
+        },
+        {
+          "id": "N2",
+          "source": "Network",
+          "time": "09:06",
+          "event": "Routine DNS",
+          "detail": "10.42.7.90 queried approved resolver.",
+          "relevant": false
+        },
+        {
+          "id": "N3",
+          "source": "Network",
+          "time": "09:09",
+          "event": "Backup transfer",
+          "detail": "Scheduled backup to internal storage.",
+          "relevant": false
+        },
+        {
+          "id": "H1",
+          "source": "Host",
+          "time": "09:05",
+          "event": "Host audit trail",
+          "detail": "Observed connection attempts across many destination ports; no authenticated access demonstrated.",
+          "relevant": true
+        },
+        {
+          "id": "H2",
+          "source": "Host",
+          "time": "09:08",
+          "event": "Patch management",
+          "detail": "Signed updates installed on unrelated host.",
+          "relevant": false
+        },
+        {
+          "id": "H3",
+          "source": "Host",
+          "time": "09:11",
+          "event": "Successful user login",
+          "detail": "Unrelated known user signed in from approved workstation.",
+          "relevant": false
+        }
+      ],
+      "keyEvidence": [
+        "A1",
+        "N1",
+        "H1"
+      ]
+    },
+    {
+      "id": "soc-password-v1",
+      "family": "password",
+      "title": "Repeated account failures",
+      "ticket": "You are the on-call analyst. Review the alert queue and determine what evidence supports the activity involving 10.42.7.20. Do not assume that an alert proves compromise.",
+      "classification": "authentication",
+      "confidence": "not-confirmed",
+      "sourceIp": "10.42.7.93",
+      "targetIp": "10.42.7.20",
+      "recommendedAction": "Review authentication controls and monitor the suspicious source.",
+      "interpretation": "Numerous login failures followed by one successful login from a separate known workstation; do not attribute the success to the suspicious host.",
+      "records": [
+        {
+          "id": "A1",
+          "source": "Alerts",
+          "time": "09:02",
+          "event": "Repeated account failures",
+          "detail": "Alert on 10.42.7.93 involving 10.42.7.20. Detection requires investigation.",
+          "relevant": true
+        },
+        {
+          "id": "A2",
+          "source": "Alerts",
+          "time": "09:03",
+          "event": "Scheduled endpoint scan",
+          "detail": "Normal antivirus check on 10.42.7.90.",
+          "relevant": false
+        },
+        {
+          "id": "A3",
+          "source": "Alerts",
+          "time": "09:07",
+          "event": "Network time sync",
+          "detail": "Expected NTP synchronization.",
+          "relevant": false
+        },
+        {
+          "id": "N1",
+          "source": "Network",
+          "time": "09:04",
+          "event": "Correlated flow",
+          "detail": "Flow metadata 10.42.7.93 -> 10.42.7.20; investigate context for password attack.",
+          "relevant": true
+        },
+        {
+          "id": "N2",
+          "source": "Network",
+          "time": "09:06",
+          "event": "Routine DNS",
+          "detail": "10.42.7.90 queried approved resolver.",
+          "relevant": false
+        },
+        {
+          "id": "N3",
+          "source": "Network",
+          "time": "09:09",
+          "event": "Backup transfer",
+          "detail": "Scheduled backup to internal storage.",
+          "relevant": false
+        },
+        {
+          "id": "H1",
+          "source": "Host",
+          "time": "09:05",
+          "event": "Host audit trail",
+          "detail": "Numerous login failures followed by one successful login from a separate known workstation; do not attribute the success to the suspicious host.",
+          "relevant": true
+        },
+        {
+          "id": "H2",
+          "source": "Host",
+          "time": "09:08",
+          "event": "Patch management",
+          "detail": "Signed updates installed on unrelated host.",
+          "relevant": false
+        },
+        {
+          "id": "H3",
+          "source": "Host",
+          "time": "09:11",
+          "event": "Successful user login",
+          "detail": "Unrelated known user signed in from approved workstation.",
+          "relevant": false
+        }
+      ],
+      "keyEvidence": [
+        "A1",
+        "N1",
+        "H1"
+      ]
+    },
+    {
+      "id": "soc-phishing-v1",
+      "family": "phishing",
+      "title": "Suspicious invoice message",
+      "ticket": "You are the on-call analyst. Review the alert queue and determine what evidence supports the activity involving 10.42.7.24. Do not assume that an alert proves compromise.",
+      "classification": "phishing",
+      "confidence": "attempted",
+      "sourceIp": "10.42.7.54",
+      "targetIp": "10.42.7.24",
+      "recommendedAction": "Isolate suspicious attachment and verify endpoint status.",
+      "interpretation": "User opened an attachment; endpoint log shows blocked execution and no confirmed persistence.",
+      "records": [
+        {
+          "id": "A1",
+          "source": "Alerts",
+          "time": "09:02",
+          "event": "Suspicious invoice message",
+          "detail": "Alert on 10.42.7.54 involving 10.42.7.24. Detection requires investigation.",
+          "relevant": true
+        },
+        {
+          "id": "A2",
+          "source": "Alerts",
+          "time": "09:03",
+          "event": "Scheduled endpoint scan",
+          "detail": "Normal antivirus check on 10.42.7.90.",
+          "relevant": false
+        },
+        {
+          "id": "A3",
+          "source": "Alerts",
+          "time": "09:07",
+          "event": "Network time sync",
+          "detail": "Expected NTP synchronization.",
+          "relevant": false
+        },
+        {
+          "id": "N1",
+          "source": "Network",
+          "time": "09:04",
+          "event": "Correlated flow",
+          "detail": "Flow metadata 10.42.7.54 -> 10.42.7.24; investigate context for phishing.",
+          "relevant": true
+        },
+        {
+          "id": "N2",
+          "source": "Network",
+          "time": "09:06",
+          "event": "Routine DNS",
+          "detail": "10.42.7.90 queried approved resolver.",
+          "relevant": false
+        },
+        {
+          "id": "N3",
+          "source": "Network",
+          "time": "09:09",
+          "event": "Backup transfer",
+          "detail": "Scheduled backup to internal storage.",
+          "relevant": false
+        },
+        {
+          "id": "H1",
+          "source": "Host",
+          "time": "09:05",
+          "event": "Host audit trail",
+          "detail": "User opened an attachment; endpoint log shows blocked execution and no confirmed persistence.",
+          "relevant": true
+        },
+        {
+          "id": "H2",
+          "source": "Host",
+          "time": "09:08",
+          "event": "Patch management",
+          "detail": "Signed updates installed on unrelated host.",
+          "relevant": false
+        },
+        {
+          "id": "H3",
+          "source": "Host",
+          "time": "09:11",
+          "event": "Successful user login",
+          "detail": "Unrelated known user signed in from approved workstation.",
+          "relevant": false
+        }
+      ],
+      "keyEvidence": [
+        "A1",
+        "N1",
+        "H1"
+      ]
+    },
+    {
+      "id": "soc-malware-v1",
+      "family": "malware",
+      "title": "Unexpected endpoint process",
+      "ticket": "You are the on-call analyst. Review the alert queue and determine what evidence supports the activity involving 10.42.7.33. Do not assume that an alert proves compromise.",
+      "classification": "malware",
+      "confidence": "suspected",
+      "sourceIp": "10.42.7.66",
+      "targetIp": "10.42.7.33",
+      "recommendedAction": "Isolate endpoint and preserve evidence.",
+      "interpretation": "Endpoint alert and outbound beaconing support suspected malware execution; further forensic validation is needed.",
+      "records": [
+        {
+          "id": "A1",
+          "source": "Alerts",
+          "time": "09:02",
+          "event": "Unexpected endpoint process",
+          "detail": "Alert on 10.42.7.66 involving 10.42.7.33. Detection requires investigation.",
+          "relevant": true
+        },
+        {
+          "id": "A2",
+          "source": "Alerts",
+          "time": "09:03",
+          "event": "Scheduled endpoint scan",
+          "detail": "Normal antivirus check on 10.42.7.90.",
+          "relevant": false
+        },
+        {
+          "id": "A3",
+          "source": "Alerts",
+          "time": "09:07",
+          "event": "Network time sync",
+          "detail": "Expected NTP synchronization.",
+          "relevant": false
+        },
+        {
+          "id": "N1",
+          "source": "Network",
+          "time": "09:04",
+          "event": "Correlated flow",
+          "detail": "Flow metadata 10.42.7.66 -> 10.42.7.33; investigate context for malware.",
+          "relevant": true
+        },
+        {
+          "id": "N2",
+          "source": "Network",
+          "time": "09:06",
+          "event": "Routine DNS",
+          "detail": "10.42.7.90 queried approved resolver.",
+          "relevant": false
+        },
+        {
+          "id": "N3",
+          "source": "Network",
+          "time": "09:09",
+          "event": "Backup transfer",
+          "detail": "Scheduled backup to internal storage.",
+          "relevant": false
+        },
+        {
+          "id": "H1",
+          "source": "Host",
+          "time": "09:05",
+          "event": "Host audit trail",
+          "detail": "Endpoint alert and outbound beaconing support suspected malware execution; further forensic validation is needed.",
+          "relevant": true
+        },
+        {
+          "id": "H2",
+          "source": "Host",
+          "time": "09:08",
+          "event": "Patch management",
+          "detail": "Signed updates installed on unrelated host.",
+          "relevant": false
+        },
+        {
+          "id": "H3",
+          "source": "Host",
+          "time": "09:11",
+          "event": "Successful user login",
+          "detail": "Unrelated known user signed in from approved workstation.",
+          "relevant": false
+        }
+      ],
+      "keyEvidence": [
+        "A1",
+        "N1",
+        "H1"
+      ]
+    },
+    {
+      "id": "soc-exfil-v1",
+      "family": "exfil",
+      "title": "Unusual outbound transfer",
+      "ticket": "You are the on-call analyst. Review the alert queue and determine what evidence supports the activity involving 10.42.7.88. Do not assume that an alert proves compromise.",
+      "classification": "exfiltration",
+      "confidence": "suspected",
+      "sourceIp": "10.42.7.45",
+      "targetIp": "10.42.7.88",
+      "recommendedAction": "Check approved transfers and investigate data access logs.",
+      "interpretation": "Large outbound transfer observed, but payload contents and authorization remain unverified.",
+      "records": [
+        {
+          "id": "A1",
+          "source": "Alerts",
+          "time": "09:02",
+          "event": "Unusual outbound transfer",
+          "detail": "Alert on 10.42.7.45 involving 10.42.7.88. Detection requires investigation.",
+          "relevant": true
+        },
+        {
+          "id": "A2",
+          "source": "Alerts",
+          "time": "09:03",
+          "event": "Scheduled endpoint scan",
+          "detail": "Normal antivirus check on 10.42.7.90.",
+          "relevant": false
+        },
+        {
+          "id": "A3",
+          "source": "Alerts",
+          "time": "09:07",
+          "event": "Network time sync",
+          "detail": "Expected NTP synchronization.",
+          "relevant": false
+        },
+        {
+          "id": "N1",
+          "source": "Network",
+          "time": "09:04",
+          "event": "Correlated flow",
+          "detail": "Flow metadata 10.42.7.45 -> 10.42.7.88; investigate context for data exfiltration.",
+          "relevant": true
+        },
+        {
+          "id": "N2",
+          "source": "Network",
+          "time": "09:06",
+          "event": "Routine DNS",
+          "detail": "10.42.7.90 queried approved resolver.",
+          "relevant": false
+        },
+        {
+          "id": "N3",
+          "source": "Network",
+          "time": "09:09",
+          "event": "Backup transfer",
+          "detail": "Scheduled backup to internal storage.",
+          "relevant": false
+        },
+        {
+          "id": "H1",
+          "source": "Host",
+          "time": "09:05",
+          "event": "Host audit trail",
+          "detail": "Large outbound transfer observed, but payload contents and authorization remain unverified.",
+          "relevant": true
+        },
+        {
+          "id": "H2",
+          "source": "Host",
+          "time": "09:08",
+          "event": "Patch management",
+          "detail": "Signed updates installed on unrelated host.",
+          "relevant": false
+        },
+        {
+          "id": "H3",
+          "source": "Host",
+          "time": "09:11",
+          "event": "Successful user login",
+          "detail": "Unrelated known user signed in from approved workstation.",
+          "relevant": false
+        }
+      ],
+      "keyEvidence": [
+        "A1",
+        "N1",
+        "H1"
+      ]
+    },
+    {
+      "id": "soc-privilege-v1",
+      "family": "privilege",
+      "title": "Unexpected administrator grant",
+      "ticket": "You are the on-call analyst. Review the alert queue and determine what evidence supports the activity involving 10.42.7.12. Do not assume that an alert proves compromise.",
+      "classification": "authorized",
+      "confidence": "not-confirmed",
+      "sourceIp": "10.42.7.72",
+      "targetIp": "10.42.7.12",
+      "recommendedAction": "Verify change ticket and close as authorized if evidence aligns.",
+      "interpretation": "Account was added to an admin group during an approved maintenance window; a change ticket supports authorization.",
+      "records": [
+        {
+          "id": "A1",
+          "source": "Alerts",
+          "time": "09:02",
+          "event": "Unexpected administrator grant",
+          "detail": "Alert on 10.42.7.72 involving 10.42.7.12. Detection requires investigation.",
+          "relevant": true
+        },
+        {
+          "id": "A2",
+          "source": "Alerts",
+          "time": "09:03",
+          "event": "Scheduled endpoint scan",
+          "detail": "Normal antivirus check on 10.42.7.90.",
+          "relevant": false
+        },
+        {
+          "id": "A3",
+          "source": "Alerts",
+          "time": "09:07",
+          "event": "Network time sync",
+          "detail": "Expected NTP synchronization.",
+          "relevant": false
+        },
+        {
+          "id": "N1",
+          "source": "Network",
+          "time": "09:04",
+          "event": "Correlated flow",
+          "detail": "Flow metadata 10.42.7.72 -> 10.42.7.12; investigate context for privilege change.",
+          "relevant": true
+        },
+        {
+          "id": "N2",
+          "source": "Network",
+          "time": "09:06",
+          "event": "Routine DNS",
+          "detail": "10.42.7.90 queried approved resolver.",
+          "relevant": false
+        },
+        {
+          "id": "N3",
+          "source": "Network",
+          "time": "09:09",
+          "event": "Backup transfer",
+          "detail": "Scheduled backup to internal storage.",
+          "relevant": false
+        },
+        {
+          "id": "H1",
+          "source": "Host",
+          "time": "09:05",
+          "event": "Host audit trail",
+          "detail": "Account was added to an admin group during an approved maintenance window; a change ticket supports authorization.",
+          "relevant": true
+        },
+        {
+          "id": "H2",
+          "source": "Host",
+          "time": "09:08",
+          "event": "Patch management",
+          "detail": "Signed updates installed on unrelated host.",
+          "relevant": false
+        },
+        {
+          "id": "H3",
+          "source": "Host",
+          "time": "09:11",
+          "event": "Successful user login",
+          "detail": "Unrelated known user signed in from approved workstation.",
+          "relevant": false
+        }
+      ],
+      "keyEvidence": [
+        "A1",
+        "N1",
+        "H1"
+      ]
+    },
+    {
+      "id": "soc-insider-v1",
+      "family": "insider",
+      "title": "Bulk file access",
+      "ticket": "You are the on-call analyst. Review the alert queue and determine what evidence supports the activity involving 10.42.7.18. Do not assume that an alert proves compromise.",
+      "classification": "authorized",
+      "confidence": "not-confirmed",
+      "sourceIp": "10.42.7.35",
+      "targetIp": "10.42.7.18",
+      "recommendedAction": "Confirm ticket and ensure expected scope.",
+      "interpretation": "Employee accessed many files, but the approved migration ticket explains the pattern.",
+      "records": [
+        {
+          "id": "A1",
+          "source": "Alerts",
+          "time": "09:02",
+          "event": "Bulk file access",
+          "detail": "Alert on 10.42.7.35 involving 10.42.7.18. Detection requires investigation.",
+          "relevant": true
+        },
+        {
+          "id": "A2",
+          "source": "Alerts",
+          "time": "09:03",
+          "event": "Scheduled endpoint scan",
+          "detail": "Normal antivirus check on 10.42.7.90.",
+          "relevant": false
+        },
+        {
+          "id": "A3",
+          "source": "Alerts",
+          "time": "09:07",
+          "event": "Network time sync",
+          "detail": "Expected NTP synchronization.",
+          "relevant": false
+        },
+        {
+          "id": "N1",
+          "source": "Network",
+          "time": "09:04",
+          "event": "Correlated flow",
+          "detail": "Flow metadata 10.42.7.35 -> 10.42.7.18; investigate context for insider activity.",
+          "relevant": true
+        },
+        {
+          "id": "N2",
+          "source": "Network",
+          "time": "09:06",
+          "event": "Routine DNS",
+          "detail": "10.42.7.90 queried approved resolver.",
+          "relevant": false
+        },
+        {
+          "id": "N3",
+          "source": "Network",
+          "time": "09:09",
+          "event": "Backup transfer",
+          "detail": "Scheduled backup to internal storage.",
+          "relevant": false
+        },
+        {
+          "id": "H1",
+          "source": "Host",
+          "time": "09:05",
+          "event": "Host audit trail",
+          "detail": "Employee accessed many files, but the approved migration ticket explains the pattern.",
+          "relevant": true
+        },
+        {
+          "id": "H2",
+          "source": "Host",
+          "time": "09:08",
+          "event": "Patch management",
+          "detail": "Signed updates installed on unrelated host.",
+          "relevant": false
+        },
+        {
+          "id": "H3",
+          "source": "Host",
+          "time": "09:11",
+          "event": "Successful user login",
+          "detail": "Unrelated known user signed in from approved workstation.",
+          "relevant": false
+        }
+      ],
+      "keyEvidence": [
+        "A1",
+        "N1",
+        "H1"
+      ]
+    },
+    {
+      "id": "soc-falsepositive-v1",
+      "family": "falsepositive",
+      "title": "Endpoint alert after update",
+      "ticket": "You are the on-call analyst. Review the alert queue and determine what evidence supports the activity involving 10.42.7.61. Do not assume that an alert proves compromise.",
+      "classification": "benign",
+      "confidence": "not-confirmed",
+      "sourceIp": "10.42.7.61",
+      "targetIp": "10.42.7.61",
+      "recommendedAction": "Document benign alert and tune detection after review.",
+      "interpretation": "New signed software update triggered heuristic detection; hashes match approved package.",
+      "records": [
+        {
+          "id": "A1",
+          "source": "Alerts",
+          "time": "09:02",
+          "event": "Endpoint alert after update",
+          "detail": "Alert on 10.42.7.61 involving 10.42.7.61. Detection requires investigation.",
+          "relevant": true
+        },
+        {
+          "id": "A2",
+          "source": "Alerts",
+          "time": "09:03",
+          "event": "Scheduled endpoint scan",
+          "detail": "Normal antivirus check on 10.42.7.90.",
+          "relevant": false
+        },
+        {
+          "id": "A3",
+          "source": "Alerts",
+          "time": "09:07",
+          "event": "Network time sync",
+          "detail": "Expected NTP synchronization.",
+          "relevant": false
+        },
+        {
+          "id": "N1",
+          "source": "Network",
+          "time": "09:04",
+          "event": "Correlated flow",
+          "detail": "Flow metadata 10.42.7.61 -> 10.42.7.61; investigate context for false positive.",
+          "relevant": true
+        },
+        {
+          "id": "N2",
+          "source": "Network",
+          "time": "09:06",
+          "event": "Routine DNS",
+          "detail": "10.42.7.90 queried approved resolver.",
+          "relevant": false
+        },
+        {
+          "id": "N3",
+          "source": "Network",
+          "time": "09:09",
+          "event": "Backup transfer",
+          "detail": "Scheduled backup to internal storage.",
+          "relevant": false
+        },
+        {
+          "id": "H1",
+          "source": "Host",
+          "time": "09:05",
+          "event": "Host audit trail",
+          "detail": "New signed software update triggered heuristic detection; hashes match approved package.",
+          "relevant": true
+        },
+        {
+          "id": "H2",
+          "source": "Host",
+          "time": "09:08",
+          "event": "Patch management",
+          "detail": "Signed updates installed on unrelated host.",
+          "relevant": false
+        },
+        {
+          "id": "H3",
+          "source": "Host",
+          "time": "09:11",
+          "event": "Successful user login",
+          "detail": "Unrelated known user signed in from approved workstation.",
+          "relevant": false
+        }
+      ],
+      "keyEvidence": [
+        "A1",
+        "N1",
+        "H1"
+      ]
+    }
+  ]
+}

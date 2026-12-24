@@ -1,0 +1,12 @@
+{
+  "title": "SOC Threat Hunting",
+  "description": "Correlate alerts, host logs and network telemetry in a fictional security operations console.",
+  "category": "Security",
+  "tags": [
+    "soc",
+    "threat-hunting",
+    "logs",
+    "incident-response"
+  ],
+  "published": true
+}
