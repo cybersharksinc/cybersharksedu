@@ -1,0 +1,174 @@
+{
+  "id": "cs50x-p5-speller-implementation",
+  "title": "CS50x Speller: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Speller requirements in 7 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/5/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 5",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "speller.c",
+      "starter": "",
+      "template": "#include <cs50.h>\n#include <stdio.h>\n\nint main(void)\n{\n    // Start with the official CS50 distribution code if provided.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Understand hash table",
+      "why": "Preserve dictionary, node, and function signatures. This is one required part of the official Speller assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Preserve dictionary, node, and function signatures."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Understand hash table. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement understand hash table, then test normal and boundary cases. Use the provided hash-table design."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n// node *table[N];\nSTILL TO IMPLEMENT: Use the provided hash-table design."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Implement hash",
+      "why": "Return a valid bucket index for every word. This is one required part of the official Speller assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Return a valid bucket index for every word."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Implement hash. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement implement hash, then test normal and boundary cases. Use case-insensitive behavior."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nunsigned int bucket = hash(word) % N;\nSTILL TO IMPLEMENT: Use case-insensitive behavior."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Load dictionary",
+      "why": "Read words and allocate nodes. This is one required part of the official Speller assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Read words and allocate nodes."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Load dictionary. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement load dictionary, then test normal and boundary cases. Copy each word and insert into bucket chain."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nnode *n = malloc(sizeof(node));\nSTILL TO IMPLEMENT: Copy each word and insert into bucket chain."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Check spelling",
+      "why": "Hash a word and traverse the matching bucket chain. This is one required part of the official Speller assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Hash a word and traverse the matching bucket chain."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Check spelling. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement check spelling, then test normal and boundary cases. Compare without case sensitivity."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nfor (node *cursor = table[index]; cursor != NULL; cursor = cursor->next) { /* ... */ }\nSTILL TO IMPLEMENT: Compare without case sensitivity."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Track dictionary size",
+      "why": "Return the count of successfully loaded words. This is one required part of the official Speller assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Return the count of successfully loaded words."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Track dictionary size. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement track dictionary size, then test normal and boundary cases. Count only loaded entries."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nreturn word_count;\nSTILL TO IMPLEMENT: Count only loaded entries."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Unload memory",
+      "why": "Free every node from every bucket. This is one required part of the official Speller assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Free every node from every bucket."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Unload memory. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement unload memory, then test normal and boundary cases. Avoid leaks and dangling traversal."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nnode *next = cursor->next;\nfree(cursor);\ncursor = next;\nSTILL TO IMPLEMENT: Avoid leaks and dangling traversal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-7",
+      "title": "Verify",
+      "why": "Test dictionary and texts, including missing words. This is one required part of the official Speller assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Test dictionary and texts, including missing words."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Verify. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement verify, then test normal and boundary cases. Use official check50 and valgrind."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n// Test case variations and hash collisions.\nSTILL TO IMPLEMENT: Use official check50 and valgrind."
+          }
+        ]
+      }
+    }
+  ]
+}

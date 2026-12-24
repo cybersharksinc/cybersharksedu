@@ -1,0 +1,153 @@
+{
+  "id": "cs50x-p4-volume-implementation",
+  "title": "CS50x Volume: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Volume requirements in 6 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/4/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 4",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "volume.c",
+      "starter": "",
+      "template": "#include <cs50.h>\n#include <stdio.h>\n\nint main(void)\n{\n    // Start with the official CS50 distribution code if provided.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Read command arguments",
+      "why": "Validate expected input/output filenames and scale factor. This is one required part of the official Volume assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Validate expected input/output filenames and scale factor."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Read command arguments. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement read command arguments, then test normal and boundary cases. Follow the official CLI contract."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif (argc != 4) { return 1; }\nSTILL TO IMPLEMENT: Follow the official CLI contract."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Open binary files",
+      "why": "Open input for reading and output for writing in binary mode. This is one required part of the official Volume assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Open input for reading and output for writing in binary mode."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Open binary files. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement open binary files, then test normal and boundary cases. Handle failures and close files."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nFILE *input = fopen(argv[1], \"rb\");\nFILE *output = fopen(argv[2], \"wb\");\nSTILL TO IMPLEMENT: Handle failures and close files."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Copy WAV header",
+      "why": "Preserve the 44-byte header exactly. This is one required part of the official Volume assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Preserve the 44-byte header exactly."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Copy WAV header. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement copy wav header, then test normal and boundary cases. Do not scale header bytes."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nuint8_t header[44];\nfread(header, sizeof(uint8_t), 44, input);\nfwrite(header, sizeof(uint8_t), 44, output);\nSTILL TO IMPLEMENT: Do not scale header bytes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Read audio samples",
+      "why": "Process 16-bit samples, not single bytes. This is one required part of the official Volume assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Process 16-bit samples, not single bytes."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Read audio samples. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement read audio samples, then test normal and boundary cases. Respect sample size."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nint16_t buffer;\nwhile (fread(&buffer, sizeof(buffer), 1, input) == 1) { /* ... */ }\nSTILL TO IMPLEMENT: Respect sample size."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Apply scaling",
+      "why": "Scale each sample by the requested factor. This is one required part of the official Volume assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Scale each sample by the requested factor."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Apply scaling. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement apply scaling, then test normal and boundary cases. Write each modified sample."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nbuffer = (int16_t) (buffer * factor);\nSTILL TO IMPLEMENT: Write each modified sample."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Verify output",
+      "why": "Confirm header and output file length remain valid. This is one required part of the official Volume assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Confirm header and output file length remain valid."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Verify output. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement verify output, then test normal and boundary cases. Test with official WAV files in Codespaces."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nfclose(input);\nfclose(output);\nSTILL TO IMPLEMENT: Test with official WAV files in Codespaces."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "cs50x-p7-movies-implementation",
+  "title": "CS50x Movies: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Movies requirements in 6 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/7/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 7",
+    "SQL"
+  ],
+  "languages": {
+    "sql": {
+      "filename": "movies.sql",
+      "starter": "",
+      "template": "-- Write and run the official numbered SQL queries in CS50 Codespaces.\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Inspect tables",
+      "why": "Identify movies, people, stars, directors, ratings. This is one required part of the official Movies assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Identify movies, people, stars, directors, ratings."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Inspect tables. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement inspect tables, then test normal and boundary cases. Use official movies.db."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT name FROM sqlite_master WHERE type = 'table';\nSTILL TO IMPLEMENT: Use official movies.db."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Filter and order",
+      "why": "Use WHERE, ORDER BY, LIMIT. This is one required part of the official Movies assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Use WHERE, ORDER BY, LIMIT."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Filter and order. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement filter and order, then test normal and boundary cases. Adapt to each prompt."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT title FROM movies WHERE year = 2000;\nSTILL TO IMPLEMENT: Adapt to each prompt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Join related tables",
+      "why": "Connect records through matching IDs. This is one required part of the official Movies assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Connect records through matching IDs."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Join related tables. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement join related tables, then test normal and boundary cases. Choose correct join keys."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT title FROM movies JOIN ratings ON movies.id = ratings.movie_id;\nSTILL TO IMPLEMENT: Choose correct join keys."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Aggregate results",
+      "why": "Use COUNT, AVG, DISTINCT as requested. This is one required part of the official Movies assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Use COUNT, AVG, DISTINCT as requested."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Aggregate results. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement aggregate results, then test normal and boundary cases. Check duplicate rows after joins."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT COUNT(*) FROM movies WHERE year = 2000;\nSTILL TO IMPLEMENT: Check duplicate rows after joins."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Subqueries",
+      "why": "Use nested queries for related people/movies. This is one required part of the official Movies assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Use nested queries for related people/movies."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Subqueries. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement subqueries, then test normal and boundary cases. Use actual assignment values."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT id FROM people WHERE name = 'Example';\nSTILL TO IMPLEMENT: Use actual assignment values."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Verify each query",
+      "why": "Keep numbered SQL files and run official checks. This is one required part of the official Movies assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Keep numbered SQL files and run official checks."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Verify each query. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement verify each query, then test normal and boundary cases. Compare expected columns and ordering."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n-- Use sqlite3 movies.db\nSTILL TO IMPLEMENT: Compare expected columns and ordering."
+          }
+        ]
+      }
+    }
+  ]
+}

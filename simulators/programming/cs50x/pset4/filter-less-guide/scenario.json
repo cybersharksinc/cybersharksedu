@@ -1,0 +1,153 @@
+{
+  "id": "cs50x-p4-filter-less-implementation",
+  "title": "CS50x Filter (Less): Assignment Implementation Guide",
+  "description": "Follow the real CS50x Filter (Less) requirements in 6 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/4/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 4",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "filter-less.c",
+      "starter": "",
+      "template": "#include <cs50.h>\n#include <stdio.h>\n\nint main(void)\n{\n    // Start with the official CS50 distribution code if provided.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Review distribution interface",
+      "why": "Preserve the supplied image structure and function signatures. This is one required part of the official Filter (Less) assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Preserve the supplied image structure and function signatures."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Review distribution interface. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement review distribution interface, then test normal and boundary cases. Implement helpers in the distributed helpers.c."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n// RGBTRIPLE image[height][width]\nSTILL TO IMPLEMENT: Implement helpers in the distributed helpers.c."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Grayscale",
+      "why": "Average each pixel\u2019s three channels and round correctly. This is one required part of the official Filter (Less) assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Average each pixel\u2019s three channels and round correctly."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Grayscale. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement grayscale, then test normal and boundary cases. Assign gray to all three channels."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nint gray = round((pixel.rgbtRed + pixel.rgbtGreen + pixel.rgbtBlue) / 3.0);\nSTILL TO IMPLEMENT: Assign gray to all three channels."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Sepia",
+      "why": "Apply the given weighted color formulas. This is one required part of the official Filter (Less) assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Apply the given weighted color formulas."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Sepia. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement sepia, then test normal and boundary cases. Calculate other channels from ORIGINAL values and cap at 255."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nint red = round(.393 * r + .769 * g + .189 * b);\nSTILL TO IMPLEMENT: Calculate other channels from ORIGINAL values and cap at 255."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Reflect",
+      "why": "Swap pixels horizontally within each row. This is one required part of the official Filter (Less) assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Swap pixels horizontally within each row."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Reflect. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement reflect, then test normal and boundary cases. Only iterate halfway across each row."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nRGBTRIPLE temp = image[i][j];\nimage[i][j] = image[i][width - 1 - j];\nSTILL TO IMPLEMENT: Only iterate halfway across each row."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Blur",
+      "why": "Average valid neighbors from an unmodified snapshot. This is one required part of the official Filter (Less) assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Average valid neighbors from an unmodified snapshot."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Blur. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement blur, then test normal and boundary cases. Handle edges and corners without out-of-bounds access."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nRGBTRIPLE copy[height][width];\nSTILL TO IMPLEMENT: Handle edges and corners without out-of-bounds access."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Verify filters",
+      "why": "Run each filter against tiny images and official check50. This is one required part of the official Filter (Less) assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Run each filter against tiny images and official check50."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Verify filters. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement verify filters, then test normal and boundary cases. Do not let blur reuse already changed neighbors."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n// Test a 1x1, 2x2, and 3x3 image.\nSTILL TO IMPLEMENT: Do not let blur reuse already changed neighbors."
+          }
+        ]
+      }
+    }
+  ]
+}

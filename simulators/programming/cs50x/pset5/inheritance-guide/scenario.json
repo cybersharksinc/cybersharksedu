@@ -1,0 +1,174 @@
+{
+  "id": "cs50x-p5-inheritance-implementation",
+  "title": "CS50x Inheritance: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Inheritance requirements in 7 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/5/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 5",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "inheritance.c",
+      "starter": "",
+      "template": "#include <cs50.h>\n#include <stdio.h>\n\nint main(void)\n{\n    // Start with the official CS50 distribution code if provided.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Inspect family structure",
+      "why": "Identify parents and alleles in the supplied person struct. This is one required part of the official Inheritance assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Identify parents and alleles in the supplied person struct."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Inspect family structure. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement inspect family structure, then test normal and boundary cases. Preserve provided constants and interfaces."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n// person *parents[2]; char alleles[2];\nSTILL TO IMPLEMENT: Preserve provided constants and interfaces."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Allocate family member",
+      "why": "Use heap allocation for each person. This is one required part of the official Inheritance assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Use heap allocation for each person."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Allocate family member. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement allocate family member, then test normal and boundary cases. Check allocation success."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nperson *p = malloc(sizeof(person));\nSTILL TO IMPLEMENT: Check allocation success."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Build recursive parents",
+      "why": "For non-base generations, recursively create both parents. This is one required part of the official Inheritance assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: For non-base generations, recursively create both parents."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Build recursive parents. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement build recursive parents, then test normal and boundary cases. Build second parent too."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\np->parents[0] = create_family(generations - 1);\nSTILL TO IMPLEMENT: Build second parent too."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Inherit alleles",
+      "why": "Choose one allele at random from each parent. This is one required part of the official Inheritance assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Choose one allele at random from each parent."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Inherit alleles. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement inherit alleles, then test normal and boundary cases. Inherit second allele from second parent."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\np->alleles[0] = p->parents[0]->alleles[rand() % 2];\nSTILL TO IMPLEMENT: Inherit second allele from second parent."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Base generation",
+      "why": "At generation one, parents are null and alleles are random. This is one required part of the official Inheritance assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: At generation one, parents are null and alleles are random."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Base generation. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement base generation, then test normal and boundary cases. Use provided random_allele helper."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\np->parents[0] = NULL;\np->parents[1] = NULL;\nSTILL TO IMPLEMENT: Use provided random_allele helper."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Free entire tree",
+      "why": "Recursively free parents before current person. This is one required part of the official Inheritance assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Recursively free parents before current person."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Free entire tree. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement free entire tree, then test normal and boundary cases. Avoid double frees and leaks."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif (p == NULL) { return; }\nSTILL TO IMPLEMENT: Avoid double frees and leaks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-7",
+      "title": "Verify",
+      "why": "Run with multiple generations and memory checks. This is one required part of the official Inheritance assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Run with multiple generations and memory checks."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Verify. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement verify, then test normal and boundary cases. Check recursion base cases."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n// Use valgrind in Codespaces when available.\nSTILL TO IMPLEMENT: Check recursion base cases."
+          }
+        ]
+      }
+    }
+  ]
+}

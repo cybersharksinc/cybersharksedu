@@ -1,0 +1,174 @@
+{
+  "id": "cs50x-p6-readability-implementation",
+  "title": "CS50x Readability (Python): Assignment Implementation Guide",
+  "description": "Follow the real CS50x Readability (Python) requirements in 7 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/6/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 6",
+    "PYTHON"
+  ],
+  "languages": {
+    "python": {
+      "filename": "readability.py",
+      "starter": "",
+      "template": "# Read text, compute Coleman-Liau index, and print grade.\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Read passage",
+      "why": "Accept a complete string. This is one required part of the official Readability (Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Accept a complete string."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Read passage. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement read passage, then test normal and boundary cases. Preserve spaces/punctuation."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\ntext = input(\"Text: \")\nSTILL TO IMPLEMENT: Preserve spaces/punctuation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Count letters",
+      "why": "Count alphabetic characters. This is one required part of the official Readability (Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Count alphabetic characters."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Count letters. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement count letters, then test normal and boundary cases. Ignore punctuation and spaces."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nletters = sum(ch.isalpha() for ch in text)\nSTILL TO IMPLEMENT: Ignore punctuation and spaces."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Count words",
+      "why": "Follow the assignment\u2019s word-count convention. This is one required part of the official Readability (Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Follow the assignment\u2019s word-count convention."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Count words. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement count words, then test normal and boundary cases. Check assumptions about whitespace."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nwords = len(text.split())\nSTILL TO IMPLEMENT: Check assumptions about whitespace."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Count sentences",
+      "why": "Count terminal punctuation. This is one required part of the official Readability (Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Count terminal punctuation."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Count sentences. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement count sentences, then test normal and boundary cases. Match assignment requirements."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nsentences = sum(ch in \".!?\" for ch in text)\nSTILL TO IMPLEMENT: Match assignment requirements."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Compute index",
+      "why": "Use float division and Coleman-Liau formula. This is one required part of the official Readability (Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Use float division and Coleman-Liau formula."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Compute index. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement compute index, then test normal and boundary cases. Calculate and round grade."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nL = letters / words * 100\nS = sentences / words * 100\nSTILL TO IMPLEMENT: Calculate and round grade."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Print category",
+      "why": "Match the required grade bands. This is one required part of the official Readability (Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Match the required grade bands."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Print category. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement print category, then test normal and boundary cases. Print exact required strings."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\ngrade = round(0.0588 * L - 0.296 * S - 15.8)\nSTILL TO IMPLEMENT: Print exact required strings."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-7",
+      "title": "Test",
+      "why": "Try mixed punctuation and short/long samples. This is one required part of the official Readability (Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Try mixed punctuation and short/long samples."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Test. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement test, then test normal and boundary cases. Run check50."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n# Test 1, 16, and boundary grades.\nSTILL TO IMPLEMENT: Run check50."
+          }
+        ]
+      }
+    }
+  ]
+}

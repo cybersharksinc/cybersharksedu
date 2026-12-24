@@ -1,0 +1,6 @@
+{
+  "title": "Flask: Request Lifecycle Debugger",
+  "description": "Trace HTTP requests through route matching, Python logic, templates, validation, and redirects.",
+  "tags": ["CS50x", "Flask", "Programming", "HTTP", "Guided"],
+  "category": "Programming"
+}

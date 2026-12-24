@@ -1,0 +1,205 @@
+{
+  "id": "cs50x-p2-scrabble-guide",
+  "title": "CS50x Scrabble: Complete Implementation Guide",
+  "description": "CS50x Scrabble implementation guide: complete assignment requirements, objective-specific hints, and CS50-style C snippets. This guide assumes arrays were introduced in the Crawl lesson.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/2/",
+  "hideSolution": true,
+  "validationNotice": "Each final hint is an implementation example, NOT a completed objective or full program. Integrate the technique into the supplied Scrabble starter, complete the remaining logic, and verify using both Cybersharks tests and official check50 in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 2",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "scrabble-guide.c",
+      "starter": "",
+      "template": "#include <cs50.h>\n#include <ctype.h>\n#include <stdio.h>\n#include <string.h>\n\n// Scoring values provided for the assignment.\nint POINTS[] = {1, 3, 3, 2, 1, 4, 2, 4, 1, 8, 5, 1, 3, 1, 1, 3, 10, 1, 1, 1, 1, 4, 4, 8, 4, 10};\n\nint compute_score(string word);\n\nint main(void)\n{\n    // Read two words, compute scores, and print the winner.\n    return 0;\n}\n\nint compute_score(string word)\n{\n    // Calculate the word score and return it.\n    return 0;\n}\n",
+      "tests": [
+        {
+          "name": "Tie",
+          "input": "A\nA\n",
+          "expected": "Tie!"
+        },
+        {
+          "name": "Player 1",
+          "input": "Z\nA\n",
+          "expected": "Player 1 wins!"
+        },
+        {
+          "name": "Player 2",
+          "input": "A\nZ\n",
+          "expected": "Player 2 wins!"
+        },
+        {
+          "name": "Case insensitive",
+          "input": "z\nZ\n",
+          "expected": "Tie!"
+        },
+        {
+          "name": "Punctuation ignored",
+          "input": "A!\nA\n",
+          "expected": "Tie!"
+        },
+        {
+          "name": "Word score",
+          "input": "QUIZ\nCAT\n",
+          "expected": "Player 1 wins!"
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Understand the provided POINTS array and compute_score signature",
+      "why": "Scrabble provides letter values and a function to complete; preserve the given interface.",
+      "hints": {
+        "c": [
+          {
+            "text": "The distribution code supplies POINTS, an integer array with one entry for each letter A through Z. Your task is to use it, not recreate the values."
+          },
+          {
+            "text": "An array element is accessed with square brackets. A is index 0, B is index 1, and Z is index 25. The array and its indices are separate from the characters in a string."
+          },
+          {
+            "text": "In compute_score, derive a zero-based index for each alphabetic character, then read POINTS[index]. Guard against punctuation before accessing the array."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: Array declaration and indexing in CS50-style C (NOT the full Scrabble solution):\n#include <cs50.h>\n#include <stdio.h>\n\nint main(void)\n{\n    int sample_points[] = {4, 7, 2};\n    int first = sample_points[0];\n    sample_points[1] = 9;\n    for (int i = 0; i < 3; i++)\n    {\n        printf(\"%i\\n\", sample_points[i]);\n    }\n    printf(\"First: %i\\n\", first);\n}\nSTILL TO IMPLEMENT: Keep the supplied 26-element POINTS array; map word letters to indices, add their points, and return the total."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Read both players’ words",
+      "why": "Collect the two words before calculating scores.",
+      "hints": {
+        "c": [
+          {
+            "text": "Each player supplies a word."
+          },
+          {
+            "text": "Use the CS50 string input function from the supplied starter."
+          },
+          {
+            "text": "Store Player 1 and Player 2 separately."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\nstring first = get_string(\"Player 1: \");\nstring second = get_string(\"Player 2: \");\nSTILL TO IMPLEMENT: Use those variables in the score calculations; retain the official prompts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Iterate over each word character",
+      "why": "A score must consider every letter, not only the first.",
+      "hints": {
+        "c": [
+          {
+            "text": "Your CS50 string is indexed by character. The function must consider every character in the input word."
+          },
+          {
+            "text": "Use strlen(word) as the loop bound and word[i] to read the current character."
+          },
+          {
+            "text": "Inside compute_score, loop over word, then check each character before mapping it to the POINTS array."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: Traverse a CS50 string (NOT the full Scrabble solution):\n#include <cs50.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    string word = get_string(\"Word: \");\n    for (int i = 0, n = strlen(word); i < n; i++)\n    {\n        printf(\"Character %i: %c\\n\", i, word[i]);\n    }\n}\nSTILL TO IMPLEMENT: In compute_score, validate each character and use the POINTS array to accumulate a numeric score."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Convert letters to safe score indices",
+      "why": "Map A/a to 0 through Z/z to 25; ignore punctuation.",
+      "hints": {
+        "c": [
+          {
+            "text": "A character is not itself a valid POINTS array index. The index must be between 0 and 25."
+          },
+          {
+            "text": "Use isalpha to ignore punctuation. Convert valid letters to uppercase before subtracting the character A."
+          },
+          {
+            "text": "A maps to 0 because A minus A is 0; C maps to 2. Access POINTS[index] only after checking that the character is alphabetic."
+          },
+          {
+            "text": "IMPLEMENTATION SNIPPET: Letter-to-index conversion for a single character (NOT the full Scrabble solution):\n#include <ctype.h>\n\nchar letter = word[i];\nif (isalpha((unsigned char) letter))\n{\n    int index = toupper((unsigned char) letter) - 'A';\n    int letter_points = POINTS[index];\n    // Add letter_points to the running score.\n}\nSTILL TO IMPLEMENT: Place this logic in a working traversal loop, accumulate all letter scores, and return the total."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Return each word score",
+      "why": "The helper must return a numeric score for the entire word.",
+      "hints": {
+        "c": [
+          {
+            "text": "compute_score must return a single integer for the entire word, not one value per character."
+          },
+          {
+            "text": "Start total at zero. Add the points of each valid letter inside the loop."
+          },
+          {
+            "text": "Return total after the loop finishes. Returning inside the loop stops scoring early."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: Accumulator pattern (NOT the full Scrabble solution):\nint values[] = {2, 5, 1};\nint total = 0;\nfor (int i = 0; i < 3; i++)\n{\n    total += values[i];\n}\n// total is now 8\nSTILL TO IMPLEMENT: Replace this sample array with letter-by-letter lookup using POINTS, and return the accumulated score from compute_score."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Compare player scores and print the required outcome",
+      "why": "The assignment needs Player 1, Player 2, or Tie, depending on totals.",
+      "hints": {
+        "c": [
+          {
+            "text": "Two integers can be compared with if / else if / else."
+          },
+          {
+            "text": "Call compute_score once per player."
+          },
+          {
+            "text": "Equal totals need a separate branch."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\nif (score1 > score2)\n{\n    printf(\"Player 1 wins!\\n\");\n}\nSTILL TO IMPLEMENT: Add the Player 2 and Tie branches and preserve exact required output."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-7",
+      "title": "Run complete tests and transfer to Codespaces",
+      "why": "A correct program handles punctuation, case, ties, and normal words.",
+      "hints": {
+        "c": [
+          {
+            "text": "A passing sample is not sufficient."
+          },
+          {
+            "text": "Try mixed case, punctuation, both winner directions, and ties."
+          },
+          {
+            "text": "Use the IDE tests, then official check50."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\n// Example additional test input:\n// Question!\n// Question!\n// Expected: Tie!\nSTILL TO IMPLEMENT: Debug any failures; run the official tests before submitting."
+          }
+        ]
+      }
+    }
+  ]
+}

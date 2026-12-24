@@ -1,0 +1,195 @@
+{
+  "id": "cs50x-p9-finance-implementation",
+  "title": "CS50x Finance: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Finance requirements in 8 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/9/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 9",
+    "PYTHON"
+  ],
+  "languages": {
+    "python": {
+      "filename": "finance.py",
+      "starter": "",
+      "template": "# Use the official CS50 distribution code when provided.\n\ndef main():\n    pass\n\nif __name__ == \"__main__\":\n    main()\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Inspect supplied project",
+      "why": "Map app.py, helpers.py, templates, users and transactions. This is one required part of the official Finance assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Map app.py, helpers.py, templates, users and transactions."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Inspect supplied project. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement inspect supplied project, then test normal and boundary cases. Preserve distributed authentication infrastructure."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n@login_required\ndef index():\n    pass\nSTILL TO IMPLEMENT: Preserve distributed authentication infrastructure."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Quote stock",
+      "why": "Validate symbol and use supplied lookup helper. This is one required part of the official Finance assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Validate symbol and use supplied lookup helper."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Quote stock. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement quote stock, then test normal and boundary cases. Handle missing symbol."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nquote = lookup(symbol)\nSTILL TO IMPLEMENT: Handle missing symbol."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Buy shares",
+      "why": "Validate positive integer quantity and available cash. This is one required part of the official Finance assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Validate positive integer quantity and available cash."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Buy shares. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement buy shares, then test normal and boundary cases. Use server-side validation."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nshares = request.form.get(\"shares\")\nSTILL TO IMPLEMENT: Use server-side validation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Record transaction",
+      "why": "Insert transaction and update account cash atomically. This is one required part of the official Finance assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Insert transaction and update account cash atomically."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Record transaction. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement record transaction, then test normal and boundary cases. Use parameterized queries and proper values."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\ndb.execute(\"INSERT INTO transactions (...) VALUES (...)\")\nSTILL TO IMPLEMENT: Use parameterized queries and proper values."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Display portfolio",
+      "why": "Aggregate holdings, cash and current prices. This is one required part of the official Finance assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Aggregate holdings, cash and current prices."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Display portfolio. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement display portfolio, then test normal and boundary cases. Compute current values."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nrows = db.execute(\"SELECT symbol, SUM(shares) AS total FROM transactions GROUP BY symbol\")\nSTILL TO IMPLEMENT: Compute current values."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Sell shares",
+      "why": "Check ownership and quantity before writing sale. This is one required part of the official Finance assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Check ownership and quantity before writing sale."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Sell shares. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement sell shares, then test normal and boundary cases. Update cash and transaction history."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif shares_to_sell > owned:\n    return apology(\"not enough shares\")\nSTILL TO IMPLEMENT: Update cash and transaction history."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-7",
+      "title": "Transaction history",
+      "why": "Show prior buys and sells with timestamps. This is one required part of the official Finance assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Show prior buys and sells with timestamps."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Transaction history. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement transaction history, then test normal and boundary cases. Render chronological rows."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT symbol, shares, price, transacted FROM transactions\nSTILL TO IMPLEMENT: Render chronological rows."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-8",
+      "title": "Test security and flow",
+      "why": "Test unauthorized requests, invalid forms, balances and redirects. This is one required part of the official Finance assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Test unauthorized requests, invalid forms, balances and redirects."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Test security and flow. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement test security and flow, then test normal and boundary cases. Use official check50 and manual browser testing."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n@login_required\nSTILL TO IMPLEMENT: Use official check50 and manual browser testing."
+          }
+        ]
+      }
+    }
+  ]
+}

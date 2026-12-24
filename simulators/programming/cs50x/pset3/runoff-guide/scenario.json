@@ -1,0 +1,216 @@
+{
+  "id": "cs50x-p3-runoff-implementation",
+  "title": "CS50x Runoff: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Runoff requirements in 9 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/3/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 3",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "runoff.c",
+      "starter": "",
+      "template": "#include <cs50.h>\n#include <stdio.h>\n\nint main(void)\n{\n    // Start with the official CS50 distribution code if provided.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Inspect supplied structures",
+      "why": "Preserve candidates, preferences, and constants from distribution code. This is one required part of the official Runoff assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Preserve candidates, preferences, and constants from distribution code."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Inspect supplied structures. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement inspect supplied structures, then test normal and boundary cases. Do not replace the official main function."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n// candidates[i].name; candidates[i].votes; candidates[i].eliminated\nSTILL TO IMPLEMENT: Do not replace the official main function."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Record voter preferences",
+      "why": "vote(voter, rank, name) searches candidate names and stores an index. This is one required part of the official Runoff assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: vote(voter, rank, name) searches candidate names and stores an index."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Record voter preferences. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement record voter preferences, then test normal and boundary cases. Return false for invalid names."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\npreferences[voter][rank] = i;\nSTILL TO IMPLEMENT: Return false for invalid names."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Reset round totals",
+      "why": "Each tabulation begins with zero votes. This is one required part of the official Runoff assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Each tabulation begins with zero votes."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Reset round totals. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement reset round totals, then test normal and boundary cases. Do not reset eliminated flags."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nfor (int i = 0; i < candidate_count; i++) { candidates[i].votes = 0; }\nSTILL TO IMPLEMENT: Do not reset eliminated flags."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Tabulate first active choice",
+      "why": "Each voter contributes one vote to the highest-ranked non-eliminated candidate. This is one required part of the official Runoff assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Each voter contributes one vote to the highest-ranked non-eliminated candidate."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Tabulate first active choice. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement tabulate first active choice, then test normal and boundary cases. Stop after counting one candidate per voter."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nint choice = preferences[voter][rank];\nif (!candidates[choice].eliminated) { /* tally */ }\nSTILL TO IMPLEMENT: Stop after counting one candidate per voter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Detect majority winner",
+      "why": "A candidate needs strictly more than half the voter count. This is one required part of the official Runoff assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: A candidate needs strictly more than half the voter count."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Detect majority winner. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement detect majority winner, then test normal and boundary cases. Print the correct name and return true."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif (candidates[i].votes > voter_count / 2) { /* winner */ }\nSTILL TO IMPLEMENT: Print the correct name and return true."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Find minimum",
+      "why": "Determine smallest vote total among active candidates. This is one required part of the official Runoff assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Determine smallest vote total among active candidates."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Find minimum. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement find minimum, then test normal and boundary cases. Return the minimum."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif (!candidates[i].eliminated && candidates[i].votes < min) { min = candidates[i].votes; }\nSTILL TO IMPLEMENT: Return the minimum."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-7",
+      "title": "Detect tie",
+      "why": "A tie occurs if every remaining candidate has the minimum. This is one required part of the official Runoff assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: A tie occurs if every remaining candidate has the minimum."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Detect tie. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement detect tie, then test normal and boundary cases. Return true only if no active candidate differs."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif (!candidates[i].eliminated && candidates[i].votes != min) { return false; }\nSTILL TO IMPLEMENT: Return true only if no active candidate differs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-8",
+      "title": "Eliminate minimum candidates",
+      "why": "Mark each non-eliminated candidate at the minimum. This is one required part of the official Runoff assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Mark each non-eliminated candidate at the minimum."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Eliminate minimum candidates. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement eliminate minimum candidates, then test normal and boundary cases. Preserve all other candidate states."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif (!candidates[i].eliminated && candidates[i].votes == min) { candidates[i].eliminated = true; }\nSTILL TO IMPLEMENT: Preserve all other candidate states."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-9",
+      "title": "Integration test",
+      "why": "Run several rounds, including transfers and ties. This is one required part of the official Runoff assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Run several rounds, including transfers and ties."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Integration test. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement integration test, then test normal and boundary cases. Use official check50 for the complete distribution program."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n// Test: candidate eliminated, preferences transfer next round.\nSTILL TO IMPLEMENT: Use official check50 for the complete distribution program."
+          }
+        ]
+      }
+    }
+  ]
+}

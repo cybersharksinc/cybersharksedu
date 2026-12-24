@@ -1,0 +1,153 @@
+{
+  "id": "cs50x-p4-recover-implementation",
+  "title": "CS50x Recover: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Recover requirements in 6 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/4/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 4",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "recover.c",
+      "starter": "",
+      "template": "#include <cs50.h>\n#include <stdio.h>\n\nint main(void)\n{\n    // Start with the official CS50 distribution code if provided.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Open forensic image",
+      "why": "Accept exactly one image filename and open binary. This is one required part of the official Recover assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Accept exactly one image filename and open binary."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Open forensic image. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement open forensic image, then test normal and boundary cases. Validate argument count and open errors."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nFILE *raw = fopen(argv[1], \"rb\");\nSTILL TO IMPLEMENT: Validate argument count and open errors."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Read blocks",
+      "why": "Read 512-byte blocks until end of file. This is one required part of the official Recover assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Read 512-byte blocks until end of file."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Read blocks. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement read blocks, then test normal and boundary cases. Keep block boundaries intact."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nuint8_t buffer[512];\nwhile (fread(buffer, 1, 512, raw) == 512) { /* ... */ }\nSTILL TO IMPLEMENT: Keep block boundaries intact."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Identify JPEG headers",
+      "why": "Check the four-byte JPEG signature pattern. This is one required part of the official Recover assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Check the four-byte JPEG signature pattern."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Identify JPEG headers. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement identify jpeg headers, then test normal and boundary cases. Check all required bytes."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nbool start = buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0;\nSTILL TO IMPLEMENT: Check all required bytes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Start output files",
+      "why": "On each new header, close the old file and open a numbered JPEG. This is one required part of the official Recover assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: On each new header, close the old file and open a numbered JPEG."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Start output files. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement start output files, then test normal and boundary cases. Use zero-padded sequential names."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nsprintf(filename, \"%03i.jpg\", image_number);\nSTILL TO IMPLEMENT: Use zero-padded sequential names."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Write JPEG blocks",
+      "why": "Write blocks only when a JPEG is active. This is one required part of the official Recover assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Write blocks only when a JPEG is active."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Write JPEG blocks. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement write jpeg blocks, then test normal and boundary cases. Continue until the next header."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif (output != NULL) { fwrite(buffer, 1, 512, output); }\nSTILL TO IMPLEMENT: Continue until the next header."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Close and validate",
+      "why": "Close files and compare recovered images with official fixtures. This is one required part of the official Recover assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Close files and compare recovered images with official fixtures."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Close and validate. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement close and validate, then test normal and boundary cases. Run official tests in Codespaces."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif (output != NULL) { fclose(output); }\nSTILL TO IMPLEMENT: Run official tests in Codespaces."
+          }
+        ]
+      }
+    }
+  ]
+}

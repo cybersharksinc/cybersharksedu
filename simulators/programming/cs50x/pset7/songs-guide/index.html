@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cybersharks | CS50x Coding Companion</title>
+    <meta name="cs-reference-label" content="Programming Reference">
+    <meta name="cs-reference-url" content="resources/references/programming/index.html">
+  </head>
+  <body data-cs-engine="coding">
+    <div id="cs-code-lab"></div>
+    <script>
+      (() => {
+        const marker = '/simulators/';
+        const index = location.pathname.indexOf(marker);
+        const base = index >= 0 ? location.pathname.slice(0, index + 1) : '/';
+        const assets = base + 'assets/simulators/';
+        const style = document.createElement('link');
+        style.rel = 'stylesheet';
+        style.href = assets + 'coding/code-lab.css';
+        document.head.append(style);
+        for (const file of ['loader.js', 'coding/code-lab.js']) {
+          const script = document.createElement('script');
+          script.src = assets + file;
+          script.defer = true;
+          document.head.append(script);
+        }
+      })();
+    </script>
+  </body>
+</html>

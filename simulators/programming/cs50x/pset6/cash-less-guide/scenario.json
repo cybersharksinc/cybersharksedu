@@ -1,0 +1,143 @@
+{
+  "id": "cs50x-p6-cash-less-implementation",
+  "title": "CS50x Cash (Less, Python): Assignment Implementation Guide",
+  "description": "Follow the real CS50x Cash (Less, Python) requirements in 5 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/6/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. This guide can run a limited set of browser tests; passing them does not replace check50.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 6",
+    "PYTHON"
+  ],
+  "languages": {
+    "python": {
+      "filename": "cash-less.py",
+      "starter": "",
+      "template": "# Prompt for change owed and calculate the fewest coins.\n",
+      "tests": [
+        {
+          "name": "One quarter",
+          "input": "0.25\n",
+          "expected": "1"
+        },
+        {
+          "name": "41 cents",
+          "input": "0.41\n",
+          "expected": "4"
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Read change owed",
+      "why": "Get a positive amount in dollars. This is one required part of the official Cash (Less, Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Get a positive amount in dollars."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Read change owed. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement read change owed, then test normal and boundary cases. Reject negative inputs."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\namount = float(input(\"Change owed: \"))\nSTILL TO IMPLEMENT: Reject negative inputs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Convert to cents",
+      "why": "Avoid repeated floating-point arithmetic. This is one required part of the official Cash (Less, Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Avoid repeated floating-point arithmetic."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Convert to cents. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement convert to cents, then test normal and boundary cases. Use integer cents for the calculation."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\ncents = round(amount * 100)\nSTILL TO IMPLEMENT: Use integer cents for the calculation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Count quarters",
+      "why": "Use integer division and remainder. This is one required part of the official Cash (Less, Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Use integer division and remainder."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Count quarters. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement count quarters, then test normal and boundary cases. Accumulate number of coins."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nquarters = cents // 25\ncents %= 25\nSTILL TO IMPLEMENT: Accumulate number of coins."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Count remaining coins",
+      "why": "Process dimes, nickels and pennies. This is one required part of the official Cash (Less, Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Process dimes, nickels and pennies."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Count remaining coins. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement count remaining coins, then test normal and boundary cases. Finish other denominations."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\ndimes = cents // 10\ncents %= 10\nSTILL TO IMPLEMENT: Finish other denominations."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Print count",
+      "why": "Print the minimum coin total. This is one required part of the official Cash (Less, Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Print the minimum coin total."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Print count. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement print count, then test normal and boundary cases. Test representative values."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nprint(total_coins)\nSTILL TO IMPLEMENT: Test representative values."
+          }
+        ]
+      }
+    }
+  ]
+}

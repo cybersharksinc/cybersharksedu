@@ -1,0 +1,153 @@
+{
+  "id": "cs50x-p7-fiftyville-implementation",
+  "title": "CS50x Fiftyville: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Fiftyville requirements in 6 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/7/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 7",
+    "SQL"
+  ],
+  "languages": {
+    "sql": {
+      "filename": "fiftyville.sql",
+      "starter": "",
+      "template": "-- Write and run the official numbered SQL queries in CS50 Codespaces.\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Read case brief",
+      "why": "Establish the incident date and location from assignment. This is one required part of the official Fiftyville assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Establish the incident date and location from assignment."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Read case brief. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement read case brief, then test normal and boundary cases. Record the relevant report."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT * FROM crime_scene_reports LIMIT 3;\nSTILL TO IMPLEMENT: Record the relevant report."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Build evidence log",
+      "why": "Record every source and conclusion in a scratch file. This is one required part of the official Fiftyville assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Record every source and conclusion in a scratch file."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Build evidence log. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement build evidence log, then test normal and boundary cases. Avoid untraceable guesses."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n-- Keep notes in log.sql using SQL comments.\nSTILL TO IMPLEMENT: Avoid untraceable guesses."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Follow interviews",
+      "why": "Query interview records and connect testimony to records. This is one required part of the official Fiftyville assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Query interview records and connect testimony to records."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Follow interviews. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement follow interviews, then test normal and boundary cases. Adapt year to official dataset."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT * FROM interviews WHERE year = 2024 LIMIT 3;\nSTILL TO IMPLEMENT: Adapt year to official dataset."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Correlate records",
+      "why": "Join or compare phone, bank, flights and security records. This is one required part of the official Fiftyville assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Join or compare phone, bank, flights and security records."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Correlate records. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement correlate records, then test normal and boundary cases. Use time constraints and IDs."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT * FROM phone_calls LIMIT 3;\nSTILL TO IMPLEMENT: Use time constraints and IDs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Test hypotheses",
+      "why": "Eliminate candidates by independent evidence. This is one required part of the official Fiftyville assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Eliminate candidates by independent evidence."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Test hypotheses. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement test hypotheses, then test normal and boundary cases. Do not rely on one clue."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT DISTINCT person_id FROM bank_accounts;\nSTILL TO IMPLEMENT: Do not rely on one clue."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Submit solution",
+      "why": "Report thief, destination, and accomplice. This is one required part of the official Fiftyville assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Report thief, destination, and accomplice."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Submit solution. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement submit solution, then test normal and boundary cases. Run official check50."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n-- Verify names against people and airports.\nSTILL TO IMPLEMENT: Run official check50."
+          }
+        ]
+      }
+    }
+  ]
+}

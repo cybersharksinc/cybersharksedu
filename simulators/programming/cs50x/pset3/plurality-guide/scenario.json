@@ -1,0 +1,174 @@
+{
+  "id": "cs50x-p3-plurality-guide",
+  "title": "CS50x Plurality: Complete Implementation Guide",
+  "description": "Official-function scaffold covering vote(), invalid votes, winner selection and ties. The browser adapter requires implementing input parsing; use the official distribution main() in Codespaces.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/3/",
+  "hideSolution": true,
+  "validationNotice": "Code examples teach individual constructs and are NOT complete assignment solutions. Keep the official distribution-code structure in Codespaces. This browser guide does not yet run whole-program tests for Plurality.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 3",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "plurality-guide.c",
+      "starter": "",
+      "template": "#include <cs50.h>\n#include <stdio.h>\n#include <string.h>\n\n#define MAX 9\ntypedef struct\n{\n    string name;\n    int votes;\n} candidate;\n\ncandidate candidates[MAX];\nint candidate_count;\n\nbool vote(string name);\nvoid print_winner(void);\n\nint main(void)\n{\n    // Browser adaptation: read candidate names from the first input line\n    // instead of command-line arguments. Preserve vote() and print_winner().\n    // For the official assignment use the supplied CS50 distribution main().\n    return 0;\n}\n\nbool vote(string name)\n{\n    // Find a matching candidate and record the vote.\n    return false;\n}\n\nvoid print_winner(void)\n{\n    // Print every candidate with the highest vote total.\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Inspect the candidate struct and array",
+      "why": "The distribution code provides a structure holding a name and vote count.",
+      "hints": {
+        "c": [
+          {
+            "text": "The official distribution uses a candidate struct and an array of candidates. You will access fields in that array."
+          },
+          {
+            "text": "Use candidates[i] to select an element, then .name or .votes to read a field."
+          },
+          {
+            "text": "A struct array combines zero-based indexing with dot notation: candidates[i].votes is the count for one candidate."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: Array of structs in CS50-style C (NOT the full Plurality solution):\n#include <cs50.h>\n#include <stdio.h>\n\ntypedef struct\n{\n    string name;\n    int votes;\n} candidate;\n\nint main(void)\n{\n    candidate sample[2] = {{\"Alex\", 0}, {\"Sam\", 0}};\n    sample[1].votes++;\n    printf(\"%s: %i\\n\", sample[1].name, sample[1].votes);\n}\nSTILL TO IMPLEMENT: Use the official candidates array and candidate_count in vote and print_winner."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Read candidate names and voter count",
+      "why": "Follow the official program interface and supplied argument checks.",
+      "hints": {
+        "c": [
+          {
+            "text": "Candidates are supplied as command-line arguments."
+          },
+          {
+            "text": "The starter initializes names and counts."
+          },
+          {
+            "text": "Do not overwrite supplied argument-handling logic."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\n// In the provided main(), inspect:\n// argv[i + 1] -> candidates[i].name\nSTILL TO IMPLEMENT: Keep the supplied setup and voter loop."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Implement vote(name) for a valid candidate",
+      "why": "Match a voter’s choice to a candidate name and increment its count.",
+      "hints": {
+        "c": [
+          {
+            "text": "Use strcmp to compare strings in C."
+          },
+          {
+            "text": "Loop through candidates, not votes."
+          },
+          {
+            "text": "Return true immediately when a matching name is found."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\nif (strcmp(name, candidates[i].name) == 0)\n{\n    candidates[i].votes++;\n    return true;\n}\nSTILL TO IMPLEMENT: Add the surrounding loop and invalid-name return false."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Reject an invalid vote without changing totals",
+      "why": "An unknown candidate must not increment any vote count.",
+      "hints": {
+        "c": [
+          {
+            "text": "An unsuccessful search returns false."
+          },
+          {
+            "text": "Only increment after an exact name match."
+          },
+          {
+            "text": "Keep return false after the loop."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\n// After searching every candidate:\nreturn false;\nSTILL TO IMPLEMENT: Verify invalid names do not modify counts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Find the maximum number of votes",
+      "why": "The winner is based on the largest vote count.",
+      "hints": {
+        "c": [
+          {
+            "text": "Start with a baseline maximum."
+          },
+          {
+            "text": "Loop over all candidates to update it."
+          },
+          {
+            "text": "Compare each candidates[i].votes with the maximum."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\nint highest = 0;\nfor (int i = 0; i < candidate_count; i++)\n{\n    if (candidates[i].votes > highest)\n    {\n        highest = candidates[i].votes;\n    }\n}\nSTILL TO IMPLEMENT: Use the maximum to print all tied winners."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Print every candidate tied for first",
+      "why": "Plurality may have multiple winners.",
+      "hints": {
+        "c": [
+          {
+            "text": "Ties are valid."
+          },
+          {
+            "text": "Use a second pass after determining the maximum."
+          },
+          {
+            "text": "Print each matching name on its own line."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\nif (candidates[i].votes == highest)\n{\n    printf(\"%s\\n\", candidates[i].name);\n}\nSTILL TO IMPLEMENT: Place this in a loop over all candidates."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-7",
+      "title": "Test invalid votes, ties, and different candidate orders",
+      "why": "Test complete behavior before considering the guide complete.",
+      "hints": {
+        "c": [
+          {
+            "text": "A working program handles all candidate orders."
+          },
+          {
+            "text": "Test multiple winners and unknown votes."
+          },
+          {
+            "text": "Run local tests, then official check50 in Codespaces."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\n// Example: candidates Alex, Sam\n// votes: Alex, Sam\n// Both names must print.\nSTILL TO IMPLEMENT: Use the actual official distribution file and verify with check50."
+          }
+        ]
+      }
+    }
+  ]
+}

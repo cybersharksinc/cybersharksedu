@@ -1,0 +1,132 @@
+{
+  "id": "cs50x-p7-songs-implementation",
+  "title": "CS50x Songs: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Songs requirements in 5 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/7/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 7",
+    "SQL"
+  ],
+  "languages": {
+    "sql": {
+      "filename": "songs.sql",
+      "starter": "",
+      "template": "-- Write and run the official numbered SQL queries in CS50 Codespaces.\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Inspect schema",
+      "why": "Review songs table and its columns. This is one required part of the official Songs assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Review songs table and its columns."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Inspect schema. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement inspect schema, then test normal and boundary cases. Use supplied songs.db in Codespaces."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT name FROM sqlite_master WHERE type = 'table';\nSTILL TO IMPLEMENT: Use supplied songs.db in Codespaces."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Basic selection",
+      "why": "Write SELECT with requested columns. This is one required part of the official Songs assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Write SELECT with requested columns."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Basic selection. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement basic selection, then test normal and boundary cases. Match exact problem question."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT name FROM songs;\nSTILL TO IMPLEMENT: Match exact problem question."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Sort and limit",
+      "why": "Use ORDER BY and LIMIT when required. This is one required part of the official Songs assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Use ORDER BY and LIMIT when required."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Sort and limit. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement sort and limit, then test normal and boundary cases. Adapt to requested ordering."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT name FROM songs ORDER BY tempo DESC LIMIT 5;\nSTILL TO IMPLEMENT: Adapt to requested ordering."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Filter records",
+      "why": "Use WHERE and logical operators. This is one required part of the official Songs assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Use WHERE and logical operators."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Filter records. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement filter records, then test normal and boundary cases. Use actual specified thresholds."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nSELECT name FROM songs WHERE danceability > 0.5;\nSTILL TO IMPLEMENT: Use actual specified thresholds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Verify every query",
+      "why": "Save each numbered query separately. This is one required part of the official Songs assignment.",
+      "hints": {
+        "sql": [
+          {
+            "text": "CONCEPT: Save each numbered query separately."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Verify every query. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement verify every query, then test normal and boundary cases. Execute against official songs.db."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n-- 1.sql, 2.sql, ...\nSTILL TO IMPLEMENT: Execute against official songs.db."
+          }
+        ]
+      }
+    }
+  ]
+}

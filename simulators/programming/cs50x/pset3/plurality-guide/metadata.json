@@ -1,0 +1,11 @@
+{
+  "title": "CS50x Plurality: Complete Implementation Guide",
+  "description": "Official-function scaffold covering vote(), invalid votes, winner selection and ties. The browser adapter requires implementing input parsing; use the official distribution main() in Codespaces.",
+  "tags": [
+    "CS50x",
+    "C",
+    "coding",
+    "guided"
+  ],
+  "category": "Programming"
+}

@@ -1,0 +1,143 @@
+{
+  "id": "cs50x-p6-mario-less-implementation",
+  "title": "CS50x Mario (Less, Python): Assignment Implementation Guide",
+  "description": "Follow the real CS50x Mario (Less, Python) requirements in 5 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/6/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. This guide can run a limited set of browser tests; passing them does not replace check50.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 6",
+    "PYTHON"
+  ],
+  "languages": {
+    "python": {
+      "filename": "mario-less.py",
+      "starter": "",
+      "template": "# Prompt for a valid height and print the half-pyramid.\n",
+      "tests": [
+        {
+          "name": "Height 1",
+          "input": "1\n",
+          "expected": "#"
+        },
+        {
+          "name": "Height 3",
+          "input": "3\n",
+          "expected": "  #\n ##\n###"
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Prompt for height",
+      "why": "Read a number from the user. This is one required part of the official Mario (Less, Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Read a number from the user."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Prompt for height. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement prompt for height, then test normal and boundary cases. Handle invalid input."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nheight = int(input(\"Height: \"))\nSTILL TO IMPLEMENT: Handle invalid input."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Validate range",
+      "why": "Repeat until the height meets the official range. This is one required part of the official Mario (Less, Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Repeat until the height meets the official range."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Validate range. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement validate range, then test normal and boundary cases. Do not print pyramid before validation."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nwhile height < 1 or height > 8:\n    height = int(input(\"Height: \"))\nSTILL TO IMPLEMENT: Do not print pyramid before validation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Generate rows",
+      "why": "Use nested iteration to generate each row. This is one required part of the official Mario (Less, Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Use nested iteration to generate each row."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Generate rows. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement generate rows, then test normal and boundary cases. Determine leading spaces and bricks."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nfor row in range(height):\n    pass\nSTILL TO IMPLEMENT: Determine leading spaces and bricks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Align pyramid",
+      "why": "Print the right-aligned half-pyramid exactly. This is one required part of the official Mario (Less, Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Print the right-aligned half-pyramid exactly."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Align pyramid. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement align pyramid, then test normal and boundary cases. Compute spaces/bricks for each row."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nprint(\" \" * spaces + \"#\" * bricks)\nSTILL TO IMPLEMENT: Compute spaces/bricks for each row."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Test boundaries",
+      "why": "Test height 1, 8 and invalid values. This is one required part of the official Mario (Less, Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Test height 1, 8 and invalid values."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Test boundaries. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement test boundaries, then test normal and boundary cases. Use check50 in Codespaces."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n# Check spaces carefully.\nSTILL TO IMPLEMENT: Use check50 in Codespaces."
+          }
+        ]
+      }
+    }
+  ]
+}

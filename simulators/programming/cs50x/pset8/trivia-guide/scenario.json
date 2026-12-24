@@ -1,0 +1,153 @@
+{
+  "id": "cs50x-p8-trivia-implementation",
+  "title": "CS50x Trivia: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Trivia requirements in 6 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/8/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 8",
+    "HTML"
+  ],
+  "languages": {
+    "html": {
+      "filename": "trivia.html",
+      "starter": "",
+      "template": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>CS50x Web Companion</title>\n  </head>\n  <body>\n    <!-- Follow the official CS50x requirements. -->\n  </body>\n</html>\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Build page structure",
+      "why": "Create accessible HTML for two question sections. This is one required part of the official Trivia assignment.",
+      "hints": {
+        "html": [
+          {
+            "text": "CONCEPT: Create accessible HTML for two question sections."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Build page structure. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement build page structure, then test normal and boundary cases. Include headings and clear labels."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n<section id=\"multiple-choice\"></section>\nSTILL TO IMPLEMENT: Include headings and clear labels."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Multiple-choice UI",
+      "why": "Add buttons for options. This is one required part of the official Trivia assignment.",
+      "hints": {
+        "html": [
+          {
+            "text": "CONCEPT: Add buttons for options."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Multiple-choice UI. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement multiple-choice ui, then test normal and boundary cases. Implement actual choices."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n<button type=\"button\" class=\"answer\">Choice</button>\nSTILL TO IMPLEMENT: Implement actual choices."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Multiple-choice feedback",
+      "why": "Use JavaScript event handlers to check selected option. This is one required part of the official Trivia assignment.",
+      "hints": {
+        "html": [
+          {
+            "text": "CONCEPT: Use JavaScript event handlers to check selected option."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Multiple-choice feedback. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement multiple-choice feedback, then test normal and boundary cases. Update color and feedback text."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nbutton.addEventListener(\"click\", () => { /* check */ });\nSTILL TO IMPLEMENT: Update color and feedback text."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Free response",
+      "why": "Add input and submit control. This is one required part of the official Trivia assignment.",
+      "hints": {
+        "html": [
+          {
+            "text": "CONCEPT: Add input and submit control."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Free response. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement free response, then test normal and boundary cases. Read the input value."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n<input id=\"response\" type=\"text\">\nSTILL TO IMPLEMENT: Read the input value."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Check typed answer",
+      "why": "Normalize user input and provide feedback. This is one required part of the official Trivia assignment.",
+      "hints": {
+        "html": [
+          {
+            "text": "CONCEPT: Normalize user input and provide feedback."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Check typed answer. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement check typed answer, then test normal and boundary cases. Handle correct and incorrect."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nconst answer = input.value.trim().toLowerCase();\nSTILL TO IMPLEMENT: Handle correct and incorrect."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Test and style",
+      "why": "Test both questions and visual states. This is one required part of the official Trivia assignment.",
+      "hints": {
+        "html": [
+          {
+            "text": "CONCEPT: Test both questions and visual states."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Test and style. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement test and style, then test normal and boundary cases. Open in browser and verify behavior."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n/* Add CSS for correct and incorrect feedback. */\nSTILL TO IMPLEMENT: Open in browser and verify behavior."
+          }
+        ]
+      }
+    }
+  ]
+}

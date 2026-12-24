@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cybersharks | Sort: Evidence Walkthrough</title>
+    <link rel="stylesheet" href="sort.css">
+  </head>
+  <body>
+    <main>
+      <header><p class="eyebrow">CYBERSHARKS // CS50x PSET 3</p><h1>Sort: Evidence Walkthrough</h1>
+        <p class="warning">These are ORIGINAL SIMULATED DATASETS, NOT the official CS50 Sort files. This walkthrough teaches how to investigate the algorithms. You must still examine and identify the official programs with the CS50 files in Codespaces.</p></header>
+      <section class="panel"><h2>Investigation mission</h2><p>Three mystery algorithms (A, B, C) sort the same data. Compare behavior on different input shapes, form a hypothesis, and test it with new evidence. Do not infer an algorithm from one timing alone.</p>
+        <div id="checklist" aria-live="polite"></div></section>
+      <section class="panel"><h2>Experiment bench</h2><label for="dataset">Dataset shape</label>
+        <select id="dataset"><option value="random">Random order</option><option value="sorted">Already sorted</option><option value="reversed">Reverse sorted</option><option value="duplicates">Many duplicates</option></select>
+        <label for="size">Input size</label><select id="size"><option value="8">8 items</option><option value="16">16 items</option><option value="32">32 items</option><option value="64">64 items</option></select>
+        <button id="run">Run all three mystery sorts</button><div id="results" aria-live="polite"></div>
+      </section>
+      <section class="panel"><h2>Investigate individual steps</h2><p>Choose an algorithm and advance through its operations. Watch comparisons and swaps, not just the final sorted list.</p>
+        <select id="algorithm"><option value="A">Mystery A</option><option value="B">Mystery B</option><option value="C">Mystery C</option></select>
+        <button id="start">Prepare trace</button><button id="next">Next operation</button><div id="trace" aria-live="polite"></div></section>
+      <section class="panel"><h2>Form and revise your hypotheses</h2><p>Which underlying algorithm does each mystery program resemble? Use at least two different dataset shapes and inspect a trace before submitting.</p>
+        <div id="hypotheses"></div><button id="submit">Evaluate evidence</button><div id="feedback" aria-live="polite"></div></section>
+      <section class="panel"><h2>Progressive investigation hints</h2><button id="hint">Reveal next hint</button><div id="hints"></div></section>
+      <section class="panel"><h2>Transfer to the official CS50 assignment</h2><p>Open the <a href="https://cs50.harvard.edu/x/2026/psets/3/sort/" target="_blank" rel="noopener">official Sort instructions</a>. Run the provided executable files on the official random, sorted, and reversed datasets in Codespaces. Compare actual timings and document which official executable implements which algorithm. The labels A/B/C in this simulator do NOT correspond to the official labels.</p></section>
+    </main><script src="sort.js"></script>
+  </body>
+</html>

@@ -1,0 +1,174 @@
+{
+  "id": "cs50x-p9-birthdays-implementation",
+  "title": "CS50x Birthdays: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Birthdays requirements in 7 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/9/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 9",
+    "PYTHON"
+  ],
+  "languages": {
+    "python": {
+      "filename": "birthdays.py",
+      "starter": "",
+      "template": "# Use the official CS50 distribution code when provided.\n\ndef main():\n    pass\n\nif __name__ == \"__main__\":\n    main()\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Inspect starter app",
+      "why": "Identify app.py, birthdays.db and template. This is one required part of the official Birthdays assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Identify app.py, birthdays.db and template."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Inspect starter app. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement inspect starter app, then test normal and boundary cases. Use the supplied distribution files."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n@app.route(\"/\", methods=[\"GET\", \"POST\"])\nSTILL TO IMPLEMENT: Use the supplied distribution files."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Handle GET",
+      "why": "Fetch birthday records for display. This is one required part of the official Birthdays assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Fetch birthday records for display."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Handle GET. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement handle get, then test normal and boundary cases. Pass rows to the template."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nrows = db.execute(\"SELECT * FROM birthdays\")\nSTILL TO IMPLEMENT: Pass rows to the template."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Process POST",
+      "why": "Read name, month, day from form. This is one required part of the official Birthdays assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Read name, month, day from form."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Process POST. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement process post, then test normal and boundary cases. Read and validate remaining fields."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nname = request.form.get(\"name\")\nSTILL TO IMPLEMENT: Read and validate remaining fields."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Validate input",
+      "why": "Reject missing names and invalid dates. This is one required part of the official Birthdays assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Reject missing names and invalid dates."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Validate input. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement validate input, then test normal and boundary cases. Validate ranges and meaningful dates."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif not name:\n    return redirect(\"/\")\nSTILL TO IMPLEMENT: Validate ranges and meaningful dates."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Insert birthday",
+      "why": "Use parameterized SQL. This is one required part of the official Birthdays assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Use parameterized SQL."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Insert birthday. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement insert birthday, then test normal and boundary cases. Never interpolate raw input into SQL."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\ndb.execute(\"INSERT INTO birthdays (name, month, day) VALUES (?, ?, ?)\", name, month, day)\nSTILL TO IMPLEMENT: Never interpolate raw input into SQL."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Render template",
+      "why": "Loop through records in Jinja HTML. This is one required part of the official Birthdays assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Loop through records in Jinja HTML."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Render template. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement render template, then test normal and boundary cases. Use correct variable names."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n{% for birthday in birthdays %} ... {% endfor %}\nSTILL TO IMPLEMENT: Use correct variable names."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-7",
+      "title": "Verify end to end",
+      "why": "Submit valid and invalid birthdays, reload page. This is one required part of the official Birthdays assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Submit valid and invalid birthdays, reload page."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Verify end to end. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement verify end to end, then test normal and boundary cases. Complete in CS50 Codespaces."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n# POST -> redirect -> GET\nSTILL TO IMPLEMENT: Complete in CS50 Codespaces."
+          }
+        ]
+      }
+    }
+  ]
+}

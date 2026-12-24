@@ -1,0 +1,6 @@
+{
+  "title": "Flask: Route Builder",
+  "description": "Write and test a supported subset of Flask route patterns using progressive code hints.",
+  "tags": ["CS50x", "Flask", "Programming", "Python", "Guided"],
+  "category": "Programming"
+}

@@ -1,0 +1,153 @@
+{
+  "id": "cs50x-p6-dna-guide",
+  "title": "CS50x DNA: Complete Implementation Guide",
+  "description": "Guided checklist covering the real DNA assignment: CSV parsing, STR runs, profile comparison and no-match handling.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/6/",
+  "hideSolution": true,
+  "validationNotice": "Implementation examples are fragments, NOT a complete DNA solution. The browser runner does not currently provide the official CSV/sequence files or complete file-based tests. Complete the assignment and run official tests in CS50 Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 6",
+    "Python"
+  ],
+  "languages": {
+    "python": {
+      "filename": "dna.py",
+      "starter": "",
+      "template": "import csv\nimport sys\n\n\ndef main():\n    # Check arguments, load database and sequence,\n    # calculate STR counts, and find a matching person.\n    pass\n\n\ndef longest_run(sequence, str_pattern):\n    # Return the maximum consecutive repetitions.\n    return 0\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Read the database and sequence filenames",
+      "why": "The actual assignment receives two file paths as command-line arguments.",
+      "hints": {
+        "python": [
+          {
+            "text": "The database is a CSV file. Python provides csv.DictReader to access columns by name."
+          },
+          {
+            "text": "Open the CSV file with a context manager and read its rows as dictionaries."
+          },
+          {
+            "text": "The first column identifies the person; the remaining header fields name STR patterns. Preserve those field names for comparisons."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: Read a CSV by column name (NOT the full DNA solution):\nimport csv\n\nwith open(\"sample.csv\", newline=\"\") as file:\n    reader = csv.DictReader(file)\n    for row in reader:\n        print(row[\"name\"])\nSTILL TO IMPLEMENT: Accept the official filename arguments, obtain STR column names, load the sequence, and compare computed counts to database records."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Load the DNA sequence",
+      "why": "The text file contains the DNA sequence to analyze.",
+      "hints": {
+        "python": [
+          {
+            "text": "Files can be read as strings."
+          },
+          {
+            "text": "Use with open to close files reliably."
+          },
+          {
+            "text": "Strip trailing whitespace from the sequence."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\nwith open(sequence_path) as file:\n    sequence = file.read().strip()\nSTILL TO IMPLEMENT: Use the loaded sequence in your STR calculations."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Calculate the longest consecutive STR run",
+      "why": "DNA requires the longest run, not the total number of occurrences.",
+      "hints": {
+        "python": [
+          {
+            "text": "A repeated STR must be consecutive."
+          },
+          {
+            "text": "Try each possible starting position."
+          },
+          {
+            "text": "Advance by the length of the STR while it matches."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\nwhile sequence[start:start + len(str_pattern)] == str_pattern:\n    count += 1\n    start += len(str_pattern)\nSTILL TO IMPLEMENT: Track the maximum for each starting position and return it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Calculate counts for every STR column",
+      "why": "The database header defines which STR patterns to check.",
+      "hints": {
+        "python": [
+          {
+            "text": "Dictionary keys can come from a CSV header."
+          },
+          {
+            "text": "Skip the name column."
+          },
+          {
+            "text": "Build a dictionary mapping STR names to maximum runs."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\ncounts = {}\nfor str_name in str_names:\n    counts[str_name] = longest_run(sequence, str_name)\nSTILL TO IMPLEMENT: Implement longest_run correctly and populate str_names from the CSV."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Compare the complete STR profile to each person",
+      "why": "A match requires all STR counts to agree.",
+      "hints": {
+        "python": [
+          {
+            "text": "Comparing only one STR may produce a false match."
+          },
+          {
+            "text": "Check every STR key for each row."
+          },
+          {
+            "text": "CSV values are strings; convert to int."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\nall(int(person[key]) == counts[key] for key in str_names)\nSTILL TO IMPLEMENT: Loop through people, print the matching name, and stop."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Handle no match and test edge cases",
+      "why": "The program must report No match when appropriate.",
+      "hints": {
+        "python": [
+          {
+            "text": "Not every sequence matches the database."
+          },
+          {
+            "text": "Test multiple STRs, overlapping starts, and zero repeats."
+          },
+          {
+            "text": "Use official check50 after local tests."
+          },
+          {
+            "text": "CODE EXAMPLE (not a complete solution):\nif not matched:\n    print(\"No match\")\nSTILL TO IMPLEMENT: Implement matched state or early returns and run official tests."
+          }
+        ]
+      }
+    }
+  ]
+}

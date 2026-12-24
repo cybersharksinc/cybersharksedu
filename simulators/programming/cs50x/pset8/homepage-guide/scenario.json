@@ -1,0 +1,174 @@
+{
+  "id": "cs50x-p8-homepage-implementation",
+  "title": "CS50x Homepage: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Homepage requirements in 7 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/8/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 8",
+    "HTML"
+  ],
+  "languages": {
+    "html": {
+      "filename": "homepage.html",
+      "starter": "",
+      "template": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>CS50x Web Companion</title>\n  </head>\n  <body>\n    <!-- Follow the official CS50x requirements. -->\n  </body>\n</html>\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Create semantic homepage",
+      "why": "Start with a valid document, header, main, footer. This is one required part of the official Homepage assignment.",
+      "hints": {
+        "html": [
+          {
+            "text": "CONCEPT: Start with a valid document, header, main, footer."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Create semantic homepage. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement create semantic homepage, then test normal and boundary cases. This portal practice page is only one part of the official multipage site."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n<main><h1>My homepage</h1></main>\nSTILL TO IMPLEMENT: This portal practice page is only one part of the official multipage site."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Add navigation",
+      "why": "Create links to other planned pages. This is one required part of the official Homepage assignment.",
+      "hints": {
+        "html": [
+          {
+            "text": "CONCEPT: Create links to other planned pages."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Add navigation. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement add navigation, then test normal and boundary cases. Create additional pages in Codespaces."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n<nav><a href=\"about.html\">About</a></nav>\nSTILL TO IMPLEMENT: Create additional pages in Codespaces."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Use Bootstrap",
+      "why": "Include permitted Bootstrap components appropriately. This is one required part of the official Homepage assignment.",
+      "hints": {
+        "html": [
+          {
+            "text": "CONCEPT: Include permitted Bootstrap components appropriately."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Use Bootstrap. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement use bootstrap, then test normal and boundary cases. Follow official Bootstrap requirements."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n<div class=\"container\">...</div>\nSTILL TO IMPLEMENT: Follow official Bootstrap requirements."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Style with CSS",
+      "why": "Use a stylesheet and selectors for intentional design. This is one required part of the official Homepage assignment.",
+      "hints": {
+        "html": [
+          {
+            "text": "CONCEPT: Use a stylesheet and selectors for intentional design."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Style with CSS. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement style with css, then test normal and boundary cases. Apply multiple distinct CSS properties/selectors."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nmain { max-width: 70rem; margin: auto; }\nSTILL TO IMPLEMENT: Apply multiple distinct CSS properties/selectors."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Add JavaScript interaction",
+      "why": "Create an actual event-driven interaction. This is one required part of the official Homepage assignment.",
+      "hints": {
+        "html": [
+          {
+            "text": "CONCEPT: Create an actual event-driven interaction."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Add JavaScript interaction. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement add javascript interaction, then test normal and boundary cases. Provide feedback or state change."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\ndocument.querySelector(\"button\").addEventListener(\"click\", () => { /* ... */ });\nSTILL TO IMPLEMENT: Provide feedback or state change."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Verify accessibility and responsiveness",
+      "why": "Check links, headings, small screens and keyboard use. This is one required part of the official Homepage assignment.",
+      "hints": {
+        "html": [
+          {
+            "text": "CONCEPT: Check links, headings, small screens and keyboard use."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Verify accessibility and responsiveness. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement verify accessibility and responsiveness, then test normal and boundary cases. Test on a phone-sized viewport."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\nSTILL TO IMPLEMENT: Test on a phone-sized viewport."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-7",
+      "title": "Finish official project",
+      "why": "Build remaining pages and README in Codespaces. This is one required part of the official Homepage assignment.",
+      "hints": {
+        "html": [
+          {
+            "text": "CONCEPT: Build remaining pages and README in Codespaces."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Finish official project. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement finish official project, then test normal and boundary cases. This one-page companion is NOT the finished CS50x Homepage."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n<!-- Continue official multipage requirements in Codespaces. -->\nSTILL TO IMPLEMENT: This one-page companion is NOT the finished CS50x Homepage."
+          }
+        ]
+      }
+    }
+  ]
+}

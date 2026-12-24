@@ -1,0 +1,101 @@
+{
+  "id": "cs50x-p6-hello-implementation",
+  "title": "CS50x Hello (Python): Assignment Implementation Guide",
+  "description": "Follow the real CS50x Hello (Python) requirements in 3 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/6/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. This guide can run a limited set of browser tests; passing them does not replace check50.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 6",
+    "PYTHON"
+  ],
+  "languages": {
+    "python": {
+      "filename": "hello.py",
+      "starter": "",
+      "template": "name = input(\"What is your name? \")\n# Finish the official greeting.\n",
+      "tests": [
+        {
+          "name": "Greeting Alex",
+          "input": "Alex\n",
+          "expected": "hello, Alex"
+        },
+        {
+          "name": "Greeting Sam",
+          "input": "Sam\n",
+          "expected": "hello, Sam"
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Read name",
+      "why": "Use input to collect the name. This is one required part of the official Hello (Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Use input to collect the name."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Read name. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement read name, then test normal and boundary cases. Use a string variable."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nname = input(\"What is your name? \")\nSTILL TO IMPLEMENT: Use a string variable."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Print greeting",
+      "why": "Match the required greeting format. This is one required part of the official Hello (Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Match the required greeting format."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Print greeting. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement print greeting, then test normal and boundary cases. Check exact output."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nprint(f\"hello, {name}\")\nSTILL TO IMPLEMENT: Check exact output."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Test",
+      "why": "Run different names and punctuation. This is one required part of the official Hello (Python) assignment.",
+      "hints": {
+        "python": [
+          {
+            "text": "CONCEPT: Run different names and punctuation."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Test. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement test, then test normal and boundary cases. Use check50 in Codespaces."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n# Try a short and a long name.\nSTILL TO IMPLEMENT: Use check50 in Codespaces."
+          }
+        ]
+      }
+    }
+  ]
+}

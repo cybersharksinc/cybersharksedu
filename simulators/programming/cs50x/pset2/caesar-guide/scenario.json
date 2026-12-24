@@ -1,0 +1,174 @@
+{
+  "id": "cs50x-p2-caesar-implementation",
+  "title": "CS50x Caesar: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Caesar requirements in 7 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/2/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 2",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "caesar.c",
+      "starter": "",
+      "template": "#include <cs50.h>\n#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n#include <stdlib.h>\n#include <math.h>\n\nint main(int argc, string argv[])\n{\n    // Follow the official CS50 specification.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Validate argument count",
+      "why": "Read the key from argv and reject incorrect argument count. This is one required part of the official Caesar assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Read the key from argv and reject incorrect argument count."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Validate argument count. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement validate argument count, then test normal and boundary cases. Print the required usage message."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif (argc != 2) { return 1; }\nSTILL TO IMPLEMENT: Print the required usage message."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Validate key digits",
+      "why": "Every character in the key must be a digit. This is one required part of the official Caesar assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Every character in the key must be a digit."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Validate key digits. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement validate key digits, then test normal and boundary cases. Reject negatives and mixed text."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif (!isdigit((unsigned char) argv[1][i])) { return 1; }\nSTILL TO IMPLEMENT: Reject negatives and mixed text."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Convert key",
+      "why": "Convert the validated key string to an integer. This is one required part of the official Caesar assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Convert the validated key string to an integer."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Convert key. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement convert key, then test normal and boundary cases. Use modulo 26 for equivalent rotations."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nint key = atoi(argv[1]);\nSTILL TO IMPLEMENT: Use modulo 26 for equivalent rotations."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Read plaintext",
+      "why": "Prompt using CS50 input. This is one required part of the official Caesar assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Prompt using CS50 input."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Read plaintext. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement read plaintext, then test normal and boundary cases. Preserve the input string."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nstring plaintext = get_string(\"plaintext:  \");\nSTILL TO IMPLEMENT: Preserve the input string."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Rotate letters",
+      "why": "Rotate alphabetic characters while preserving their case. This is one required part of the official Caesar assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Rotate alphabetic characters while preserving their case."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Rotate letters. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement rotate letters, then test normal and boundary cases. Handle lowercase separately."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nchar shifted = 'A' + ((letter - 'A' + key) % 26);\nSTILL TO IMPLEMENT: Handle lowercase separately."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Preserve punctuation",
+      "why": "Nonletters remain unchanged. This is one required part of the official Caesar assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Nonletters remain unchanged."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Preserve punctuation. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement preserve punctuation, then test normal and boundary cases. Ensure spaces and digits survive."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif (!isalpha((unsigned char) letter)) { putchar(letter); }\nSTILL TO IMPLEMENT: Ensure spaces and digits survive."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-7",
+      "title": "Print and test",
+      "why": "Output ciphertext with the exact prefix and newline. This is one required part of the official Caesar assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Output ciphertext with the exact prefix and newline."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Print and test. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement print and test, then test normal and boundary cases. Test key 0, key 26, wraparound and mixed case."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nprintf(\"ciphertext: \");\nSTILL TO IMPLEMENT: Test key 0, key 26, wraparound and mixed case."
+          }
+        ]
+      }
+    }
+  ]
+}

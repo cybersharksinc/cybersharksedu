@@ -1,0 +1,33 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #070a0e; color: #e4f0f8; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px; }
+main { max-width: 1440px; margin: auto; }
+h1 { margin: 5px 0 8px; font-size: clamp(24px, 3vw, 36px); }
+h2 { font-size: 18px; margin: 0 0 12px; }
+p { line-height: 1.5; }
+.kicker { color: #14d9f4; letter-spacing: .12em; font-size: 12px; font-weight: 800; }
+.muted { color: #a8bbcb; }
+.layout { display: grid; grid-template-columns: minmax(245px, 285px) minmax(0, 1fr); gap: 16px; }
+.panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.panel { background: #101b25; border: 1px solid #294557; border-radius: 12px; padding: 16px; margin: 12px 0; min-width: 0; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { background: #223749; border: 1px solid #496479; padding: 9px 13px; border-radius: 8px; cursor: pointer; }
+button:hover, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #14d9f4; outline-offset: 2px; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button.primary { background: #66349e; border-color: #a65af5; }
+button.selected { border-color: #b8ff36; }
+select, input, textarea { background: #08131d; border: 1px solid #4b6577; border-radius: 8px; padding: 9px; width: 100%; }
+textarea { min-height: 310px; font-family: ui-monospace, monospace; font-size: 13px; line-height: 1.5; resize: vertical; }
+label { display: block; font-weight: 650; margin: 8px 0 5px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #050e17; padding: 12px; border-radius: 8px; line-height: 1.6; margin: 8px 0; font-size: 13px; }
+.code-line { display: block; padding: 2px 8px; border-left: 3px solid transparent; }
+.code-line.active { background: #1c3a48; border-left-color: #b8ff36; color: #fff; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.check { padding: 8px 10px; margin: 6px 0; border: 1px solid #30495c; border-radius: 7px; font-size: 13px; }
+.check.done { border-color: #b8ff36; color: #b8ff36; }
+.good { color: #b8ff36; }
+.bad { color: #ffb48a; }
+.status { background: #162a37; border-left: 3px solid #14d9f4; padding: 12px; margin: 10px 0; }
+.stage { color: #b8ff36; font-weight: 750; }
+small { color: #a8bbcb; }
+@media (max-width: 900px) { .layout, .panels { grid-template-columns: 1fr; } body { padding: 10px; } }

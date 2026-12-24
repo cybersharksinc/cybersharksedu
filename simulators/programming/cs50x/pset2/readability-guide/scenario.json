@@ -1,0 +1,174 @@
+{
+  "id": "cs50x-p2-readability-implementation",
+  "title": "CS50x Readability: Assignment Implementation Guide",
+  "description": "Follow the real CS50x Readability requirements in 7 implementation objectives. Use official distribution files in Codespaces when provided. Every objective has four progressively stronger hints.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/2/",
+  "hideSolution": true,
+  "validationNotice": "The code snippets teach individual constructs, NOT complete solutions. The current browser Code Lab does not provide reliable whole-program execution for this assignment; implement and test with the official files in Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Problem Set 2",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "readability.c",
+      "starter": "",
+      "template": "#include <cs50.h>\n#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n#include <math.h>\n\nint main(void)\n{\n    // Follow the official CS50 specification.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "title": "Read the passage",
+      "why": "Use CS50 string input to collect the entire passage. This is one required part of the official Readability assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Use CS50 string input to collect the entire passage."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Read the passage. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement read the passage, then test normal and boundary cases. Keep the supplied text intact."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nstring text = get_string(\"Text: \");\nSTILL TO IMPLEMENT: Keep the supplied text intact."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-2",
+      "title": "Count letters",
+      "why": "Iterate through the characters and count alphabetic letters only. This is one required part of the official Readability assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Iterate through the characters and count alphabetic letters only."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Count letters. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement count letters, then test normal and boundary cases. Implement a loop over the full string."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif (isalpha((unsigned char) text[i])) { letters++; }\nSTILL TO IMPLEMENT: Implement a loop over the full string."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-3",
+      "title": "Count words",
+      "why": "Whitespace separates words in the assignment input; account for the first word. This is one required part of the official Readability assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Whitespace separates words in the assignment input; account for the first word."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Count words. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement count words, then test normal and boundary cases. Consider the specified input assumptions."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nint words = 1;\nif (text[i] == ' ') { words++; }\nSTILL TO IMPLEMENT: Consider the specified input assumptions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-4",
+      "title": "Count sentences",
+      "why": "Check sentence-ending punctuation. This is one required part of the official Readability assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Check sentence-ending punctuation."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Count sentences. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement count sentences, then test normal and boundary cases. Use a single pass or separate passes."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nif (text[i] == '.' || text[i] == '!' || text[i] == '?') { sentences++; }\nSTILL TO IMPLEMENT: Use a single pass or separate passes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-5",
+      "title": "Compute grade",
+      "why": "Calculate average letters and sentences per 100 words using floating-point division. This is one required part of the official Readability assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Calculate average letters and sentences per 100 words using floating-point division."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Compute grade. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement compute grade, then test normal and boundary cases. Apply the Coleman-Liau formula from the official specification."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nfloat L = 100.0f * letters / words;\nfloat S = 100.0f * sentences / words;\nSTILL TO IMPLEMENT: Apply the Coleman-Liau formula from the official specification."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-6",
+      "title": "Format result",
+      "why": "Handle below grade 1, above grade 16, and other grades. This is one required part of the official Readability assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Handle below grade 1, above grade 16, and other grades."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Format result. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement format result, then test normal and boundary cases. Match the required exact output strings."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\nint grade = (int) round(index);\nSTILL TO IMPLEMENT: Match the required exact output strings."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objective-7",
+      "title": "Test boundaries",
+      "why": "Try punctuation, mixed case, and short/long passages. This is one required part of the official Readability assignment.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Try punctuation, mixed case, and short/long passages."
+          },
+          {
+            "text": "STRATEGY: Focus on this requirement: Test boundaries. Work within the official assignment interface; test this behavior before moving on."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant input or function, implement test boundaries, then test normal and boundary cases. Run the official check50 in Codespaces."
+          },
+          {
+            "text": "IMPLEMENTATION EXAMPLE: This snippet demonstrates one technique, NOT a complete solution or necessarily a complete objective.\n// Try: One sentence!  Another sentence?\nSTILL TO IMPLEMENT: Run the official check50 in Codespaces."
+          }
+        ]
+      }
+    }
+  ]
+}
