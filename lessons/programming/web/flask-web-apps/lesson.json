@@ -1,6 +1,6 @@
 {
   "id": "programming-python-flask-web-apps",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Flask Routes and Web Applications",
   "category": "Programming: Python",
   "tags": [
@@ -162,6 +162,113 @@
       "note": "Use the editor to implement your own solution. The example above is a reference, not a complete project.",
       "url": "/simulators/programming/",
       "urlLabel": "Explore Code Lab"
+    },
+    {
+      "id": "request-map",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "A route connects an HTTP request to Python",
+      "body": "Flask uses a URL path and allowed HTTP method to select a view function. That function reads request data and returns a response, template, or redirect.",
+      "visual": "branch",
+      "callout": "A GET and a POST to the same URL can take different paths through the same function."
+    },
+    {
+      "id": "route-example",
+      "type": "code",
+      "eyebrow": "WORKED DEMONSTRATION",
+      "title": "Trace GET and POST through one route",
+      "body": "On GET the route renders the form. On POST it reads a submitted field, validates it, and redirects.",
+      "code": [
+        "from flask import Flask, redirect, render_template, request",
+        "app = Flask(__name__)",
+        "",
+        "@app.route(\"/notes\", methods=[\"GET\", \"POST\"])",
+        "def notes():",
+        "    if request.method == \"POST\":",
+        "        title = request.form.get(\"title\", \"\").strip()",
+        "        if not title:",
+        "            return \"Title required\", 400",
+        "        return redirect(\"/notes\")",
+        "    return render_template(\"notes.html\")"
+      ],
+      "note": "This route omits persistence deliberately. It is not a complete Birthdays or Finance solution."
+    },
+    {
+      "id": "flask-post",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Where does submitted form data appear?",
+      "body": "A form sends name=\"title\" in a POST request. Which expression reads it?",
+      "choices": [
+        "request.args.get(\"title\")",
+        "request.form.get(\"title\")",
+        "session[\"title\"]",
+        "app.route(\"title\")"
+      ],
+      "answer": 1,
+      "feedback": "request.form contains parsed form fields submitted in the request body."
+    },
+    {
+      "id": "flask-trace",
+      "type": "underhood",
+      "eyebrow": "TRACE THE MECHANISM",
+      "title": "Follow a POST then redirect",
+      "body": "The browser submits a valid note title to /notes.",
+      "facts": [
+        "POST /notes arrives; Flask matches the route.",
+        "request.method is POST; title is read and validated.",
+        "The function returns 302 redirect to /notes.",
+        "The browser sends GET /notes; the template is rendered."
+      ],
+      "note": "Predict first, then discuss each change in state."
+    },
+    {
+      "id": "template-data",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "Templates render server-provided values",
+      "body": "A template is HTML with placeholders and control structures. Flask passes values to render_template; Jinja produces the response HTML before the browser receives it.",
+      "visual": "branch",
+      "callout": "Templates do not execute Python route code in the browser."
+    },
+    {
+      "id": "template-example",
+      "type": "code",
+      "eyebrow": "WORKED DEMONSTRATION",
+      "title": "Pass data into a template",
+      "body": "The view supplies a value and the template displays it.",
+      "code": [
+        "# Python view:",
+        "return render_template(\"profile.html\", display_name=\"Morgan\")",
+        "",
+        "<!-- profile.html -->",
+        "<h1>Hello, {{ display_name }}</h1>"
+      ],
+      "note": "The example shows the boundary between server-side Python and HTML."
+    },
+    {
+      "id": "flask-session",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "What persists across requests?",
+      "body": "Which Flask feature can associate a small value with a user across requests?",
+      "choices": [
+        "A local variable in a view function",
+        "A session",
+        "An HTML heading",
+        "A route decorator"
+      ],
+      "answer": 1,
+      "feedback": "A session can retain user-specific state across requests; a local variable is recreated for each call."
+    },
+    {
+      "id": "database-flow",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "Persistent data is separate from the route",
+      "body": "A route may validate input, execute a parameterized SQL statement, commit a change, and redirect. A later GET queries the database and passes results to a template.",
+      "visual": "branch",
+      "callout": "Do not concatenate untrusted input into SQL strings. Use parameters."
     },
     {
       "id": "review",

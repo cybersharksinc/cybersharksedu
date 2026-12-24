@@ -1,6 +1,6 @@
 {
   "id": "programming-sql-databases",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "SQL and Relational Databases",
   "category": "Programming: Foundations",
   "tags": [
@@ -160,6 +160,96 @@
       "note": "Use the editor to implement your own solution. The example above is a reference, not a complete project.",
       "url": "/simulators/programming/",
       "urlLabel": "Explore Code Lab"
+    },
+    {
+      "id": "schema-first",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "Start with the database schema",
+      "body": "Before writing a complex query, identify the table containing the desired result, the table containing the filter, and the keys connecting them.",
+      "visual": "branch",
+      "callout": "Join on matching keys, not on names that happen to look alike."
+    },
+    {
+      "id": "join-demo",
+      "type": "code",
+      "eyebrow": "WORKED DEMONSTRATION",
+      "title": "Follow a two-table join",
+      "body": "The result returns a song title and its artist name from two related tables.",
+      "code": [
+        "SELECT songs.title, artists.name",
+        "FROM songs",
+        "JOIN artists ON songs.artist_id = artists.id",
+        "WHERE artists.name = 'Example Band';"
+      ],
+      "note": "This uses fictional tables; adapt the schema and columns to the actual database."
+    },
+    {
+      "id": "join-check",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Which condition joins the records?",
+      "body": "What makes the artist record correspond to the song?",
+      "choices": [
+        "The two tables have the same row number",
+        "songs.artist_id = artists.id",
+        "Both have a title column",
+        "ORDER BY title"
+      ],
+      "answer": 1,
+      "feedback": "The foreign key artist_id references the primary key id."
+    },
+    {
+      "id": "aggregate-demo",
+      "type": "code",
+      "eyebrow": "WORKED DEMONSTRATION",
+      "title": "Count related records",
+      "body": "GROUP BY creates one group per artist. COUNT counts rows in each group.",
+      "code": [
+        "SELECT artist_id, COUNT(*) AS total",
+        "FROM songs",
+        "GROUP BY artist_id",
+        "HAVING COUNT(*) >= 2",
+        "ORDER BY total DESC;"
+      ],
+      "note": "HAVING filters groups after aggregation; WHERE filters individual rows before grouping."
+    },
+    {
+      "id": "sql-having",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "WHERE or HAVING?",
+      "body": "You want artists with at least three songs. Which clause filters the grouped counts?",
+      "choices": [
+        "LIMIT",
+        "WHERE",
+        "HAVING",
+        "JOIN"
+      ],
+      "answer": 2,
+      "feedback": "HAVING applies conditions to aggregated groups."
+    },
+    {
+      "id": "investigation-plan",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "Complex SQL is a sequence of smaller questions",
+      "body": "For an investigation, establish a timeline, find relevant identifiers, then connect records across tables. Test intermediate queries before combining them.",
+      "visual": "branch",
+      "callout": "A query returning rows does not mean the reasoning is correct: inspect whether joins multiply records unexpectedly."
+    },
+    {
+      "id": "join-trace",
+      "type": "underhood",
+      "eyebrow": "TRACE THE MECHANISM",
+      "title": "Why a join can create extra rows",
+      "body": "A person has two visits in a visits table. Joining people to visits produces two rows for that person.",
+      "facts": [
+        "people: one row for person 7.",
+        "visits: two rows with person_id 7.",
+        "JOIN result: two rows, not one. COUNT(*) now counts visits unless you use DISTINCT appropriately."
+      ],
+      "note": "Predict first, then discuss each change in state."
     },
     {
       "id": "review",

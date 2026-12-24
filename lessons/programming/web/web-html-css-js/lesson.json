@@ -1,6 +1,6 @@
 {
   "id": "programming-web-html-css-js",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "HTML, CSS, and JavaScript",
   "category": "Programming: Foundations",
   "tags": [
@@ -160,6 +160,107 @@
       "note": "Use the editor to implement your own solution. The example above is a reference, not a complete project.",
       "url": "/simulators/programming/",
       "urlLabel": "Explore Code Lab"
+    },
+    {
+      "id": "separation",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "HTML, CSS, and JavaScript have different jobs",
+      "body": "HTML provides document structure, CSS controls presentation, and JavaScript responds to events and changes the page. A working page needs these responsibilities connected correctly.",
+      "visual": "branch",
+      "callout": "An element can exist in HTML but be inaccessible to a script that selects the wrong ID."
+    },
+    {
+      "id": "dom-example",
+      "type": "code",
+      "eyebrow": "WORKED DEMONSTRATION",
+      "title": "Connect a button to a page update",
+      "body": "Trace the event: the button is selected, a listener is registered, and a click updates visible text safely.",
+      "code": [
+        "<button id=\"count\">Add one</button>",
+        "<output id=\"value\">0</output>",
+        "<script>",
+        "  let count = 0;",
+        "  document.querySelector(\"#count\").addEventListener(\"click\", () => {",
+        "    count += 1;",
+        "    document.querySelector(\"#value\").textContent = count;",
+        "  });",
+        "</script>"
+      ],
+      "note": "This is an independent DOM example, not the complete Trivia or Homepage assignment."
+    },
+    {
+      "id": "dom-check",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Why use textContent?",
+      "body": "Which operation updates visible text without treating the value as HTML markup?",
+      "choices": [
+        "innerHTML = value",
+        "textContent = value",
+        "location.href = value",
+        "style = value"
+      ],
+      "answer": 1,
+      "feedback": "textContent inserts text rather than interpreting it as markup."
+    },
+    {
+      "id": "event-trace",
+      "type": "underhood",
+      "eyebrow": "TRACE THE MECHANISM",
+      "title": "Follow the click event",
+      "body": "A user clicks a button with a registered click listener.",
+      "facts": [
+        "The browser dispatches a click event to the button.",
+        "The listener executes and updates JavaScript state.",
+        "The DOM text changes; the browser renders the new value."
+      ],
+      "note": "Predict first, then discuss each change in state."
+    },
+    {
+      "id": "navigation",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "A multipage site needs working links",
+      "body": "A navigation link must point to a real page path, and each page should share a coherent structure. Relative paths depend on the location of the current file.",
+      "visual": "branch",
+      "callout": "Test links from every page, not only from the homepage."
+    },
+    {
+      "id": "form-demo",
+      "type": "code",
+      "eyebrow": "WORKED DEMONSTRATION",
+      "title": "Read a form value",
+      "body": "This example demonstrates preventing navigation and reading the submitted value.",
+      "code": [
+        "<form id=\"lookup\">",
+        "  <input name=\"term\" required>",
+        "  <button>Search</button>",
+        "</form>",
+        "<script>",
+        "  document.querySelector(\"#lookup\").addEventListener(\"submit\", event => {",
+        "    event.preventDefault();",
+        "    const data = new FormData(event.currentTarget);",
+        "    console.log(data.get(\"term\"));",
+        "  });",
+        "</script>"
+      ],
+      "note": "Students still need to implement their own form behavior and validate input appropriately."
+    },
+    {
+      "id": "form-check",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "What happens without preventDefault?",
+      "body": "What is the usual browser behavior when a normal HTML form is submitted?",
+      "choices": [
+        "The browser may navigate or reload",
+        "The input is automatically encrypted",
+        "CSS validates the database",
+        "The event never fires"
+      ],
+      "answer": 0,
+      "feedback": "A form submission normally initiates navigation/request unless the script prevents it."
     },
     {
       "id": "review",

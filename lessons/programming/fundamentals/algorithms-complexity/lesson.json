@@ -1,6 +1,6 @@
 {
   "id": "programming-algorithms-complexity",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Searching, Sorting, and Big O",
   "category": "Programming: Foundations",
   "tags": [
@@ -168,6 +168,87 @@
       "note": "Use the editor to implement your own solution. The example above is a reference, not a complete project.",
       "url": "/simulators/programming/",
       "urlLabel": "Explore Code Lab"
+    },
+    {
+      "id": "sort-methods",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "Sorting algorithms make different choices",
+      "body": "Selection sort repeatedly selects a minimum, bubble sort swaps adjacent out-of-order values, and merge sort divides the data then merges ordered sublists. These differences affect work on different inputs.",
+      "visual": "branch",
+      "callout": "Sort the same input three ways and count comparisons rather than guessing from the algorithm name."
+    },
+    {
+      "id": "selection-trace",
+      "type": "underhood",
+      "eyebrow": "TRACE THE MECHANISM",
+      "title": "Trace selection sort",
+      "body": "Start with [4, 2, 5, 1]. Each pass finds the smallest remaining item and places it at the current front.",
+      "facts": [
+        "Pass 1: smallest is 1; swap into index 0 → [1, 2, 5, 4].",
+        "Pass 2: smallest remaining is 2; list unchanged.",
+        "Pass 3: smallest remaining is 4; result → [1, 2, 4, 5]."
+      ],
+      "note": "Predict first, then discuss each change in state."
+    },
+    {
+      "id": "sort-check",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Why can sorted input still take work?",
+      "body": "A simple selection sort searches the unsorted suffix on every pass. What happens on an already sorted list?",
+      "choices": [
+        "No comparisons are needed",
+        "It still performs comparisons to find each minimum",
+        "It must reverse the list",
+        "It always takes linear time"
+      ],
+      "answer": 1,
+      "feedback": "Basic selection sort still scans the remaining items even when they are already in order."
+    },
+    {
+      "id": "merge-example",
+      "type": "code",
+      "eyebrow": "WORKED DEMONSTRATION",
+      "title": "See the merge operation",
+      "body": "This code merges two already sorted arrays into a third array. Trace the values selected at each step.",
+      "code": [
+        "int left[] = {1, 4};",
+        "int right[] = {2, 3};",
+        "int output[4];",
+        "int i = 0, j = 0, k = 0;",
+        "while (i < 2 && j < 2)",
+        "{",
+        "  if (left[i] <= right[j]) output[k++] = left[i++];",
+        "  else output[k++] = right[j++];",
+        "}",
+        "// Append any remaining elements from each input."
+      ],
+      "note": "This is a merge-step illustration, not a full merge-sort implementation."
+    },
+    {
+      "id": "merge-check",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "What must be true before merging?",
+      "body": "For the two-way merge above to produce sorted output, which condition is necessary?",
+      "choices": [
+        "Both input arrays are already sorted",
+        "Both arrays have equal length",
+        "Both arrays contain unique values",
+        "All values are positive"
+      ],
+      "answer": 0,
+      "feedback": "The merge step relies on each input subarray already being ordered."
+    },
+    {
+      "id": "sort-investigation",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "Use evidence to identify unknown algorithms",
+      "body": "Measure operation counts on random, sorted, reversed, and duplicate-heavy inputs. Repeat trials; compare growth as input size increases. The walkthrough uses fictional data, not Harvard’s Sort files.",
+      "visual": "branch",
+      "callout": "Finish the official CS50 Sort investigation in Codespaces using the provided executables and datasets."
     },
     {
       "id": "review",

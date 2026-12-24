@@ -1,6 +1,6 @@
 {
   "id": "programming-c-dynamimemory",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Dynamic Allocation and File I/O",
   "category": "Programming: C",
   "tags": [
@@ -175,6 +175,109 @@
       "note": "Use the editor to implement your own solution. The example above is a reference, not a complete project.",
       "url": "/simulators/programming/",
       "urlLabel": "Explore Code Lab"
+    },
+    {
+      "id": "binary-structure",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "Binary files are sequences of bytes",
+      "body": "A text file stores encoded characters. A binary file stores bytes whose meaning depends on the file format. A header may identify the format; subsequent bytes may represent samples, pixels, or other records.",
+      "visual": "branch",
+      "callout": "Do not assume a byte is a character or that every file can be read line by line."
+    },
+    {
+      "id": "binary-read",
+      "type": "code",
+      "eyebrow": "WORKED DEMONSTRATION",
+      "title": "Read a file one byte at a time",
+      "body": "Follow the loop: fopen opens a stream in binary mode; fread returns the number of elements read; fclose releases the stream.",
+      "code": [
+        "#include <stdio.h>",
+        "FILE *source = fopen(\"sample.bin\", \"rb\");",
+        "if (source == NULL) { return 1; }",
+        "unsigned char byte;",
+        "while (fread(&byte, 1, 1, source) == 1)",
+        "{",
+        "  printf(\"%02x \", byte);",
+        "}",
+        "fclose(source);"
+      ],
+      "note": "Use a small original sample file; this is a byte-reading demonstration, not Recover code."
+    },
+    {
+      "id": "binary-check",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "What does fread return?",
+      "body": "If the final fread call reaches end-of-file without reading a byte, what is its return value?",
+      "choices": [
+        "1",
+        "0",
+        "-1",
+        "The last byte"
+      ],
+      "answer": 1,
+      "feedback": "fread returns the number of complete elements read; here that is zero at EOF."
+    },
+    {
+      "id": "binary-offset",
+      "type": "underhood",
+      "eyebrow": "TRACE THE MECHANISM",
+      "title": "Trace the file position",
+      "body": "A file contains bytes 41 42 43 44 in hexadecimal. Reading two bytes advances the file position by two bytes.",
+      "facts": [
+        "Initial offset: 0; next byte: 0x41.",
+        "After reading two bytes: offset 2; next byte: 0x43.",
+        "Reading a file sequentially changes the stream position, not the source data."
+      ],
+      "note": "Predict first, then discuss each change in state."
+    },
+    {
+      "id": "image-layout",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "Pixel buffers are structured data",
+      "body": "An image can be represented as rows of pixels. A filter must understand the image width, height, and pixel structure. An index outside those bounds can corrupt memory.",
+      "visual": "branch",
+      "callout": "A pixel at row r and column c is not the same as the next byte in the file."
+    },
+    {
+      "id": "pixel-example",
+      "type": "code",
+      "eyebrow": "WORKED DEMONSTRATION",
+      "title": "Trace one pixel update",
+      "body": "This example modifies one channel in a tiny 2D pixel buffer and demonstrates row/column indexing.",
+      "code": [
+        "typedef struct { unsigned char red, green, blue; } Pixel;",
+        "Pixel image[2][2] = {0};",
+        "image[0][1].red = 200;",
+        "printf(\"%u\\n\", image[0][1].red);"
+      ],
+      "note": "Students must still implement the assignment-specific transformations and boundary handling."
+    },
+    {
+      "id": "image-check",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Why check pixel boundaries?",
+      "body": "A 3x4 image uses zero-based indices. Which element is outside the image?",
+      "choices": [
+        "image[2][3]",
+        "image[0][0]",
+        "image[3][1]",
+        "image[1][2]"
+      ],
+      "answer": 2,
+      "feedback": "Valid row indices are 0–2 and valid column indices are 0–3."
+    },
+    {
+      "id": "recover-boundaries",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "Recovering files requires boundary reasoning",
+      "body": "When recovering data from blocks, a recognizable header may indicate the start of a file. The program must decide when to start writing and when to close the current output before starting another.",
+      "visual": "branch",
+      "callout": "A signature can identify a likely boundary, but it does not guarantee every file is complete."
     },
     {
       "id": "review",

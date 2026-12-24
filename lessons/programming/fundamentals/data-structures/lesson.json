@@ -1,6 +1,6 @@
 {
   "id": "programming-c-data-structures",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Linked Lists, Trees, and Hash Tables",
   "category": "Programming: C",
   "tags": [
@@ -157,6 +157,121 @@
       "note": "Use the editor to implement your own solution. The example above is a reference, not a complete project.",
       "url": "/simulators/programming/",
       "urlLabel": "Explore Code Lab"
+    },
+    {
+      "id": "node-structure",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "A node contains data and a link",
+      "body": "A singly linked list node stores a value and a pointer to the next node. The head pointer identifies the first node; NULL marks the end.",
+      "visual": "branch",
+      "callout": "The nodes do not need to be adjacent in memory."
+    },
+    {
+      "id": "node-implementation",
+      "type": "code",
+      "eyebrow": "WORKED DEMONSTRATION",
+      "title": "Create and connect two nodes",
+      "body": "Trace the pointers after each assignment. Check allocations before dereferencing them.",
+      "code": [
+        "typedef struct node",
+        "{",
+        "  int value;",
+        "  struct node *next;",
+        "} node;",
+        "node *first = malloc(sizeof(node));",
+        "node *second = malloc(sizeof(node));",
+        "if (first == NULL || second == NULL) { /* handle failure */ }",
+        "else",
+        "{",
+        "  first->value = 4;",
+        "  first->next = second;",
+        "  second->value = 9;",
+        "  second->next = NULL;",
+        "}"
+      ],
+      "note": "Illustrates links and structure fields; does not implement Speller or Inheritance."
+    },
+    {
+      "id": "node-check",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Where does the traversal stop?",
+      "body": "In the linked list above, what is second->next?",
+      "choices": [
+        "first",
+        "second",
+        "NULL",
+        "9"
+      ],
+      "answer": 2,
+      "feedback": "NULL marks the end of this list."
+    },
+    {
+      "id": "node-trace",
+      "type": "underhood",
+      "eyebrow": "TRACE THE MECHANISM",
+      "title": "Trace a linked-list insertion",
+      "body": "Suppose head points to node A, which points to B. A new node N is inserted at the beginning.",
+      "facts": [
+        "Before: head → A → B → NULL.",
+        "Set N->next to the old head (A).",
+        "Set head to N. After: head → N → A → B → NULL."
+      ],
+      "note": "Predict first, then discuss each change in state."
+    },
+    {
+      "id": "traverse-example",
+      "type": "code",
+      "eyebrow": "WORKED DEMONSTRATION",
+      "title": "Traverse without losing the head",
+      "body": "A cursor can walk the list without changing the head pointer.",
+      "code": [
+        "for (node *cursor = head; cursor != NULL; cursor = cursor->next)",
+        "{",
+        "  printf(\"%i\\n\", cursor->value);",
+        "}"
+      ],
+      "note": "Traversal reads each node. Students still need to implement assignment-specific operations."
+    },
+    {
+      "id": "pointer-order",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Which insertion order preserves the list?",
+      "body": "When prepending N, which operation should happen first?",
+      "choices": [
+        "head = N",
+        "N->next = head",
+        "free(head)",
+        "N->next = NULL"
+      ],
+      "answer": 1,
+      "feedback": "Link the new node to the old head before updating head; otherwise the old list can become unreachable."
+    },
+    {
+      "id": "hash-collisions",
+      "type": "explain",
+      "eyebrow": "CS50X // DEEP DIVE",
+      "title": "A hash table needs a collision strategy",
+      "body": "A hash function maps a key to a bucket. Different keys can map to the same bucket. Chaining stores multiple nodes in a bucket; lookup must compare actual keys, not only their hashes.",
+      "visual": "branch",
+      "callout": "A matching hash bucket is not proof that two strings are equal."
+    },
+    {
+      "id": "bucket-demo",
+      "type": "code",
+      "eyebrow": "WORKED DEMONSTRATION",
+      "title": "Map keys to buckets",
+      "body": "This tiny demonstration shows the bucket calculation, not a secure hash or a complete dictionary.",
+      "code": [
+        "unsigned int bucket_for(char first)",
+        "{",
+        "  return (unsigned int) (first - 'a') % 5;",
+        "}",
+        "// Distinct letters can produce the same bucket."
+      ],
+      "note": "The real Speller assignment requires its own hash, load, check, size, and unload implementations."
     },
     {
       "id": "review",
