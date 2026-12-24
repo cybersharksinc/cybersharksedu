@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="CompTIA Troubleshooting Workbench">
+  <title>CompTIA Troubleshooting Workbench | Cybersharks</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body data-cs-engine="ai">
+  <main class="workbench">
+    <aside class="sidebar">
+      <div class="eyebrow">CYBERSHARKS // TECH SUPPORT</div>
+      <h1>CompTIA Troubleshooting Workbench</h1>
+      <p>Investigate, revise theories, test, repair, verify, and document. Move between the six steps whenever evidence changes.</p>
+      <label for="ticket">Work order</label>
+      <select id="ticket"></select>
+      <section class="ticket"><h2>Customer report</h2><p id="report"></p></section>
+      <h2>Six-step checklist</h2>
+      <ol id="checklist" class="checklist"></ol>
+      <details class="hint"><summary>Progressive hints</summary><div id="hints"></div><button id="hintNext" type="button">Reveal next hint</button></details>
+      <button id="restart" type="button">Restart this work order</button>
+    </aside>
+    <div class="content">
+      <nav id="tabs" class="tabs" aria-label="Troubleshooting steps"></nav>
+      <section id="panel" class="panel" aria-live="polite"></section>
+      <section class="panel history-panel"><div class="section-head"><h2>Investigation timeline</h2><button id="download" type="button">Export work order JSON</button></div><ol id="history" class="history"></ol></section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const position = location.pathname.indexOf('/simulators/');
+      const script = document.createElement('script');
+      script.src = (position >= 0 ? location.pathname.slice(0, position + 1) : '../../../') + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="lab.js" defer></script>
+</body>
+</html>
