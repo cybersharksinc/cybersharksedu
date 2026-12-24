@@ -1,0 +1,12 @@
+{
+  "title": "Wireshark: Threat Investigation",
+  "description": "Examine a fictional capture for scanning, rejected logins, and exposed HTTP credentials.",
+  "category": "Networking",
+  "tags": [
+    "wireshark",
+    "traffic-analysis",
+    "networking",
+    "investigation"
+  ],
+  "published": true
+}

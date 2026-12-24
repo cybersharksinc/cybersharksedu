@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="Live Boot & Recovery: Terminal">
+  <title>Live Boot & Recovery: Terminal | Cybersharks</title>
+</head>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">Cybersharks / Interactive Lab</div>
+      <h1>Live Boot & Recovery: Terminal</h1>
+      <p>Boot a live Ubuntu environment, recover two files, and verify integrity.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. All objectives verified.</p>
+    </aside>
+    <article>
+      <h2>Recovery workstation</h2>
+<p class="ai-muted">Work order: A workstation will not boot its installed OS. Boot the provided Ventoy USB, choose the Ubuntu ISO, boot normally, and select <strong>Try Ubuntu</strong>. Recover <strong>client-report.txt</strong> and <strong>inventory.csv</strong> to an external USB hard drive. Verify both copies with SHA-256.</p>
+<section class="ai-panel"><h3>Physical controls and boot menu</h3><p class="rec-note">Use the physical buttons to insert Ventoy, power on, and press F12. After that, use the keyboard arrow keys and Enter to navigate the menus (or click an option twice).</p><div class="rec-actions" id="boot-controls"></div><div class="rec-screen" id="boot-screen"></div></section>
+<section class="ai-panel"><h3>Recovery workspace</h3><div id="workspace"></div></section>
+<section class="ai-panel"><h3>Evidence and integrity</h3><div id="evidence" class="rec-note">Recover files and compare their checksums.</div></section>
+<link rel="stylesheet" href="../_shared/recovery.css">
+      <p id="status" class="ai-status" aria-live="polite"></p>
+      <div class="ai-toolbar"><button id="check">Check state</button><button id="reset">Reset lab</button></div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const position = location.pathname.indexOf(marker);
+      const root = position >= 0 ? location.pathname.slice(0, position + 1) : '../../../';
+      const script = document.createElement('script');
+      script.src = root + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="lab.js" defer></script>
+  <script src="../_shared/boot.js"></script>
+</body>
+</html>

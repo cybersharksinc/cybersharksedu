@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="Wireshark: Threat Investigation">
+  <title>Wireshark: Threat Investigation | Cybersharks</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">Cybersharks / Investigation Lab</div>
+      <h1>Wireshark: Threat Investigation</h1><p>Correlate packet evidence, filter suspicious traffic, and report defensible findings.</p>
+      <div class="progress"><div id="bar"></div></div><small id="progress"></small>
+      <h2>Mission checklist</h2><div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. All objectives verified.</p>
+    </aside>
+    <article><h2>Suspicious Traffic Investigation</h2><p class="lab-muted">The Harbor portal team reports intermittent authentication failures and unusual traffic. Review this fictional capture; identify the suspicious host, the activity, and the exposed protocol. Ordinary employee traffic is mixed in.</p><section class="lab-panel"><div class="lab-actions"><button id="load">Load incident capture</button><button id="follow">Follow selected conversation</button></div><label>Display filter <input id="filter" placeholder="ip.addr == 10.44.8.77, http, dns, tcp.port == 80"></label><div id="packets"></div><pre id="detail" class="lab-console">Load the capture to begin.</pre></section><section class="lab-panel"><h3>Analyst findings</h3><label>Suspicious source <select id="source"><option value="">Choose host</option><option>10.44.8.25</option><option>10.44.8.77</option><option>10.44.8.10</option></select></label><label>Activity <select id="activity"><option value="">Choose observation</option><option value="scan">Port probing and repeated failed logins</option><option value="backup">Routine backup</option><option value="exfil">Confirmed data exfiltration</option></select></label><label>Security weakness <select id="weakness"><option value="">Choose finding</option><option value="http">Unencrypted HTTP credentials</option><option value="tls">Weak TLS cipher proven</option><option value="dns">DNS poisoning proven</option></select></label><button id="submit">Record evidence-backed findings</button><pre id="report" class="lab-console">No findings submitted.</pre></section>
+      <p id="status" class="ai-status" aria-live="polite"></p>
+      <div class="ai-toolbar"><button id="check">Check state</button><button id="reset">Reset lab</button></div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const position = location.pathname.indexOf(marker);
+      const root = position >= 0 ? location.pathname.slice(0, position + 1) : '../../../';
+      const script = document.createElement('script');
+      script.src = root + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="lab.js" defer></script>
+</body>
+</html>

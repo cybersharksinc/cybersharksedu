@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="Mini-Hash: Integrity Lab">
+  <title>Mini-Hash: Integrity Lab | Cybersharks</title>
+</head>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">Cybersharks / Interactive Lab</div>
+      <h1>Mini-Hash: Integrity Lab</h1>
+      <p>Calculate toy hashes, investigate collisions, and decide why real recovery uses SHA-256.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. All objectives verified.</p>
+    </aside>
+    <article>
+      
+<h2>Hash workstation</h2>
+<p class="ai-muted">This deliberately weak teaching hash is not SHA-256. Work the math yourself, then verify.</p>
+<section class="ai-panel">
+  <h3>1. Worked example: HASH</h3>
+  <p>Our classroom mini-hash is the <strong>first letter</strong> followed by the <strong>first two digits of the sum of ASCII values</strong>. This is a deliberately weak teaching algorithm, not a cryptographic hash.</p>
+  <div class="mh-example">
+    <div class="mh-formula">H = 72 &nbsp; A = 65 &nbsp; S = 83 &nbsp; H = 72</div>
+    <div>72 + 65 + 83 + 72 = <strong>292</strong></div>
+    <div>First letter: <strong>H</strong> &nbsp; First two digits of 292: <strong>29</strong></div>
+    <div class="mh-result">HASH → H29</div>
+  </div>
+  <p>Use uppercase A–Z for this exercise. For sums below 10, pad the sum to two digits before taking its first two digits.</p>
+</section>
+<section class="ai-panel">
+  <h3>2. ASCII reference chart</h3>
+  <p>Look up each character's decimal ASCII value. The chart stays available while you work.</p>
+  <div id="ascii-chart" class="mh-chart" aria-label="Uppercase ASCII letter values"></div>
+</section>
+<section class="ai-panel">
+  <h3>3. Calculate by hand</h3>
+  <p>Look up each letter, add the ASCII values, and write the first letter plus the first two digits of the total.</p>
+  <div id="challenge" class="mh-emphasis"></div>
+  <label for="guess">Your mini-hash (example: H29)</label>
+  <input id="guess" maxlength="3" autocomplete="off" placeholder="H29">
+  <div class="ai-toolbar"><button id="verify">Verify calculation</button><button id="new">Another word</button></div>
+  <div id="math" class="mh-details" aria-live="polite"></div>
+</section>
+<section class="ai-panel">
+  <h3>4. Find a collision</h3>
+  <p>Different inputs can still produce the same mini-hash. Find two different uppercase words with the same first letter and matching first two digits of their ASCII sums.</p>
+  <label for="first">First input</label><input id="first" value="CAT" autocomplete="off">
+  <label for="second">Second input</label><input id="second" value="CBS" autocomplete="off">
+  <div class="ai-toolbar"><button id="collision">Compare hashes</button></div>
+  <div id="collision-result" class="mh-details" aria-live="polite"></div>
+</section>
+<section class="ai-panel">
+  <h3>5. Integrity decision</h3>
+  <p>A recovery log says <strong>report.txt</strong> had SHA-256 <code>e3b0…b855</code> before copying. The recovered file has <code>e3b0…b855</code>. What does the matching checksum support?</p>
+  <div id="decisions" class="mh-choices">
+    <button data-choice="authentic">It proves who created the file.</button>
+    <button data-choice="match">The two checked byte sequences match with very high confidence.</button>
+    <button data-choice="safe">It proves the file contains no malware.</button>
+  </div>
+  <div id="decision-result" class="mh-details"></div>
+</section>
+<link rel="stylesheet" href="lab.css">
+      <p id="status" class="ai-status" aria-live="polite"></p>
+      <div class="ai-toolbar"><button id="check">Check state</button><button id="reset">Reset lab</button></div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const position = location.pathname.indexOf(marker);
+      const root = position >= 0 ? location.pathname.slice(0, position + 1) : '../../../';
+      const script = document.createElement('script');
+      script.src = root + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="lab.js" defer></script>
+  
+</body>
+</html>

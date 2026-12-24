@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="Wireshark: Threat Investigation">
+  <title>Wireshark: Threat Investigation | Cybersharks</title>
+  <link rel="stylesheet" href="../_shared/wireshark.css">
+</head>
+<body data-cs-engine="ai" data-lab-mode="investigation">
+  <main class="wi-layout">
+    <aside class="wi-sidebar">
+      <small>CYBERSHARKS / NETWORKING / TRAFFIC ANALYSIS</small>
+      <h1>Wireshark: Threat Investigation</h1>
+      <p>Examine a fictional capture for scanning, rejected logins, and exposed HTTP credentials.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="wi-success" hidden>✓ Mission complete. Objectives verified.</p>
+      <button id="check">Check objectives</button>
+      <button id="reset">Reset lab</button>
+      <p><small>All hosts and packet captures are fictional. No real capture occurs.</small></p>
+    </aside>
+    <article class="wi-window" aria-label="Simulated Wireshark workspace">
+      <div class="wi-titlebar">Wireshark — incident.pcapng investigation</div>
+      <div class="wi-menu"><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Capture</span><span>Analyze</span><span>Statistics</span><span>Help</span></div>
+      <div class="wi-toolbar">
+        
+        <button id="start" disabled title="Start capturing">▶ Start</button>
+        <button id="stop" disabled title="Stop capturing">■ Stop</button>
+        <button id="open"  title="Open capture file">📂 Open</button>
+        <button id="save" title="Save evidence">💾 Save</button>
+        <button id="follow" title="Follow selected TCP conversation">Follow TCP Stream</button>
+      </div>
+      
+      <div class="wi-filter"><label for="display-filter">Display filter</label><input id="display-filter" placeholder="dns, http, tcp.port == 80, ip.addr == 10.44.8.77"><button id="apply-filter">Apply</button><button id="clear-filter">Clear</button></div>
+      <div class="wi-pane-title">Packet List</div>
+      <div class="wi-table-wrap"><table class="wi-table"><thead><tr><th>No.</th><th>Time</th><th>Source</th><th>Destination</th><th>Protocol</th><th>Length</th><th>Info</th></tr></thead><tbody id="packet-list"></tbody></table></div>
+      <div class="wi-split">
+        <section><div class="wi-pane-title">Packet Details</div><div class="wi-detail" id="packet-detail">Select a packet to inspect protocol layers.</div></section>
+        <section><div class="wi-pane-title">Packet Bytes</div><pre class="wi-bytes" id="packet-bytes">Select a packet to inspect hexadecimal and ASCII bytes.</pre></section>
+      </div>
+      <div class="wi-status"><span id="capture-state">○ Ready</span><span id="frame-count">Packets: 0 · Displayed: 0</span></div>
+      <div class="wi-footer"><div class="wi-report" id="message" aria-live="polite">Open incident.pcapng to begin.</div></div>
+      <section class="wi-footer"><strong>Evidence findings</strong><div class="wi-row"><label>Finding <select id="finding-type"><option value="scan">Port probing</option><option value="login">Rejected admin logins</option><option value="exposure">Unencrypted HTTP credentials</option></select></label><label>Source IP <input id="finding-source" placeholder="10.44.8.77"></label><label>Supporting frame numbers <input id="finding-frames" placeholder="4, 6, 8"></label></div><label>Evidence note and limitation<textarea id="finding-note" placeholder="Describe what the frames prove, and what they do not prove."></textarea></label><div class="wi-row"><button id="submit-finding">Add supported finding</button><span class="wi-note">Evidence links are checked; interpretation requires instructor review.</span></div></section>
+      <section class="wi-footer" id="stream-dialog" hidden><strong>Follow TCP Stream</strong><pre class="wi-report" id="stream-output"></pre><button id="close-stream">Close stream</button></section>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const position = location.pathname.indexOf(marker);
+      const root = position >= 0 ? location.pathname.slice(0, position + 1) : '../../../../';
+      const script = document.createElement('script');
+      script.src = root + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="../_shared/wireshark.js" defer></script>
+</body>
+</html>

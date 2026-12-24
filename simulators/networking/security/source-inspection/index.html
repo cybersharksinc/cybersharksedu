@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="Browser Inspection: Exposed Credentials">
+  <title>Browser Inspection: Exposed Credentials | Cybersharks</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">Cybersharks / Investigation Simulator</div>
+      <h1>Browser Inspection: Exposed Credentials</h1>
+      <p>Use real browser View Source or Developer Tools to discover a deliberately exposed demo credential.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. Objectives verified.</p>
+    </aside>
+    <article>
+      <section class="lab-panel"><h2>Work order: Find the exposed secret</h2><p>Inspect this actual HTML document using your browser's built-in <strong>View Source</strong> or Developer Tools. A fictional site mistakenly shipped a training-only admin credential in the HTML. Find it, then sign in below. No external website is contacted.</p></section>
+<!-- training-only-config: {"username":"siteadmin","password":"demo-owl-47"} -->
+<section class="web-browser"><div class="web-chrome">🔒 https://harbor-portal.test/login</div><div class="web-body"><h2>Harbor Portal</h2><p>Public site. Administrative access requires a login.</p><label>Username <input id="username" autocomplete="off"></label><label>Password <input id="password" type="password" autocomplete="off"></label><button id="login" type="button">Sign in</button><div id="loginResult" role="status"></div></div></section>
+<section class="lab-panel"><h3>Source inspection</h3><p>Use your real browser tools. Then mark the steps you performed.</p><label><input type="checkbox" id="inspected"> I inspected the HTML source or Elements panel</label><label><input type="checkbox" id="located"> I found the training-only-config comment</label><h3>Remediation</h3><label><input type="checkbox" id="principle"> Store credentials server-side and verify authentication there</label></section>
+      <p id="status" aria-live="polite" class="ai-status"></p>
+      <div class="ai-toolbar"><button id="reset" type="button">Restart investigation</button></div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const index = location.pathname.indexOf(marker);
+      const root = index >= 0 ? location.pathname.slice(0, index + 1) : '../../../../';
+      const script = document.createElement('script');
+      script.src = root + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="lab.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="XSS: Identify and Repair">
+  <title>XSS: Identify and Repair | Cybersharks</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">Cybersharks / Investigation Simulator</div>
+      <h1>XSS: Identify and Repair</h1>
+      <p>Compare vulnerable and safe text rendering, then repair a simulated application without executing arbitrary JavaScript.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. Objectives verified.</p>
+    </aside>
+    <article>
+      <section class="lab-panel"><h2>Work order: Community Message Board</h2><p>Users can submit messages. The vulnerable preview interprets user text as HTML. Investigate with a harmless demonstration, replace the unsafe rendering line, and retest. This lab <strong>never evaluates arbitrary student JavaScript</strong>.</p></section>
+<div class="lab-grid"><section class="lab-panel"><h3>Message input</h3><textarea id="message">Welcome to the board!</textarea><div class="lab-actions"><button id="normal">Load ordinary message</button><button id="example">Load harmless HTML example</button><button id="submit">Preview message</button></div><h3>Preview</h3><div id="preview" class="web-body" style="background:#e9edf2;color:#172331;min-height:90px"></div></section>
+<section class="lab-panel"><h3>Inspect the rendering logic</h3><pre class="lab-code" id="code">preview.innerHTML = userMessage;</pre><p><strong>Replace the unsafe line:</strong></p><select id="fix"><option value="">Choose a repair</option><option value="inner">preview.innerHTML = userMessage;</option><option value="escape">preview.textContent = userMessage;</option><option value="style">preview.style.color = 'black';</option></select><button id="apply">Apply repair</button><p id="repairState" class="lab-note"></p><div class="lab-actions"><button id="testNormal">Test normal content</button><button id="testPayload">Test example payload</button></div></section></div>
+      <p id="status" aria-live="polite" class="ai-status"></p>
+      <div class="ai-toolbar"><button id="reset" type="button">Restart investigation</button></div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const index = location.pathname.indexOf(marker);
+      const root = index >= 0 ? location.pathname.slice(0, index + 1) : '../../../../';
+      const script = document.createElement('script');
+      script.src = root + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="lab.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+
+.lab-panel{background:#101c29;border:1px solid #304b5e;border-radius:12px;padding:16px;margin:12px 0}
+.lab-muted{color:#adc1cf}.lab-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lab-panel button,.lab-actions button,.web-link{background:#182d3c;color:#dffaff;border:1px solid #416078;border-radius:7px;padding:9px 12px;cursor:pointer}
+.lab-panel button:hover,.web-link:hover{border-color:#14d9f4}.lab-panel button:focus-visible{outline:2px solid #b8ff36}
+.lab-panel input,.lab-panel select,.lab-panel textarea{background:#07111c;color:#eefaff;border:1px solid #49647a;border-radius:6px;padding:10px;max-width:100%;margin:5px 0}
+.lab-panel input{width:min(100%,500px)}.lab-panel textarea{width:100%;min-height:90px}
+.web-browser{border:1px solid #527084;border-radius:11px;overflow:hidden;background:#e9edf2;color:#162433;min-height:240px}
+.web-chrome{display:flex;gap:8px;align-items:center;background:#d1dbe5;padding:9px}.web-chrome input{flex:1;background:white;color:#172331;border:1px solid #95aabd;border-radius:20px;padding:9px;min-width:0}
+.web-body{padding:20px;min-height:210px}.web-body a{color:#075e9b;cursor:pointer;text-decoration:underline}.web-body button{background:#e5eaf1;color:#1b2935;border:1px solid #9eb0bd;padding:8px;border-radius:6px}
+.web-body h2{color:#132c46}.web-body p{line-height:1.55}.web-body pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.lab-code{background:#07111a;color:#b8ff36;border-radius:8px;padding:12px;white-space:pre-wrap;overflow:auto;font:13px/1.5 monospace}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.lab-note{color:#d0e1ef;font-size:.92rem}
+.lab-evidence{display:grid;gap:6px}.lab-evidence label{display:flex;gap:8px;align-items:center}
+.lab-evidence input{width:auto}.lab-ok{color:#b8ff36}.lab-warn{color:#ff9b7e}
+.search-result{padding:11px;border-bottom:1px solid #cad5df}.search-result button{background:none;border:none;color:#0869ad;padding:0;text-align:left;font-weight:bold}
+@media(max-width:850px){.web-chrome{flex-wrap:wrap}.web-chrome input{width:100%;flex:auto}}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="Nmap: Service Discovery">
+  <title>Nmap: Service Discovery | Cybersharks</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">Cybersharks / Investigation Lab</div>
+      <h1>Nmap: Service Discovery</h1><p>Use simulated Nmap scans to find a web service on a nonstandard port.</p>
+      <div class="progress"><div id="bar"></div></div><small id="progress"></small>
+      <h2>Mission checklist</h2><div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. All objectives verified.</p>
+    </aside>
+    <article><h2>Service Discovery Terminal</h2><p class="lab-muted">Authorized work order: A fictional lab server at <code>10.44.8.10</code> hosts a web portal, but the browser cannot reach it on the default HTTP port. Identify its listening port and open the portal. Only the simulated host is available.</p><section class="lab-panel"><h3>Network terminal</h3><pre id="terminal" class="lab-console">lab@cybersharks:~$ Ready. Type help for supported commands.</pre><label>Command <input id="command" autocomplete="off" spellcheck="false" placeholder="nmap 10.44.8.10"></label><button id="run">Run command</button></section><section class="lab-panel"><h3>Simulated browser</h3><label>Address <input id="url" placeholder="http://10.44.8.10:PORT/"></label><button id="visit">Visit address</button><div id="browser" class="lab-panel">No page loaded.</div></section><section class="lab-panel"><h3>Investigation notes</h3><p>What is the key limitation of a default port scan?</p><select id="reason"><option value="">Choose an explanation</option><option value="all">It checks every possible port</option><option value="common">It checks a common-port selection, not every port</option><option value="udp">It only checks UDP</option></select><button id="explain">Record finding</button></section>
+      <p id="status" class="ai-status" aria-live="polite"></p>
+      <div class="ai-toolbar"><button id="check">Check state</button><button id="reset">Reset lab</button></div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const position = location.pathname.indexOf(marker);
+      const root = position >= 0 ? location.pathname.slice(0, position + 1) : '../../../../';
+      const script = document.createElement('script');
+      script.src = root + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="lab.js" defer></script>
+</body>
+</html>

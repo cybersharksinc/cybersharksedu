@@ -1,0 +1,15 @@
+{
+  "title": "Mini-Hash: Integrity Lab",
+  "category": "Cryptography",
+  "description": "Calculate a toy hash, discover collisions, and connect hashing to file integrity.",
+  "tags": [
+    "Hashing",
+    "Integrity",
+    "Cryptography"
+  ],
+  "courses": [
+    "Cybersecurity",
+    "Computer Science"
+  ],
+  "published": true
+}

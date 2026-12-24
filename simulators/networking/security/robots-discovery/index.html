@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="Web Discovery: robots.txt">
+  <title>Web Discovery: robots.txt | Cybersharks</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">Cybersharks / Investigation Simulator</div>
+      <h1>Web Discovery: robots.txt</h1>
+      <p>Investigate a fictional site where an unlinked resource is publicly accessible. Discovery is not authorization.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. Objectives verified.</p>
+    </aside>
+    <article>
+      <section class="lab-panel"><h2>Work order: Harbor Public Library</h2><p>A library webmaster suspects an internal planning document is accessible without signing in. Investigate the fictional website and identify the exposure. All addresses stay inside this simulator.</p></section>
+<section class="web-browser"><div class="web-chrome"><button id="back" type="button">←</button><input id="address" aria-label="Browser address" value="https://harbor-library.test/"><button id="go" type="button">Go</button></div><div class="web-body" id="page"></div></section>
+<section class="lab-panel"><h3>Evidence</h3><p id="trail" class="lab-note">Pages visited: none</p><button id="record" type="button">Record exposure finding</button></section>
+      <p id="status" aria-live="polite" class="ai-status"></p>
+      <div class="ai-toolbar"><button id="reset" type="button">Restart investigation</button></div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const index = location.pathname.indexOf(marker);
+      const root = index >= 0 ? location.pathname.slice(0, index + 1) : '../../../../';
+      const script = document.createElement('script');
+      script.src = root + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="lab.js" defer></script>
+</body>
+</html>

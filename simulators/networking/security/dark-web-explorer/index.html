@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="Dark Web Explorer: Threat Intelligence">
+  <title>Dark Web Explorer: Threat Intelligence | Cybersharks</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">Cybersharks / Investigation Simulator</div>
+      <h1>Dark Web Explorer: Threat Intelligence</h1>
+      <p>Navigate a fully fictional Tor-like environment, distinguish lawful privacy uses from illicit listings, and evaluate a breach claim.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. Objectives verified.</p>
+    </aside>
+    <article>
+      <section class="lab-panel"><h2>Work order: Fictional exposure claim</h2><p>Investigate a claim that a fictional organization's data is for sale. The Tor-style browser, addresses, marketplace, and Bitcoin explorer are all <strong>local simulations</strong>. No real Tor connection, purchase, cryptocurrency transfer, or external navigation is possible.</p></section>
+<section class="lab-panel"><h3>Tor connection</h3><div class="lab-actions"><button id="connect">Connect to simulated Tor</button><span id="connection">Disconnected</span></div><p class="lab-note">For ordinary sites, Tor may use an exit relay. Onion services use an onion-service circuit without an ordinary exit relay.</p></section>
+<section class="web-browser"><div class="web-chrome"><button id="back">←</button><input id="address" aria-label="Fictional onion address" placeholder="Search or enter a fictional onion address"><button id="go">Go</button></div><div class="web-body" id="page"><h2>Tor Browser</h2><p>Connect to the fictional network to begin.</p></div></section>
+<section class="lab-panel"><h3>Bookmarks</h3><div id="bookmarks" class="lab-actions"></div><h3>Investigation notes</h3><div id="evidence" class="lab-evidence"></div><label>Assessment <select id="assessment"><option value="">Choose conclusion</option><option value="confirmed">The listing proves a verified breach</option><option value="uncertain">A market listing exists, but authenticity remains unverified</option><option value="safe">Bitcoin guarantees anonymous transactions</option></select></label><button id="submit">Submit assessment</button><p id="finding" class="lab-note"></p></section>
+      <p id="status" aria-live="polite" class="ai-status"></p>
+      <div class="ai-toolbar"><button id="reset" type="button">Restart investigation</button></div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const index = location.pathname.indexOf(marker);
+      const root = index >= 0 ? location.pathname.slice(0, index + 1) : '../../../../';
+      const script = document.createElement('script');
+      script.src = root + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="lab.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "title": "Nmap: Service Discovery",
+  "description": "Use simulated Nmap scans to find a web service on a nonstandard port.",
+  "category": "network",
+  "tags": [
+    "simulation",
+    "cybersecurity",
+    "investigation"
+  ],
+  "published": true
+}

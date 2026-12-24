@@ -1,0 +1,11 @@
+{
+  "title": "Web Discovery: robots.txt",
+  "description": "Investigate a fictional site where an unlinked resource is publicly accessible. Discovery is not authorization.",
+  "tags": [
+    "web-security",
+    "robots.txt",
+    "access-control",
+    "investigation"
+  ],
+  "published": true
+}

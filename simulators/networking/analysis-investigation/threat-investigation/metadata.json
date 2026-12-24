@@ -1,0 +1,11 @@
+{
+  "title": "Wireshark: Threat Investigation",
+  "description": "Correlate packet evidence, filter suspicious traffic, and report defensible findings.",
+  "category": "network",
+  "tags": [
+    "simulation",
+    "cybersecurity",
+    "investigation"
+  ],
+  "published": true
+}

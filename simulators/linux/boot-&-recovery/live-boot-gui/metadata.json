@@ -1,0 +1,16 @@
+{
+  "title": "Live Boot & Recovery: GUI",
+  "category": "Linux Recovery",
+  "description": "Practice Ventoy boot, live Ubuntu recovery and SHA-256 verification using gui tools.",
+  "tags": [
+    "Linux",
+    "Recovery",
+    "Ventoy",
+    "SHA-256"
+  ],
+  "courses": [
+    "Cybersecurity",
+    "Linux"
+  ],
+  "published": true
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="OSINT Explorer: Missing Laptop">
+  <title>OSINT Explorer: Missing Laptop | Cybersharks</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">Cybersharks / Investigation Simulator</div>
+      <h1>OSINT Explorer: Missing Laptop</h1>
+      <p>Use a fictional search engine, linked sites, and conflicting public records to reconstruct a timeline.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. Objectives verified.</p>
+    </aside>
+    <article>
+      <section class="lab-panel"><h2>Work order: Missing Northstar Laptop</h2><p>A fictional community center reports that an inventory laptop disappeared on October 14. Determine whether a social-media sighting actually refers to the missing laptop. Search multiple sites, follow links, compare dates, and report what the evidence supports.</p></section>
+<section class="web-browser"><div class="web-chrome"><button id="home">Search</button><button id="back">←</button><input id="query" aria-label="Search or site address" placeholder="Search Northstar, laptop, transit, photo..."><button id="search">Go</button></div><div class="web-body" id="page"></div></section>
+<section class="lab-panel"><h3>Evidence notebook</h3><div id="sources" class="lab-evidence"></div><p><label>Conclusion <select id="conclusion"><option value="">Choose your finding</option><option value="confirmed">The photo proves the missing laptop was found</option><option value="unsupported">The viral photo predates the loss; the laptop's location remains unconfirmed</option><option value="stolen">The transit employee stole the laptop</option></select></label></p><button id="submit">Submit supported finding</button><p id="finding" class="lab-note"></p></section>
+      <p id="status" aria-live="polite" class="ai-status"></p>
+      <div class="ai-toolbar"><button id="reset" type="button">Restart investigation</button></div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const index = location.pathname.indexOf(marker);
+      const root = index >= 0 ? location.pathname.slice(0, index + 1) : '../../../../';
+      const script = document.createElement('script');
+      script.src = root + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="lab.js" defer></script>
+</body>
+</html>

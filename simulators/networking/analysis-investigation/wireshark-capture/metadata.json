@@ -1,0 +1,12 @@
+{
+  "title": "Wireshark: Packet Capture",
+  "description": "Capture simulated traffic on Ethernet, inspect packet layers and bytes, and preserve evidence.",
+  "category": "Networking",
+  "tags": [
+    "wireshark",
+    "traffic-analysis",
+    "networking",
+    "capture"
+  ],
+  "published": true
+}

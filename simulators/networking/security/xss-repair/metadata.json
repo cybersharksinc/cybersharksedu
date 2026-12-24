@@ -1,0 +1,11 @@
+{
+  "title": "XSS: Identify and Repair",
+  "description": "Compare vulnerable and safe text rendering, then repair a simulated application without executing arbitrary JavaScript.",
+  "tags": [
+    "web-security",
+    "xss",
+    "secure-coding",
+    "output-encoding"
+  ],
+  "published": true
+}

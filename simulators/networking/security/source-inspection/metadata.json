@@ -1,0 +1,11 @@
+{
+  "title": "Browser Inspection: Exposed Credentials",
+  "description": "Use real browser View Source or Developer Tools to discover a deliberately exposed demo credential.",
+  "tags": [
+    "web-security",
+    "developer-tools",
+    "source-inspection",
+    "credentials"
+  ],
+  "published": true
+}
