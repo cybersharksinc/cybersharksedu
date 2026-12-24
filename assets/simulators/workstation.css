@@ -1,0 +1,17 @@
+
+.cf-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+.cf-card { border:1px solid #2c4558; background:#0e1924; border-radius:12px; padding:16px; }
+.cf-card h3 {margin-top:0;color:#14d9f4}
+.cf-row {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.cf-chip {background:#18303b;border:1px solid #3d6670;padding:7px 10px;border-radius:8px;color:#e5f4f7}
+.cf-muted {color:#afc2cf;font-size:.94rem}
+.cf-result {background:#13292a;border-left:3px solid #b8ff36;padding:12px;margin:12px 0;white-space:pre-wrap}
+.cf-steps {display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.cf-steps span {background:#192d3c;border:1px solid #3b5869;border-radius:8px;padding:8px 12px}
+.cf-card input,.cf-card select,.cf-card textarea {max-width:100%;width:100%;background:#0a121b;color:#e9f4fb;border:1px solid #496477;border-radius:8px;padding:10px;margin:5px 0 10px}
+.cf-card button,.cf-actions button {background:#263b52;color:#fff;border:1px solid #4c6b82;border-radius:8px;padding:10px 13px;cursor:pointer}
+.cf-card button:hover,.cf-actions button:hover {border-color:#14d9f4}
+.cf-card button:focus-visible {outline:3px solid #b8ff36}
+.cf-tag {color:#b8ff36;font-weight:700}
+.cf-log {max-height:240px;overflow:auto;font-family:monospace;font-size:.86rem;background:#07111a;padding:12px;white-space:pre-wrap}
+.cf-card code {word-break:break-all}

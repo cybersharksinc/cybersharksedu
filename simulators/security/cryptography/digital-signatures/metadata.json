@@ -1,0 +1,15 @@
+{
+  "title": "Digital Signatures: Release Verification",
+  "category": "Cryptography & Digital Forensics",
+  "description": "Verify a software release against a trusted signer and detect altered artifacts.",
+  "tags": [
+    "Digital Signatures",
+    "Integrity",
+    "Authenticity"
+  ],
+  "courses": [
+    "Cybersecurity",
+    "Computer Science"
+  ],
+  "published": true
+}

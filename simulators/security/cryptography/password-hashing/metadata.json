@@ -1,0 +1,15 @@
+{
+  "title": "Password Hashing: Account Vault",
+  "category": "Cryptography & Digital Forensics",
+  "description": "Investigate password storage, per-account salts, and verification without storing plaintext.",
+  "tags": [
+    "Passwords",
+    "Hashing",
+    "Authentication"
+  ],
+  "courses": [
+    "Cybersecurity",
+    "Computer Science"
+  ],
+  "published": true
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="Password Hashing: Account Vault">
+  <title>Password Hashing: Account Vault | Cybersharks</title>
+  <link rel="stylesheet" href="../../../assets/simulators/workstation.css">
+</head>
+<body data-cs-engine="ai" data-lab="password-hashing">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">Cybersharks / Interactive Lab</div>
+      <h1>Password Hashing: Account Vault</h1>
+      <p>Investigate password storage, per-account salts, and verification without storing plaintext.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. All objectives verified.</p>
+    </aside>
+    <article>
+      <h2>Investigation workstation</h2>
+      <p class="ai-muted">All records and hashes are fictional. Work through the scenario, inspect the evidence, and verify each objective.</p>
+      <div id="workstation" class="cf-grid"></div>
+      <section class="cf-card">
+        <h3>Activity log</h3>
+        <div id="log" class="cf-log" role="status" aria-live="polite"></div>
+      </section>
+      <p id="status" class="ai-status" aria-live="polite"></p>
+      <div class="ai-toolbar"><button id="check">Check state</button><button id="reset">Reset lab</button></div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const position = location.pathname.indexOf(marker);
+      const root = position >= 0 ? location.pathname.slice(0, position + 1) : '../../../';
+      const script = document.createElement('script');
+      script.src = root + 'assets/simulators/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+  <script src="lab.js" defer></script>
+</body>
+</html>

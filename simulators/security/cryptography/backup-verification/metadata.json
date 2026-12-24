@@ -1,0 +1,15 @@
+{
+  "title": "Backup Verification: Restore Drill",
+  "category": "Cryptography & Digital Forensics",
+  "description": "Select a backup, restore requested files, identify corruption, and verify hashes.",
+  "tags": [
+    "Backups",
+    "Recovery",
+    "Integrity"
+  ],
+  "courses": [
+    "Cybersecurity",
+    "Computer Science"
+  ],
+  "published": true
+}

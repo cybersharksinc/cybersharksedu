@@ -1,0 +1,15 @@
+{
+  "title": "Chain of Custody: Evidence Transfer",
+  "category": "Cryptography & Digital Forensics",
+  "description": "Collect digital evidence, preserve hashes, document transfers, and audit custody.",
+  "tags": [
+    "Forensics",
+    "Evidence",
+    "Chain of Custody"
+  ],
+  "courses": [
+    "Cybersecurity",
+    "Computer Science"
+  ],
+  "published": true
+}

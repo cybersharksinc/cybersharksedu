@@ -1,0 +1,15 @@
+{
+  "title": "File Integrity Monitoring: Baseline Drift",
+  "category": "Cryptography & Digital Forensics",
+  "description": "Establish a trusted baseline, inspect filesystem changes, and classify authorized versus suspicious modifications.",
+  "tags": [
+    "Integrity",
+    "Monitoring",
+    "Change Control"
+  ],
+  "courses": [
+    "Cybersecurity",
+    "Computer Science"
+  ],
+  "published": true
+}
