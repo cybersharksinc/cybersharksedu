@@ -3,11 +3,6 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
-  const required = (id) => {
-    const element = $(id);
-    if (!element) throw new Error(`Classroom page is missing #${id}. Refresh to load the matching HTML and JavaScript.`);
-    return element;
-  };
   const status = $('classroom-status');
   const storage = {
     instructor: 'cs.classroom.instructor',
@@ -147,6 +142,10 @@
 
   function showInstructor(instructor) {
     currentInstructor = instructor;
+    if (!instructor.sessionId || !instructor.sessionCode || !instructor.instructorToken) {
+      sessionStorage.removeItem(storage.instructor);
+      throw new Error('Invalid saved host session. Refresh and create a new session.');
+    }
     $('instructor-dashboard').hidden = false;
     $('join-card').hidden = true;
     $('instructor-card').hidden = true;
@@ -198,7 +197,7 @@
         resourceUrl,
         resourceTitle: 'Cybersharks Home',
         restricted: $('restricted-mode').checked,
-        durationMinutes: Number(required('session-minutes').value),
+        durationMinutes: Number($('session-minutes').value),
         roster: []
       };
 
@@ -208,6 +207,9 @@
         payload.roster = parseCsv(await file.text());
       }
       const result = await CSClassroom.createSession(payload);
+      if (!result.sessionId || !result.sessionCode || !result.instructorToken) {
+        throw new Error('Session response is missing an ID, join code, or host token. Check that the classroom files deployed together.');
+      }
       const instructor = { ...result, resourceTitle: payload.resourceTitle, resourceUrl };
       sessionStorage.setItem(storage.instructor, JSON.stringify(instructor));
       $('instructor-session').hidden = false;
@@ -219,9 +221,9 @@
     event.preventDefault();
     try {
       const result = await CSClassroom.joinSession({
-        sessionCode: required('join-code').value.trim(),
-        displayName: required('join-name').value.trim(),
-        passcode: required('join-passcode').value.trim()
+        sessionCode: $('join-code').value.trim(),
+        displayName: $('join-name').value.trim(),
+        passcode: $('join-passcode').value.trim()
       });
       sessionStorage.setItem(storage.participant, JSON.stringify(result));
       showParticipant(result);
@@ -232,11 +234,11 @@
 
   $('send-question').addEventListener('click', async () => {
     if (!currentParticipant) return;
-    const body = required('question-text').value.trim();
+    const body = $('question-text').value.trim();
     if (!body) return message('Enter a question first.', true);
     try {
       await CSClassroom.submitQuestion({ participantId: currentParticipant.participantId, body }, currentParticipant.participantToken);
-      required('question-text').value = '';
+      $('question-text').value = '';
       message('Your question was submitted to the instructor.');
     } catch (error) { message(error.message, true); }
   });
@@ -297,12 +299,13 @@
       message('Classroom interface is installed, but the hosted session service has not been configured. See classroom/README.md.', true);
     }
     const params = new URLSearchParams(location.search);
-    if (params.has('join')) required('join-code').value = params.get('join');
+    if (params.has('join')) $('join-code').value = params.get('join');
     try {
       const participant = JSON.parse(sessionStorage.getItem(storage.participant) || 'null');
       if (participant && participant.participantToken) { showParticipant(participant); return; }
       const instructor = JSON.parse(sessionStorage.getItem(storage.instructor) || 'null');
-      if (instructor && instructor.instructorToken) { showInstructor(instructor); return; }
+      if (instructor && instructor.instructorToken && instructor.sessionId && instructor.sessionCode) { showInstructor(instructor); return; }
+      if (instructor) sessionStorage.removeItem(storage.instructor);
     } catch (_) {
       sessionStorage.removeItem(storage.participant);
       sessionStorage.removeItem(storage.instructor);
