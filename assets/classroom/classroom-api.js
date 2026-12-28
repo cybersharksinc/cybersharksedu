@@ -35,7 +35,22 @@
 
   window.CSClassroom = Object.freeze({
     configured,
-    createSession: (payload) => request('create_session', payload),
+    createSession: async (payload) => {
+      const data = await request('create_session', payload);
+      const sessionId = data.sessionId || data.id;
+      const sessionCode = data.sessionCode || data.session_code;
+      if (!sessionId || !sessionCode || !data.instructorToken) {
+        throw new Error('Session created but the response is missing required session details.');
+      }
+      return {
+        ...data,
+        sessionId,
+        sessionCode,
+        resourceUrl: data.resourceUrl || data.resource_url,
+        resourceTitle: data.resourceTitle || data.resource_title,
+        expiresAt: data.expiresAt || data.expires_at
+      };
+    },
     joinSession: (payload) => request('join_session', payload),
     updateResource: (payload, token) => request('update_resource', payload, token),
     participantResource: (payload, token) => request('participant_resource', payload, token),
