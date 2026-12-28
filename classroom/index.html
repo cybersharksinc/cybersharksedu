@@ -32,12 +32,10 @@
       </section>
 
       <section class="classroom-card" id="instructor-card">
-        <h2>Instructor</h2>
-        <p>Create a temporary session, select the destination resource, and manage attendance and questions.</p>
+        <h2>Host a session</h2>
+        <p>Anyone can host a temporary classroom or study session. Choose a lesson, simulator, or assessment and invite others to join.</p>
         <button class="classroom-button" id="show-create">Create a session</button>
         <form id="create-form" hidden>
-          <label for="instructor-pin">Instructor session key</label>
-          <input id="instructor-pin" type="password" required autocomplete="current-password" placeholder="Instructor-only session key">
           <label for="resource-url">Lesson or simulator URL</label>
           <input id="resource-url" required placeholder="lessons/.../index.html">
           <label for="resource-title">Resource title</label>
@@ -77,7 +75,7 @@
 
     <section class="classroom-card classroom-live" id="instructor-dashboard" hidden>
       <div class="classroom-section-head">
-        <div><div class="eyebrow">INSTRUCTOR CONTROL</div><h2 id="dashboard-title">Active session</h2><p id="dashboard-code"></p></div>
+        <div><div class="eyebrow">HOST CONTROLS</div><h2 id="dashboard-title">Active session</h2><p id="dashboard-code"></p></div>
         <div class="classroom-actions">
           <button class="classroom-button secondary" id="export-attendance">Export attendance CSV</button>
           <button class="classroom-button danger" id="end-session">End session</button>

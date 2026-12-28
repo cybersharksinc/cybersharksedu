@@ -15,22 +15,28 @@
     "session expiration and temporary data cleanup"
   ],
   "deployment_required": [
-    "Run supabase/schema.sql",
-    "Deploy supabase/functions/classroom-api",
-    "Set CLASSROOM_INSTRUCTOR_PIN and CLASSROOM_ALLOWED_ORIGIN function secrets",
-    "Configure assets/classroom/config.js with the project URL and anon key",
-    "Schedule cleanup_expired_classroom_sessions every 10 minutes"
+    "Run supabase/migrations/20261228_open_classroom_sessions.sql in the Supabase SQL Editor",
+    "Replace the deployed classroom-api Edge Function with supabase/functions/classroom-api/index.ts",
+    "Remove the obsolete CLASSROOM_INSTRUCTOR_PIN secret; retain CLASSROOM_ALLOWED_ORIGIN if configured",
+    "Keep assets/classroom/config.js project URL and public anon key unchanged",
+    "Schedule cleanup_expired_classroom_sessions every 10 minutes and cleanup_classroom_rate_limits hourly"
   ],
-  "changed_existing_files": ["assets/site.js", "README.md"],
-  "new_files": [
+  "changed_existing_files": [
     "classroom/index.html",
     "classroom/README.md",
     "classroom/INTEGRATION-MANIFEST.json",
-    "assets/classroom/config.js",
-    "assets/classroom/classroom-api.js",
     "assets/classroom/classroom.js",
-    "assets/classroom/classroom.css",
-    "supabase/schema.sql",
     "supabase/functions/classroom-api/index.ts"
+  ],
+  "new_files": [
+    "supabase/migrations/20261228_open_classroom_sessions.sql"
+  ],
+  "access_model": "Open session creation; session-specific host token; no shared instructor PIN.",
+  "rate_limits": {
+    "session_creation": "8 per 10 minutes and 30 per hour per detected client IP",
+    "question_submission": "5 per participant per minute"
+  },
+  "required_function_secrets": [
+    "CLASSROOM_ALLOWED_ORIGIN"
   ]
 }

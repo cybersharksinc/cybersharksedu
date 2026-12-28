@@ -103,7 +103,7 @@
     $('instructor-card').hidden = true;
     $('dashboard-title').textContent = instructor.resourceTitle;
     $('dashboard-code').innerHTML = `Join code: <span class="classroom-code">${escapeHtml(instructor.sessionCode)}</span> · Share <span class="classroom-session-link">${escapeHtml(new URL(`?join=${encodeURIComponent(instructor.sessionCode)}`, new URL('./', location.href)).href)}</span>`;
-    message('Instructor session is active. Keep this tab open to manage attendance.');
+    message('Your session is active. Keep this tab open to manage attendance.');
     refreshDashboard();
     pollTimer = setInterval(refreshDashboard, Number(CS_CLASSROOM_CONFIG.pollIntervalMs) || 3000);
   }
@@ -146,7 +146,6 @@
       const payload = {
         resourceUrl,
         resourceTitle: $('resource-title').value.trim(),
-        instructorPin: $('instructor-pin').value,
         restricted: $('restricted-mode').checked,
         durationMinutes: Number($('session-minutes').value),
         roster: []
