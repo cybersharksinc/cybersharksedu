@@ -3,6 +3,11 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
+  const required = (id) => {
+    const element = $(id);
+    if (!element) throw new Error(`Classroom page is missing #${id}. Refresh to load the matching HTML and JavaScript.`);
+    return element;
+  };
   const status = $('classroom-status');
   const storage = {
     instructor: 'cs.classroom.instructor',
@@ -193,7 +198,7 @@
         resourceUrl,
         resourceTitle: 'Cybersharks Home',
         restricted: $('restricted-mode').checked,
-        durationMinutes: Number($('session-minutes').value),
+        durationMinutes: Number(required('session-minutes').value),
         roster: []
       };
 
@@ -214,9 +219,9 @@
     event.preventDefault();
     try {
       const result = await CSClassroom.joinSession({
-        sessionCode: $('join-code').value.trim(),
-        displayName: $('join-name').value.trim(),
-        passcode: $('join-passcode').value.trim()
+        sessionCode: required('join-code').value.trim(),
+        displayName: required('join-name').value.trim(),
+        passcode: required('join-passcode').value.trim()
       });
       sessionStorage.setItem(storage.participant, JSON.stringify(result));
       showParticipant(result);
@@ -227,11 +232,11 @@
 
   $('send-question').addEventListener('click', async () => {
     if (!currentParticipant) return;
-    const body = $('question-text').value.trim();
+    const body = required('question-text').value.trim();
     if (!body) return message('Enter a question first.', true);
     try {
       await CSClassroom.submitQuestion({ participantId: currentParticipant.participantId, body }, currentParticipant.participantToken);
-      $('question-text').value = '';
+      required('question-text').value = '';
       message('Your question was submitted to the instructor.');
     } catch (error) { message(error.message, true); }
   });
@@ -292,7 +297,7 @@
       message('Classroom interface is installed, but the hosted session service has not been configured. See classroom/README.md.', true);
     }
     const params = new URLSearchParams(location.search);
-    if (params.has('join')) $('join-code').value = params.get('join');
+    if (params.has('join')) required('join-code').value = params.get('join');
     try {
       const participant = JSON.parse(sessionStorage.getItem(storage.participant) || 'null');
       if (participant && participant.participantToken) { showParticipant(participant); return; }
