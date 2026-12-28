@@ -13,7 +13,7 @@
   <main class="classroom-main">
     <div class="eyebrow">CYBERSHARKS // CONNECTED CLASSROOM</div>
     <h1>Classroom Sessions</h1>
-    <p class="classroom-intro">Join the resource your instructor is presenting, or start and manage a classroom session.</p>
+    <p class="classroom-intro">Join a live session or host one. Browse the site normally; participants follow the host to the current resource.</p>
     <div id="classroom-status" class="classroom-status" role="status" aria-live="polite"></div>
 
     <div class="classroom-grid">
@@ -33,13 +33,9 @@
 
       <section class="classroom-card" id="instructor-card">
         <h2>Host a session</h2>
-        <p>Anyone can host a temporary classroom or study session. Choose a lesson, simulator, or assessment and invite others to join.</p>
+        <p>Anyone can host a temporary classroom or study session. Start a session, then browse the website and your participants will follow.</p>
         <button class="classroom-button" id="show-create">Create a session</button>
         <form id="create-form" hidden>
-          <label for="resource-url">Lesson or simulator URL</label>
-          <input id="resource-url" required placeholder="lessons/.../index.html">
-          <label for="resource-title">Resource title</label>
-          <input id="resource-title" required maxlength="120" placeholder="e.g. Network Troubleshooting">
           <label for="session-minutes">Session duration</label>
           <select id="session-minutes">
             <option value="60">60 minutes</option>
@@ -61,16 +57,16 @@
 
     <section class="classroom-card classroom-live" id="participant-session" hidden>
       <div class="classroom-section-head">
-        <div><div class="eyebrow">STUDENT SESSION</div><h2 id="live-resource-title">Classroom</h2><p id="live-session-meta"></p></div>
+        <div><div class="eyebrow">PARTICIPANT SESSION</div><h2 id="live-resource-title">Classroom</h2><p id="live-session-meta"></p></div>
         <button class="classroom-button secondary" id="leave-session">Leave session</button>
       </div>
       <div class="classroom-question-form">
-        <label for="question-text">Ask your instructor a question</label>
+        <label for="question-text">Ask the host a question</label>
         <textarea id="question-text" rows="3" maxlength="1500" placeholder="Your question is not displayed with your name to other students."></textarea>
         <button class="classroom-button primary" id="send-question">Submit question</button>
       </div>
-      <p class="classroom-help">Your instructor can identify the session participant who submitted a question. Other students cannot see your name attached to it.</p>
-      <a class="classroom-button secondary" id="open-resource" href="#" target="_blank" rel="noopener noreferrer">Open lesson</a>
+      <p class="classroom-help">The host can identify the session participant who submitted a question. Other students cannot see your name attached to it.</p>
+      <p class="classroom-help">The current resource appears below. It changes when the host navigates.</p>
     </section>
 
     <section class="classroom-card classroom-live" id="instructor-dashboard" hidden>
@@ -86,6 +82,14 @@
         <section><h3>Attendance</h3><div id="attendance-list" class="classroom-list"></div></section>
         <section><h3>Student questions</h3><div id="questions-list" class="classroom-list"></div></section>
       </div>
+    </section>
+    <section class="classroom-card" id="follow-panel" hidden>
+      <div class="classroom-section-head">
+        <div><h2>Shared learning view</h2><p id="follow-caption">Browse lessons, simulators and assessments.</p></div>
+        <a class="classroom-button secondary" id="open-resource" href="#" target="_blank" rel="noopener">Open in separate tab</a>
+      </div>
+      <iframe id="classroom-resource-frame" title="Current classroom resource" style="width:100%;height:70vh;border:1px solid #344451;border-radius:10px;background:#fff" loading="eager"></iframe>
+      <p class="classroom-help">Host: navigate inside the view above. Participants will follow when the page changes. Simulators remain independently interactive.</p>
     </section>
   </main>
   <footer id="site-footer"></footer>

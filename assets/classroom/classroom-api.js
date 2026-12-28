@@ -13,7 +13,9 @@
 
   async function request(action, payload = {}, token = '') {
     if (!configured()) throw new Error('Classroom service is not configured yet. Add the Supabase URL and anon key to assets/classroom/config.js.');
-    const response = await fetch(`${root}/functions/v1/${functionName}`, {
+    let response;
+    try {
+      response = await fetch(`${root}/functions/v1/${functionName}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -22,7 +24,10 @@
         ...(token ? { 'X-Classroom-Token': token } : {})
       },
       body: JSON.stringify({ action, ...payload })
-    });
+      });
+    } catch (error) {
+      throw new Error('Could not reach the classroom service. Check the Edge Function deployment, browser console, and CORS settings. Original error: ' + error.message);
+    }
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || `Classroom request failed (${response.status}).`);
     return data;
@@ -32,6 +37,8 @@
     configured,
     createSession: (payload) => request('create_session', payload),
     joinSession: (payload) => request('join_session', payload),
+    updateResource: (payload, token) => request('update_resource', payload, token),
+    participantResource: (payload, token) => request('participant_resource', payload, token),
     heartbeat: (payload, token) => request('heartbeat', payload, token),
     submitQuestion: (payload, token) => request('submit_question', payload, token),
     instructorSnapshot: (payload, token) => request('instructor_snapshot', payload, token),

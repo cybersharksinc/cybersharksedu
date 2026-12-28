@@ -13,6 +13,47 @@
   let currentInstructor = null;
   let currentParticipant = null;
   let latestSnapshot = null;
+  let participantPollTimer = null;
+  let frameNavigationTimer = null;
+  let lastSharedResource = '';
+  const frame = $('classroom-resource-frame');
+
+  function setSharedResource(url, title, host = false) {
+    if (!url || url === lastSharedResource) return;
+    lastSharedResource = url;
+    $('follow-panel').hidden = false;
+    $('follow-caption').textContent = title || 'Cybersharks';
+    $('open-resource').href = url;
+    if (!host || frame.contentWindow?.location.pathname !== new URL(url, location.origin).pathname) {
+      frame.src = url;
+    }
+  }
+
+  function beginHostNavigation() {
+    frame.addEventListener('load', () => {
+      if (!currentInstructor) return;
+      try {
+        const url = frame.contentWindow.location.pathname + frame.contentWindow.location.search + frame.contentWindow.location.hash;
+        if (url === lastSharedResource) return;
+        const title = frame.contentDocument.title || 'Cybersharks';
+        lastSharedResource = url;
+        $('follow-caption').textContent = title;
+        $('open-resource').href = url;
+        CSClassroom.updateResource({ sessionId: currentInstructor.sessionId, resourceUrl: url, resourceTitle: title }, currentInstructor.instructorToken)
+          .catch((error) => message('Could not share navigation: ' + error.message, true));
+      } catch (_) { message('Only pages on this website can be followed automatically.', true); }
+    });
+  }
+
+  async function followHost() {
+    if (!currentParticipant) return;
+    try {
+      const data = await CSClassroom.participantResource({ participantId: currentParticipant.participantId }, currentParticipant.participantToken);
+      setSharedResource(data.resourceUrl, data.resourceTitle);
+      $('live-resource-title').textContent = data.resourceTitle;
+    } catch (error) { message(error.message, true); }
+  }
+  beginHostNavigation();
 
   function message(text, error = false) {
     status.textContent = text;
@@ -73,8 +114,10 @@
   function stopPolling() {
     if (pollTimer) clearInterval(pollTimer);
     if (heartbeatTimer) clearInterval(heartbeatTimer);
+    if (participantPollTimer) clearInterval(participantPollTimer);
     pollTimer = null;
     heartbeatTimer = null;
+    participantPollTimer = null;
   }
 
   function showParticipant(participant) {
@@ -82,11 +125,12 @@
     $('participant-session').hidden = false;
     $('live-resource-title').textContent = participant.resourceTitle;
     $('live-session-meta').textContent = `Session ${participant.sessionCode} · Joined as ${participant.displayName}`;
-    $('open-resource').href = participant.resourceUrl;
-    $('open-resource').textContent = `Open ${participant.resourceTitle}`;
+    setSharedResource(participant.resourceUrl, participant.resourceTitle);
     $('join-card').hidden = true;
     $('instructor-card').hidden = true;
     message('You are connected to the classroom session.');
+    followHost();
+    participantPollTimer = setInterval(followHost, 3000);
     heartbeatTimer = setInterval(async () => {
       try {
         await CSClassroom.heartbeat({ participantId: participant.participantId }, participant.participantToken);
@@ -101,7 +145,8 @@
     $('instructor-dashboard').hidden = false;
     $('join-card').hidden = true;
     $('instructor-card').hidden = true;
-    $('dashboard-title').textContent = instructor.resourceTitle;
+    $('dashboard-title').textContent = 'Active classroom';
+    setSharedResource(instructor.resourceUrl, instructor.resourceTitle, false);
     $('dashboard-code').innerHTML = `Join code: <span class="classroom-code">${escapeHtml(instructor.sessionCode)}</span> · Share <span class="classroom-session-link">${escapeHtml(new URL(`?join=${encodeURIComponent(instructor.sessionCode)}`, new URL('./', location.href)).href)}</span>`;
     message('Your session is active. Keep this tab open to manage attendance.');
     refreshDashboard();
@@ -113,6 +158,7 @@
     try {
       latestSnapshot = await CSClassroom.instructorSnapshot({ sessionId: currentInstructor.sessionId }, currentInstructor.instructorToken);
       renderDashboard(latestSnapshot);
+      if (latestSnapshot.resourceUrl && latestSnapshot.resourceUrl !== lastSharedResource) setSharedResource(latestSnapshot.resourceUrl, latestSnapshot.resourceTitle);
     } catch (error) {
       message(error.message, true);
     }
@@ -142,15 +188,15 @@
   $('create-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     try {
-      const resourceUrl = safeResourceUrl($('resource-url').value.trim());
+      const resourceUrl = siteRootUrl().pathname;
       const payload = {
         resourceUrl,
-        resourceTitle: $('resource-title').value.trim(),
+        resourceTitle: 'Cybersharks Home',
         restricted: $('restricted-mode').checked,
         durationMinutes: Number($('session-minutes').value),
         roster: []
       };
-      if (!payload.resourceTitle) throw new Error('Enter a resource title.');
+
       if ($('restricted-mode').checked) {
         const file = $('roster-file').files[0];
         if (!file) throw new Error('Choose a roster CSV for passcode-protected joining.');
@@ -166,8 +212,6 @@
 
   $('join-form').addEventListener('submit', async (event) => {
     event.preventDefault();
-    const resourceTab = window.open('about:blank', '_blank');
-    if (resourceTab) resourceTab.opener = null;
     try {
       const result = await CSClassroom.joinSession({
         sessionCode: $('join-code').value.trim(),
@@ -176,14 +220,7 @@
       });
       sessionStorage.setItem(storage.participant, JSON.stringify(result));
       showParticipant(result);
-      if (resourceTab && result.resourceUrl) {
-        resourceTab.location.replace(result.resourceUrl);
-      } else {
-        if (resourceTab) resourceTab.close();
-        message('You joined successfully. Use the Open lesson link to continue; keep this classroom tab open for questions.');
-      }
     } catch (error) {
-      if (resourceTab) resourceTab.close();
       message(error.message, true);
     }
   });
