@@ -820,3 +820,12 @@ body[data-catalog-kind="case-studies"] {
     transition: none;
   }
 }
+
+/* Cybersharks Classroom category accent: distinct from existing course cards. */
+:root {
+  --category-classroom: #00C2A8;
+}
+
+.category-classroom {
+  --card-accent: var(--category-classroom);
+}
