@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Join or manage a temporary Cybersharks classroom session.">
+  <title>Classroom Sessions | Cybersharks</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/classroom/classroom.css">
+</head>
+<body data-depth="1">
+  <header id="site-header"></header>
+  <main class="classroom-main">
+    <div class="eyebrow">CYBERSHARKS // CONNECTED CLASSROOM</div>
+    <h1>Classroom Sessions</h1>
+    <p class="classroom-intro">Join the resource your instructor is presenting, or start and manage a classroom session.</p>
+    <div id="classroom-status" class="classroom-status" role="status" aria-live="polite"></div>
+
+    <div class="classroom-grid">
+      <section class="classroom-card" id="join-card">
+        <h2>Join a session</h2>
+        <p>Enter the session code and the name your instructor should see on the attendance roster.</p>
+        <form id="join-form">
+          <label for="join-code">Session code</label>
+          <input id="join-code" name="code" required maxlength="12" autocomplete="off" placeholder="e.g. 482193">
+          <label for="join-name">Your name</label>
+          <input id="join-name" name="name" required maxlength="60" autocomplete="name" placeholder="First and last name">
+          <label for="join-passcode">Individual passcode <span class="optional">(only if assigned)</span></label>
+          <input id="join-passcode" name="passcode" maxlength="80" autocomplete="one-time-code" placeholder="Leave blank if not required">
+          <button class="classroom-button primary" type="submit">Join classroom</button>
+        </form>
+      </section>
+
+      <section class="classroom-card" id="instructor-card">
+        <h2>Instructor</h2>
+        <p>Create a temporary session, select the destination resource, and manage attendance and questions.</p>
+        <button class="classroom-button" id="show-create">Create a session</button>
+        <form id="create-form" hidden>
+          <label for="instructor-pin">Instructor session key</label>
+          <input id="instructor-pin" type="password" required autocomplete="current-password" placeholder="Instructor-only session key">
+          <label for="resource-url">Lesson or simulator URL</label>
+          <input id="resource-url" required placeholder="lessons/.../index.html">
+          <label for="resource-title">Resource title</label>
+          <input id="resource-title" required maxlength="120" placeholder="e.g. Network Troubleshooting">
+          <label for="session-minutes">Session duration</label>
+          <select id="session-minutes">
+            <option value="60">60 minutes</option>
+            <option value="90" selected>90 minutes</option>
+            <option value="120">2 hours</option>
+            <option value="180">3 hours</option>
+          </select>
+          <label class="classroom-check"><input type="checkbox" id="restricted-mode"> Require individual passcodes from a CSV roster</label>
+          <div id="roster-fields" hidden>
+            <label for="roster-file">Passcode roster CSV</label>
+            <input id="roster-file" type="file" accept=".csv,text/csv">
+            <p class="classroom-help">Required columns: <code>passcode,student_name</code>. The file is processed in your browser and is not retained by the site.</p>
+          </div>
+          <button class="classroom-button primary" type="submit">Start session</button>
+        </form>
+        <div id="instructor-session" hidden></div>
+      </section>
+    </div>
+
+    <section class="classroom-card classroom-live" id="participant-session" hidden>
+      <div class="classroom-section-head">
+        <div><div class="eyebrow">STUDENT SESSION</div><h2 id="live-resource-title">Classroom</h2><p id="live-session-meta"></p></div>
+        <button class="classroom-button secondary" id="leave-session">Leave session</button>
+      </div>
+      <div class="classroom-question-form">
+        <label for="question-text">Ask your instructor a question</label>
+        <textarea id="question-text" rows="3" maxlength="1500" placeholder="Your question is not displayed with your name to other students."></textarea>
+        <button class="classroom-button primary" id="send-question">Submit question</button>
+      </div>
+      <p class="classroom-help">Your instructor can identify the session participant who submitted a question. Other students cannot see your name attached to it.</p>
+      <a class="classroom-button secondary" id="open-resource" href="#" target="_blank" rel="noopener noreferrer">Open lesson</a>
+    </section>
+
+    <section class="classroom-card classroom-live" id="instructor-dashboard" hidden>
+      <div class="classroom-section-head">
+        <div><div class="eyebrow">INSTRUCTOR CONTROL</div><h2 id="dashboard-title">Active session</h2><p id="dashboard-code"></p></div>
+        <div class="classroom-actions">
+          <button class="classroom-button secondary" id="export-attendance">Export attendance CSV</button>
+          <button class="classroom-button danger" id="end-session">End session</button>
+        </div>
+      </div>
+      <div class="classroom-metrics"><div><strong id="connected-count">0</strong><span>Connected now</span></div><div><strong id="participant-count">0</strong><span>Session participants</span></div><div><strong id="question-count">0</strong><span>Questions</span></div></div>
+      <div class="classroom-dashboard-grid">
+        <section><h3>Attendance</h3><div id="attendance-list" class="classroom-list"></div></section>
+        <section><h3>Student questions</h3><div id="questions-list" class="classroom-list"></div></section>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../assets/site.js"></script>
+  <script src="../assets/classroom/config.js"></script>
+  <script src="../assets/classroom/classroom-api.js"></script>
+  <script src="../assets/classroom/classroom.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "Cybersharks Classroom Sessions MVP",
+  "version": "0.1.0",
+  "architecture": "GitHub Pages frontend with a small Supabase Edge Function backend",
+  "student_accounts": false,
+  "persistent_student_profiles": false,
+  "features": [
+    "temporary instructor-created sessions",
+    "same-site lesson and simulator routing",
+    "standard display-name joining",
+    "optional CSV passcode roster",
+    "instructor attendance roster and participant removal",
+    "semi-anonymous student questions",
+    "local attendance CSV export",
+    "session expiration and temporary data cleanup"
+  ],
+  "deployment_required": [
+    "Run supabase/schema.sql",
+    "Deploy supabase/functions/classroom-api",
+    "Set CLASSROOM_INSTRUCTOR_PIN and CLASSROOM_ALLOWED_ORIGIN function secrets",
+    "Configure assets/classroom/config.js with the project URL and anon key",
+    "Schedule cleanup_expired_classroom_sessions every 10 minutes"
+  ],
+  "changed_existing_files": ["assets/site.js", "README.md"],
+  "new_files": [
+    "classroom/index.html",
+    "classroom/README.md",
+    "classroom/INTEGRATION-MANIFEST.json",
+    "assets/classroom/config.js",
+    "assets/classroom/classroom-api.js",
+    "assets/classroom/classroom.js",
+    "assets/classroom/classroom.css",
+    "supabase/schema.sql",
+    "supabase/functions/classroom-api/index.ts"
+  ]
+}

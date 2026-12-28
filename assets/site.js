@@ -16,6 +16,7 @@
     ['Simulations', 'simulators/'],
     ['Lessons', 'lessons/'],
     ['Assessments', 'assessments/'],
+    ['Classroom', 'classroom/'],
     ['Case Studies', 'case-studies/'],
     ['Resources', 'resources/'],
     ['Projects', 'projects/'],
@@ -84,6 +85,7 @@
     const destinations = [
       ['Resources', 'resources/'],
       ['Assessments', 'assessments/'],
+      ['Classroom', 'classroom/'],
       ['Case Studies', 'case-studies/'],
       ['Projects', 'projects/'],
       ['Contribute', 'https://github.com/cybersharksinc/cybersharksedu/tree/main/docs']

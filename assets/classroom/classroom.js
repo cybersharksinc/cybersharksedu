@@ -1,0 +1,272 @@
+/* Cybersharks temporary classroom sessions: join, attendance, questions, and export. */
+(() => {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+  const status = $('classroom-status');
+  const storage = {
+    instructor: 'cs.classroom.instructor',
+    participant: 'cs.classroom.participant'
+  };
+  let pollTimer = null;
+  let heartbeatTimer = null;
+  let currentInstructor = null;
+  let currentParticipant = null;
+  let latestSnapshot = null;
+
+  function message(text, error = false) {
+    status.textContent = text;
+    status.classList.toggle('error', error);
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+  }
+
+  function parseCsv(text) {
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let quoted = false;
+    for (let i = 0; i < text.length; i += 1) {
+      const char = text[i];
+      if (quoted) {
+        if (char === '"' && text[i + 1] === '"') { cell += '"'; i += 1; }
+        else if (char === '"') quoted = false;
+        else cell += char;
+      } else if (char === '"') quoted = true;
+      else if (char === ',') { row.push(cell); cell = ''; }
+      else if (char === '\n') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = ''; }
+      else cell += char;
+    }
+    if (cell.length || row.length) { row.push(cell.replace(/\r$/, '')); rows.push(row); }
+    if (!rows.length) throw new Error('The roster CSV is empty.');
+    const headers = rows.shift().map((v) => v.trim().toLowerCase());
+    const codeIndex = headers.indexOf('passcode');
+    const nameIndex = headers.indexOf('student_name');
+    if (codeIndex < 0 || nameIndex < 0) throw new Error('CSV must contain passcode and student_name columns.');
+    const roster = rows.filter((r) => r.some((v) => String(v || '').trim())).map((r) => ({
+      passcode: String(r[codeIndex] || '').trim(),
+      studentName: String(r[nameIndex] || '').trim()
+    }));
+    if (!roster.length || roster.some((r) => !r.passcode || !r.studentName)) throw new Error('Every roster row needs a passcode and student name.');
+    if (roster.some((r) => r.passcode.length < 10)) throw new Error('Passcodes must contain at least 10 characters. Use randomly generated passcodes.');
+    if (roster.length > 500) throw new Error('A session roster may contain at most 500 passcodes.');
+    const normalized = roster.map((r) => r.passcode.toLowerCase());
+    if (new Set(normalized).size !== normalized.length) throw new Error('The CSV contains duplicate passcodes.');
+    return roster;
+  }
+
+  function siteRootUrl() {
+    return new URL('../', location.href);
+  }
+
+  function safeResourceUrl(value) {
+    const url = new URL(value, siteRootUrl());
+    const root = siteRootUrl();
+    if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) throw new Error('The session resource must be a page inside this Cybersharks website. Use a site-relative path such as lessons/course/unit/index.html.');
+    return url.pathname + url.search + url.hash;
+  }
+
+  function stopPolling() {
+    if (pollTimer) clearInterval(pollTimer);
+    if (heartbeatTimer) clearInterval(heartbeatTimer);
+    pollTimer = null;
+    heartbeatTimer = null;
+  }
+
+  function showParticipant(participant) {
+    currentParticipant = participant;
+    $('participant-session').hidden = false;
+    $('live-resource-title').textContent = participant.resourceTitle;
+    $('live-session-meta').textContent = `Session ${participant.sessionCode} · Joined as ${participant.displayName}`;
+    $('open-resource').href = participant.resourceUrl;
+    $('open-resource').textContent = `Open ${participant.resourceTitle}`;
+    $('join-card').hidden = true;
+    $('instructor-card').hidden = true;
+    message('You are connected to the classroom session.');
+    heartbeatTimer = setInterval(async () => {
+      try {
+        await CSClassroom.heartbeat({ participantId: participant.participantId }, participant.participantToken);
+      } catch (error) {
+        message(error.message, true);
+      }
+    }, 20000);
+  }
+
+  function showInstructor(instructor) {
+    currentInstructor = instructor;
+    $('instructor-dashboard').hidden = false;
+    $('join-card').hidden = true;
+    $('instructor-card').hidden = true;
+    $('dashboard-title').textContent = instructor.resourceTitle;
+    $('dashboard-code').innerHTML = `Join code: <span class="classroom-code">${escapeHtml(instructor.sessionCode)}</span> · Share <span class="classroom-session-link">${escapeHtml(new URL(`?join=${encodeURIComponent(instructor.sessionCode)}`, new URL('./', location.href)).href)}</span>`;
+    message('Instructor session is active. Keep this tab open to manage attendance.');
+    refreshDashboard();
+    pollTimer = setInterval(refreshDashboard, Number(CS_CLASSROOM_CONFIG.pollIntervalMs) || 3000);
+  }
+
+  async function refreshDashboard() {
+    if (!currentInstructor) return;
+    try {
+      latestSnapshot = await CSClassroom.instructorSnapshot({ sessionId: currentInstructor.sessionId }, currentInstructor.instructorToken);
+      renderDashboard(latestSnapshot);
+    } catch (error) {
+      message(error.message, true);
+    }
+  }
+
+  function renderDashboard(data) {
+    const participants = data.participants || [];
+    const questions = data.questions || [];
+    $('connected-count').textContent = participants.filter((p) => p.status === 'connected').length;
+    $('participant-count').textContent = participants.length;
+    $('question-count').textContent = questions.length;
+    $('attendance-list').innerHTML = participants.length ? participants.map((p) => `
+      <div class="classroom-row">
+        <div><strong>${escapeHtml(p.displayName)}</strong><small>${escapeHtml(p.status)} · Joined ${escapeHtml(new Date(p.joinedAt).toLocaleTimeString())}</small></div>
+        <button class="classroom-button danger" data-remove="${escapeHtml(p.id)}" type="button">Remove</button>
+      </div>`).join('') : '<div class="classroom-empty">No participants have joined yet.</div>';
+    $('questions-list').innerHTML = questions.length ? questions.map((q) => `
+      <article class="classroom-question"><small>${escapeHtml(q.displayName)} · ${escapeHtml(new Date(q.createdAt).toLocaleTimeString())}</small><p>${escapeHtml(q.body)}</p></article>`).join('') : '<div class="classroom-empty">No questions submitted yet.</div>';
+  }
+
+  $('show-create').addEventListener('click', () => {
+    $('create-form').hidden = false;
+    $('show-create').hidden = true;
+  });
+  $('restricted-mode').addEventListener('change', () => { $('roster-fields').hidden = !$('restricted-mode').checked; });
+
+  $('create-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    try {
+      const resourceUrl = safeResourceUrl($('resource-url').value.trim());
+      const payload = {
+        resourceUrl,
+        resourceTitle: $('resource-title').value.trim(),
+        instructorPin: $('instructor-pin').value,
+        restricted: $('restricted-mode').checked,
+        durationMinutes: Number($('session-minutes').value),
+        roster: []
+      };
+      if (!payload.resourceTitle) throw new Error('Enter a resource title.');
+      if ($('restricted-mode').checked) {
+        const file = $('roster-file').files[0];
+        if (!file) throw new Error('Choose a roster CSV for passcode-protected joining.');
+        payload.roster = parseCsv(await file.text());
+      }
+      const result = await CSClassroom.createSession(payload);
+      const instructor = { ...result, resourceTitle: payload.resourceTitle, resourceUrl };
+      sessionStorage.setItem(storage.instructor, JSON.stringify(instructor));
+      $('instructor-session').hidden = false;
+      showInstructor(instructor);
+    } catch (error) { message(error.message, true); }
+  });
+
+  $('join-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const resourceTab = window.open('about:blank', '_blank');
+    if (resourceTab) resourceTab.opener = null;
+    try {
+      const result = await CSClassroom.joinSession({
+        sessionCode: $('join-code').value.trim(),
+        displayName: $('join-name').value.trim(),
+        passcode: $('join-passcode').value.trim()
+      });
+      sessionStorage.setItem(storage.participant, JSON.stringify(result));
+      showParticipant(result);
+      if (resourceTab && result.resourceUrl) {
+        resourceTab.location.replace(result.resourceUrl);
+      } else {
+        if (resourceTab) resourceTab.close();
+        message('You joined successfully. Use the Open lesson link to continue; keep this classroom tab open for questions.');
+      }
+    } catch (error) {
+      if (resourceTab) resourceTab.close();
+      message(error.message, true);
+    }
+  });
+
+  $('send-question').addEventListener('click', async () => {
+    if (!currentParticipant) return;
+    const body = $('question-text').value.trim();
+    if (!body) return message('Enter a question first.', true);
+    try {
+      await CSClassroom.submitQuestion({ participantId: currentParticipant.participantId, body }, currentParticipant.participantToken);
+      $('question-text').value = '';
+      message('Your question was submitted to the instructor.');
+    } catch (error) { message(error.message, true); }
+  });
+
+  $('leave-session').addEventListener('click', async () => {
+    if (currentParticipant) {
+      try { await CSClassroom.leaveSession({ participantId: currentParticipant.participantId }, currentParticipant.participantToken); } catch (_) { /* Session may already have expired. */ }
+    }
+    sessionStorage.removeItem(storage.participant);
+    currentParticipant = null;
+    stopPolling();
+    location.reload();
+  });
+
+  $('attendance-list').addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-remove]');
+    if (!button || !currentInstructor) return;
+    if (!confirm('Remove this participant from the session?')) return;
+    try {
+      await CSClassroom.removeParticipant({ sessionId: currentInstructor.sessionId, participantId: button.dataset.remove }, currentInstructor.instructorToken);
+      await refreshDashboard();
+    } catch (error) { message(error.message, true); }
+  });
+
+  function csvCell(value) { return `"${String(value ?? '').replace(/"/g, '""')}"`; }
+  $('export-attendance').addEventListener('click', () => {
+    if (!latestSnapshot || !currentInstructor) return;
+    const rows = [['student_name', 'join_time', 'last_seen', 'leave_time', 'status', 'questions_submitted', 'join_method']];
+    for (const p of latestSnapshot.participants || []) rows.push([
+      p.displayName, p.joinedAt, p.lastSeenAt || '', p.leftAt || '', p.status,
+      p.questionCount || 0, p.joinMethod
+    ]);
+    const csv = rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `cybersharks-attendance-${currentInstructor.sessionCode}.csv`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+
+  $('end-session').addEventListener('click', async () => {
+    if (!currentInstructor || !confirm('End this classroom session? Participants will be disconnected and temporary session data will be deleted. Export attendance first if you need a copy.')) return;
+    try {
+      await CSClassroom.endSession({ sessionId: currentInstructor.sessionId }, currentInstructor.instructorToken);
+      sessionStorage.removeItem(storage.instructor);
+      stopPolling();
+      message('Session ended. Temporary classroom data has been scheduled for deletion.');
+      $('instructor-dashboard').hidden = true;
+      $('join-card').hidden = false;
+      $('instructor-card').hidden = false;
+      currentInstructor = null;
+    } catch (error) { message(error.message, true); }
+  });
+
+  async function init() {
+    if (!CSClassroom.configured()) {
+      message('Classroom interface is installed, but the hosted session service has not been configured. See classroom/README.md.', true);
+    }
+    const params = new URLSearchParams(location.search);
+    if (params.has('join')) $('join-code').value = params.get('join');
+    try {
+      const participant = JSON.parse(sessionStorage.getItem(storage.participant) || 'null');
+      if (participant && participant.participantToken) { showParticipant(participant); return; }
+      const instructor = JSON.parse(sessionStorage.getItem(storage.instructor) || 'null');
+      if (instructor && instructor.instructorToken) { showInstructor(instructor); return; }
+    } catch (_) {
+      sessionStorage.removeItem(storage.participant);
+      sessionStorage.removeItem(storage.instructor);
+    }
+  }
+
+  init();
+})();
