@@ -1,0 +1,14 @@
+{
+  "title": "Meta accelerates its transition to post-quantum cryptography",
+  "category": "Cybersecurity",
+  "tags": [
+    "Cybersecurity",
+    "Cryptography",
+    "Networking",
+    "Data Privacy",
+    "AI"
+  ],
+  "description": "Meta said it is accelerating its migration to post-quantum cryptography and has begun deploying hybrid post-quantum protections in parts of WhatsApp. The company cited longer-term risks to current public-key cryptography and plans to complete mitigations by the end of 2027. The announcement does not mean current encryption has been broken by quantum computers.",
+  "date": "2026-12-21",
+  "published": true
+}

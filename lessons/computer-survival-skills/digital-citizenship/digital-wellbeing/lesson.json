@@ -1,0 +1,217 @@
+{
+  "id": "css-dc-digital-wellbeing",
+  "version": "1.0.0",
+  "title": "Digital Well-Being & Healthy Technology Habits",
+  "category": "Computer Survival Skills: Digital Citizenship",
+  "tags": [
+    "computer-survival-skills",
+    "digital-citizenship",
+    "wellbeing",
+    "screen-time",
+    "healthy-technology"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-css-dc-digital-wellbeing",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Opening Discussion",
+    "prompt": "You sit down to complete homework, but notifications, short videos, and group chats repeatedly interrupt you. What changes could help without requiring you to abandon technology?",
+    "choices": [],
+    "explanation": "There may be several reasonable responses. Identify the risks, missing information, and responsible next steps."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "DIGITAL CITIZENSHIP // COMPUTER SURVIVAL SKILLS",
+      "title": "Digital Well-Being & Healthy Technology Habits",
+      "body": "Digital well-being is the ability to use technology in ways that support personal goals, health, relationships, and responsibilities. It is about intentional use, not a universal screen-time number.",
+      "visual": "branch",
+      "callout": "Pause → Evaluate → Decide → Act responsibly."
+    },
+    {
+      "id": "guiding-question",
+      "type": "explain",
+      "eyebrow": "GUIDING QUESTION",
+      "title": "How can we use technology intentionally while protecting attention, sleep, relationships, and well-being?",
+      "body": "Keep this question in mind as you work through the examples. Return to it during the final discussion.",
+      "visual": "boolean",
+      "callout": "Digital well-being is the ability to use technology in ways that support personal goals, health, relationships, and responsibilities. It is about intentional use, not a universal screen-time number."
+    },
+    {
+      "id": "concept-1",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 01",
+      "title": "Technology should serve your goals",
+      "body": "Technology can support learning, creativity, communication, and community. Problems arise when design patterns or habits repeatedly pull attention away from what matters to you.",
+      "visual": "branch",
+      "callout": "Start by asking what you want the technology to help you accomplish."
+    },
+    {
+      "id": "concept-2",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 02",
+      "title": "Notifications compete for attention",
+      "body": "Alerts, badges, autoplay, and endless feeds encourage frequent checking. Each interruption can make it harder to return to a task.",
+      "visual": "boolean",
+      "callout": "Turn off nonessential notifications and choose specific times to check messages."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "You want fewer interruptions while studying. Which is a useful first experiment?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Disable nonessential notifications during a planned focus period",
+        "Keep every alert enabled",
+        "Open more feeds at once"
+      ],
+      "answer": 0,
+      "feedback": "Correct. Reduce interruptions while keeping access to important communication."
+    },
+    {
+      "id": "concept-3",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 03",
+      "title": "Build focus intentionally",
+      "body": "Use focused work periods, close unrelated tabs, silence devices when appropriate, and keep a short list of tasks. Make breaks deliberate rather than letting feeds choose them.",
+      "visual": "network",
+      "callout": "A small environmental change can reduce repeated decisions."
+    },
+    {
+      "id": "concept-4",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 04",
+      "title": "Sleep and device habits",
+      "body": "Late-night notifications, stimulating content, and irregular routines can interfere with winding down. Consider a consistent bedtime routine and charging devices away from the bed when practical.",
+      "visual": "shield",
+      "callout": "The goal is a routine that supports adequate sleep, not a perfect rule for everyone."
+    },
+    {
+      "id": "concept-5",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 05",
+      "title": "Social comparison and feeds",
+      "body": "Feeds often show selected highlights, edited images, and engagement-optimized content. Comparing everyday life with curated posts can distort expectations.",
+      "visual": "branch",
+      "callout": "Remember that a feed is a selection, not a complete picture of someone’s life."
+    },
+    {
+      "id": "check-5",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "A friend posts only exciting moments from life. What should you remember?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Their feed is a complete record of their life",
+        "Social media often shows selected and curated moments",
+        "Their life is necessarily better"
+      ],
+      "answer": 1,
+      "feedback": "Correct. Online feeds are selective representations."
+    },
+    {
+      "id": "concept-6",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 06",
+      "title": "Healthy boundaries",
+      "body": "Decide when you are available, which apps deserve attention, and when to step away. Communicate boundaries respectfully and allow others to respond on their own schedule.",
+      "visual": "boolean",
+      "callout": "Being constantly reachable is not the same as being responsible."
+    },
+    {
+      "id": "concept-7",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 07",
+      "title": "Recognize when use is becoming harmful",
+      "body": "Warning signs may include repeated loss of sleep, neglected responsibilities, distress, conflict, or inability to stop despite wanting to. Seek support if technology use is affecting daily life.",
+      "visual": "network",
+      "callout": "Avoid diagnosing yourself or others from a screen-time number alone."
+    },
+    {
+      "id": "concept-8",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 08",
+      "title": "Design a personal technology plan",
+      "body": "Choose one goal, one friction-reducing change, and one way to evaluate whether it helps. Examples include focus mode during homework or a no-notification wind-down period.",
+      "visual": "shield",
+      "callout": "Make changes small enough to test and adjust."
+    },
+    {
+      "id": "check-8",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "Which is the best way to evaluate a new digital habit?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Assume it works for everyone",
+        "Use a strict universal screen-time target",
+        "Observe whether it supports your goals and well-being, then adjust"
+      ],
+      "answer": 2,
+      "feedback": "Correct. Digital well-being is contextual and should be evaluated by its effects."
+    },
+    {
+      "id": "concept-9",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 09",
+      "title": "Review the results",
+      "body": "Notice whether the change improved focus, sleep, mood, relationships, or task completion. Keep what helps and revise what does not.",
+      "visual": "branch",
+      "callout": "Healthy technology habits are personal and adaptable."
+    },
+    {
+      "id": "scenario",
+      "type": "underhood",
+      "eyebrow": "APPLY // SCENARIO",
+      "title": "Make a responsible decision",
+      "body": "You sit down to complete homework, but notifications, short videos, and group chats repeatedly interrupt you. What changes could help without requiring you to abandon technology?",
+      "note": "Identify what is known, what is uncertain, who could be affected, and which safe next step is available.",
+      "facts": [
+        "Pause before reacting to pressure.",
+        "Verify information or identity independently when appropriate.",
+        "Protect personal information and preserve relevant evidence."
+      ]
+    },
+    {
+      "id": "final-check",
+      "type": "quiz",
+      "eyebrow": "FINAL CHECK",
+      "title": "Transfer the principle",
+      "body": "You want fewer interruptions while studying. Which is a useful first experiment?",
+      "choices": [
+        "Disable nonessential notifications during a planned focus period",
+        "Keep every alert enabled",
+        "Open more feeds at once"
+      ],
+      "answer": 0,
+      "feedback": "Correct. Reduce interruptions while keeping access to important communication."
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "CLOSE THE LOOP",
+      "title": "Return to the opening question",
+      "body": "How can we use technology intentionally while protecting attention, sleep, relationships, and well-being?",
+      "note": "Use the concepts and examples from this lesson to explain your answer. Identify one practical action you can take."
+    }
+  ],
+  "completion": {
+    "summary": "Digital well-being is the ability to use technology in ways that support personal goals, health, relationships, and responsibilities. It is about intentional use, not a universal screen-time number.",
+    "related": [
+      {
+        "title": "Digital Citizenship Simulators",
+        "description": "Practice making safe and responsible online decisions.",
+        "url": "/simulators/computer-survival-skills/digital-citizenship/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

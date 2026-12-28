@@ -1,0 +1,13 @@
+{
+  "title": "Third-party scripts expose DigiCert and other websites to payment-card skimming",
+  "category": "Cybersecurity",
+  "tags": [
+    "Cybersecurity",
+    "Software",
+    "Supply Chain",
+    "Data Privacy"
+  ],
+  "description": "BleepingComputer reported that attackers altered third-party scripts used by DigiCert and Barnes & Noble. Sansec found a payment-card skimmer on DigiCert's shopping cart, while the extent of customer data theft was not established in the reporting. The case illustrates how a trusted vendor can become a path into a customer-facing website.",
+  "date": "2026-12-23",
+  "published": true
+}

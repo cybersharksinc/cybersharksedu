@@ -1,0 +1,216 @@
+{
+  "id": "css-dc-digital-identity",
+  "version": "1.0.0",
+  "title": "Digital Identity & Footprints",
+  "category": "Computer Survival Skills: Digital Citizenship",
+  "tags": [
+    "computer-survival-skills",
+    "digital-citizenship",
+    "privacy",
+    "digital-footprint"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-css-dc-digital-identity",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Opening Discussion",
+    "prompt": "A student posts a photo showing a school logo, a street sign, and a regular after-school location. They remove the post a day later. What information might still be available, and to whom?",
+    "choices": [],
+    "explanation": "There may be several reasonable responses. Identify the risks, missing information, and responsible next steps."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "DIGITAL CITIZENSHIP // COMPUTER SURVIVAL SKILLS",
+      "title": "Digital Identity & Footprints",
+      "body": "A digital footprint is the information created, collected, shared, or inferred through a person’s online activity. Some information is deliberately shared; other information is collected in the background or inferred from patterns.",
+      "visual": "branch",
+      "callout": "Pause → Evaluate → Decide → Act responsibly."
+    },
+    {
+      "id": "guiding-question",
+      "type": "explain",
+      "eyebrow": "GUIDING QUESTION",
+      "title": "What does your digital footprint reveal, and what control do you have over it?",
+      "body": "Keep this question in mind as you work through the examples. Return to it during the final discussion.",
+      "visual": "boolean",
+      "callout": "A digital footprint is the information created, collected, shared, or inferred through a person’s online activity. Some information is deliberately shared; other information is collected in the background or inferred from patterns."
+    },
+    {
+      "id": "concept-1",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 01",
+      "title": "A digital footprint is more than posts",
+      "body": "Your footprint includes public posts, comments, usernames, photos, likes, location clues, account profiles, search activity, and information other people share about you. It can also include records held by services you use.",
+      "visual": "branch",
+      "callout": "Think of a footprint as a collection of traces, not one profile."
+    },
+    {
+      "id": "concept-2",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 02",
+      "title": "Active and passive footprints",
+      "body": "An active footprint is information you intentionally publish or submit. A passive footprint is information collected as you use services, such as device details, approximate location, timestamps, and usage patterns.",
+      "visual": "boolean",
+      "callout": "A single data point may seem harmless; combined data can reveal routines."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "A student shares a photo with a visible bus stop and a regular schedule. What is the main concern?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "The image file is too large",
+        "Combined clues may reveal a routine and location",
+        "The post uses too many colors"
+      ],
+      "answer": 1,
+      "feedback": "Correct. Contextual details can reveal patterns even when no address is written."
+    },
+    {
+      "id": "concept-3",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 03",
+      "title": "What can an image reveal?",
+      "body": "Background details can identify a school, workplace, event, neighborhood, schedule, or other people. Metadata may also contain information, depending on the device and service.",
+      "visual": "network",
+      "callout": "Before sharing, inspect both the subject and the surroundings."
+    },
+    {
+      "id": "concept-4",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 04",
+      "title": "Public, private, and limited audiences",
+      "body": "A private account reduces who can see content inside that service, but it does not guarantee secrecy. Followers can save, screenshot, forward, or describe what they see.",
+      "visual": "shield",
+      "callout": "Privacy settings reduce exposure; they cannot control every recipient."
+    },
+    {
+      "id": "concept-5",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 05",
+      "title": "Data brokers and inference",
+      "body": "Organizations may combine public records, commercial data, browsing-related data, and other sources to build profiles. Inferences can be wrong, incomplete, or outdated.",
+      "visual": "branch",
+      "callout": "Ask what is collected, why it is needed, how long it is kept, and how to opt out where available."
+    },
+    {
+      "id": "check-5",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "A private-account follower screenshots a post. What does this demonstrate?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Private settings guarantee secrecy",
+        "The service automatically deletes screenshots",
+        "Audience controls cannot prevent every recipient from copying content"
+      ],
+      "answer": 2,
+      "feedback": "Correct. Privacy controls reduce exposure but cannot control every copy."
+    },
+    {
+      "id": "concept-6",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 06",
+      "title": "Consent applies to other people too",
+      "body": "A photo, tag, location, or story may reveal information about someone else. Ask before posting identifiable images or personal details, especially in sensitive situations.",
+      "visual": "boolean",
+      "callout": "Your account does not give you ownership of another person’s privacy."
+    },
+    {
+      "id": "concept-7",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 07",
+      "title": "A practical privacy review",
+      "body": "Review audience settings, location sharing, tagged posts, app permissions, connected accounts, old profiles, recovery contacts, and public search results. Remove information you no longer need to expose.",
+      "visual": "network",
+      "callout": "Review settings after major app updates; defaults can change."
+    },
+    {
+      "id": "concept-8",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 08",
+      "title": "Deletion is not guaranteed erasure",
+      "body": "Deleting a post may remove it from your profile but copies, screenshots, caches, backups, or records held by the service may remain. Avoid posting information that would cause harm if copied.",
+      "visual": "shield",
+      "callout": "The safest time to protect sensitive information is before sharing it."
+    },
+    {
+      "id": "check-8",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "Which is the best response before posting a friend’s identifiable photo?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Ask their permission, especially if the context is sensitive",
+        "Post it because you took the photo",
+        "Tag them so they find it later"
+      ],
+      "answer": 0,
+      "feedback": "Correct. Respect the other person’s privacy and consent."
+    },
+    {
+      "id": "concept-9",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 09",
+      "title": "What should you do with exposed information?",
+      "body": "If sensitive information is exposed, preserve relevant evidence, use the service’s reporting and privacy tools, change affected credentials if necessary, and ask a trusted adult or appropriate support contact for help.",
+      "visual": "branch",
+      "callout": "Do not retaliate, threaten, or publish more personal information."
+    },
+    {
+      "id": "scenario",
+      "type": "underhood",
+      "eyebrow": "APPLY // SCENARIO",
+      "title": "Make a responsible decision",
+      "body": "A student posts a photo showing a school logo, a street sign, and a regular after-school location. They remove the post a day later. What information might still be available, and to whom?",
+      "note": "Identify what is known, what is uncertain, who could be affected, and which safe next step is available.",
+      "facts": [
+        "Pause before reacting to pressure.",
+        "Verify information or identity independently when appropriate.",
+        "Protect personal information and preserve relevant evidence."
+      ]
+    },
+    {
+      "id": "final-check",
+      "type": "quiz",
+      "eyebrow": "FINAL CHECK",
+      "title": "Transfer the principle",
+      "body": "A student shares a photo with a visible bus stop and a regular schedule. What is the main concern?",
+      "choices": [
+        "The image file is too large",
+        "Combined clues may reveal a routine and location",
+        "The post uses too many colors"
+      ],
+      "answer": 1,
+      "feedback": "Correct. Contextual details can reveal patterns even when no address is written."
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "CLOSE THE LOOP",
+      "title": "Return to the opening question",
+      "body": "What does your digital footprint reveal, and what control do you have over it?",
+      "note": "Use the concepts and examples from this lesson to explain your answer. Identify one practical action you can take."
+    }
+  ],
+  "completion": {
+    "summary": "A digital footprint is the information created, collected, shared, or inferred through a person’s online activity. Some information is deliberately shared; other information is collected in the background or inferred from patterns.",
+    "related": [
+      {
+        "title": "Digital Citizenship Simulators",
+        "description": "Practice making safe and responsible online decisions.",
+        "url": "/simulators/computer-survival-skills/digital-citizenship/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

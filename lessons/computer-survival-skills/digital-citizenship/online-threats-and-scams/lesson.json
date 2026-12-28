@@ -1,0 +1,217 @@
+{
+  "id": "css-dc-online-safety",
+  "version": "1.0.0",
+  "title": "Online Threats, Scams & Personal Safety",
+  "category": "Computer Survival Skills: Digital Citizenship",
+  "tags": [
+    "computer-survival-skills",
+    "digital-citizenship",
+    "scams",
+    "phishing",
+    "personal-safety"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-css-dc-online-safety",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Opening Discussion",
+    "prompt": "A message says your account will be closed in 20 minutes unless you verify your password through its link. What would you do first, and how would you check whether it is real?",
+    "choices": [],
+    "explanation": "There may be several reasonable responses. Identify the risks, missing information, and responsible next steps."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "DIGITAL CITIZENSHIP // COMPUTER SURVIVAL SKILLS",
+      "title": "Online Threats, Scams & Personal Safety",
+      "body": "Online scams exploit trust, urgency, fear, curiosity, authority, or financial pressure. The safest response is to pause, verify through an independent trusted channel, and avoid sharing credentials or money.",
+      "visual": "branch",
+      "callout": "Pause → Evaluate → Decide → Act responsibly."
+    },
+    {
+      "id": "guiding-question",
+      "type": "explain",
+      "eyebrow": "GUIDING QUESTION",
+      "title": "How can you recognize online manipulation and respond without making the situation worse?",
+      "body": "Keep this question in mind as you work through the examples. Return to it during the final discussion.",
+      "visual": "boolean",
+      "callout": "Online scams exploit trust, urgency, fear, curiosity, authority, or financial pressure. The safest response is to pause, verify through an independent trusted channel, and avoid sharing credentials or money."
+    },
+    {
+      "id": "concept-1",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 01",
+      "title": "Scams target decisions, not just devices",
+      "body": "A scammer tries to influence a person into revealing information, sending money, installing software, or taking an action that benefits the scammer. Technology may deliver the message, but social pressure often drives the result.",
+      "visual": "branch",
+      "callout": "Pause before acting when a message creates urgency or fear."
+    },
+    {
+      "id": "concept-2",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 02",
+      "title": "Phishing and impersonation",
+      "body": "Phishing messages imitate trusted organizations or people. They may use lookalike domains, unexpected attachments, fake login pages, QR codes, or requests to approve an unfamiliar sign-in.",
+      "visual": "boolean",
+      "callout": "A familiar logo or display name does not prove who sent a message."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "A delivery text demands a small fee through an unfamiliar link. What is safest?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Pay quickly",
+        "Open the carrier’s official app or known website independently",
+        "Reply with your full address and card number"
+      ],
+      "answer": 1,
+      "feedback": "Correct. Verify independently rather than trusting the link."
+    },
+    {
+      "id": "concept-3",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 03",
+      "title": "Verify through a separate channel",
+      "body": "Do not use the contact details or links in a suspicious message. Open the official app or type a known address yourself, or contact the person using a number you already trust.",
+      "visual": "network",
+      "callout": "Independent verification breaks the attacker’s control of the conversation."
+    },
+    {
+      "id": "concept-4",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 04",
+      "title": "Financial and employment scams",
+      "body": "Warning signs include advance fees, fake checks, overpayment requests, gift cards, cryptocurrency-only payment, pressure to move off-platform, and requests to buy equipment from a specified seller.",
+      "visual": "shield",
+      "callout": "A check appearing in an account does not mean it has finally cleared."
+    },
+    {
+      "id": "concept-5",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 05",
+      "title": "Romance, friendship, and trust scams",
+      "body": "A person may build a relationship before asking for money, intimate images, account access, or secrecy. Be cautious when someone avoids ordinary verification or creates repeated emergencies.",
+      "visual": "branch",
+      "callout": "You do not owe money, images, credentials, or secrecy to prove trust."
+    },
+    {
+      "id": "check-5",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "A job sends a check and asks you to buy equipment from its chosen vendor. What is a warning sign?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "The job has a written schedule",
+        "The employer asks for a video interview",
+        "A check plus a required purchase from a specified seller"
+      ],
+      "answer": 2,
+      "feedback": "Correct. This is a common fake-check pattern."
+    },
+    {
+      "id": "concept-6",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 06",
+      "title": "Sextortion and online exploitation",
+      "body": "Threats involving intimate images or personal information are coercion. Do not pay or send more material. Preserve relevant messages, stop engaging when safe, report the account, and seek help from a trusted adult or appropriate authority.",
+      "visual": "boolean",
+      "callout": "The person making the threat is responsible for the abuse. You are not to blame."
+    },
+    {
+      "id": "concept-7",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 07",
+      "title": "Unexpected MFA prompts",
+      "body": "An unexpected login approval request may mean someone has your password or is trying to trick you into approving access. Deny the request and investigate through the official service.",
+      "visual": "network",
+      "callout": "Never approve a sign-in you did not initiate."
+    },
+    {
+      "id": "concept-8",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 08",
+      "title": "If you clicked or shared information",
+      "body": "Stop interacting with the message. Visit the official service directly, change compromised credentials from a trusted device, enable MFA, contact your bank if payment details were involved, and report the incident.",
+      "visual": "shield",
+      "callout": "Fast, calm reporting can limit damage. Do not hide the incident out of embarrassment."
+    },
+    {
+      "id": "check-8",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "An unexpected MFA approval appears. What should you do?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Deny it and investigate through the official service",
+        "Approve it to make the notification stop",
+        "Send the approval code to the person who called"
+      ],
+      "answer": 0,
+      "feedback": "Correct. Never approve a login you did not initiate."
+    },
+    {
+      "id": "concept-9",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 09",
+      "title": "Report and preserve evidence safely",
+      "body": "Keep relevant message details, sender information, timestamps, and transaction records. Avoid forwarding suspicious links broadly or reposting harmful content. Use platform reporting and local support channels.",
+      "visual": "branch",
+      "callout": "Preserve enough evidence for help without spreading the threat."
+    },
+    {
+      "id": "scenario",
+      "type": "underhood",
+      "eyebrow": "APPLY // SCENARIO",
+      "title": "Make a responsible decision",
+      "body": "A message says your account will be closed in 20 minutes unless you verify your password through its link. What would you do first, and how would you check whether it is real?",
+      "note": "Identify what is known, what is uncertain, who could be affected, and which safe next step is available.",
+      "facts": [
+        "Pause before reacting to pressure.",
+        "Verify information or identity independently when appropriate.",
+        "Protect personal information and preserve relevant evidence."
+      ]
+    },
+    {
+      "id": "final-check",
+      "type": "quiz",
+      "eyebrow": "FINAL CHECK",
+      "title": "Transfer the principle",
+      "body": "A delivery text demands a small fee through an unfamiliar link. What is safest?",
+      "choices": [
+        "Pay quickly",
+        "Open the carrier’s official app or known website independently",
+        "Reply with your full address and card number"
+      ],
+      "answer": 1,
+      "feedback": "Correct. Verify independently rather than trusting the link."
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "CLOSE THE LOOP",
+      "title": "Return to the opening question",
+      "body": "How can you recognize online manipulation and respond without making the situation worse?",
+      "note": "Use the concepts and examples from this lesson to explain your answer. Identify one practical action you can take."
+    }
+  ],
+  "completion": {
+    "summary": "Online scams exploit trust, urgency, fear, curiosity, authority, or financial pressure. The safest response is to pause, verify through an independent trusted channel, and avoid sharing credentials or money.",
+    "related": [
+      {
+        "title": "Digital Citizenship Simulators",
+        "description": "Practice making safe and responsible online decisions.",
+        "url": "/simulators/computer-survival-skills/digital-citizenship/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

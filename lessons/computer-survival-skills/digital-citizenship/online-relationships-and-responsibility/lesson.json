@@ -1,0 +1,217 @@
+{
+  "id": "css-dc-online-relationships",
+  "version": "1.0.0",
+  "title": "Online Relationships & Responsible Behavior",
+  "category": "Computer Survival Skills: Digital Citizenship",
+  "tags": [
+    "computer-survival-skills",
+    "digital-citizenship",
+    "cyberbullying",
+    "consent",
+    "harassment"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-css-dc-online-relationships",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Opening Discussion",
+    "prompt": "A group chat starts sharing an embarrassing image of a classmate. You did not create it, but friends are asking you to forward it. What choices do you have?",
+    "choices": [],
+    "explanation": "There may be several reasonable responses. Identify the risks, missing information, and responsible next steps."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "DIGITAL CITIZENSHIP // COMPUTER SURVIVAL SKILLS",
+      "title": "Online Relationships & Responsible Behavior",
+      "body": "Digital citizenship includes respect, consent, accountability, and safe responses to harassment. Online actions affect real people, even when communication happens through screens.",
+      "visual": "branch",
+      "callout": "Pause → Evaluate → Decide → Act responsibly."
+    },
+    {
+      "id": "guiding-question",
+      "type": "explain",
+      "eyebrow": "GUIDING QUESTION",
+      "title": "How can you participate in online communities without harming others or escalating conflict?",
+      "body": "Keep this question in mind as you work through the examples. Return to it during the final discussion.",
+      "visual": "boolean",
+      "callout": "Digital citizenship includes respect, consent, accountability, and safe responses to harassment. Online actions affect real people, even when communication happens through screens."
+    },
+    {
+      "id": "concept-1",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 01",
+      "title": "Online behavior has real consequences",
+      "body": "Messages, images, comments, and group decisions can affect safety, reputation, relationships, and school or work environments. A screen does not remove responsibility.",
+      "visual": "branch",
+      "callout": "Treat people online with the same respect you owe them in person."
+    },
+    {
+      "id": "concept-2",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 02",
+      "title": "Disagreement is not the same as harassment",
+      "body": "People can disagree strongly without targeting someone. Repeated unwanted contact, threats, humiliation, discriminatory abuse, or coordinated targeting can cross into harassment or bullying.",
+      "visual": "boolean",
+      "callout": "Consider pattern, power, intent, impact, and whether the behavior is unwanted."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "Friends ask you to forward an embarrassing image of a classmate. What is the responsible response?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Forward it only to close friends",
+        "Refuse to spread it and support/report appropriately",
+        "Add a funny caption"
+      ],
+      "answer": 1,
+      "feedback": "Correct. Refusing to amplify harmful content is a meaningful bystander action."
+    },
+    {
+      "id": "concept-3",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 03",
+      "title": "Consent and sharing",
+      "body": "Ask before sharing another person’s image, private message, location, or personal story. Never distribute intimate images without consent. Do not use someone’s content to threaten or embarrass them.",
+      "visual": "network",
+      "callout": "Having access to content is not permission to redistribute it."
+    },
+    {
+      "id": "concept-4",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 04",
+      "title": "Bystanders have choices",
+      "body": "You can refuse to forward harmful material, avoid rewarding it with engagement, support the person targeted, report the content, and seek help. Do not organize retaliation or pile-ons.",
+      "visual": "shield",
+      "callout": "Small choices can stop amplification."
+    },
+    {
+      "id": "concept-5",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 05",
+      "title": "Responding to harassment",
+      "body": "If safe, disengage, block or mute, adjust privacy settings, preserve relevant evidence, report the account, and tell a trusted adult or responsible authority. Threats of violence or exploitation require prompt help.",
+      "visual": "branch",
+      "callout": "You do not have to manage a serious threat alone."
+    },
+    {
+      "id": "check-5",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "Someone repeatedly threatens to publish private information unless you respond. What is this?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Ordinary disagreement",
+        "A harmless joke",
+        "Coercion or harassment that should be documented and reported"
+      ],
+      "answer": 2,
+      "feedback": "Correct. Preserve evidence and seek help; do not negotiate alone."
+    },
+    {
+      "id": "concept-6",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 06",
+      "title": "Conflict and screenshots",
+      "body": "Messages lack tone and context. Before responding, pause and consider whether a private conversation, clarification, or disengagement would help. Assume that public posts may be copied.",
+      "visual": "boolean",
+      "callout": "Do not post in anger or publish private conversations to win an argument."
+    },
+    {
+      "id": "concept-7",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 07",
+      "title": "Impersonation and fake accounts",
+      "body": "Someone may copy a name, profile photo, or identity to deceive others. Report impersonation through the platform and warn affected contacts through a trusted channel.",
+      "visual": "network",
+      "callout": "Do not confront an impersonator by sharing their alleged personal details."
+    },
+    {
+      "id": "concept-8",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 08",
+      "title": "Boundaries and digital consent",
+      "body": "Respect requests to stop messaging, remove a post, or not share information. Do not pressure someone for images, passwords, location, or immediate replies.",
+      "visual": "shield",
+      "callout": "Consent can be withdrawn; silence is not permission."
+    },
+    {
+      "id": "check-8",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "A friend asks you not to share a private message. What should you do?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Respect the request and keep it private",
+        "Post it without their name",
+        "Share it if the message is interesting"
+      ],
+      "answer": 0,
+      "feedback": "Correct. Access to a message does not grant permission to distribute it."
+    },
+    {
+      "id": "concept-9",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 09",
+      "title": "When to involve support",
+      "body": "Threats, stalking, sexual exploitation, extortion, doxxing, and persistent harassment should be reported to trusted adults, school support, platform safety teams, or appropriate authorities.",
+      "visual": "branch",
+      "callout": "Preserve evidence and prioritize safety over winning an online argument."
+    },
+    {
+      "id": "scenario",
+      "type": "underhood",
+      "eyebrow": "APPLY // SCENARIO",
+      "title": "Make a responsible decision",
+      "body": "A group chat starts sharing an embarrassing image of a classmate. You did not create it, but friends are asking you to forward it. What choices do you have?",
+      "note": "Identify what is known, what is uncertain, who could be affected, and which safe next step is available.",
+      "facts": [
+        "Pause before reacting to pressure.",
+        "Verify information or identity independently when appropriate.",
+        "Protect personal information and preserve relevant evidence."
+      ]
+    },
+    {
+      "id": "final-check",
+      "type": "quiz",
+      "eyebrow": "FINAL CHECK",
+      "title": "Transfer the principle",
+      "body": "Friends ask you to forward an embarrassing image of a classmate. What is the responsible response?",
+      "choices": [
+        "Forward it only to close friends",
+        "Refuse to spread it and support/report appropriately",
+        "Add a funny caption"
+      ],
+      "answer": 1,
+      "feedback": "Correct. Refusing to amplify harmful content is a meaningful bystander action."
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "CLOSE THE LOOP",
+      "title": "Return to the opening question",
+      "body": "How can you participate in online communities without harming others or escalating conflict?",
+      "note": "Use the concepts and examples from this lesson to explain your answer. Identify one practical action you can take."
+    }
+  ],
+  "completion": {
+    "summary": "Digital citizenship includes respect, consent, accountability, and safe responses to harassment. Online actions affect real people, even when communication happens through screens.",
+    "related": [
+      {
+        "title": "Digital Citizenship Simulators",
+        "description": "Practice making safe and responsible online decisions.",
+        "url": "/simulators/computer-survival-skills/digital-citizenship/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "id": "css-dc-responsible-tech-ai",
+  "version": "1.0.0",
+  "title": "Responsible Technology & AI Use",
+  "category": "Computer Survival Skills: Digital Citizenship",
+  "tags": [
+    "computer-survival-skills",
+    "digital-citizenship",
+    "responsible-ai",
+    "copyright",
+    "academic-integrity"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-css-dc-responsible-tech-ai",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Opening Discussion",
+    "prompt": "A student asks an AI tool to write a report, copies the response, and submits it as original work. The report contains invented sources. What went wrong beyond simply using AI?",
+    "choices": [],
+    "explanation": "There may be several reasonable responses. Identify the risks, missing information, and responsible next steps."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "DIGITAL CITIZENSHIP // COMPUTER SURVIVAL SKILLS",
+      "title": "Responsible Technology & AI Use",
+      "body": "Responsible technology use combines ethical judgment, privacy protection, intellectual-property awareness, transparency, and verification. Tools can assist work, but people remain accountable for how outputs are used.",
+      "visual": "branch",
+      "callout": "Pause → Evaluate → Decide → Act responsibly."
+    },
+    {
+      "id": "guiding-question",
+      "type": "explain",
+      "eyebrow": "GUIDING QUESTION",
+      "title": "How can we use digital tools and AI productively without surrendering responsibility, privacy, or integrity?",
+      "body": "Keep this question in mind as you work through the examples. Return to it during the final discussion.",
+      "visual": "boolean",
+      "callout": "Responsible technology use combines ethical judgment, privacy protection, intellectual-property awareness, transparency, and verification. Tools can assist work, but people remain accountable for how outputs are used."
+    },
+    {
+      "id": "concept-1",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 01",
+      "title": "Tools do not remove responsibility",
+      "body": "A user remains responsible for decisions made with software and AI. Automation can make work faster, but it can also scale mistakes, bias, privacy exposure, and misinformation.",
+      "visual": "branch",
+      "callout": "Ask who is accountable when a tool produces a harmful result."
+    },
+    {
+      "id": "concept-2",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 02",
+      "title": "Copyright and permission",
+      "body": "Copyright protects many creative works. Finding an image, song, code sample, or article online does not automatically grant permission to reuse it. Check licenses, terms, attribution requirements, and public-domain status.",
+      "visual": "boolean",
+      "callout": "Credit is important, but attribution alone does not replace permission."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "An AI response includes three citations. What is the responsible next step?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Assume they are real",
+        "Verify each source and whether it supports the claim",
+        "Remove the citations and submit"
+      ],
+      "answer": 1,
+      "feedback": "Correct. AI-generated references can be fabricated or misrepresented."
+    },
+    {
+      "id": "concept-3",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 03",
+      "title": "Plagiarism and attribution",
+      "body": "Presenting another person’s words, ideas, or work as your own is plagiarism. Follow assignment rules for quotations, paraphrases, citations, collaboration, and AI assistance.",
+      "visual": "network",
+      "callout": "Keep track of sources while researching, not after writing."
+    },
+    {
+      "id": "concept-4",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 04",
+      "title": "Responsible AI assistance",
+      "body": "AI can help brainstorm, explain, summarize, or critique, when permitted. It can also fabricate facts, citations, code, and explanations. Verify important claims independently and disclose use when required.",
+      "visual": "shield",
+      "callout": "AI output is a draft or suggestion, not an authority."
+    },
+    {
+      "id": "concept-5",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 05",
+      "title": "Protect information entered into tools",
+      "body": "Do not submit passwords, private records, personal identifiers, confidential school or employer data, or another person’s sensitive information to an unapproved service. Understand retention and sharing settings.",
+      "visual": "branch",
+      "callout": "If you would not publish the information, think carefully before uploading it."
+    },
+    {
+      "id": "check-5",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "You find an image online for a project. What determines whether you can reuse it?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Its license, permissions, terms, and applicable law",
+        "Whether it appears in image search",
+        "Whether you include the creator’s name only"
+      ],
+      "answer": 0,
+      "feedback": "Correct. Attribution alone does not automatically grant reuse rights."
+    },
+    {
+      "id": "concept-6",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 06",
+      "title": "Bias and representation",
+      "body": "Automated systems may reflect gaps or bias in training data, design choices, or deployment. Outputs can treat people differently or work poorly for some groups.",
+      "visual": "boolean",
+      "callout": "Ask who might be missing, misrepresented, or harmed."
+    },
+    {
+      "id": "concept-7",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 07",
+      "title": "Automation and human review",
+      "body": "Use automation for appropriate tasks, but keep human review for consequential decisions. Confirm the result, consider exceptions, and maintain a way to correct errors.",
+      "visual": "network",
+      "callout": "The more consequential the decision, the stronger the verification should be."
+    },
+    {
+      "id": "concept-8",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 08",
+      "title": "Professional digital conduct",
+      "body": "Respect licenses, organizational policies, privacy, accessibility, and the expectations of the setting. Separate personal and professional accounts where appropriate.",
+      "visual": "shield",
+      "callout": "Convenience does not justify bypassing policy or consent."
+    },
+    {
+      "id": "check-8",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "A tool asks you to upload a confidential class roster. What should you do?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Upload it because the tool is popular",
+        "Remove student names but leave all identifying details",
+        "Use only an approved service and follow privacy rules; avoid unnecessary disclosure"
+      ],
+      "answer": 2,
+      "feedback": "Correct. Minimize sensitive data and follow approved service and privacy requirements."
+    },
+    {
+      "id": "concept-9",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 09",
+      "title": "Make your use transparent",
+      "body": "Document sources, explain meaningful AI assistance when required, preserve drafts where appropriate, and be prepared to explain your own work.",
+      "visual": "branch",
+      "callout": "You should understand and stand behind what you submit or publish."
+    },
+    {
+      "id": "scenario",
+      "type": "underhood",
+      "eyebrow": "APPLY // SCENARIO",
+      "title": "Make a responsible decision",
+      "body": "A student asks an AI tool to write a report, copies the response, and submits it as original work. The report contains invented sources. What went wrong beyond simply using AI?",
+      "note": "Identify what is known, what is uncertain, who could be affected, and which safe next step is available.",
+      "facts": [
+        "Pause before reacting to pressure.",
+        "Verify information or identity independently when appropriate.",
+        "Protect personal information and preserve relevant evidence."
+      ]
+    },
+    {
+      "id": "final-check",
+      "type": "quiz",
+      "eyebrow": "FINAL CHECK",
+      "title": "Transfer the principle",
+      "body": "An AI response includes three citations. What is the responsible next step?",
+      "choices": [
+        "Assume they are real",
+        "Verify each source and whether it supports the claim",
+        "Remove the citations and submit"
+      ],
+      "answer": 1,
+      "feedback": "Correct. AI-generated references can be fabricated or misrepresented."
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "CLOSE THE LOOP",
+      "title": "Return to the opening question",
+      "body": "How can we use digital tools and AI productively without surrendering responsibility, privacy, or integrity?",
+      "note": "Use the concepts and examples from this lesson to explain your answer. Identify one practical action you can take."
+    }
+  ],
+  "completion": {
+    "summary": "Responsible technology use combines ethical judgment, privacy protection, intellectual-property awareness, transparency, and verification. Tools can assist work, but people remain accountable for how outputs are used.",
+    "related": [
+      {
+        "title": "Digital Citizenship Simulators",
+        "description": "Practice making safe and responsible online decisions.",
+        "url": "/simulators/computer-survival-skills/digital-citizenship/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

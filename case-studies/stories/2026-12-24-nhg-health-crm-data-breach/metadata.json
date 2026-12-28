@@ -1,0 +1,14 @@
+{
+  "title": "NHG Health reports unauthorized access to administrative customer records",
+  "category": "Healthcare IT",
+  "tags": [
+    "Healthcare IT",
+    "Cybersecurity",
+    "Data Privacy",
+    "Cloud Infrastructure",
+    "Confidentiality"
+  ],
+  "description": "NHG Health in Singapore reported unauthorized access to administrative information associated with approximately 1.1 million individuals through its cloud-hosted customer relationship management system. The organization said patient medical records and financial details were stored separately and were not accessed. The investigation into the vendor-related access issue continued.",
+  "date": "2026-12-24",
+  "published": true
+}

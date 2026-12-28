@@ -1,0 +1,217 @@
+{
+  "id": "css-dc-information-literacy",
+  "version": "1.0.0",
+  "title": "Information Literacy & Misinformation",
+  "category": "Computer Survival Skills: Digital Citizenship",
+  "tags": [
+    "computer-survival-skills",
+    "digital-citizenship",
+    "misinformation",
+    "media-literacy",
+    "deepfakes"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "language-neutral"
+  ],
+  "warmup": {
+    "id": "warmup-css-dc-information-literacy",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Opening Discussion",
+    "prompt": "An AI search summary confidently answers a question and cites three websites. Two are popular discussion forums and one is an old article. Is the answer reliable? How would you investigate?",
+    "choices": [],
+    "explanation": "There may be several reasonable responses. Identify the risks, missing information, and responsible next steps."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "DIGITAL CITIZENSHIP // COMPUTER SURVIVAL SKILLS",
+      "title": "Information Literacy & Misinformation",
+      "body": "Information literacy means evaluating claims, sources, evidence, context, and uncertainty before accepting or sharing information. Search ranking, popularity, confident wording, and AI summaries are not proof.",
+      "visual": "branch",
+      "callout": "Pause → Evaluate → Decide → Act responsibly."
+    },
+    {
+      "id": "guiding-question",
+      "type": "explain",
+      "eyebrow": "GUIDING QUESTION",
+      "title": "How can you decide whether an online claim is supported by reliable evidence?",
+      "body": "Keep this question in mind as you work through the examples. Return to it during the final discussion.",
+      "visual": "boolean",
+      "callout": "Information literacy means evaluating claims, sources, evidence, context, and uncertainty before accepting or sharing information. Search ranking, popularity, confident wording, and AI summaries are not proof."
+    },
+    {
+      "id": "concept-1",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 01",
+      "title": "Popularity is not evidence",
+      "body": "A claim can be widely shared and still be false. Likes, reposts, comments, and search ranking measure attention or relevance signals, not whether the claim is accurate.",
+      "visual": "branch",
+      "callout": "Ask what evidence supports the claim, not how many people repeat it."
+    },
+    {
+      "id": "concept-2",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 02",
+      "title": "Trace claims to their source",
+      "body": "Look for the original document, dataset, interview, study, public record, or announcement. Secondary articles may summarize the source; reposts may repeat one another without independent verification.",
+      "visual": "boolean",
+      "callout": "Prefer primary sources when they are available and relevant."
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "An AI summary cites a forum post for a medical claim. What should you do?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Treat the summary as authoritative",
+        "Check primary and qualified sources; verify the cited page supports the claim",
+        "Share it because it has citations"
+      ],
+      "answer": 1,
+      "feedback": "Correct. Citations must be opened and evaluated; the presence of citations does not establish quality."
+    },
+    {
+      "id": "concept-3",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 03",
+      "title": "Evaluate the source",
+      "body": "Consider expertise, purpose, funding, editorial standards, date, corrections, and whether the author provides evidence. A source can be useful for one topic and weak for another.",
+      "visual": "network",
+      "callout": "Credibility is contextual, not a permanent label."
+    },
+    {
+      "id": "concept-4",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 04",
+      "title": "Check dates and context",
+      "body": "Old information can be presented as new. A real image can be paired with a false caption. A statistic can be accurate but describe a different population, place, or time period.",
+      "visual": "shield",
+      "callout": "Verify when, where, and to whom the evidence applies."
+    },
+    {
+      "id": "concept-5",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 05",
+      "title": "AI search summaries need verification",
+      "body": "AI-generated summaries may synthesize only a few sources, omit disagreement, misread a page, or cite a source that does not support the sentence. Search snippets and summaries are starting points, not authorities.",
+      "visual": "branch",
+      "callout": "Open the cited sources and check whether they actually support the claim."
+    },
+    {
+      "id": "check-5",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "Three websites repeat the same claim, all citing one blog. How many independent confirmations?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Three",
+        "At least ten",
+        "One underlying source"
+      ],
+      "answer": 2,
+      "feedback": "Correct. Repetition is not independent corroboration."
+    },
+    {
+      "id": "concept-6",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 06",
+      "title": "Deepfakes and manipulated media",
+      "body": "Images, audio, and video can be edited, generated, or taken out of context. Visual inspection alone may not establish authenticity. Look for original publication, independent reporting, provenance, and corroborating evidence.",
+      "visual": "boolean",
+      "callout": "Avoid claiming a media item is fake based only on an online detector."
+    },
+    {
+      "id": "concept-7",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 07",
+      "title": "Misinformation and disinformation",
+      "body": "Misinformation is false or misleading information shared regardless of intent. Disinformation is deliberately created or spread to deceive. The same content may be shared by people with different intentions.",
+      "visual": "network",
+      "callout": "Evaluate the content and evidence separately from assumptions about motive."
+    },
+    {
+      "id": "concept-8",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 08",
+      "title": "Use lateral reading",
+      "body": "Leave the page and investigate who published it, what other credible sources report, and whether independent sources trace back to the same original claim. Search for corrections and contrary evidence.",
+      "visual": "shield",
+      "callout": "Multiple sites repeating one source are not multiple independent confirmations."
+    },
+    {
+      "id": "check-8",
+      "type": "quiz",
+      "eyebrow": "CHECK YOUR UNDERSTANDING",
+      "title": "A genuine photograph is paired with a false date and location. What is the main issue?",
+      "body": "Choose the response best supported by the lesson.",
+      "choices": [
+        "Context can make authentic media misleading",
+        "All photographs are AI-generated",
+        "The file format proves the caption"
+      ],
+      "answer": 0,
+      "feedback": "Correct. Authentic media can be miscaptioned or taken out of context."
+    },
+    {
+      "id": "concept-9",
+      "type": "explain",
+      "eyebrow": "KEY CONCEPT // 09",
+      "title": "Share responsibly",
+      "body": "If a claim is uncertain, say so. Correct errors when you discover them. Avoid sharing sensational claims before checking the source and context.",
+      "visual": "branch",
+      "callout": "A responsible reader slows the spread of unsupported claims."
+    },
+    {
+      "id": "scenario",
+      "type": "underhood",
+      "eyebrow": "APPLY // SCENARIO",
+      "title": "Make a responsible decision",
+      "body": "An AI search summary confidently answers a question and cites three websites. Two are popular discussion forums and one is an old article. Is the answer reliable? How would you investigate?",
+      "note": "Identify what is known, what is uncertain, who could be affected, and which safe next step is available.",
+      "facts": [
+        "Pause before reacting to pressure.",
+        "Verify information or identity independently when appropriate.",
+        "Protect personal information and preserve relevant evidence."
+      ]
+    },
+    {
+      "id": "final-check",
+      "type": "quiz",
+      "eyebrow": "FINAL CHECK",
+      "title": "Transfer the principle",
+      "body": "An AI summary cites a forum post for a medical claim. What should you do?",
+      "choices": [
+        "Treat the summary as authoritative",
+        "Check primary and qualified sources; verify the cited page supports the claim",
+        "Share it because it has citations"
+      ],
+      "answer": 1,
+      "feedback": "Correct. Citations must be opened and evaluated; the presence of citations does not establish quality."
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "CLOSE THE LOOP",
+      "title": "Return to the opening question",
+      "body": "How can you decide whether an online claim is supported by reliable evidence?",
+      "note": "Use the concepts and examples from this lesson to explain your answer. Identify one practical action you can take."
+    }
+  ],
+  "completion": {
+    "summary": "Information literacy means evaluating claims, sources, evidence, context, and uncertainty before accepting or sharing information. Search ranking, popularity, confident wording, and AI summaries are not proof.",
+    "related": [
+      {
+        "title": "Digital Citizenship Simulators",
+        "description": "Practice making safe and responsible online decisions.",
+        "url": "/simulators/computer-survival-skills/digital-citizenship/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

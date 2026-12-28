@@ -1,0 +1,14 @@
+{
+  "title": "Bank of India suspends some digital transfers after suspected credential compromise",
+  "category": "Cybersecurity",
+  "tags": [
+    "Cybersecurity",
+    "Banking",
+    "Data Privacy",
+    "Availability",
+    "Incident Response"
+  ],
+  "description": "Bank of India disclosed a suspected compromise involving customer credentials in a transaction flow. As a precaution, it temporarily suspended fund transfers and beneficiary additions across several digital banking services while it assessed the incident. The bank said it had not identified a material impact on overall operations or business continuity.",
+  "date": "2026-12-24",
+  "published": true
+}

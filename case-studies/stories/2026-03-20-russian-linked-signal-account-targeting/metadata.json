@@ -1,0 +1,14 @@
+{
+  "title": "FBI and CISA warn that Russian intelligence actors are targeting Signal accounts",
+  "category": "Cybersecurity",
+  "tags": [
+    "Cybersecurity",
+    "Data Privacy",
+    "Software",
+    "Identity Management",
+    "Networking"
+  ],
+  "description": "The FBI and CISA warned that Russian intelligence-associated actors were compromising individual accounts on commercial messaging apps, with Signal users among the targets. The agencies emphasized that the activity did not break Signal's encryption or compromise the app itself; it targeted account access and linked-device trust. This distinction helps students separate cryptographic security from account and user security.",
+  "date": "2026-03-20",
+  "published": true
+}

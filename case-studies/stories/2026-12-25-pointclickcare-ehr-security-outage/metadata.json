@@ -1,0 +1,14 @@
+{
+  "title": "PointClickCare takes senior-care EHR offline during security response",
+  "category": "Healthcare IT",
+  "tags": [
+    "Healthcare IT",
+    "Cybersecurity",
+    "Software",
+    "Availability",
+    "Incident Response"
+  ],
+  "description": "PointClickCare detected suspicious activity involving its Senior Care electronic health record platform and took the service offline. The company later confirmed a security incident and restored service in phases. Its public status updates did not establish that patient information had been stolen.",
+  "date": "2026-12-25",
+  "published": true
+}

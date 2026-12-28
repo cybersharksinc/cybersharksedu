@@ -1,0 +1,13 @@
+{
+  "title": "Google DeepMind describes security oversight for autonomous AI agents",
+  "category": "AI",
+  "tags": [
+    "AI",
+    "Cybersecurity",
+    "Software",
+    "Data Privacy"
+  ],
+  "description": "Google DeepMind described a system that reviews actions proposed by autonomous agents before they run, combining fixed security rules with selective AI reasoning. Google reported encouraging early results in internal workflows and testing. Those performance figures are company-reported evaluations, not independent proof that prompt injection or unsafe actions have been eliminated.",
+  "date": "2026-12-21",
+  "published": true
+}

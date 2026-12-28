@@ -1,0 +1,14 @@
+{
+  "title": "Researchers identify gaps between DNSSEC standards that affected DNS resolvers",
+  "category": "Networking",
+  "tags": [
+    "Networking",
+    "Cybersecurity",
+    "DNS",
+    "Standards",
+    "Integrity"
+  ],
+  "description": "Palo Alto Networks Unit 42 summarized research showing that interactions among several DNSSEC standards could cause some validating resolvers to treat forged DNS information as authentic. Resolver maintainers released fixes, and the researchers brought the findings to standards groups. The classroom focus is on trust across interacting standards, not reproducing the attack.",
+  "date": "2026-12-22",
+  "published": true
+}

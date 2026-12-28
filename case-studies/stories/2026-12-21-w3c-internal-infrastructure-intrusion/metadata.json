@@ -1,0 +1,14 @@
+{
+  "title": "W3C rebuilds internal systems after a cybersecurity intrusion",
+  "category": "Cybersecurity",
+  "tags": [
+    "Cybersecurity",
+    "Software",
+    "Networking",
+    "Infrastructure",
+    "Availability"
+  ],
+  "description": "The World Wide Web Consortium reported unauthorized access to internal systems after an intrusion through its public HTML validation service. W3C said internal databases, email, documents, source code, and credentials may have been exposed, and it suspended several validation services while rebuilding systems. It reported no changes to published web standards.",
+  "date": "2026-12-21",
+  "published": true
+}

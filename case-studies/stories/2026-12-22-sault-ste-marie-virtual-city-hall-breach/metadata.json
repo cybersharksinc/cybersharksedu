@@ -1,0 +1,14 @@
+{
+  "title": "Sault Ste. Marie reports exposure of historical logs from its online tax service",
+  "category": "Government IT",
+  "tags": [
+    "Cybersecurity",
+    "Data Privacy",
+    "Government",
+    "Software",
+    "Confidentiality"
+  ],
+  "description": "Sault Ste. Marie said an attacker accessed and extracted personal information contained in selected historical server logs for its Virtual City Hall property-tax service. The city isolated the affected system and investigated which residents may have been affected. The case illustrates how test and upgrade logs can retain sensitive data long after their original purpose.",
+  "date": "2026-12-22",
+  "published": true
+}

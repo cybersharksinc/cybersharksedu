@@ -1,0 +1,13 @@
+{
+  "title": "itch.io breach shows how old databases and credentials can remain sensitive",
+  "category": "Cybersecurity",
+  "tags": [
+    "Cybersecurity",
+    "Data Privacy",
+    "Software",
+    "Open Source"
+  ],
+  "description": "itch.io said an attacker stole an old database copy and older website source code from a legacy server. Some credentials and links in the old data were still usable and were used to access a limited number of current accounts. The company said there was no evidence that its current database or infrastructure had been accessed.",
+  "date": "2026-12-23",
+  "published": true
+}
