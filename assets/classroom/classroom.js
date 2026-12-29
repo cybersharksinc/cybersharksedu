@@ -16,6 +16,10 @@
   let participantPollTimer = null;
   let frameNavigationTimer = null;
   let lastSharedResource = '';
+  let lastSlide = -1;
+  let attachedWindow = null;
+  let applyingRemoteSlide = false;
+  let pendingSlide = null;
   const frame = $('classroom-resource-frame');
 
   function setSharedResource(url, title, host = false) {
@@ -31,6 +35,8 @@
 
   function beginHostNavigation() {
     frame.addEventListener('load', () => {
+      attachLessonBridge();
+      if (pendingSlide !== null) applySlide(pendingSlide);
       if (!currentInstructor) return;
       try {
         const url = frame.contentWindow.location.pathname + frame.contentWindow.location.search + frame.contentWindow.location.hash;
@@ -51,6 +57,7 @@
       const data = await CSClassroom.participantResource({ participantId: currentParticipant.participantId }, currentParticipant.participantToken);
       setSharedResource(data.resourceUrl, data.resourceTitle);
       $('live-resource-title').textContent = data.resourceTitle;
+      applySlide(data.slideIndex);
     } catch (error) { message(error.message, true); }
   }
   beginHostNavigation();
@@ -179,8 +186,90 @@
         <div><strong>${escapeHtml(p.displayName)}</strong><small>${escapeHtml(p.status)} · Joined ${escapeHtml(new Date(p.joinedAt).toLocaleTimeString())}</small></div>
         <button class="classroom-button danger" data-remove="${escapeHtml(p.id)}" type="button">Remove</button>
       </div>`).join('') : '<div class="classroom-empty">No participants have joined yet.</div>';
+    renderAnswers(data.answers || []);
     $('questions-list').innerHTML = questions.length ? questions.map((q) => `
       <article class="classroom-question"><small>${escapeHtml(q.displayName)} · ${escapeHtml(new Date(q.createdAt).toLocaleTimeString())}</small><p>${escapeHtml(q.body)}</p></article>`).join('') : '<div class="classroom-empty">No questions submitted yet.</div>';
+  }
+
+  function applySlide(index) {
+    if (currentInstructor || !Number.isInteger(index) || index === lastSlide) return;
+    const target = frame.contentWindow?.CybersharksLesson;
+    if (!target) { pendingSlide = index; return; }
+    pendingSlide = null;
+    applyingRemoteSlide = true;
+    target.goToSlide(index);
+    lastSlide = index;
+    applyingRemoteSlide = false;
+  }
+
+  function attachLessonBridge() {
+    try {
+      const child = frame.contentWindow;
+      if (!child || child === attachedWindow) return;
+      attachedWindow = child;
+      lastSlide = -1;
+      child.addEventListener('cs:lesson:answerSubmitted', async (event) => {
+        if (!currentParticipant) return;
+        const d = event.detail || {};
+        try {
+          await CSClassroom.submitAnswer({
+            participantId: currentParticipant.participantId,
+            lessonId: String(d.lessonId || ''),
+            questionId: String(d.questionId || ''),
+            phase: String(d.phase || 'main'),
+            responseType: String(d.responseType || 'choice'),
+            answer: d.value !== undefined ? d.value : d.answer
+          }, currentParticipant.participantToken);
+        } catch (error) { message('Answer not shared: ' + error.message, true); }
+      });
+      child.addEventListener('cs:lesson:slideChanged', async (event) => {
+        if (!currentInstructor || applyingRemoteSlide) return;
+        const index = Number(event.detail?.index);
+        if (!Number.isInteger(index)) return;
+        lastSlide = index;
+        try { await CSClassroom.updateSlide({ sessionId: currentInstructor.sessionId, slideIndex: index }, currentInstructor.instructorToken); }
+        catch (error) { message('Slide not shared: ' + error.message, true); }
+      });
+    } catch (_) { /* Only same-origin site resources are supported. */ }
+  }
+
+  function renderAnswers(answers) {
+    const host = $('lesson-responses');
+    if (!host) return;
+    const groups = new Map();
+    for (const a of answers) {
+      const key = [a.lessonId, a.questionId, a.phase].join(' / ');
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(a);
+    }
+    host.replaceChildren();
+    if (!groups.size) { host.textContent = 'No lesson answers submitted yet.'; return; }
+    for (const [key, items] of groups) {
+      const section = document.createElement('section');
+      section.className = 'classroom-question';
+      const heading = document.createElement('h4');
+      heading.textContent = `${key} (${items.length} respondents)`;
+      section.append(heading);
+      const tally = new Map();
+      for (const item of items) {
+        const label = typeof item.answer === 'string' ? item.answer : JSON.stringify(item.answer);
+        tally.set(label, (tally.get(label) || 0) + 1);
+      }
+      const summary = document.createElement('p');
+      summary.textContent = [...tally].map(([label, count]) => `${label}: ${count}`).join(' · ');
+      section.append(summary);
+      const details = document.createElement('details');
+      const toggle = document.createElement('summary');
+      toggle.textContent = 'Individual responses (host only)';
+      details.append(toggle);
+      for (const item of items) {
+        const p = document.createElement('p');
+        p.textContent = `${item.displayName}: ${typeof item.answer === 'string' ? item.answer : JSON.stringify(item.answer)}`;
+        details.append(p);
+      }
+      section.append(details);
+      host.append(section);
+    }
   }
 
   $('show-create').addEventListener('click', () => {

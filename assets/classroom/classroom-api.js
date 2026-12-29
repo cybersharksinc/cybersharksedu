@@ -56,6 +56,8 @@
     joinSession: (payload) => request('join_session', payload),
     updateResource: (payload, token) => request('update_resource', payload, token),
     participantResource: (payload, token) => request('participant_resource', payload, token),
+    updateSlide: (payload, token) => request('update_slide', payload, token),
+    submitAnswer: (payload, token) => request('submit_answer', payload, token),
     heartbeat: (payload, token) => request('heartbeat', payload, token),
     submitQuestion: (payload, token) => request('submit_question', payload, token),
     instructorSnapshot: (payload, token) => request('instructor_snapshot', payload, token),

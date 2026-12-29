@@ -66,6 +66,19 @@
       toggle.textContent = isOpen ? 'CLOSE' : 'MENU';
     });
 
+    try {
+      const host = JSON.parse(sessionStorage.getItem('cs.classroom.instructor') || 'null');
+      const participant = JSON.parse(sessionStorage.getItem('cs.classroom.participant') || 'null');
+      if (host?.sessionCode || participant?.sessionCode) {
+        const link = document.createElement('a');
+        link.href = base + 'classroom/';
+        link.className = 'cs-classroom-indicator';
+        link.style.cssText = 'display:inline-flex;align-items:center;padding:.45rem .7rem;border:1px solid #00c2a8;border-radius:.5rem;color:#b8ff36;font-weight:700;white-space:nowrap';
+        link.textContent = host?.sessionCode ? `JOIN: ${host.sessionCode}` : 'CLASSROOM CONNECTED';
+        link.title = host?.sessionCode ? 'Open Classroom to share the join code' : 'Return to Classroom';
+        nav.append(link);
+      }
+    } catch (_) { /* Browser storage may be disabled. */ }
     nav.append(brand, toggle, items);
     header.replaceChildren(nav);
   }
