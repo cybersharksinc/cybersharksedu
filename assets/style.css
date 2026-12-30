@@ -829,3 +829,10 @@ body[data-catalog-kind="case-studies"] {
 .category-classroom {
   --card-accent: var(--category-classroom);
 }
+
+/* Documentation & Guides: Electric Blue */
+.category-documentation {
+  --category-accent: #4D8DFF;
+  --accent: #4D8DFF;
+  --card-accent: #4D8DFF;
+}
