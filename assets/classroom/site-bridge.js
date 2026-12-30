@@ -5,6 +5,7 @@
   window.__csClassroomBridge = true;
   if (!('BroadcastChannel' in window)) return;
   const channel = new BroadcastChannel('cs.classroom.host.v1');
+  const studentChannel = new BroadcastChannel('cs.classroom.participant.v1');
   const siteRoot = new URL('../../', document.currentScript.src);
   const relative = location.pathname.startsWith(siteRoot.pathname);
   if (!relative) return;
@@ -33,6 +34,24 @@
     announce();
   };
   channel.postMessage({ type: 'host-status-request' });
+  // Relay answers only. The Classroom tab retains the participant token and
+  // performs the authorized submission; this tab never receives credentials.
+  window.addEventListener('cs:lesson:answerSubmitted', (event) => {
+    const detail = event.detail || {};
+    if (!detail.questionId || !detail.lessonId) return;
+    studentChannel.postMessage({
+      type: 'participant-answer',
+      tabId,
+      page,
+      detail: {
+        lessonId: detail.lessonId,
+        questionId: detail.questionId,
+        phase: detail.phase || 'main',
+        responseType: detail.responseType || 'choice',
+        answer: detail.value !== undefined ? detail.value : detail.answer
+      }
+    });
+  });
   window.addEventListener('cs:lesson:slideChanged', (event) => {
     channel.postMessage({ type: 'host-slide', tabId, index: event.detail?.index });
   });

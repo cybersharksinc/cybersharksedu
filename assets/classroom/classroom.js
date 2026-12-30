@@ -40,6 +40,24 @@
   let pendingSlide = null;
   const frame = $('classroom-resource-frame');
   const hostChannel = 'BroadcastChannel' in window ? new BroadcastChannel('cs.classroom.host.v1') : null;
+  const studentChannel = 'BroadcastChannel' in window ? new BroadcastChannel('cs.classroom.participant.v1') : null;
+  if (studentChannel) studentChannel.onmessage = async ({ data }) => {
+    if (!currentParticipant || data?.type !== 'participant-answer') return;
+    const detail = data.detail || {};
+    if (!detail.lessonId || !detail.questionId) return;
+    try {
+      await CSClassroom.submitAnswer({
+        participantId: currentParticipant.participantId,
+        lessonId: String(detail.lessonId),
+        questionId: String(detail.questionId),
+        phase: String(detail.phase || 'main'),
+        responseType: String(detail.responseType || 'choice'),
+        answer: detail.answer
+      }, currentParticipant.participantToken);
+    } catch (error) {
+      message('Answer from lesson tab not shared: ' + error.message, true);
+    }
+  };
   let lastNavigationTab = '';
   function broadcastHostStatus() {
     hostChannel?.postMessage({ type: 'host-status', active: Boolean(currentInstructor), code: currentInstructor?.sessionCode || '' });
