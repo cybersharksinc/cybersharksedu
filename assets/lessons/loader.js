@@ -17,7 +17,7 @@
 
   const start = () => {
     const script = document.createElement('script');
-    script.src = new URL('lesson.js', frameworkRoot).href;
+    script.src = new URL('lesson.js?v=20261230-cross-tab-restore', frameworkRoot).href;
     script.onerror = () => console.error('Cybersharks: could not load lesson renderer', script.src);
     document.head.append(script);
   };
