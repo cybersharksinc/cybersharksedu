@@ -17,6 +17,7 @@
     stopPolling();
     currentInstructor = null;
     currentParticipant = null;
+    broadcastHostStatus();
   }
 
   function sessionExpired(record) {
@@ -38,6 +39,76 @@
   let applyingRemoteSlide = false;
   let pendingSlide = null;
   const frame = $('classroom-resource-frame');
+  // Cross-tab coordination. Session credentials stay in this Classroom tab.
+  const hostChannel = 'BroadcastChannel' in window
+    ? new BroadcastChannel('cs.classroom.host.v1') : null;
+  const studentChannel = 'BroadcastChannel' in window
+    ? new BroadcastChannel('cs.classroom.participant.v1') : null;
+  let activeHostTab = '';
+
+  function broadcastHostStatus() {
+    hostChannel?.postMessage({
+      type: 'host-status',
+      active: Boolean(currentInstructor),
+      code: currentInstructor?.sessionCode || ''
+    });
+  }
+
+  if (studentChannel) {
+    studentChannel.onmessage = async ({ data }) => {
+      if (!currentParticipant || data?.type !== 'participant-answer') return;
+      const detail = data.detail || {};
+      if (!detail.lessonId || !detail.questionId) return;
+      try {
+        await CSClassroom.submitAnswer({
+          participantId: currentParticipant.participantId,
+          lessonId: String(detail.lessonId),
+          questionId: String(detail.questionId),
+          phase: String(detail.phase || 'main'),
+          responseType: String(detail.responseType || 'choice'),
+          answer: detail.answer
+        }, currentParticipant.participantToken);
+      } catch (error) {
+        message('Answer from separate tab not shared: ' + error.message, true);
+      }
+    };
+  }
+
+  if (hostChannel) {
+    hostChannel.onmessage = async ({ data }) => {
+      if (!data) return;
+      if (data.type === 'host-status-request') {
+        broadcastHostStatus();
+        return;
+      }
+      if (!currentInstructor) return;
+      if (data.type === 'host-navigate') {
+        try {
+          const url = safeResourceUrl(data.url);
+          activeHostTab = data.tabId;
+          if (url === lastSharedResource) return;
+          await CSClassroom.updateResource({
+            sessionId: currentInstructor.sessionId,
+            resourceUrl: url,
+            resourceTitle: String(data.title || 'Cybersharks').slice(0, 180)
+          }, currentInstructor.instructorToken);
+          setSharedResource(url, data.title);
+        } catch (error) {
+          message('Could not share host tab: ' + error.message, true);
+        }
+      }
+      if (data.type === 'host-slide' && data.tabId === activeHostTab && Number.isInteger(data.index)) {
+        try {
+          await CSClassroom.updateSlide({
+            sessionId: currentInstructor.sessionId,
+            slideIndex: data.index
+          }, currentInstructor.instructorToken);
+        } catch (error) {
+          message('Could not share slide: ' + error.message, true);
+        }
+      }
+    };
+  }
 
   function setSharedResource(url, title, host = false) {
     if (!url || url === lastSharedResource) return;
@@ -169,6 +240,7 @@
 
   function showInstructor(instructor) {
     currentInstructor = instructor;
+    broadcastHostStatus();
     if (!instructor.sessionId || !instructor.sessionCode || !instructor.instructorToken) {
       sessionStorage.removeItem(storage.instructor);
       throw new Error('Invalid saved host session. Refresh and create a new session.');
