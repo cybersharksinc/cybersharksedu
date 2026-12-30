@@ -830,9 +830,9 @@ body[data-catalog-kind="case-studies"] {
   --card-accent: var(--category-classroom);
 }
 
-/* Documentation & Guides: Electric Blue */
+/* Documentation & Guides: Amber Gold */
 .category-documentation {
-  --category-accent: #4D8DFF;
-  --accent: #4D8DFF;
-  --card-accent: #4D8DFF;
+  --category-accent: #FFC857;
+  --accent: #FFC857;
+  --card-accent: #FFC857;
 }
