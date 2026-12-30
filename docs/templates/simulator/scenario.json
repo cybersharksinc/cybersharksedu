@@ -1,0 +1,36 @@
+{
+  "id": "sample-investigation",
+  "title": "Sample Investigation",
+  "description": "Investigate an example configuration and select evidence-based answers.",
+  "course": "Cyber I",
+  "category": "networking",
+  "module": "fundamentals",
+  "choices": [
+    "Enabled",
+    "Disabled",
+    "Unknown",
+    "Verify the setting"
+  ],
+  "objectives": [
+    {
+      "id": "inspect-setting",
+      "title": "Determine the reported setting",
+      "hint1": "Read the scenario description carefully.",
+      "hint2": "The scenario states the feature is enabled.",
+      "hint3": "Select Enabled.",
+      "solution": "Enabled",
+      "why": "The scenario explicitly describes the current state.",
+      "answer": "Enabled"
+    },
+    {
+      "id": "choose-next-step",
+      "title": "Choose a verification action",
+      "hint1": "A reported setting should be confirmed before remediation.",
+      "hint2": "Look for the choice that checks the setting.",
+      "hint3": "Select Verify the setting.",
+      "solution": "Verify the setting",
+      "why": "A defensible workflow verifies evidence before making changes.",
+      "answer": "Verify the setting"
+    }
+  ]
+}

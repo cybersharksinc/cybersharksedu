@@ -1,0 +1,11 @@
+{
+  "title": "Sample Assessment",
+  "description": "Example metadata only: choose an existing assessment engine and scenario bank before publishing.",
+  "category": "Security Operations",
+  "tags": [
+    "example",
+    "assessment"
+  ],
+  "type": "assessment",
+  "published": false
+}

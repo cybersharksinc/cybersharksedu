@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="cs-simulator-title" content="Python Coding Lab Starter">
+    <title>Python Coding Lab Starter | Cybersharks</title>
+  </head>
+  <body data-cs-engine="coding">
+    <div id="cs-code-lab"></div>
+    <script>
+      (() => {
+        const marker = '/simulators/';
+        const index = location.pathname.indexOf(marker);
+        const root = index >= 0 ? location.pathname.slice(0, index + 1) : '/';
+        const base = root + 'assets/simulators/';
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = base + 'coding/code-lab.css';
+        document.head.append(css);
+        for (const path of ['loader.js', 'coding/code-lab.js']) {
+          const script = document.createElement('script');
+          script.src = base + path;
+          script.defer = true;
+          document.head.append(script);
+        }
+      })();
+    </script>
+  </body>
+</html>

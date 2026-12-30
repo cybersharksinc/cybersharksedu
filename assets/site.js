@@ -101,6 +101,7 @@
       ['Classroom', 'classroom/'],
       ['Case Studies', 'case-studies/'],
       ['Projects', 'projects/'],
+      ['Documentation', 'docs/'],
       ['Contribute', 'https://github.com/cybersharksinc/cybersharksedu/tree/main/docs']
     ];
 

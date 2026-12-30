@@ -1,0 +1,13 @@
+{
+  "id": "example-topic-introduction",
+  "title": "Example Topic: Introduction",
+  "description": "Sample Crawl lesson demonstrating the shared lesson framework.",
+  "category": "Computer Survival Skills",
+  "tags": [
+    "example",
+    "introductory"
+  ],
+  "version": "1.0.0",
+  "type": "lesson",
+  "published": false
+}

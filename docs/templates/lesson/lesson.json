@@ -1,0 +1,86 @@
+{
+  "id": "example-topic-introduction",
+  "version": "1.0.0",
+  "title": "Example Topic: Introduction",
+  "category": "Computer Survival Skills",
+  "tags": [
+    "example",
+    "introductory"
+  ],
+  "prerequisites": [],
+  "languageTags": [],
+  "warmup": {
+    "id": "warm-example-topic",
+    "type": "prediction",
+    "estimatedMinutes": 5,
+    "title": "Opening Prediction",
+    "prompt": "Which approach is most appropriate in this situation?",
+    "choices": [
+      "Verify before acting",
+      "Act immediately without checking",
+      "Ignore the situation"
+    ],
+    "answer": 0,
+    "explanation": "Verification helps distinguish evidence from assumptions."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "GUIDING QUESTION",
+      "title": "How can we make informed technical decisions?",
+      "body": "We will compare evidence and assumptions before deciding what to do.",
+      "visual": "evidence",
+      "callout": "Use a realistic example from your subject."
+    },
+    {
+      "id": "concept",
+      "type": "explain",
+      "eyebrow": "KEY IDEA",
+      "title": "Observation versus assumption",
+      "body": "An observation is something directly supported by evidence. An assumption is a claim that still needs verification.",
+      "visual": "evidence",
+      "callout": "Adapt this example to the actual lesson objective."
+    },
+    {
+      "id": "example",
+      "type": "code",
+      "eyebrow": "WORKED EXAMPLE",
+      "title": "Inspect the evidence",
+      "body": "This is a sample command for a technical topic; replace it for nontechnical lessons.",
+      "code": [
+        "# Example: check the current directory",
+        "pwd"
+      ],
+      "note": "Explain what the output can and cannot establish."
+    },
+    {
+      "id": "check",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Which statement is supported?",
+      "body": "A system log records a failed sign-in. What can we conclude?",
+      "choices": [
+        "A failed sign-in was recorded",
+        "An attacker definitely gained access",
+        "The password was stolen"
+      ],
+      "answer": 0,
+      "feedback": "A failed sign-in alone does not establish a successful compromise."
+    },
+    {
+      "id": "wrap",
+      "type": "explain",
+      "eyebrow": "RETURN TO GUIDING QUESTION",
+      "title": "Evidence supports better decisions",
+      "body": "Use observations to form hypotheses, verify them, and revise conclusions when new evidence appears.",
+      "visual": "evidence",
+      "callout": "Revisit the opening prediction and connect it to the lesson objective."
+    }
+  ],
+  "completion": {
+    "summary": "Explain how evidence supports a defensible decision.",
+    "related": [],
+    "nextByTrack": {}
+  }
+}

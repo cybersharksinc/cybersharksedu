@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Classroom host and participant guide">
+  <title>Classroom host and participant guide | Cybersharks</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body data-depth="2">
+  <header id="site-header"></header>
+  <main>
+    <article class="docs-article"><p><a href="../">← Documentation home</a></p><h1 id="classroom-host-and-participant-guide">Classroom: host and participant guide</h1>
+<h2 id="what-classroom-does">What Classroom does</h2>
+<p>Anyone can host a temporary lesson or study session. Participants join with a code and name, follow the host's selected resource, submit questions, and answer checks on learning. Hosts can see attendance and individual answers, then download a CSV. No school Google sign-in or student account is needed.</p>
+<h2 id="start-a-session">Start a session</h2>
+<ol>
+<li>Open <strong>Classroom</strong> from the Cybersharks homepage or <code>/classroom/</code>.</li>
+<li>Choose <strong>Create a session</strong> and select a duration.</li>
+<li>Leave <strong>Require individual passcodes</strong> off for ordinary joining. If needed, enable it and upload a CSV with headers <code>passcode,student_name</code> (one unique passcode per student).</li>
+<li>Start the session and display the join code or share the join link.</li>
+<li>Keep the Classroom host tab open. Open a lesson or simulator in the shared learning view or a separate tab, according to the currently deployed version's supported navigation behavior.</li>
+<li>Verify participants have followed to the correct resource.</li>
+</ol>
+<p>Anyone can be a host; the session creator receives a private, session-specific management token. Never share host tokens or browser developer-tools credentials.</p>
+<h2 id="join-as-a-participant">Join as a participant</h2>
+<ol>
+<li>Open Classroom and enter the code shown by the host (or use the join link).</li>
+<li>Enter a recognizable display name. If the host provided an individual passcode, enter it.</li>
+<li>Join and follow the host's resource. Use the lesson's built-in answer controls for checks on learning.</li>
+<li>Use <strong>Submit question</strong> for questions you want the host to see. Questions are not fully anonymous: the host can associate them with your session name.</li>
+</ol>
+<h2 id="host-dashboard">Host dashboard</h2>
+<ul>
+<li>View the live roster, join status, and submitted questions.</li>
+<li>Review response aggregates and named individual answers for embedded lesson questions.</li>
+<li>Remove disruptive participants. Name-only joining does not verify identity; use passcodes if needed.</li>
+<li>The join code should remain visible in supported navigation views for late arrivals; verify the deployed shared navigation behavior.</li>
+</ul>
+<h2 id="export-attendance-and-responses">Export attendance and responses</h2>
+<ol>
+<li>Before ending the session, select the Classroom <strong>Export session CSV</strong> control (older deployments may label it <strong>Export attendance CSV</strong>).</li>
+<li>Open the downloaded <code>.csv</code> in a spreadsheet program.</li>
+<li>In newer deployments, records may include <code>attendance</code>, <code>student_question</code>, and <code>lesson_answer</code>; inspect the <code>record_type</code> column. Earlier deployments may export attendance only.</li>
+<li>Verify answers and questions actually appear before assigning participation credit. If the host dashboard lacks an answer, the export may lack it too.</li>
+<li>Save the file in an approved instructor location. The export contains identifiable student names and answers, so handle it according to your school's rules.</li>
+<li>End the session when finished. Do not assume a browser reset deletes Supabase records; expired sessions need server-side cleanup.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>Student stays on old page:</strong> Verify host navigation was sent to Classroom; keep original Classroom tabs open during cross-tab operation.</li>
+<li><strong>Answers appear only inside Classroom:</strong> Verify the shared lesson bridge and Classroom cross-tab receiver are loaded. This has been a recurring regression.</li>
+<li><strong>No answers in CSV:</strong> First confirm answers appear in the host dashboard; then check export snapshot.</li>
+<li><strong>Expired session appears active:</strong> Use the local reset/leave control; confirm the backend cleanup and end-session action separately.</li>
+<li><strong>404 on Classroom:</strong> Verify GitHub Actions copied <code>classroom/</code> into <code>_site</code>.</li>
+<li><strong>Cannot create/join:</strong> Use browser Network tab and Supabase Edge Function logs; never publish API secrets in screenshots.</li>
+</ul>
+<p>The Classroom feature is intended for temporary participation and is <strong>not</strong> a gradebook or a secure identity-verification service.</p>
+<p><a href="https://github.com/cybersharksinc/cybersharksedu/blob/main/docs/guides/CLASSROOM_HOST_GUIDE.md">View or edit this guide on GitHub ↗</a></p></article>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

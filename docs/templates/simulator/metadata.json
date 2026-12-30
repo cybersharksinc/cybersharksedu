@@ -1,0 +1,12 @@
+{
+  "title": "Sample Investigation",
+  "description": "Template scenario demonstrating the shared cyber simulator engine.",
+  "courses": [
+    "Cyber I"
+  ],
+  "tags": [
+    "Example",
+    "Investigation"
+  ],
+  "published": false
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulator evidence guide">
+  <title>Simulator evidence guide | Cybersharks</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body data-depth="2">
+  <header id="site-header"></header>
+  <main>
+    <article class="docs-article"><p><a href="../">← Documentation home</a></p><h1 id="simulators-student-and-teacher-guide">Simulators: student and teacher guide</h1>
+<h2 id="for-students">For students</h2>
+<ol>
+<li>Open <strong>Simulation Lab</strong> and choose the assigned simulator.</li>
+<li>Read the scenario and objectives. Work through the tasks; use progressive hints when needed.</li>
+<li>Verify the simulator's required state or checklist, rather than merely clicking through steps.</li>
+<li>Select <strong>Export Evidence</strong> from the shared simulator toolbar when finished.</li>
+<li>Save the downloaded evidence file to your device, then submit it through the method your teacher specifies (for example, your school's existing learning platform).</li>
+<li>Check that the exported file is present and contains your work before closing the browser.</li>
+</ol>
+<p>Simulators are normally designed to finish in one session. Cloud progress saving is not required. The export is the student's local record of work.</p>
+<h2 id="for-teachers">For teachers</h2>
+<ul>
+<li>Test the simulator and its <strong>Export Evidence</strong> output before assigning it.</li>
+<li>Tell students the expected evidence filename/type and where to submit it.</li>
+<li>Review the actual evidence and scenario-specific completion criteria; do not assume that a green checklist alone proves mastery.</li>
+<li>Some simulators export different formats. Do not assume every simulator generates an identical report.</li>
+<li>Keep student evidence in your approved submission system, not in the public Cybersharks repository.</li>
+</ul>
+<h2 id="for-developers">For developers</h2>
+<p>The shared toolbar emits <code>cybersharks:export-evidence</code> on <code>document</code>. Handlers may prevent the default action and generate scenario-specific reports. Relevant files include <code>assets/simulators/toolbar/toolbar.js</code>, <code>assets/simulators/evidence/evidence.js</code>, and engine-specific scripts such as <code>assets/simulators/cyber/cyber.js</code> and <code>assets/simulators/coding/code-lab.js</code>. Validate exports in the browser after changes.</p>
+<p><a href="https://github.com/cybersharksinc/cybersharksedu/blob/main/docs/guides/SIMULATOR_EVIDENCE_GUIDE.md">View or edit this guide on GitHub ↗</a></p></article>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

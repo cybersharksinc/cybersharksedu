@@ -1,0 +1,56 @@
+{
+  "id": "contributor-python-greeting-starter",
+  "title": "Python: Greeting Function",
+  "description": "Demonstrate a function that returns a greeting, using the shared Code Lab engine. Replace with your own assignment before publishing.",
+  "engine": "coding",
+  "hideSolution": true,
+  "courses": [
+    "Programming"
+  ],
+  "tags": [
+    "Python",
+    "Contributor starter"
+  ],
+  "languages": {
+    "python": {
+      "filename": "greeting.py",
+      "starter": "",
+      "template": "def greet(name):\n    # TODO: Return a greeting for the supplied name.\n    pass\n\n\nname = input().strip()\nprint(greet(name))\n",
+      "tests": [
+        {
+          "name": "First name",
+          "input": "Avery\n",
+          "expected": "Hello, Avery!"
+        },
+        {
+          "name": "Second name",
+          "input": "Jordan\n",
+          "expected": "Hello, Jordan!"
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "return-greeting",
+      "title": "Return a formatted greeting",
+      "why": "Functions can produce values for their callers to use.",
+      "hints": {
+        "python": [
+          {
+            "text": "Read the function signature and identify its parameter."
+          },
+          {
+            "text": "Use the parameter to build a string."
+          },
+          {
+            "text": "Use a return statement, rather than printing inside the function."
+          },
+          {
+            "text": "Implementation example (not a complete solution):\ndef label(item):\n    return \"Item: \" + item\nStill to implement: return the greeting using the provided name."
+          }
+        ]
+      }
+    }
+  ]
+}

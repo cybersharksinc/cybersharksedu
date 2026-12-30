@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guides for using, teaching, and developing Cybersharks">
+  <title>Documentation | Cybersharks</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body data-depth="1">
+  <header id="site-header"></header>
+  <main>
+    <section class="docs-hero">
+      <div class="eyebrow">CYBERSHARKS // HELP & DOCUMENTATION</div>
+      <h1>Documentation</h1>
+      <p>Everything you need to learn with Cybersharks, host a session, or contribute to the project. No account is needed to browse the guides.</p>
+      <div class="docs-actions">
+        <a class="btn" href="https://github.com/cybersharksinc/cybersharksedu" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+        <a class="btn secondary" href="../classroom/">Open Classroom ↗</a>
+      </div>
+    </section>
+    <section class="docs-section" aria-labelledby="using-heading">
+      <div class="docs-section-head"><div class="section-kicker">01 // GET STARTED</div><h2 id="using-heading">Using Cybersharks</h2><p>Quick instructions for students and independent learners.</p></div>
+      <div class="docs-grid">
+        <article class="docs-card docs-card--student"><h3>Join a classroom session</h3><p>Enter a join code, participate in lessons, and submit questions.</p><a href="guides/classroom-host-guide.html#join-as-a-participant">How to join ↗</a></article>
+        <article class="docs-card docs-card--student"><h3>Simulators and evidence</h3><p>Complete a simulation, download your evidence, and submit it to your teacher.</p><a href="guides/simulator-evidence-guide.html">Simulator evidence guide ↗</a></article>
+      </div>
+    </section>
+    <section class="docs-section" aria-labelledby="teaching-heading">
+      <div class="docs-section-head"><div class="section-kicker">02 // HOST</div><h2 id="teaching-heading">Teaching with Cybersharks</h2><p>Host temporary classroom sessions without student accounts.</p></div>
+      <div class="docs-grid">
+        <article class="docs-card docs-card--host"><h3>Host a session</h3><p>Create a join code, guide participants through lessons, and review their questions and answers.</p><a href="guides/classroom-host-guide.html">Classroom host guide ↗</a></article>
+        <article class="docs-card docs-card--host"><h3>Export participation</h3><p>Download a CSV with attendance, student questions, and recorded lesson answers.</p><a href="guides/classroom-host-guide.html#export-attendance-and-responses">Export instructions ↗</a></article>
+        <article class="docs-card docs-card--host"><h3>Classroom troubleshooting</h3><p>Common fixes for joining, cross-tab answers, session cleanup, and navigation.</p><a href="guides/classroom-host-guide.html#troubleshooting">Troubleshooting ↗</a></article>
+      </div>
+    </section>
+    <section class="docs-section" aria-labelledby="building-heading">
+      <div class="docs-section-head"><div class="section-kicker">03 // BUILD</div><h2 id="building-heading">Developing Cybersharks</h2><p>Source-based references for contributors, teachers building new activities, and AI development assistants. These links open the canonical Markdown in GitHub.</p></div>
+      <div class="docs-grid">
+        <article class="docs-card docs-card--developer"><h3>Architecture and project status</h3><ul><li><a href="https://github.com/cybersharksinc/cybersharksedu/blob/main/docs/development/ARCHITECTURE.md">Repository structure and publishing ↗</a></li><li><a href="https://github.com/cybersharksinc/cybersharksedu/blob/main/docs/development/PROJECT_STATUS.md">Project status ↗</a></li></ul></article>
+        <article class="docs-card docs-card--developer"><h3>Content and shared frameworks</h3><ul><li><a href="https://github.com/cybersharksinc/cybersharksedu/blob/main/docs/development/LESSON_FRAMEWORK.md">Lesson structure and events ↗</a></li><li><a href="https://github.com/cybersharksinc/cybersharksedu/blob/main/docs/development/SIMULATOR_FRAMEWORK.md">Simulator assets and evidence ↗</a></li><li><a href="https://github.com/cybersharksinc/cybersharksedu/blob/main/docs/development/ASSESSMENTS_AND_CONTENT.md">Assessments and catalog ↗</a></li></ul></article>
+        <article class="docs-card docs-card--developer"><h3>Contributor templates</h3><p>Copy ready-to-adapt starter files for lessons and choice-driven simulators. Assessment reference and publishing checklist included.</p><ul><li><a href="https://github.com/cybersharksinc/cybersharksedu/tree/main/docs/templates/lesson">Lesson starter files ↗</a></li><li><a href="https://github.com/cybersharksinc/cybersharksedu/tree/main/docs/templates/simulator">Simulator starter files ↗</a></li><li><a href="https://github.com/cybersharksinc/cybersharksedu/tree/main/docs/templates/assessment">Assessment reference ↗</a></li><li><a href="https://github.com/cybersharksinc/cybersharksedu/blob/main/docs/development/CONTRIBUTING_CONTENT.md">Step-by-step contribution guide ↗</a></li></ul></article>
+        <article class="docs-card docs-card--developer"><h3>Specialized simulator starters</h3><p>Working coding lab and reference bootstraps for terminal and browser experiences. Read each template’s limitations before contributing.</p><ul><li><a href="https://github.com/cybersharksinc/cybersharksedu/tree/main/docs/templates/coding-lab">Coding lab starter ↗</a></li><li><a href="https://github.com/cybersharksinc/cybersharksedu/tree/main/docs/templates/terminal-lab">Terminal lab reference ↗</a></li><li><a href="https://github.com/cybersharksinc/cybersharksedu/tree/main/docs/templates/browser-investigation">Browser investigation reference ↗</a></li></ul></article>
+        <article class="docs-card docs-card--developer"><h3>Classroom and maintenance</h3><ul><li><a href="https://github.com/cybersharksinc/cybersharksedu/blob/main/docs/development/CLASSROOM_INTEGRATION.md">Classroom API and Supabase ↗</a></li><li><a href="https://github.com/cybersharksinc/cybersharksedu/blob/main/docs/development/DECISIONS_AND_TESTS.md">Design decisions and regression tests ↗</a></li></ul></article>
+      </div>
+    </section>
+    <aside class="docs-note"><strong>One source of truth.</strong> Guides and developer references live in the GitHub repository. Changes to the shared framework should be reflected in these documents, and new integrations should be tested against the current deployed version.</aside>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

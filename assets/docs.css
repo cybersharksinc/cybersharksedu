@@ -1,0 +1,27 @@
+
+/* Documentation portal: shared Cybersharks visual identity. */
+.docs-hero { padding: 28px 0 16px; max-width: 920px; }
+.docs-hero p { max-width: 760px; }
+.docs-actions { display:flex; flex-wrap:wrap; gap:12px; margin:22px 0 14px; }
+.docs-section { margin:42px 0; }
+.docs-section-head { margin-bottom:16px; }
+.docs-section-head p { max-width:750px; }
+.docs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+.docs-card { border:1px solid #26394b; border-radius:12px; background:linear-gradient(145deg,#121d2a,#0b111b); padding:22px; }
+.docs-card h3 { margin:0 0 9px; }
+.docs-card p { margin:0 0 16px; color:#a8bac9; }
+.docs-card a { color:#14d9f4; font-weight:650; }
+.docs-card a:focus-visible, .docs-actions a:focus-visible { outline:2px solid #b8ff36; outline-offset:4px; }
+.docs-card ul { margin:0; padding-left:18px; }
+.docs-card li { margin:8px 0; }
+.docs-card--host { border-top:3px solid #14d9f4; }
+.docs-card--student { border-top:3px solid #b8ff36; }
+.docs-card--developer { border-top:3px solid #a65af5; }
+.docs-note { border-left:3px solid #00c2a8; padding:14px 18px; background:#102329; border-radius:4px; margin:24px 0; }
+.docs-article { max-width:920px; }
+.docs-article h1 { margin-bottom:12px; }
+.docs-article h2 { margin-top:32px; }
+.docs-article li { margin:7px 0; }
+.docs-article code { overflow-wrap:anywhere; }
+.docs-article pre { overflow:auto; padding:14px; background:#0a1018; border:1px solid #2c4050; border-radius:8px; }
+.docs-article a { color:#14d9f4; }
