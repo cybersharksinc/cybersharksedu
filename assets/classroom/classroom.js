@@ -17,6 +17,7 @@
     stopPolling();
     currentInstructor = null;
     currentParticipant = null;
+    broadcastHostStatus();
   }
 
   function sessionExpired(record) {
@@ -38,6 +39,29 @@
   let applyingRemoteSlide = false;
   let pendingSlide = null;
   const frame = $('classroom-resource-frame');
+  const hostChannel = 'BroadcastChannel' in window ? new BroadcastChannel('cs.classroom.host.v1') : null;
+  let lastNavigationTab = '';
+  function broadcastHostStatus() {
+    hostChannel?.postMessage({ type: 'host-status', active: Boolean(currentInstructor), code: currentInstructor?.sessionCode || '' });
+  }
+  if (hostChannel) hostChannel.onmessage = async ({ data }) => {
+    if (!data) return;
+    if (data.type === 'host-status-request') { broadcastHostStatus(); return; }
+    if (!currentInstructor) return;
+    if (data.type === 'host-navigate') {
+      try {
+        const url = safeResourceUrl(data.url);
+        if (url === lastSharedResource) return;
+        lastNavigationTab = data.tabId;
+        await CSClassroom.updateResource({ sessionId: currentInstructor.sessionId, resourceUrl: url, resourceTitle: String(data.title || 'Cybersharks').slice(0, 180) }, currentInstructor.instructorToken);
+        setSharedResource(url, data.title);
+      } catch (error) { message('Could not share host tab: ' + error.message, true); }
+    }
+    if (data.type === 'host-slide' && data.tabId === lastNavigationTab && Number.isInteger(data.index)) {
+      try { await CSClassroom.updateSlide({ sessionId: currentInstructor.sessionId, slideIndex: data.index }, currentInstructor.instructorToken); }
+      catch (error) { message('Could not share slide: ' + error.message, true); }
+    }
+  };
 
   function setSharedResource(url, title, host = false) {
     if (!url || url === lastSharedResource) return;
@@ -52,6 +76,7 @@
 
   function beginHostNavigation() {
     frame.addEventListener('load', () => {
+      attachedWindow = null;
       attachLessonBridge();
       if (pendingSlide !== null) applySlide(pendingSlide);
       if (!currentInstructor) return;
@@ -169,6 +194,7 @@
 
   function showInstructor(instructor) {
     currentInstructor = instructor;
+    broadcastHostStatus();
     if (!instructor.sessionId || !instructor.sessionCode || !instructor.instructorToken) {
       sessionStorage.removeItem(storage.instructor);
       throw new Error('Invalid saved host session. Refresh and create a new session.');
@@ -182,6 +208,7 @@
     message('Your session is active. Keep this tab open to manage attendance.');
     refreshDashboard();
     pollTimer = setInterval(refreshDashboard, Number(CS_CLASSROOM_CONFIG.pollIntervalMs) || 3000);
+    broadcastHostStatus();
   }
 
   async function refreshDashboard() {
@@ -400,6 +427,7 @@
       $('join-card').hidden = false;
       $('instructor-card').hidden = false;
       currentInstructor = null;
+      broadcastHostStatus();
     } catch (error) {
       message('Could not end session on the server: ' + error.message + '. Use Leave/Reset This Browser to exit locally.', true);
     }

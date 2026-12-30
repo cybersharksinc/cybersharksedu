@@ -1,5 +1,11 @@
 /* Cybersharks shared toolbar: dynamic folder breadcrumbs, glossary, scenario reference. */
 (()=>{'use strict';
+  if (window.top === window) {
+    const bridgeScript = document.createElement('script');
+    bridgeScript.src = new URL('../../classroom/site-bridge.js', document.currentScript.src).href;
+    document.head.append(bridgeScript);
+  }
+
 const script=document.currentScript;if(!script||document.querySelector('.cs-toolbar'))return;
 const root=window.CYBERSHARKS_SITE_ROOT?new URL(window.CYBERSHARKS_SITE_ROOT):new URL('../',script.src);
 const site=p=>new URL(p,root).href;
