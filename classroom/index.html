@@ -75,6 +75,7 @@
         <div class="classroom-actions">
           <button class="classroom-button secondary" id="export-attendance">Export attendance CSV</button>
           <button class="classroom-button danger" id="end-session">End session</button>
+          <button class="classroom-button secondary" id="reset-classroom" type="button">Leave / Reset This Browser</button>
         </div>
       </div>
       <div class="classroom-metrics"><div><strong id="connected-count">0</strong><span>Connected now</span></div><div><strong id="participant-count">0</strong><span>Session participants</span></div><div><strong id="question-count">0</strong><span>Questions</span></div></div>
@@ -93,10 +94,11 @@
       <p class="classroom-help">Host: navigate inside the view above. Participants will follow when the page changes. Simulators remain independently interactive.</p>
     </section>
   </main>
+  <div style="text-align:center;margin:12px"><button class="classroom-button secondary" type="button" onclick="document.getElementById('reset-classroom').click()">Reset saved classroom connection</button></div>
   <footer id="site-footer"></footer>
   <script src="../assets/site.js"></script>
   <script src="../assets/classroom/config.js"></script>
-  <script src="../assets/classroom/classroom-api.js?v=20261229-answers1"></script>
-  <script src="../assets/classroom/classroom.js?v=20261229-answers1"></script>
+  <script src="../assets/classroom/classroom-api.js?v=20261229-recovery2"></script>
+  <script src="../assets/classroom/classroom.js?v=20261229-recovery2"></script>
 </body>
 </html>

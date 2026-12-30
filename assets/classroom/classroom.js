@@ -11,6 +11,23 @@
   let pollTimer = null;
   let heartbeatTimer = null;
   let currentInstructor = null;
+  function clearLocalSession() {
+    sessionStorage.removeItem(storage.instructor);
+    sessionStorage.removeItem(storage.participant);
+    stopPolling();
+    currentInstructor = null;
+    currentParticipant = null;
+  }
+
+  function sessionExpired(record) {
+    const expiry = Date.parse(record?.expiresAt || record?.expires_at || '');
+    return Number.isFinite(expiry) && expiry <= Date.now();
+  }
+
+  function sessionInvalid(error) {
+    return /ended|expired|authorization failed|session not found|participant authorization failed/i.test(String(error?.message || ''));
+  }
+
   let currentParticipant = null;
   let latestSnapshot = null;
   let participantPollTimer = null;
@@ -58,7 +75,10 @@
       setSharedResource(data.resourceUrl, data.resourceTitle);
       $('live-resource-title').textContent = data.resourceTitle;
       applySlide(data.slideIndex);
-    } catch (error) { message(error.message, true); }
+    } catch (error) {
+      if (sessionInvalid(error)) { clearLocalSession(); location.reload(); return; }
+      message(error.message, true);
+    }
   }
   beginHostNavigation();
 
@@ -171,6 +191,7 @@
       renderDashboard(latestSnapshot);
       if (latestSnapshot.resourceUrl && latestSnapshot.resourceUrl !== lastSharedResource) setSharedResource(latestSnapshot.resourceUrl, latestSnapshot.resourceTitle);
     } catch (error) {
+      if (sessionInvalid(error)) { clearLocalSession(); message('The previous session is no longer active. You can create or join another session.'); $('instructor-dashboard').hidden = true; $('join-card').hidden = false; $('instructor-card').hidden = false; return; }
       message(error.message, true);
     }
   }
@@ -373,14 +394,21 @@
     if (!currentInstructor || !confirm('End this classroom session? Participants will be disconnected and temporary session data will be deleted. Export attendance first if you need a copy.')) return;
     try {
       await CSClassroom.endSession({ sessionId: currentInstructor.sessionId }, currentInstructor.instructorToken);
-      sessionStorage.removeItem(storage.instructor);
-      stopPolling();
+      clearLocalSession();
       message('Session ended. Temporary classroom data has been scheduled for deletion.');
       $('instructor-dashboard').hidden = true;
       $('join-card').hidden = false;
       $('instructor-card').hidden = false;
       currentInstructor = null;
-    } catch (error) { message(error.message, true); }
+    } catch (error) {
+      message('Could not end session on the server: ' + error.message + '. Use Leave/Reset This Browser to exit locally.', true);
+    }
+  });
+
+  $('reset-classroom').addEventListener('click', () => {
+    if (!confirm('Leave this classroom in this browser? This does not end the session for other participants or delete server data.')) return;
+    clearLocalSession();
+    location.reload();
   });
 
   async function init() {
@@ -391,9 +419,10 @@
     if (params.has('join')) $('join-code').value = params.get('join');
     try {
       const participant = JSON.parse(sessionStorage.getItem(storage.participant) || 'null');
-      if (participant && participant.participantToken) { showParticipant(participant); return; }
+      if (participant && participant.participantToken && !sessionExpired(participant)) { showParticipant(participant); return; }
+      if (participant) sessionStorage.removeItem(storage.participant);
       const instructor = JSON.parse(sessionStorage.getItem(storage.instructor) || 'null');
-      if (instructor && instructor.instructorToken && instructor.sessionId && instructor.sessionCode) { showInstructor(instructor); return; }
+      if (instructor && instructor.instructorToken && instructor.sessionId && instructor.sessionCode && !sessionExpired(instructor)) { showInstructor(instructor); return; }
       if (instructor) sessionStorage.removeItem(storage.instructor);
     } catch (_) {
       sessionStorage.removeItem(storage.participant);
