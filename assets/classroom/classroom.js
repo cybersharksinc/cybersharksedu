@@ -17,7 +17,6 @@
     stopPolling();
     currentInstructor = null;
     currentParticipant = null;
-    broadcastHostStatus();
   }
 
   function sessionExpired(record) {
@@ -39,47 +38,6 @@
   let applyingRemoteSlide = false;
   let pendingSlide = null;
   const frame = $('classroom-resource-frame');
-  const hostChannel = 'BroadcastChannel' in window ? new BroadcastChannel('cs.classroom.host.v1') : null;
-  const studentChannel = 'BroadcastChannel' in window ? new BroadcastChannel('cs.classroom.participant.v1') : null;
-  if (studentChannel) studentChannel.onmessage = async ({ data }) => {
-    if (!currentParticipant || data?.type !== 'participant-answer') return;
-    const detail = data.detail || {};
-    if (!detail.lessonId || !detail.questionId) return;
-    try {
-      await CSClassroom.submitAnswer({
-        participantId: currentParticipant.participantId,
-        lessonId: String(detail.lessonId),
-        questionId: String(detail.questionId),
-        phase: String(detail.phase || 'main'),
-        responseType: String(detail.responseType || 'choice'),
-        answer: detail.answer
-      }, currentParticipant.participantToken);
-    } catch (error) {
-      message('Answer from lesson tab not shared: ' + error.message, true);
-    }
-  };
-  let lastNavigationTab = '';
-  function broadcastHostStatus() {
-    hostChannel?.postMessage({ type: 'host-status', active: Boolean(currentInstructor), code: currentInstructor?.sessionCode || '' });
-  }
-  if (hostChannel) hostChannel.onmessage = async ({ data }) => {
-    if (!data) return;
-    if (data.type === 'host-status-request') { broadcastHostStatus(); return; }
-    if (!currentInstructor) return;
-    if (data.type === 'host-navigate') {
-      try {
-        const url = safeResourceUrl(data.url);
-        if (url === lastSharedResource) return;
-        lastNavigationTab = data.tabId;
-        await CSClassroom.updateResource({ sessionId: currentInstructor.sessionId, resourceUrl: url, resourceTitle: String(data.title || 'Cybersharks').slice(0, 180) }, currentInstructor.instructorToken);
-        setSharedResource(url, data.title);
-      } catch (error) { message('Could not share host tab: ' + error.message, true); }
-    }
-    if (data.type === 'host-slide' && data.tabId === lastNavigationTab && Number.isInteger(data.index)) {
-      try { await CSClassroom.updateSlide({ sessionId: currentInstructor.sessionId, slideIndex: data.index }, currentInstructor.instructorToken); }
-      catch (error) { message('Could not share slide: ' + error.message, true); }
-    }
-  };
 
   function setSharedResource(url, title, host = false) {
     if (!url || url === lastSharedResource) return;
@@ -94,7 +52,6 @@
 
   function beginHostNavigation() {
     frame.addEventListener('load', () => {
-      attachedWindow = null;
       attachLessonBridge();
       if (pendingSlide !== null) applySlide(pendingSlide);
       if (!currentInstructor) return;
@@ -212,7 +169,6 @@
 
   function showInstructor(instructor) {
     currentInstructor = instructor;
-    broadcastHostStatus();
     if (!instructor.sessionId || !instructor.sessionCode || !instructor.instructorToken) {
       sessionStorage.removeItem(storage.instructor);
       throw new Error('Invalid saved host session. Refresh and create a new session.');
@@ -226,7 +182,6 @@
     message('Your session is active. Keep this tab open to manage attendance.');
     refreshDashboard();
     pollTimer = setInterval(refreshDashboard, Number(CS_CLASSROOM_CONFIG.pollIntervalMs) || 3000);
-    broadcastHostStatus();
   }
 
   async function refreshDashboard() {
@@ -260,12 +215,21 @@
   function applySlide(index) {
     if (currentInstructor || !Number.isInteger(index) || index === lastSlide) return;
     const target = frame.contentWindow?.CybersharksLesson;
-    if (!target) { pendingSlide = index; return; }
-    pendingSlide = null;
+    if (!target || typeof target.isReady !== 'function' || !target.isReady()) {
+      pendingSlide = index;
+      return;
+    }
     applyingRemoteSlide = true;
-    target.goToSlide(index);
-    lastSlide = index;
-    applyingRemoteSlide = false;
+    try {
+      if (target.goToSlide(index) === false) {
+        pendingSlide = index;
+        return;
+      }
+      pendingSlide = null;
+      lastSlide = index;
+    } finally {
+      applyingRemoteSlide = false;
+    }
   }
 
   function attachLessonBridge() {
@@ -274,6 +238,9 @@
       if (!child || child === attachedWindow) return;
       attachedWindow = child;
       lastSlide = -1;
+      child.addEventListener('cs:lesson:ready', () => {
+        if (pendingSlide !== null) applySlide(pendingSlide);
+      });
       child.addEventListener('cs:lesson:answerSubmitted', async (event) => {
         if (!currentParticipant) return;
         const d = event.detail || {};
@@ -418,21 +385,80 @@
     } catch (error) { message(error.message, true); }
   });
 
-  function csvCell(value) { return `"${String(value ?? '').replace(/"/g, '""')}"`; }
-  $('export-attendance').addEventListener('click', () => {
-    if (!latestSnapshot || !currentInstructor) return;
-    const rows = [['student_name', 'join_time', 'last_seen', 'leave_time', 'status', 'questions_submitted', 'join_method']];
-    for (const p of latestSnapshot.participants || []) rows.push([
-      p.displayName, p.joinedAt, p.lastSeenAt || '', p.leftAt || '', p.status,
-      p.questionCount || 0, p.joinMethod
-    ]);
-    const csv = rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
+  function csvCell(value) {
+    // Prevent spreadsheet applications from interpreting user text as formulas.
+    let text = String(value ?? '');
+    if (/^[\s]*[=+@-]/.test(text)) text = "'" + text;
+    return `"${text.replace(/"/g, '""')}"`;
+  }
+
+  function downloadCsv(rows, filename) {
+    const csv = '\uFEFF' + rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `cybersharks-attendance-${currentInstructor.sessionCode}.csv`;
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
     link.click();
-    URL.revokeObjectURL(link.href);
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  $('export-attendance').addEventListener('click', async () => {
+    if (!currentInstructor) return;
+    const button = $('export-attendance');
+    button.disabled = true;
+    try {
+      // Request a fresh host-authorized snapshot so recent answers and questions
+      // are not omitted merely because the dashboard has not polled yet.
+      const snapshot = await CSClassroom.instructorSnapshot(
+        { sessionId: currentInstructor.sessionId },
+        currentInstructor.instructorToken
+      );
+      latestSnapshot = snapshot;
+      renderDashboard(snapshot);
+
+      // One CSV, with a record_type column to keep attendance, submitted
+      // questions, and check-on-learning responses together.
+      const rows = [[
+        'record_type', 'student_name', 'participant_id', 'join_time',
+        'last_seen', 'leave_time', 'status', 'join_method',
+        'questions_submitted', 'lesson_id', 'question_id', 'phase',
+        'response_type', 'answer', 'question_text', 'submitted_at'
+      ]];
+      const names = new Map((snapshot.participants || []).map((p) => [p.id, p.displayName]));
+      for (const p of snapshot.participants || []) {
+        rows.push([
+          'attendance', p.displayName, p.id, p.joinedAt,
+          p.lastSeenAt || '', p.leftAt || '', p.status, p.joinMethod,
+          p.questionCount || 0, '', '', '', '', '', '', ''
+        ]);
+      }
+      for (const q of snapshot.questions || []) {
+        rows.push([
+          'student_question', q.displayName || names.get(q.participantId) || '',
+          q.participantId || '', '', '', '', '', '', '',
+          '', '', '', 'open', q.body || '', '', q.createdAt || ''
+        ]);
+      }
+      for (const a of snapshot.answers || []) {
+        rows.push([
+          'lesson_answer', a.displayName || names.get(a.participantId) || '',
+          a.participantId || '', '', '', '', '', '', '',
+          a.lessonId || '', a.questionId || '', a.phase || 'main',
+          a.responseType || '',
+          typeof a.answer === 'string' ? a.answer : JSON.stringify(a.answer ?? ''),
+          a.questionText || '', a.updatedAt || a.createdAt || ''
+        ]);
+      }
+      downloadCsv(rows, `cybersharks-session-${currentInstructor.sessionCode}.csv`);
+      message('Session CSV exported with attendance, student questions, and lesson responses.');
+    } catch (error) {
+      message('Could not export session: ' + error.message, true);
+    } finally {
+      button.disabled = false;
+    }
   });
 
   $('end-session').addEventListener('click', async () => {
@@ -445,7 +471,6 @@
       $('join-card').hidden = false;
       $('instructor-card').hidden = false;
       currentInstructor = null;
-      broadcastHostStatus();
     } catch (error) {
       message('Could not end session on the server: ' + error.message + '. Use Leave/Reset This Browser to exit locally.', true);
     }
