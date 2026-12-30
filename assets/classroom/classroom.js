@@ -34,7 +34,7 @@
   let frameNavigationTimer = null;
   let lastSharedResource = '';
   let lastSlide = -1;
-  let attachedWindow = null;
+  let attachedDocument = null;
   let applyingRemoteSlide = false;
   let pendingSlide = null;
   const frame = $('classroom-resource-frame');
@@ -235,8 +235,11 @@
   function attachLessonBridge() {
     try {
       const child = frame.contentWindow;
-      if (!child || child === attachedWindow) return;
-      attachedWindow = child;
+      const document = frame.contentDocument;
+      // The iframe WindowProxy can be reused across document navigations.
+      // Track the actual document to reattach listeners for every lesson.
+      if (!child || !document || document === attachedDocument) return;
+      attachedDocument = document;
       lastSlide = -1;
       child.addEventListener('cs:lesson:ready', () => {
         if (pendingSlide !== null) applySlide(pendingSlide);
