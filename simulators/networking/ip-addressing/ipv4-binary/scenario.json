@@ -1,0 +1,15 @@
+{
+  "id": "digital-ipv4",
+  "title": "Binary IPv4 & CIDR Explorer",
+  "mode": "ipv4",
+  "objectives": [
+    "Build a generated decimal IPv4 address in binary.",
+    "Show a /26 mask and its dotted-decimal value.",
+    "Identify network and host bits."
+  ],
+  "hints": [
+    "Work one octet at a time.",
+    "/26 means 26 leading one bits in the mask.",
+    "The first 26 bits are network bits."
+  ]
+}
