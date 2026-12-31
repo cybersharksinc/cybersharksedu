@@ -1,0 +1,13 @@
+{
+  "id": "digital-subnet",
+  "title": "IPv4 Subnet Calculation Lab",
+  "description": "Calculate IPv4 network, broadcast, and usable host ranges.",
+  "category": "Networking",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "subnet"
+  ],
+  "type": "simulator",
+  "version": "1.0.0"
+}

@@ -1,0 +1,236 @@
+{
+  "id": "digital-ipv4-binary-cidr",
+  "version": "1.0.0",
+  "title": "IPv4 Bits, Subnet Masks & CIDR",
+  "category": "Digital Representation",
+  "tags": [
+    "binary",
+    "digital-representation",
+    "python",
+    "networking"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "python"
+  ],
+  "warmup": {
+    "id": "warm-ipv4-binary-cidr",
+    "type": "prediction",
+    "estimatedMinutes": 4,
+    "title": "Opening prediction",
+    "prompt": "Which subnet mask corresponds to /26?",
+    "choices": [
+      "255.255.255.0",
+      "255.255.255.128",
+      "255.255.255.192",
+      "255.255.255.224"
+    ],
+    "answer": 2,
+    "explanation": "The correct answer is 255.255.255.192. Explain the underlying representation, not just the value."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "DIGITAL REPRESENTATION // INTRO",
+      "title": "IPv4 Bits, Subnet Masks & CIDR",
+      "body": "How does a prefix distinguish network bits from host bits?",
+      "visual": "binary",
+      "callout": "Predict, investigate, verify, and apply."
+    },
+    {
+      "id": "concept-1",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 1",
+      "title": "IPv4 is 32 bits",
+      "body": "An IPv4 address contains four eight-bit octets. Each octet ranges from 0 to 255.",
+      "visual": "binary",
+      "callout": "192.168.1.10 contains four binary bytes.",
+      "note": "192.168.1.10 contains four binary bytes.",
+      "facts": [
+        "An IPv4 address contains four eight-bit octets. Each octet ranges from 0 to 255.",
+        "192.168.1.10 contains four binary bytes.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-2",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 2",
+      "title": "Network and host portions",
+      "body": "A prefix length identifies how many leading address bits are network bits. Remaining bits identify positions within that subnet.",
+      "visual": "binary",
+      "callout": "/24 means 24 network bits and 8 host bits.",
+      "note": "/24 means 24 network bits and 8 host bits.",
+      "facts": [
+        "A prefix length identifies how many leading address bits are network bits. Remaining bits identify positions within that subnet.",
+        "/24 means 24 network bits and 8 host bits.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "Which subnet mask corresponds to /26?",
+      "choices": [
+        "255.255.255.0",
+        "255.255.255.128",
+        "255.255.255.192",
+        "255.255.255.224"
+      ],
+      "answer": 2,
+      "feedback": "255.255.255.192 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-3",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 3",
+      "title": "Mask bits",
+      "body": "A conventional CIDR mask has contiguous 1s followed by contiguous 0s.",
+      "visual": "binary",
+      "callout": "/26 = 11111111.11111111.11111111.11000000.",
+      "note": "/26 = 11111111.11111111.11111111.11000000.",
+      "facts": [
+        "A conventional CIDR mask has contiguous 1s followed by contiguous 0s.",
+        "/26 = 11111111.11111111.11111111.11000000.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 4",
+      "title": "CIDR to decimal mask",
+      "body": "Convert each group of eight mask bits to decimal.",
+      "visual": "binary",
+      "callout": "/26 = 255.255.255.192.",
+      "note": "/26 = 255.255.255.192.",
+      "facts": [
+        "Convert each group of eight mask bits to decimal.",
+        "/26 = 255.255.255.192.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-5",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 5",
+      "title": "Decimal mask to CIDR",
+      "body": "Count all leading one bits, verifying that no 1 follows a zero.",
+      "visual": "binary",
+      "callout": "255.255.240.0 is /20.",
+      "note": "255.255.240.0 is /20.",
+      "facts": [
+        "Count all leading one bits, verifying that no 1 follows a zero.",
+        "255.255.240.0 is /20.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-5",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "Which subnet mask corresponds to /26?",
+      "choices": [
+        "255.255.255.0",
+        "255.255.255.128",
+        "255.255.255.192",
+        "255.255.255.224"
+      ],
+      "answer": 2,
+      "feedback": "255.255.255.192 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-6",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 6",
+      "title": "Network address",
+      "body": "Bitwise AND the IP address with its subnet mask.",
+      "visual": "binary",
+      "callout": "192.168.10.77/27 has network 192.168.10.64.",
+      "note": "192.168.10.77/27 has network 192.168.10.64.",
+      "facts": [
+        "Bitwise AND the IP address with its subnet mask.",
+        "192.168.10.77/27 has network 192.168.10.64.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-7",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 7",
+      "title": "Broadcast address",
+      "body": "Set every host bit to 1 to find the directed broadcast address.",
+      "visual": "binary",
+      "callout": "192.168.10.77/27 has broadcast 192.168.10.95.",
+      "note": "192.168.10.77/27 has broadcast 192.168.10.95.",
+      "facts": [
+        "Set every host bit to 1 to find the directed broadcast address.",
+        "192.168.10.77/27 has broadcast 192.168.10.95.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-7",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "Which subnet mask corresponds to /26?",
+      "choices": [
+        "255.255.255.0",
+        "255.255.255.128",
+        "255.255.255.192",
+        "255.255.255.224"
+      ],
+      "answer": 2,
+      "feedback": "255.255.255.192 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-8",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 8",
+      "title": "Exceptions and boundaries",
+      "body": "/31 can be used for point-to-point links; /32 identifies one address. Traditional host-count rules need special treatment for these prefixes.",
+      "visual": "binary",
+      "callout": "Do not blindly subtract two usable addresses for every prefix.",
+      "note": "Do not blindly subtract two usable addresses for every prefix.",
+      "facts": [
+        "/31 can be used for point-to-point links; /32 identifies one address. Traditional host-count rules need special treatment for these prefixes.",
+        "Do not blindly subtract two usable addresses for every prefix.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "WALK // SIMULATOR",
+      "title": "Practice with the bit editor",
+      "body": "Apply the concepts with an interactive bit editor and guided challenges.",
+      "note": "Set the bits yourself, verify the result, and use the hints only when needed.",
+      "url": "/simulators/networking/addressing/ipv4-binary/",
+      "urlLabel": "Open companion simulator"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your prediction"
+    }
+  ],
+  "completion": {
+    "summary": "Explain the representation, check your reasoning, and complete the companion Walk simulator.",
+    "related": [
+      {
+        "title": "Companion Walk simulator",
+        "description": "Experiment with and verify bit patterns.",
+        "url": "/simulators/networking/addressing/ipv4-binary/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binary IPv4 & CIDR Explorer | Cybersharks</title>
+</head>
+<body data-sim="ipv4">
+  <header>
+    <strong>CYBERSHARKS // Binary IPv4 & CIDR Explorer</strong>
+    <a id="home" href="#">Simulation Lab</a>
+  </header>
+  <main>
+    <section id="workspace"></section>
+    <aside>
+      <div class="panel">
+        <h2>Walk objectives</h2>
+        <div id="objectives"></div>
+      </div>
+      <div class="panel">
+        <h2>Hints</h2>
+        <button id="hint-button" type="button">Show next hint</button>
+        <p id="hint" class="hint" aria-live="polite">Try the task first.</p>
+      </div>
+      <div class="panel">
+        <h2>Evidence</h2>
+        <p class="muted">Complete objectives and export a local record of your work.</p>
+        <button id="export" type="button">Export Evidence</button>
+      </div>
+    </aside>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const at = location.pathname.indexOf(marker);
+      const root = at >= 0 ? location.pathname.slice(0, at + 1) : '/';
+      document.querySelector('#home').href = root + 'simulators/';
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = root + 'assets/simulators/binary/bit-editor.css';
+      document.head.append(css);
+      for (const path of ['bit-editor.js', 'digital-labs.js']) {
+        const script = document.createElement('script');
+        script.src = root + 'assets/simulators/binary/' + path;
+        script.defer = true;
+        document.head.append(script);
+      }
+    })();
+  </script>
+</body>
+</html>

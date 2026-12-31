@@ -1,0 +1,13 @@
+{
+  "id": "digital-ascii-encoding",
+  "title": "ASCII: From Bits to Text",
+  "description": "How can a byte represent a letter or a control instruction?",
+  "category": "Programming",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "python"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

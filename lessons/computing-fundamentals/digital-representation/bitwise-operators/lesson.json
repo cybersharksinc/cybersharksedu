@@ -1,0 +1,236 @@
+{
+  "id": "digital-bitwise-operators",
+  "version": "1.0.0",
+  "title": "Bitwise Operators & Masks",
+  "category": "Digital Representation",
+  "tags": [
+    "binary",
+    "digital-representation",
+    "python",
+    "networking"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "python"
+  ],
+  "warmup": {
+    "id": "warm-bitwise-operators",
+    "type": "prediction",
+    "estimatedMinutes": 4,
+    "title": "Opening prediction",
+    "prompt": "What is 12 XOR 10?",
+    "choices": [
+      "4",
+      "6",
+      "8",
+      "14"
+    ],
+    "answer": 1,
+    "explanation": "The correct answer is 6. Explain the underlying representation, not just the value."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "DIGITAL REPRESENTATION // INTRO",
+      "title": "Bitwise Operators & Masks",
+      "body": "How can Python inspect or change individual bits?",
+      "visual": "binary",
+      "callout": "Predict, investigate, verify, and apply."
+    },
+    {
+      "id": "concept-1",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 1",
+      "title": "Bitwise versus Boolean",
+      "body": "and/or/not evaluate truthiness; &, |, ^, ~ operate on integer bit patterns.",
+      "visual": "binary",
+      "callout": "6 & 3 is 2, while 6 and 3 evaluates to 3.",
+      "note": "6 & 3 is 2, while 6 and 3 evaluates to 3.",
+      "facts": [
+        "and/or/not evaluate truthiness; &, |, ^, ~ operate on integer bit patterns.",
+        "6 & 3 is 2, while 6 and 3 evaluates to 3.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-2",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 2",
+      "title": "AND",
+      "body": "AND yields 1 only when both corresponding input bits are 1.",
+      "visual": "binary",
+      "callout": "1100 & 1010 = 1000.",
+      "note": "1100 & 1010 = 1000.",
+      "facts": [
+        "AND yields 1 only when both corresponding input bits are 1.",
+        "1100 & 1010 = 1000.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "What is 12 XOR 10?",
+      "choices": [
+        "4",
+        "6",
+        "8",
+        "14"
+      ],
+      "answer": 1,
+      "feedback": "6 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-3",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 3",
+      "title": "OR",
+      "body": "OR yields 1 when either corresponding input bit is 1.",
+      "visual": "binary",
+      "callout": "1100 | 1010 = 1110.",
+      "note": "1100 | 1010 = 1110.",
+      "facts": [
+        "OR yields 1 when either corresponding input bit is 1.",
+        "1100 | 1010 = 1110.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 4",
+      "title": "XOR",
+      "body": "XOR yields 1 when the two bits differ. It can toggle a selected flag.",
+      "visual": "binary",
+      "callout": "1100 ^ 1010 = 0110.",
+      "note": "1100 ^ 1010 = 0110.",
+      "facts": [
+        "XOR yields 1 when the two bits differ. It can toggle a selected flag.",
+        "1100 ^ 1010 = 0110.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-5",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 5",
+      "title": "NOT",
+      "body": "Python ~n is -(n+1) because integers behave as though they have unlimited sign extension. For an 8-bit inversion, mask with 0xFF.",
+      "visual": "binary",
+      "callout": "(~12) & 0xFF = 243.",
+      "note": "(~12) & 0xFF = 243.",
+      "facts": [
+        "Python ~n is -(n+1) because integers behave as though they have unlimited sign extension. For an 8-bit inversion, mask with 0xFF.",
+        "(~12) & 0xFF = 243.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-5",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "What is 12 XOR 10?",
+      "choices": [
+        "4",
+        "6",
+        "8",
+        "14"
+      ],
+      "answer": 1,
+      "feedback": "6 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-6",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 6",
+      "title": "Shifts",
+      "body": "Left shift moves bits toward higher place values; right shift moves them toward lower place values.",
+      "visual": "binary",
+      "callout": "3 << 2 = 12; 12 >> 2 = 3.",
+      "note": "3 << 2 = 12; 12 >> 2 = 3.",
+      "facts": [
+        "Left shift moves bits toward higher place values; right shift moves them toward lower place values.",
+        "3 << 2 = 12; 12 >> 2 = 3.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-7",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 7",
+      "title": "Flags and masks",
+      "body": "A mask selects positions. Test with value & mask, enable with |, clear with & ~mask, toggle with ^.",
+      "visual": "binary",
+      "callout": "flags |= 0b0100 enables the third-lowest bit.",
+      "note": "flags |= 0b0100 enables the third-lowest bit.",
+      "facts": [
+        "A mask selects positions. Test with value & mask, enable with |, clear with & ~mask, toggle with ^.",
+        "flags |= 0b0100 enables the third-lowest bit.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-7",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "What is 12 XOR 10?",
+      "choices": [
+        "4",
+        "6",
+        "8",
+        "14"
+      ],
+      "answer": 1,
+      "feedback": "6 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-8",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 8",
+      "title": "Fixed-width limits",
+      "body": "Python integers are not restricted to eight bits. Our visual lab shows a masked eight-bit result to make overflow visible.",
+      "visual": "binary",
+      "callout": "(200 << 1) & 0xFF = 144.",
+      "note": "(200 << 1) & 0xFF = 144.",
+      "facts": [
+        "Python integers are not restricted to eight bits. Our visual lab shows a masked eight-bit result to make overflow visible.",
+        "(200 << 1) & 0xFF = 144.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "WALK // SIMULATOR",
+      "title": "Practice with the bit editor",
+      "body": "Apply the concepts with an interactive bit editor and guided challenges.",
+      "note": "Set the bits yourself, verify the result, and use the hints only when needed.",
+      "url": "/simulators/programming/digital-representation/bitwise/",
+      "urlLabel": "Open companion simulator"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your prediction"
+    }
+  ],
+  "completion": {
+    "summary": "Explain the representation, check your reasoning, and complete the companion Walk simulator.",
+    "related": [
+      {
+        "title": "Companion Walk simulator",
+        "description": "Experiment with and verify bit patterns.",
+        "url": "/simulators/programming/digital-representation/bitwise/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

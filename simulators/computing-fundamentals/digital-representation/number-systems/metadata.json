@@ -1,0 +1,13 @@
+{
+  "id": "digital-numbers",
+  "title": "Number Systems Explorer",
+  "description": "Toggle bits and convert between binary, decimal, octal, and hexadecimal.",
+  "category": "Programming",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "numbers"
+  ],
+  "type": "simulator",
+  "version": "1.0.0"
+}

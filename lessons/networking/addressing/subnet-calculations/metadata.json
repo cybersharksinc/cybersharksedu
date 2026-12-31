@@ -1,0 +1,13 @@
+{
+  "id": "digital-subnet-calculations",
+  "title": "Subnet Calculations: Address Ranges",
+  "description": "How can we calculate a subnet without relying on a calculator?",
+  "category": "Networking",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "subnetting"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

@@ -1,0 +1,236 @@
+{
+  "id": "digital-ascii-encoding",
+  "version": "1.0.0",
+  "title": "ASCII: From Bits to Text",
+  "category": "Digital Representation",
+  "tags": [
+    "binary",
+    "digital-representation",
+    "python",
+    "networking"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "python"
+  ],
+  "warmup": {
+    "id": "warm-ascii-encoding",
+    "type": "prediction",
+    "estimatedMinutes": 4,
+    "title": "Opening prediction",
+    "prompt": "Which decimal ASCII code represents capital A?",
+    "choices": [
+      "32",
+      "65",
+      "97",
+      "127"
+    ],
+    "answer": 1,
+    "explanation": "The correct answer is 65. Explain the underlying representation, not just the value."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "DIGITAL REPRESENTATION // INTRO",
+      "title": "ASCII: From Bits to Text",
+      "body": "How can a byte represent a letter or a control instruction?",
+      "visual": "binary",
+      "callout": "Predict, investigate, verify, and apply."
+    },
+    {
+      "id": "concept-1",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 1",
+      "title": "Bits become characters",
+      "body": "A character encoding assigns numeric values to symbols. ASCII defines values from 0 through 127.",
+      "visual": "binary",
+      "callout": "ASCII capital A = decimal 65 = binary 01000001.",
+      "note": "ASCII capital A = decimal 65 = binary 01000001.",
+      "facts": [
+        "A character encoding assigns numeric values to symbols. ASCII defines values from 0 through 127.",
+        "ASCII capital A = decimal 65 = binary 01000001.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-2",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 2",
+      "title": "Seven bits, eight-bit display",
+      "body": "ASCII is a seven-bit code. We often display it in an eight-bit byte with the high bit zero.",
+      "visual": "binary",
+      "callout": "ASCII 65 in a byte is 01000001.",
+      "note": "ASCII 65 in a byte is 01000001.",
+      "facts": [
+        "ASCII is a seven-bit code. We often display it in an eight-bit byte with the high bit zero.",
+        "ASCII 65 in a byte is 01000001.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "Which decimal ASCII code represents capital A?",
+      "choices": [
+        "32",
+        "65",
+        "97",
+        "127"
+      ],
+      "answer": 1,
+      "feedback": "65 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-3",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 3",
+      "title": "Letter patterns",
+      "body": "Uppercase A–Z occupy decimal 65–90. Lowercase a–z occupy 97–122.",
+      "visual": "binary",
+      "callout": "Capital A (65) and lowercase a (97) differ by 32.",
+      "note": "Capital A (65) and lowercase a (97) differ by 32.",
+      "facts": [
+        "Uppercase A–Z occupy decimal 65–90. Lowercase a–z occupy 97–122.",
+        "Capital A (65) and lowercase a (97) differ by 32.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 4",
+      "title": "Spaces and punctuation",
+      "body": "Spaces and punctuation are characters with numeric codes too.",
+      "visual": "binary",
+      "callout": "Space = decimal 32; exclamation point = 33.",
+      "note": "Space = decimal 32; exclamation point = 33.",
+      "facts": [
+        "Spaces and punctuation are characters with numeric codes too.",
+        "Space = decimal 32; exclamation point = 33.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-5",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 5",
+      "title": "Control codes",
+      "body": "Some ASCII values are controls rather than printable symbols. Backspace is 8, TAB is 9, and LF is 10.",
+      "visual": "binary",
+      "callout": "Backspace = 00001000. Its behavior depends on the receiving program.",
+      "note": "Backspace = 00001000. Its behavior depends on the receiving program.",
+      "facts": [
+        "Some ASCII values are controls rather than printable symbols. Backspace is 8, TAB is 9, and LF is 10.",
+        "Backspace = 00001000. Its behavior depends on the receiving program.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-5",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "Which decimal ASCII code represents capital A?",
+      "choices": [
+        "32",
+        "65",
+        "97",
+        "127"
+      ],
+      "answer": 1,
+      "feedback": "65 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-6",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 6",
+      "title": "Build a message",
+      "body": "A string is a sequence of encoded characters. Each transmitted byte can add a printable symbol.",
+      "visual": "binary",
+      "callout": "C A T is 67, 65, 84 in ASCII.",
+      "note": "C A T is 67, 65, 84 in ASCII.",
+      "facts": [
+        "A string is a sequence of encoded characters. Each transmitted byte can add a printable symbol.",
+        "C A T is 67, 65, 84 in ASCII.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-7",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 7",
+      "title": "Backspace carefully",
+      "body": "Our simulator interprets Backspace as removing the final displayed character. It does not mean every application handles byte 8 that way.",
+      "visual": "binary",
+      "callout": "DEL is ASCII 127 and is distinct from BS 8.",
+      "note": "DEL is ASCII 127 and is distinct from BS 8.",
+      "facts": [
+        "Our simulator interprets Backspace as removing the final displayed character. It does not mean every application handles byte 8 that way.",
+        "DEL is ASCII 127 and is distinct from BS 8.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-7",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "Which decimal ASCII code represents capital A?",
+      "choices": [
+        "32",
+        "65",
+        "97",
+        "127"
+      ],
+      "answer": 1,
+      "feedback": "65 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-8",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 8",
+      "title": "Beyond ASCII",
+      "body": "UTF-8 encodes Unicode characters, using one to four bytes per code point. ASCII bytes are preserved in UTF-8.",
+      "visual": "binary",
+      "callout": "Emoji and many world scripts require more than basic ASCII.",
+      "note": "Emoji and many world scripts require more than basic ASCII.",
+      "facts": [
+        "UTF-8 encodes Unicode characters, using one to four bytes per code point. ASCII bytes are preserved in UTF-8.",
+        "Emoji and many world scripts require more than basic ASCII.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "WALK // SIMULATOR",
+      "title": "Practice with the bit editor",
+      "body": "Apply the concepts with an interactive bit editor and guided challenges.",
+      "note": "Set the bits yourself, verify the result, and use the hints only when needed.",
+      "url": "/simulators/programming/digital-representation/ascii-message/",
+      "urlLabel": "Open companion simulator"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your prediction"
+    }
+  ],
+  "completion": {
+    "summary": "Explain the representation, check your reasoning, and complete the companion Walk simulator.",
+    "related": [
+      {
+        "title": "Companion Walk simulator",
+        "description": "Experiment with and verify bit patterns.",
+        "url": "/simulators/programming/digital-representation/ascii-message/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

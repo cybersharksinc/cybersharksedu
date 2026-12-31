@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASCII: From Bits to Text | Cybersharks</title>
+</head>
+<body>
+  <div id="lesson-root" data-lesson="lesson.json"></div>
+  <script>
+    (() => {
+      const index = location.pathname.indexOf('/lessons/');
+      const root = index >= 0 ? location.pathname.slice(0, index + 1) : '/';
+      const script = document.createElement('script');
+      script.src = root + 'assets/lessons/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* Shared Cybersharks binary bit editor: no per-simulator framework copies. */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #070a0e; color: #edf4ff; font: 15px/1.5 Inter, system-ui, sans-serif; }
+header { border-bottom: 1px solid #263647; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+header strong, h1, h2 { font-family: system-ui, sans-serif; }
+a { color: #14d9f4; }
+main { max-width: 1320px; margin: auto; padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; }
+.panel { background: #111923; border: 1px solid #2b4150; border-radius: 7px; padding: 18px; margin-bottom: 14px; }
+.panel h2 { margin: 0 0 10px; font-size: 1.13rem; }
+.muted { color: #a8b9c9; }
+.bit-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 9px 0 2px; }
+.bit { min-height: 48px; border: 1px solid #466176; background: #0c2634; color: #d3f8ff; font: 700 1.25rem ui-monospace, monospace; cursor: pointer; border-radius: 4px; }
+.bit.on { background: #14d9f4; color: #07111a; border-color: #14d9f4; }
+.bit.network.on { background: #b8ff36; border-color: #b8ff36; }
+.bit.host.on { background: #a65af5; border-color: #a65af5; color: #fff; }
+.bit:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #b8ff36; outline-offset: 2px; }
+.weights { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; color: #8fa6b6; text-align: center; font: 11px ui-monospace, monospace; }
+.octet { margin: 13px 0 20px; }
+.octet-heading, .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+button, select, input { background: #182737; border: 1px solid #466176; border-radius: 4px; color: #edf4ff; padding: 9px 12px; font: inherit; }
+button { cursor: pointer; }
+button.primary { background: #a65af5; border-color: #a65af5; color: #fff; font-weight: 700; }
+button:disabled { opacity: .45; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+.readout { background: #080e15; padding: 12px; border-radius: 4px; color: #b8ff36; font: 600 1rem ui-monospace, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+.grid-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 9px; }
+.value { background: #0b131e; padding: 9px; border-radius: 4px; }
+.value small { display: block; color: #9ab0c0; }
+.value strong { font: 700 1.1rem ui-monospace, monospace; }
+.feedback { border-left: 3px solid #14d9f4; padding: 10px; background: #0c2430; min-height: 42px; }
+.feedback.good { border-color: #b8ff36; }
+.feedback.bad { border-color: #ff7676; }
+.objective { padding: 10px 0; border-bottom: 1px solid #293848; }
+.objective.done { color: #b8ff36; }
+.hint { margin-top: 8px; color: #c5d8e6; }
+textarea { width: 100%; min-height: 80px; background: #090f18; color: #b8ff36; border: 1px solid #466176; padding: 10px; font: 1rem ui-monospace, monospace; }
+label { display: inline-flex; align-items: center; gap: 7px; }
+input[type=number] { width: 95px; }
+input[type=range] { width: min(350px, 100%); }
+#message { min-height: 56px; }
+.reference { max-height: 200px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 4px; font: 12px ui-monospace, monospace; }
+.reference span { padding: 4px; border: 1px solid #273b4d; }
+@media (max-width: 850px) { main { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { main { padding: 10px; } .panel { padding: 12px; } .bit-row { gap: 2px; } .bit { min-height: 40px; padding: 4px; } .weights { gap: 2px; font-size: 9px; } }

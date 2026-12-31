@@ -1,0 +1,13 @@
+{
+  "id": "digital-ipv4-binary-cidr",
+  "title": "IPv4 Bits, Subnet Masks & CIDR",
+  "description": "How does a prefix distinguish network bits from host bits?",
+  "category": "Networking",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "subnetting"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "digital-bitwise-operators",
+  "title": "Bitwise Operators & Masks",
+  "description": "How can Python inspect or change individual bits?",
+  "category": "Programming",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "python"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

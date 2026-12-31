@@ -1,0 +1,236 @@
+{
+  "id": "digital-subnet-calculations",
+  "version": "1.0.0",
+  "title": "Subnet Calculations: Address Ranges",
+  "category": "Digital Representation",
+  "tags": [
+    "binary",
+    "digital-representation",
+    "python",
+    "networking"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "python"
+  ],
+  "warmup": {
+    "id": "warm-subnet-calculations",
+    "type": "prediction",
+    "estimatedMinutes": 4,
+    "title": "Opening prediction",
+    "prompt": "How many total addresses are in a /27 subnet?",
+    "choices": [
+      "16",
+      "30",
+      "32",
+      "64"
+    ],
+    "answer": 2,
+    "explanation": "The correct answer is 32. Explain the underlying representation, not just the value."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "DIGITAL REPRESENTATION // INTRO",
+      "title": "Subnet Calculations: Address Ranges",
+      "body": "How can we calculate a subnet without relying on a calculator?",
+      "visual": "binary",
+      "callout": "Predict, investigate, verify, and apply."
+    },
+    {
+      "id": "concept-1",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 1",
+      "title": "Start with the prefix",
+      "body": "A prefix divides 32 bits into network and host portions. The host bit count determines the block size.",
+      "visual": "binary",
+      "callout": "/27 leaves 5 host bits.",
+      "note": "/27 leaves 5 host bits.",
+      "facts": [
+        "A prefix divides 32 bits into network and host portions. The host bit count determines the block size.",
+        "/27 leaves 5 host bits.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-2",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 2",
+      "title": "Addresses per block",
+      "body": "A subnet with h host bits contains 2^h total addresses.",
+      "visual": "binary",
+      "callout": "/27: 2^5 = 32 addresses.",
+      "note": "/27: 2^5 = 32 addresses.",
+      "facts": [
+        "A subnet with h host bits contains 2^h total addresses.",
+        "/27: 2^5 = 32 addresses.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "How many total addresses are in a /27 subnet?",
+      "choices": [
+        "16",
+        "30",
+        "32",
+        "64"
+      ],
+      "answer": 2,
+      "feedback": "32 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-3",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 3",
+      "title": "Find the boundary",
+      "body": "Find the subnet block containing the IP address. With /27, last-octet blocks begin at 0, 32, 64, 96, etc.",
+      "visual": "binary",
+      "callout": "192.168.10.77 is in the 64–95 block.",
+      "note": "192.168.10.77 is in the 64–95 block.",
+      "facts": [
+        "Find the subnet block containing the IP address. With /27, last-octet blocks begin at 0, 32, 64, 96, etc.",
+        "192.168.10.77 is in the 64–95 block.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 4",
+      "title": "Network and broadcast",
+      "body": "The first address in the block is the network address; the last is the broadcast address for ordinary IPv4 subnets.",
+      "visual": "binary",
+      "callout": "192.168.10.64/27 through 192.168.10.95.",
+      "note": "192.168.10.64/27 through 192.168.10.95.",
+      "facts": [
+        "The first address in the block is the network address; the last is the broadcast address for ordinary IPv4 subnets.",
+        "192.168.10.64/27 through 192.168.10.95.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-5",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 5",
+      "title": "Usable range",
+      "body": "For conventional /0 through /30 subnets, exclude network and broadcast from host assignments.",
+      "visual": "binary",
+      "callout": "192.168.10.65 through 192.168.10.94: 30 usable.",
+      "note": "192.168.10.65 through 192.168.10.94: 30 usable.",
+      "facts": [
+        "For conventional /0 through /30 subnets, exclude network and broadcast from host assignments.",
+        "192.168.10.65 through 192.168.10.94: 30 usable.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-5",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "How many total addresses are in a /27 subnet?",
+      "choices": [
+        "16",
+        "30",
+        "32",
+        "64"
+      ],
+      "answer": 2,
+      "feedback": "32 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-6",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 6",
+      "title": "Check with binary",
+      "body": "AND the address and mask to confirm the network, then set host bits to one to confirm broadcast.",
+      "visual": "binary",
+      "callout": "The last five bits of /27 are host bits.",
+      "note": "The last five bits of /27 are host bits.",
+      "facts": [
+        "AND the address and mask to confirm the network, then set host bits to one to confirm broadcast.",
+        "The last five bits of /27 are host bits.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-7",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 7",
+      "title": "Point-to-point exceptions",
+      "body": "RFC 3021 allows both addresses of a /31 on point-to-point links. A /32 represents a single host route.",
+      "visual": "binary",
+      "callout": "Treat /31 and /32 explicitly instead of applying the subtract-two rule.",
+      "note": "Treat /31 and /32 explicitly instead of applying the subtract-two rule.",
+      "facts": [
+        "RFC 3021 allows both addresses of a /31 on point-to-point links. A /32 represents a single host route.",
+        "Treat /31 and /32 explicitly instead of applying the subtract-two rule.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-7",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "How many total addresses are in a /27 subnet?",
+      "choices": [
+        "16",
+        "30",
+        "32",
+        "64"
+      ],
+      "answer": 2,
+      "feedback": "32 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-8",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 8",
+      "title": "Verify your result",
+      "body": "Check prefix, mask, block size, network, broadcast, and usable range as one consistent set.",
+      "visual": "binary",
+      "callout": "A /27 block has 32 addresses, not 32 usable hosts.",
+      "note": "A /27 block has 32 addresses, not 32 usable hosts.",
+      "facts": [
+        "Check prefix, mask, block size, network, broadcast, and usable range as one consistent set.",
+        "A /27 block has 32 addresses, not 32 usable hosts.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "WALK // SIMULATOR",
+      "title": "Practice with the bit editor",
+      "body": "Apply the concepts with an interactive bit editor and guided challenges.",
+      "note": "Set the bits yourself, verify the result, and use the hints only when needed.",
+      "url": "/simulators/networking/addressing/subnet-calculator/",
+      "urlLabel": "Open companion simulator"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your prediction"
+    }
+  ],
+  "completion": {
+    "summary": "Explain the representation, check your reasoning, and complete the companion Walk simulator.",
+    "related": [
+      {
+        "title": "Companion Walk simulator",
+        "description": "Experiment with and verify bit patterns.",
+        "url": "/simulators/networking/addressing/subnet-calculator/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

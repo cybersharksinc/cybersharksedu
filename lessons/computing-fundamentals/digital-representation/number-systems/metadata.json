@@ -1,0 +1,13 @@
+{
+  "id": "digital-number-systems",
+  "title": "Number Systems: Binary, Octal & Hexadecimal",
+  "description": "How can one number have several representations?",
+  "category": "Programming",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "python"
+  ],
+  "version": "1.0.0",
+  "type": "lesson"
+}

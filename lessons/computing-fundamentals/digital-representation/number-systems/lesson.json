@@ -1,0 +1,236 @@
+{
+  "id": "digital-number-systems",
+  "version": "1.0.0",
+  "title": "Number Systems: Binary, Octal & Hexadecimal",
+  "category": "Digital Representation",
+  "tags": [
+    "binary",
+    "digital-representation",
+    "python",
+    "networking"
+  ],
+  "prerequisites": [],
+  "languageTags": [
+    "python"
+  ],
+  "warmup": {
+    "id": "warm-number-systems",
+    "type": "prediction",
+    "estimatedMinutes": 4,
+    "title": "Opening prediction",
+    "prompt": "What is the decimal value of binary 1010?",
+    "choices": [
+      "8",
+      "10",
+      "12",
+      "16"
+    ],
+    "answer": 1,
+    "explanation": "The correct answer is 10. Explain the underlying representation, not just the value."
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "eyebrow": "DIGITAL REPRESENTATION // INTRO",
+      "title": "Number Systems: Binary, Octal & Hexadecimal",
+      "body": "How can one number have several representations?",
+      "visual": "binary",
+      "callout": "Predict, investigate, verify, and apply."
+    },
+    {
+      "id": "concept-1",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 1",
+      "title": "Why bases matter",
+      "body": "Computers store bit patterns; humans choose representations. Decimal uses ten symbols, binary two, octal eight, and hexadecimal sixteen.",
+      "visual": "binary",
+      "callout": "The value does not change when its notation changes.",
+      "note": "The value does not change when its notation changes.",
+      "facts": [
+        "Computers store bit patterns; humans choose representations. Decimal uses ten symbols, binary two, octal eight, and hexadecimal sixteen.",
+        "The value does not change when its notation changes.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-2",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 2",
+      "title": "Positional notation",
+      "body": "Every digit is multiplied by its base raised to its position, counting from zero at the right.",
+      "visual": "binary",
+      "callout": "Binary 1010 = 8 + 2 = decimal 10.",
+      "note": "Binary 1010 = 8 + 2 = decimal 10.",
+      "facts": [
+        "Every digit is multiplied by its base raised to its position, counting from zero at the right.",
+        "Binary 1010 = 8 + 2 = decimal 10.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-2",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "What is the decimal value of binary 1010?",
+      "choices": [
+        "8",
+        "10",
+        "12",
+        "16"
+      ],
+      "answer": 1,
+      "feedback": "10 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-3",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 3",
+      "title": "Binary place values",
+      "body": "For one byte, the weights are 128, 64, 32, 16, 8, 4, 2, and 1. Add the weights where bits are 1.",
+      "visual": "binary",
+      "callout": "10100101 = 128 + 32 + 4 + 1 = 165.",
+      "note": "10100101 = 128 + 32 + 4 + 1 = 165.",
+      "facts": [
+        "For one byte, the weights are 128, 64, 32, 16, 8, 4, 2, and 1. Add the weights where bits are 1.",
+        "10100101 = 128 + 32 + 4 + 1 = 165.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-4",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 4",
+      "title": "Octal",
+      "body": "Octal groups binary digits in threes. One octal digit represents three bits.",
+      "visual": "binary",
+      "callout": "Binary 110 101 = octal 65 = decimal 53.",
+      "note": "Binary 110 101 = octal 65 = decimal 53.",
+      "facts": [
+        "Octal groups binary digits in threes. One octal digit represents three bits.",
+        "Binary 110 101 = octal 65 = decimal 53.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-5",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 5",
+      "title": "Hexadecimal",
+      "body": "Hexadecimal groups binary digits in fours. The digits A through F represent 10 through 15.",
+      "visual": "binary",
+      "callout": "Binary 1010 1111 = hex AF = decimal 175.",
+      "note": "Binary 1010 1111 = hex AF = decimal 175.",
+      "facts": [
+        "Hexadecimal groups binary digits in fours. The digits A through F represent 10 through 15.",
+        "Binary 1010 1111 = hex AF = decimal 175.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-5",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "What is the decimal value of binary 1010?",
+      "choices": [
+        "8",
+        "10",
+        "12",
+        "16"
+      ],
+      "answer": 1,
+      "feedback": "10 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-6",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 6",
+      "title": "Leading zeros",
+      "body": "Leading zeros can show a fixed width without changing the value. Hex bytes are commonly shown with two digits.",
+      "visual": "binary",
+      "callout": "00001010, 0b1010, 0o12, 0x0A and decimal 10 are the same quantity.",
+      "note": "00001010, 0b1010, 0o12, 0x0A and decimal 10 are the same quantity.",
+      "facts": [
+        "Leading zeros can show a fixed width without changing the value. Hex bytes are commonly shown with two digits.",
+        "00001010, 0b1010, 0o12, 0x0A and decimal 10 are the same quantity.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "concept-7",
+      "type": "explain",
+      "eyebrow": "EXPLAIN // 7",
+      "title": "Python notation",
+      "body": "Python accepts 0b for binary, 0o for octal, and 0x for hexadecimal integer literals. bin(), oct(), and hex() produce strings.",
+      "visual": "binary",
+      "callout": "int(\"1010\", 2) returns 10.",
+      "note": "int(\"1010\", 2) returns 10.",
+      "facts": [
+        "Python accepts 0b for binary, 0o for octal, and 0x for hexadecimal integer literals. bin(), oct(), and hex() produce strings.",
+        "int(\"1010\", 2) returns 10.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "check-7",
+      "type": "quiz",
+      "eyebrow": "CHECK ON LEARNING",
+      "title": "Check your reasoning",
+      "body": "What is the decimal value of binary 1010?",
+      "choices": [
+        "8",
+        "10",
+        "12",
+        "16"
+      ],
+      "answer": 1,
+      "feedback": "10 is the correct choice. Revisit the preceding worked examples to explain why."
+    },
+    {
+      "id": "concept-8",
+      "type": "underhood",
+      "eyebrow": "EXPLAIN // 8",
+      "title": "Applications",
+      "body": "Binary supports hardware, hexadecimal makes bytes readable, and octal appears in Unix-style permission notation.",
+      "visual": "binary",
+      "callout": "chmod 755 is octal permission notation, not decimal seven hundred fifty-five.",
+      "note": "chmod 755 is octal permission notation, not decimal seven hundred fifty-five.",
+      "facts": [
+        "Binary supports hardware, hexadecimal makes bytes readable, and octal appears in Unix-style permission notation.",
+        "chmod 755 is octal permission notation, not decimal seven hundred fifty-five.",
+        "Connect the representation to its actual meaning."
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "apply",
+      "eyebrow": "WALK // SIMULATOR",
+      "title": "Practice with the bit editor",
+      "body": "Apply the concepts with an interactive bit editor and guided challenges.",
+      "note": "Set the bits yourself, verify the result, and use the hints only when needed.",
+      "url": "/simulators/programming/digital-representation/number-systems/",
+      "urlLabel": "Open companion simulator"
+    },
+    {
+      "id": "review",
+      "type": "warmup-review",
+      "eyebrow": "REVISIT",
+      "title": "Revisit your prediction"
+    }
+  ],
+  "completion": {
+    "summary": "Explain the representation, check your reasoning, and complete the companion Walk simulator.",
+    "related": [
+      {
+        "title": "Companion Walk simulator",
+        "description": "Experiment with and verify bit patterns.",
+        "url": "/simulators/programming/digital-representation/number-systems/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}
