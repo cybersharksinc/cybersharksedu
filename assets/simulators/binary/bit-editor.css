@@ -2,10 +2,12 @@
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: #070a0e; color: #edf4ff; font: 15px/1.5 Inter, system-ui, sans-serif; }
-header { border-bottom: 1px solid #263647; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+body > header { border-bottom: 1px solid #263647; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 header strong, h1, h2 { font-family: system-ui, sans-serif; }
 a { color: #14d9f4; }
-main { max-width: 1320px; margin: auto; padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; }
+main.cs-binary-layout { max-width: 1320px; margin: auto; padding: 24px; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+main.cs-binary-layout > aside { min-width: 0; }
+main.cs-binary-layout > #workspace { min-width: 0; }
 .panel { background: #111923; border: 1px solid #2b4150; border-radius: 7px; padding: 18px; margin-bottom: 14px; }
 .panel h2 { margin: 0 0 10px; font-size: 1.13rem; }
 .muted { color: #a8b9c9; }
@@ -41,5 +43,9 @@ input[type=range] { width: min(350px, 100%); }
 #message { min-height: 56px; }
 .reference { max-height: 200px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 4px; font: 12px ui-monospace, monospace; }
 .reference span { padding: 4px; border: 1px solid #273b4d; }
-@media (max-width: 850px) { main { grid-template-columns: 1fr; } }
-@media (max-width: 480px) { main { padding: 10px; } .panel { padding: 12px; } .bit-row { gap: 2px; } .bit { min-height: 40px; padding: 4px; } .weights { gap: 2px; font-size: 9px; } }
+@media (max-width: 850px) { main.cs-binary-layout { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { main.cs-binary-layout { padding: 10px; } .panel { padding: 12px; } .bit-row { gap: 2px; } .bit { min-height: 40px; padding: 4px; } .weights { gap: 2px; font-size: 9px; } }
+
+/* Keep the shared framework toolbar independent of the binary workspace. */
+.cs-toolbar { width: 100%; }
+.cs-binary-layout .objective.done { color: #B8FF36; font-weight: 700; }

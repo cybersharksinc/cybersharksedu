@@ -4,15 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bitwise Operations Lab | Cybersharks</title>
+  <meta name="cs-simulator-title" content="Bitwise Operations Lab">
 </head>
-<body data-sim="bitwise">
-  <header>
-    <strong>CYBERSHARKS // Bitwise Operations Lab</strong>
-    <a id="home" href="#">Simulation Lab</a>
-  </header>
-  <main>
-    <section id="workspace"></section>
-    <aside>
+<body data-cs-engine="binary" data-sim="bitwise">
+  <main class="cs-binary-layout">
+    <aside aria-label="Simulator objectives and hints">
       <div class="panel">
         <h2>Walk objectives</h2>
         <div id="objectives"></div>
@@ -28,23 +24,16 @@
         <button id="export" type="button">Export Evidence</button>
       </div>
     </aside>
+    <section id="workspace" aria-label="Interactive binary workspace"></section>
   </main>
   <script>
     (() => {
       const marker = '/simulators/';
-      const at = location.pathname.indexOf(marker);
-      const root = at >= 0 ? location.pathname.slice(0, at + 1) : '/';
-      document.querySelector('#home').href = root + 'simulators/';
-      const css = document.createElement('link');
-      css.rel = 'stylesheet';
-      css.href = root + 'assets/simulators/binary/bit-editor.css';
-      document.head.append(css);
-      for (const path of ['bit-editor.js', 'digital-labs.js']) {
-        const script = document.createElement('script');
-        script.src = root + 'assets/simulators/binary/' + path;
-        script.defer = true;
-        document.head.append(script);
-      }
+      const index = location.pathname.indexOf(marker);
+      const base = index >= 0 ? location.pathname.slice(0, index + 1) : '/';
+      const loader = document.createElement('script');
+      loader.src = base + 'assets/simulators/loader.js';
+      document.head.append(loader);
     })();
   </script>
 </body>
