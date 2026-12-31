@@ -1,0 +1,479 @@
+{
+  "id": "ai-tokenization-context-memory",
+  "version": "1.0.0",
+  "title": "AI Tokenization, Context Windows & Memory",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "fundamentals",
+    "tokenization",
+    "context-window",
+    "memory"
+  ],
+  "warmup": {
+    "id": "warmup-tokenization-context",
+    "title": "Warm-Up Challenge: Why did the AI forget?",
+    "prompt": "CLASS DISCUSSION: An AI helped fix a website bug last week. Today it recommends a change that reintroduces the same bug. The entire old chat is still visible. How could this happen?",
+    "code": [],
+    "choices": [
+      "The model always remembers every previous message.",
+      "The old conversation might not be in the model’s active context.",
+      "A visible transcript proves the model reread every line.",
+      "A model can never analyze code."
+    ],
+    "explanation": "The application may store the transcript while supplying only selected parts to the model for the current request."
+  },
+  "slides": [
+    {
+      "id": "guide",
+      "type": "diagram",
+      "title": "Guiding question: What does an AI actually remember?",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "We will trace text through tokenization, model input, generation, and a limited context window. We will distinguish a model’s active context from a saved chat transcript.",
+      "steps": [
+        {
+          "title": "Observe",
+          "detail": "A long conversation seems to forget a decision made weeks ago."
+        },
+        {
+          "title": "Investigate",
+          "detail": "What text is available to the model in this particular request?"
+        },
+        {
+          "title": "Explain",
+          "detail": "What is a token, and what competes for context space?"
+        },
+        {
+          "title": "Apply",
+          "detail": "How can a team preserve precise project requirements?"
+        }
+      ],
+      "note": "",
+      "layout": "quad"
+    },
+    {
+      "id": "vocabulary",
+      "type": "concept-cards",
+      "title": "Tokens, tokenizers, and token IDs",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "These are related terms, but not interchangeable.",
+      "cards": [
+        {
+          "term": "Token",
+          "definition": "A unit produced by a tokenizer; it may be a word, part of a word, punctuation, or whitespace-associated text.",
+          "example": "The word “firewall” may be one token in one tokenizer and multiple in another."
+        },
+        {
+          "term": "Tokenizer",
+          "definition": "An algorithm that converts input text into token units and IDs using a particular vocabulary.",
+          "example": "A model cannot be assumed to share the same token boundaries as another model."
+        },
+        {
+          "term": "Token ID",
+          "definition": "An integer that identifies a token in the model vocabulary.",
+          "example": "A token ID is not the same as the word’s meaning."
+        },
+        {
+          "term": "Embedding",
+          "definition": "A learned numerical representation used inside the model.",
+          "example": "Token IDs are mapped into vectors before neural-network processing."
+        }
+      ],
+      "layout": "quad"
+    },
+    {
+      "id": "splitting",
+      "type": "diagram",
+      "title": "A word is not necessarily a token",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "Token boundaries depend on the tokenizer’s vocabulary. Common fragments may have dedicated tokens, while rare words, code, and unusual spellings can split into more pieces.",
+      "steps": [
+        {
+          "title": "Common phrase",
+          "detail": "Frequently seen text fragments may fit into fewer tokens."
+        },
+        {
+          "title": "Unusual term",
+          "detail": "A made-up technical name may require several fragments."
+        },
+        {
+          "title": "Code and punctuation",
+          "detail": "Indentation, symbols, and identifiers may tokenize differently from prose."
+        },
+        {
+          "title": "Model dependence",
+          "detail": "Never promise an exact count without using the target model’s tokenizer."
+        }
+      ],
+      "note": "Approximation for English prose: about 4 characters or 0.75 words per token, but actual counts vary widely.",
+      "layout": "quad"
+    },
+    {
+      "id": "token-check",
+      "type": "quiz",
+      "title": "Check on learning: Token boundaries",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "Which statement is accurate?",
+      "choices": [
+        "Every token is a complete English word.",
+        "Every character is exactly one token.",
+        "A token can represent a word fragment or punctuation.",
+        "All language models use the same tokenizer."
+      ],
+      "answer": 2,
+      "feedback": "Tokenizers differ, and their units do not correspond one-to-one with words."
+    },
+    {
+      "id": "pipeline",
+      "type": "diagram",
+      "title": "From typed text to model computation",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A simplified pipeline helps distinguish text from the representations processed by the neural network.",
+      "steps": [
+        {
+          "title": "Input text",
+          "detail": "The application assembles a prompt, conversation context, and any retrieved material."
+        },
+        {
+          "title": "Tokenization",
+          "detail": "Text is converted into token IDs."
+        },
+        {
+          "title": "Model processing",
+          "detail": "Token embeddings and contextual computations influence predictions."
+        },
+        {
+          "title": "Output",
+          "detail": "A decoding strategy selects new tokens, which are converted back to readable text."
+        }
+      ],
+      "note": "This is a conceptual overview; the full model includes additional mechanisms and may process multimodal inputs.",
+      "layout": "quad"
+    },
+    {
+      "id": "generation",
+      "type": "diagram",
+      "title": "Generating one token at a time",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A language model estimates a distribution over next-token possibilities given the current context; decoding selects a token, and generation repeats.",
+      "steps": [
+        {
+          "title": "Context",
+          "detail": "“The firewall blocked the suspicious…”"
+        },
+        {
+          "title": "Candidate tokens",
+          "detail": "Traffic, connection, and request are plausible continuations."
+        },
+        {
+          "title": "Selection",
+          "detail": "Sampling or another decoding strategy chooses the next token."
+        },
+        {
+          "title": "Repeat",
+          "detail": "The selected token becomes part of the sequence used for further generation."
+        }
+      ],
+      "note": "Probability examples are illustrative, not measured outputs from a model.",
+      "layout": "quad"
+    },
+    {
+      "id": "generation-check",
+      "type": "quiz",
+      "title": "Check on learning: Generation",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "Why might two responses to the same prompt use different wording?",
+      "choices": [
+        "The model must have been retrained between requests.",
+        "Token selection may vary even when the prompt is the same.",
+        "Every answer is randomly selected without context.",
+        "One answer must be false."
+      ],
+      "answer": 1,
+      "feedback": "Generation can vary because decoding may sample among plausible next tokens. Different wording does not by itself determine accuracy."
+    },
+    {
+      "id": "usage",
+      "type": "concept-cards",
+      "title": "What counts toward token usage?",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "Visible output is only one part of a model request.",
+      "cards": [
+        {
+          "term": "Input tokens",
+          "definition": "Instructions, the current message, available conversation history, retrieved text, and tool results can all contribute.",
+          "example": "Reading a large source file may use far more tokens than the answer."
+        },
+        {
+          "term": "Output tokens",
+          "definition": "Tokens generated by the model, including visible response content.",
+          "example": "A short answer may still follow substantial processing."
+        },
+        {
+          "term": "Reasoning tokens",
+          "definition": "Some models generate internal reasoning tokens that are not shown in the response.",
+          "example": "Usage reports may count them separately from visible output."
+        },
+        {
+          "term": "Cached input",
+          "definition": "Previously processed input that a service can reuse for efficiency.",
+          "example": "Caching can reduce cost without making the context free of size limits."
+        }
+      ],
+      "layout": "quad"
+    },
+    {
+      "id": "usage-case",
+      "type": "evidence",
+      "title": "Worked example: A short bug-fix reply",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "A developer asks for a 150-word summary after a long repository inspection. Which parts might count toward usage?",
+      "claims": [
+        {
+          "title": "Conversation history",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Relevant earlier decisions and instructions may be included as input tokens."
+        },
+        {
+          "title": "Code inspection",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Tool-returned JavaScript, errors, and logs may occupy thousands of input tokens."
+        },
+        {
+          "title": "Reasoning",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Some models use additional non-visible generated tokens to analyze the problem."
+        },
+        {
+          "title": "Final response",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "The visible summary is output, but it may be a small portion of total processing."
+        }
+      ],
+      "layout": "quad"
+    },
+    {
+      "id": "window",
+      "type": "diagram",
+      "title": "A context window is a limited working space",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A context window constrains the amount of tokenized material available to the model during a request. The application decides what to include, and the model cannot directly use omitted information.",
+      "steps": [
+        {
+          "title": "System and task instructions",
+          "detail": "Instructions and relevant setup may occupy part of the context."
+        },
+        {
+          "title": "Conversation and files",
+          "detail": "Earlier turns, documents, and tool outputs compete for available space."
+        },
+        {
+          "title": "Generation budget",
+          "detail": "The system also needs capacity for generated output and, where applicable, reasoning."
+        },
+        {
+          "title": "Selection",
+          "detail": "When material does not fit, an application may summarize, retrieve, truncate, or omit parts."
+        }
+      ],
+      "note": "Exact accounting and limits vary by model and application.",
+      "layout": "quad"
+    },
+    {
+      "id": "context-check",
+      "type": "quiz",
+      "title": "Check on learning: Context limits",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "A chat transcript is still visible in the app, but the model cannot accurately recall a specific code change from months ago. What is the best explanation?",
+      "choices": [
+        "The model intentionally deleted the user’s work.",
+        "The earlier source may not be included in the active context.",
+        "Tokenization makes JavaScript unreadable.",
+        "The model automatically retains every prior line."
+      ],
+      "answer": 1,
+      "feedback": "A stored transcript and the model’s currently supplied context are not the same thing."
+    },
+    {
+      "id": "memory",
+      "type": "concept-cards",
+      "title": "Three different meanings of memory",
+      "eyebrow": "EXPLORE THE CONCEPTS",
+      "body": "Do not confuse the stored conversation, the model’s active context, and a separate memory or retrieval system.",
+      "cards": [
+        {
+          "term": "Conversation transcript",
+          "definition": "Messages stored by an application for display or retrieval.",
+          "example": "You can scroll back to a message that is not in the active request."
+        },
+        {
+          "term": "Active context",
+          "definition": "The tokens actually provided to the model for this response.",
+          "example": "An earlier bug fix may be missing even though the chat still displays it."
+        },
+        {
+          "term": "Summary or memory",
+          "definition": "Selected details retained or retrieved by an application.",
+          "example": "A summary may preserve “we use shared lesson events” but omit the exact event name."
+        },
+        {
+          "term": "Repository source of truth",
+          "definition": "Versioned files that can be inspected directly.",
+          "example": "A current lesson.js is more reliable than recollecting an older patch."
+        }
+      ],
+      "layout": "quad"
+    },
+    {
+      "id": "case-study",
+      "type": "evidence",
+      "title": "Case study: Why a website fix regressed",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "A team fixed a Classroom cross-tab bug, then a later patch broke it again. Examine what information was available.",
+      "claims": [
+        {
+          "title": "Original decision",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "The team had decided to use a shared browser event bridge, but later context contained only a broad summary."
+        },
+        {
+          "title": "Missing contract",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Exact event names, message formats, and file dependencies were not checked before replacing scripts."
+        },
+        {
+          "title": "Regression",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "The new patch preserved one listener but accidentally omitted the separate-tab relay."
+        },
+        {
+          "title": "Better workflow",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Read current repository code, document the interface contract, and test both embedded and cross-tab answers before shipping."
+        }
+      ],
+      "layout": "quad"
+    },
+    {
+      "id": "strategy",
+      "type": "diagram",
+      "title": "Make long AI projects more reliable",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A practical workflow reduces dependence on conversational recall.",
+      "steps": [
+        {
+          "title": "Versioned source",
+          "detail": "Keep code and lesson JSON in the repository."
+        },
+        {
+          "title": "Contracts",
+          "detail": "Document event names, data shapes, dependencies, and storage rules."
+        },
+        {
+          "title": "Focused retrieval",
+          "detail": "Inspect the relevant current files rather than asking the model to remember them."
+        },
+        {
+          "title": "Regression checks",
+          "detail": "Test existing working behavior after every change."
+        },
+        {
+          "title": "Checkpoint",
+          "detail": "Summarize verified status and unresolved issues before moving chats."
+        }
+      ],
+      "note": "",
+      "layout": "three-column"
+    },
+    {
+      "id": "apply",
+      "type": "quiz",
+      "title": "Check on learning: Apply the strategy",
+      "eyebrow": "INTERACTIVE CHECK",
+      "body": "Which practice best protects a long-running coding project against lost conversational detail?",
+      "choices": [
+        "Keep every decision only in a chat message.",
+        "Assume all earlier context is always available.",
+        "Maintain versioned source, interface documentation, and regression tests.",
+        "Avoid using tools to inspect the repository."
+      ],
+      "answer": 2,
+      "feedback": "The current source and verified tests should be the authority, not an imperfect recollection of earlier chat turns."
+    },
+    {
+      "id": "explore",
+      "type": "evidence",
+      "title": "Optional exploration: Inspect real tokenization",
+      "eyebrow": "INVESTIGATE THE EVIDENCE",
+      "body": "Try the OpenAI tokenizer at https://platform.openai.com/tokenizer . It is optional; do not paste passwords, student information, or private project data.",
+      "claims": [
+        {
+          "title": "Compare prose",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Try a short sentence and a longer paragraph. Count tokens versus words."
+        },
+        {
+          "title": "Compare code",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Try a small Python function with indentation and punctuation."
+        },
+        {
+          "title": "Compare unusual text",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Try an invented technical name or mixed-language text."
+        },
+        {
+          "title": "Interpret carefully",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "The tool’s tokenizer may not match every model; treat the results as examples of a particular tokenizer."
+        },
+        {
+          "title": "Companion simulator",
+          "claim": "Select to examine the evidence and reasoning.",
+          "context": "Open Inside an LLM: simulators/ai/inside-an-llm/ . It demonstrates a miniature trigram predictor, not modern neural-model tokenization."
+        }
+      ],
+      "layout": "three-column"
+    },
+    {
+      "id": "close",
+      "type": "diagram",
+      "title": "Answer: AI memory depends on available context",
+      "eyebrow": "INSTRUCTOR-LED EXPLANATION",
+      "body": "A language model processes tokenized input and generates output tokens. It does not automatically consult every message ever stored in a chat. Context selection, summaries, and retrieval shape what information it can use.",
+      "steps": [
+        {
+          "title": "Tokens",
+          "detail": "Text is divided into model-specific units."
+        },
+        {
+          "title": "Context",
+          "detail": "Only supplied information is available for the current response."
+        },
+        {
+          "title": "Limits",
+          "detail": "Long projects can lose precise details when earlier material is omitted or compressed."
+        },
+        {
+          "title": "Practice",
+          "detail": "Use repositories, clear documentation, and tests to preserve reliable project knowledge."
+        }
+      ],
+      "note": "Closing discussion: Is a saved transcript the same as remembering? How does this compare with human memory and note-taking?",
+      "layout": "quad"
+    }
+  ],
+  "completion": {
+    "summary": "Explain tokens, context, probabilistic generation, multimodal output, and the difference between generated content and a real created file.",
+    "related": [
+      {
+        "title": "Inside an LLM",
+        "description": "Independent Walk simulator: apply the concepts and test your understanding.",
+        "url": "simulators/ai/inside-an-llm/",
+        "kind": "internal"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "title": "AI Tokenization, Context Windows & Memory",
+  "description": "Explore tokens, token IDs, next-token generation, context budgets, reasoning tokens, conversation summaries, and reliable long-project workflows. Includes an optional tokenizer exploration and Inside an LLM companion simulator.",
+  "category": "AI Fundamentals",
+  "tags": [
+    "AI",
+    "Fundamentals",
+    "Crawl",
+    "Tokenization",
+    "Context windows"
+  ],
+  "type": "lesson"
+}
