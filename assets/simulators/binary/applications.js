@@ -258,6 +258,230 @@
     requestAnimationFrame(tick);
   }
 
+  const referenceBytes = [33, 117, 126];
+  const vividColorBytes = [20, 217, 244];
+  const interpretationTypes = [
+    {key: 'numbers', header: 1, label: 'Unsigned numbers', description: 'Read each byte as an integer from 0 to 255.'},
+    {key: 'ascii', header: 2, label: 'ASCII text', description: 'Look up each byte in the ASCII character table.'},
+    {key: 'gray', header: 3, label: 'Grayscale', description: 'Read each byte as a separate pixel brightness: 0 is black and 255 is white.'},
+    {key: 'rgb', header: 4, label: 'RGB color', description: 'Read the three bytes together as red, green, and blue for one pixel.'},
+    {key: 'unknown', header: null, label: 'Unknown format', description: 'Keep the bytes as data. Do not guess how to decode them.'}
+  ];
+  const interpretationState = {
+    record: 'explore',
+    decoder: 'numbers',
+    payloads: new Map()
+  };
+  const formatCases = [
+    ['explore', 'Explore: no header', null],
+    ['record-a', 'Record A', 3],
+    ['record-b', 'Record B', 1],
+    ['record-c', 'Record C', 4],
+    ['record-d', 'Record D', 2],
+    ['record-e', 'Record E', 255]
+  ];
+  const hexByte = byte => byte.toString(16).toUpperCase().padStart(2, '0');
+
+  function renderInterpretation(api, editableOctet, swatch) {
+    const {workspace, panel, values, button, addFeedback, feedback, mark} = api;
+    const lesson = panel(
+      'Same bytes, different meanings',
+      'Bytes store patterns. The program decides how to read those patterns. A file format or protocol can tell it which decoder to use through a header: extra bytes that describe the data that follows.'
+    );
+    const state = interpretationState;
+    const record = formatCases.find(([id]) => id === state.record);
+    const exploration = record[2] === null;
+    if (!state.payloads.has(record[0])) {
+      state.payloads.set(record[0], [...referenceBytes]);
+    }
+    const bytes = state.payloads.get(record[0]);
+    const modes = interpretationTypes.filter(type => !exploration || type.header !== null);
+
+    function make(tag, text = '', className = '') {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      el.className = className;
+      return el;
+    }
+
+    const label = make('label', 'Activity: ');
+    const selector = make('select');
+    formatCases.forEach(([id, title]) => selector.add(new Option(title, id, false, state.record === id)));
+    selector.addEventListener('change', () => {
+      state.record = selector.value;
+      state.decoder = state.record === 'explore' ? 'numbers' : null;
+      workspace.replaceChildren();
+      renderInterpretation(api, editableOctet, swatch);
+      workspace.querySelector('select').focus();
+    });
+    label.append(selector);
+    lesson.append(label);
+
+    const context = exploration
+      ? 'Explore: choose different decoders for the same three bytes. You can also flip the bits and see how each decoder responds.'
+      : 'Practice: use the one-byte header to choose a decoder. You can flip any payload bit to change the output; the header stays fixed.';
+    lesson.append(make('p', context));
+    if (!exploration) {
+      lesson.append(make('p', 'Header: ' + binary(record[2]) + ' (hex ' + hexByte(record[2]) + ')', 'readout'));
+    }
+
+    const reference = make('details', '', 'cs-interpretation-reference');
+    reference.open = !exploration;
+    reference.append(
+      make('summary', 'Reference: bit weights, ASCII, and header codes'),
+      make('p', 'Bit weights, left to right: 128, 64, 32, 16, 8, 4, 2, 1. Add the weights under the 1s to get the unsigned value.'),
+      make('p', 'A header is separate from the payload. These header codes belong to this lab’s fictional protocol; real formats have their own rules.')
+    );
+    const codes = make('ul');
+    interpretationTypes.filter(type => type.header !== null).forEach(type => {
+      codes.append(make('li', binary(type.header) + ' (hex ' + hexByte(type.header) + ') = ' + type.label));
+    });
+    reference.append(codes, make('p', 'Headers outside this list are unsupported.'));
+    const lookupLabel = make('label', 'Look up an ASCII value (0–127): ');
+    const lookup = make('input');
+    lookup.type = 'number';
+    lookup.min = '0';
+    lookup.max = '127';
+    const lookupResult = make('output', ' Try 33, 117, or 126 for the starter sample.');
+    function ascii(byte) {
+      if (byte === 32) return 'SPACE';
+      if (byte >= 33 && byte <= 126) return String.fromCharCode(byte);
+      if (byte === 127) return 'DEL';
+      if (byte >= 128) return 'not ASCII';
+      const special = {0: 'NUL', 9: 'TAB', 10: 'LF', 13: 'CR'};
+      return special[byte] || 'control character';
+    }
+    lookup.addEventListener('input', () => {
+      const entered = lookup.value.trim();
+      const value = Number(entered);
+      lookupResult.textContent = entered && Number.isInteger(value) && value >= 0 && value <= 127
+        ? ' ' + binary(value) + ' (hex ' + hexByte(value) + ') → ' + ascii(value)
+        : ' Enter a whole number from 0 to 127.';
+    });
+    lookupLabel.append(lookup);
+    reference.append(lookupLabel, lookupResult);
+    lesson.append(reference);
+
+    const decoderBar = make('div', '', 'controls');
+    decoderBar.setAttribute('role', 'group');
+    decoderBar.setAttribute('aria-label', 'Choose an interpretation');
+    const decoderButtons = new Map();
+    modes.forEach(type => {
+      const toggle = button(type.label, () => {
+        state.decoder = type.key;
+        refreshPreview();
+      });
+      decoderButtons.set(type.key, toggle);
+      decoderBar.append(toggle);
+    });
+    lesson.append(decoderBar);
+
+    const payload = make('div', '', 'cs-interpretation-payload');
+    const preview = make('section', '', 'cs-interpretation-preview');
+    preview.setAttribute('aria-label', 'Decoded preview');
+    preview.setAttribute('aria-live', 'polite');
+    lesson.append(payload, preview);
+    const stream = make('section', '', 'cs-interpretation-stream');
+    stream.setAttribute('aria-label', 'Full binary record');
+    stream.setAttribute('aria-live', 'polite');
+
+    function refreshBitStream() {
+      const bitCount = exploration ? 24 : 32;
+      const layout = exploration ? 'cs-interpretation-record' : 'cs-interpretation-record has-header';
+      const live = make('div', '', layout + ' readout');
+      const digits = make('code', '', 'cs-interpretation-record-bits');
+      const labels = make('div', '', 'cs-interpretation-record-labels');
+      if (!exploration) {
+        digits.append(make('span', binary(record[2]), 'cs-interpretation-header'));
+        labels.append(make('small', 'Reference byte: format header'));
+      }
+      digits.append(make('span', bytes.map(binary).join(' '), 'cs-interpretation-current'));
+      labels.append(make('small', 'Payload bytes: the data being interpreted'));
+      live.append(digits, labels);
+      stream.replaceChildren(make('h3', 'Full bit stream (' + bitCount + ' bits)'), live);
+    }
+
+    const redraw = bytes.map((_, index) => editableOctet(
+      payload,
+      () => bytes[index],
+      value => {
+        bytes[index] = value;
+        refreshPreview();
+      },
+      'Payload byte ' + (index + 1)
+    ));
+
+    function refreshPreview() {
+      decoderButtons.forEach((toggle, key) => {
+        const selected = key === state.decoder;
+        toggle.setAttribute('aria-pressed', String(selected));
+        toggle.classList.toggle('primary', selected);
+      });
+      refreshBitStream();
+      preview.replaceChildren();
+      const type = interpretationTypes.find(item => item.key === state.decoder);
+      if (!type) {
+        preview.append(make('p', 'Choose a decoder to preview an interpretation.'));
+        return;
+      }
+      preview.append(make('h3', type.label), make('p', type.description));
+      if (type.key === 'numbers') {
+        values(preview, [['Byte 1', bytes[0]], ['Byte 2', bytes[1]], ['Byte 3', bytes[2]]]);
+      } else if (type.key === 'ascii') {
+        values(preview, bytes.map((byte, i) => ['Byte ' + (i + 1), ascii(byte)]));
+      } else if (type.key === 'gray' || type.key === 'rgb') {
+        const pixels = make('div', '', 'cs-interpretation-pixels');
+        if (type.key === 'gray') {
+          bytes.forEach(value => swatch(pixels, `rgb(${value}, ${value}, ${value})`, 'Grayscale brightness ' + value));
+          preview.append(pixels);
+          values(preview, bytes.map((byte, i) => ['Pixel ' + (i + 1), byte]));
+        } else {
+          const color = '#' + bytes.map(hexByte).join('');
+          swatch(pixels, color, 'One RGB pixel ' + color);
+          preview.append(pixels);
+          values(preview, [['Red', bytes[0]], ['Green', bytes[1]], ['Blue', bytes[2]], ['Hex color', color]]);
+        }
+      }
+    }
+
+    const actions = make('div', '', 'controls');
+    function setPayload(sample) {
+      sample.forEach((value, index) => { bytes[index] = value; });
+      redraw.forEach(update => update());
+      refreshPreview();
+    }
+
+    actions.append(button('Reset payload', () => setPayload(referenceBytes)));
+    if (exploration) {
+      actions.append(button('Try vivid cyan bytes', () => setPayload(vividColorBytes)));
+    } else {
+      actions.append(button('Check header interpretation', () => {
+        if (!state.decoder) {
+          feedback('Choose an interpretation first.');
+          return;
+        }
+        const correct = interpretationTypes.find(type => type.header === record[2]);
+        const expected = correct?.key ?? 'unknown';
+        if (state.decoder !== expected) {
+          feedback('That interpretation can show a preview, but it does not match the header. Check the format reference.');
+          return;
+        }
+        const index = formatCases.indexOf(record) - 1;
+        const header = binary(record[2]);
+        const answer = correct?.label ?? 'Unsupported format';
+        mark(index, 'Read the header ' + header + ' as ' + answer + '.');
+        feedback(correct
+          ? 'Correct. The header specifies ' + answer + '. Editing the payload changes the output, but does not change which decoder the header specifies.'
+          : 'Correct. This header has no defined decoder, so the program should report an unsupported format.', true);
+      }, true));
+    }
+    lesson.append(actions);
+    addFeedback(lesson, exploration ? 'Try switching interpretations without changing any bits.' : 'Check your decoder against the header.');
+    lesson.append(stream);
+    workspace.append(lesson);
+    refreshPreview();
+  }
+
   function render(mode, api) {
     const {workspace, panel, editor, values, button, addFeedback, feedback, mark} = api;
     const refresh = () => renderAgain();
@@ -302,7 +526,9 @@
       redraw();
       return redraw;
     }
-    if (mode === 'bitmap') {
+    if (mode === 'interpretation') {
+      renderInterpretation(api, editableOctet, swatch);
+    } else if (mode === 'bitmap') {
       const p = panel(
         'Eight-by-eight monochrome bitmap',
         'Toggle the 0s and 1s. Each bit changes the pixel in the same row and column of the preview.'
@@ -546,6 +772,6 @@
   }
   window.CSBinaryApplications = Object.freeze({
     render,
-    renderers: Object.fromEntries(['bitmap','grayscale','rgb','segments','flags','gates','clock'].map(mode => [mode, true]))
+    renderers: Object.fromEntries(['bitmap','grayscale','rgb','segments','flags','gates','clock','interpretation'].map(mode => [mode, true]))
   });
 })();

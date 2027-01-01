@@ -1,0 +1,15 @@
+{
+  "id": "digital-byte-interpretation",
+  "title": "Byte Interpretation Lab",
+  "description": "Edit the same bytes and compare numbers, text, grayscale, and vivid RGB, then choose a decoder using a format header.",
+  "category": "Programming",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "data-formats",
+    "ascii",
+    "rgb"
+  ],
+  "type": "simulator",
+  "version": "1.3.0"
+}

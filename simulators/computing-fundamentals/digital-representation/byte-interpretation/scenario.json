@@ -1,0 +1,17 @@
+{
+  "id": "digital-byte-interpretation",
+  "title": "Byte Interpretation Lab",
+  "mode": "interpretation",
+  "objectives": [
+    "Use the header to choose a decoder for Record A.",
+    "Use the header to choose a decoder for Record B.",
+    "Use the header to choose a decoder for Record C.",
+    "Use the header to choose a decoder for Record D.",
+    "Recognize when a record’s header has no supported decoder."
+  ],
+  "hints": [
+    "The header describes how to read the payload. It is separate from the three payload bytes.",
+    "Match the header’s binary pattern or hex value to the reference table.",
+    "If the header is not listed, report an unknown format. A readable preview does not make a decoder correct."
+  ]
+}

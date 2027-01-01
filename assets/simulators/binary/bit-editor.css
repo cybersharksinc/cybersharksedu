@@ -238,3 +238,66 @@ input[type=range] { width: min(350px, 100%); }
 .cs-runner-byte {
   margin: 12px 0;
 }
+
+.cs-interpretation-reference {
+  border: 1px solid #466176;
+  border-radius: 5px;
+  margin: 12px 0;
+  padding: 10px;
+}
+.cs-interpretation-reference summary {
+  color: #14d9f4;
+  cursor: pointer;
+}
+.cs-interpretation-payload {
+  margin-top: 14px;
+}
+.cs-interpretation-payload .bit:disabled {
+  opacity: 1;
+}
+.cs-interpretation-payload .octet {
+  margin: 8px 0;
+}
+.cs-interpretation-preview {
+  margin: 14px 0;
+}
+.cs-interpretation-pixels {
+  display: flex;
+  gap: 5px;
+}
+.cs-interpretation-pixels .cs-binary-swatch {
+  width: min(76px, 30%);
+  height: auto;
+  margin: 6px 0;
+}
+
+.cs-interpretation-stream {
+  margin-top: 20px;
+  border-top: 1px solid #466176;
+}
+.cs-interpretation-record {
+  font-size: clamp(.58rem, 3.05vw, 1rem);
+}
+.cs-interpretation-record-bits,
+.cs-interpretation-record-labels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 1ch;
+}
+.cs-interpretation-record.has-header .cs-interpretation-record-bits,
+.cs-interpretation-record.has-header .cs-interpretation-record-labels {
+  grid-template-columns: 8ch minmax(0, 1fr);
+}
+.cs-interpretation-record-bits {
+  font: inherit;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.cs-interpretation-header {
+  color: #14d9f4;
+}
+.cs-interpretation-record-labels small {
+  margin-top: 5px;
+  color: #c5d8e6;
+  font: .75rem/1.35 system-ui, sans-serif;
+}
