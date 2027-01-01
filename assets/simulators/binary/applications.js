@@ -396,12 +396,18 @@
         editor(p, c[i], value => {state.rgb[i] = value; refresh();}, name);
       });
       values(p, [['RGB', c.join(', ')], ['Hex', '#' + c.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase()], ['Bits per pixel', 24]]);
-      controls(p, [['Red', () => {state.rgb = [255, 0, 0]; refresh();}], ['Cyan', () => {state.rgb = [0, 255, 255]; refresh();}], ['White', () => {state.rgb = [255, 255, 255]; refresh();}], ['Check', () => {
-        if (c.join(',') === '255,0,0') mark(0, 'Constructed red');
-        if (c.join(',') === '0,255,255') mark(1, 'Constructed cyan');
-        if (c.join(',') === '255,255,255') mark(2, 'Constructed white');
-        feedback('RGB ' + c.join(', ') + ' uses three 8-bit channels.', true);
-      }]]);
+      controls(p, [
+        ['Black', () => { state.rgb = [0, 0, 0]; refresh(); }],
+        ['Red', () => { state.rgb = [255, 0, 0]; refresh(); }],
+        ['Cyan', () => { state.rgb = [0, 255, 255]; refresh(); }],
+        ['White', () => { state.rgb = [255, 255, 255]; refresh(); }],
+        ['Check', () => {
+          if (c.join(',') === '255,0,0') mark(0, 'Constructed red');
+          if (c.join(',') === '0,255,255') mark(1, 'Constructed cyan');
+          if (c.join(',') === '255,255,255') mark(2, 'Constructed white');
+          feedback('RGB ' + c.join(', ') + ' uses three 8-bit channels.', true);
+        }]
+      ]);
       addFeedback(p); workspace.append(p);
     } else if (mode === 'segments') {
       const p = panel('Eight-bit segment controller', 'Bits 0–6 control segments a–g; bit 7 controls the decimal point.');
