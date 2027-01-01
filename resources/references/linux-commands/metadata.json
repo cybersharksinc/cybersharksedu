@@ -1,0 +1,12 @@
+{
+  "title": "Linux Command Reference",
+  "category": "References",
+  "description": "Search Linux command definitions, examples, and common options by name, task, or category.",
+  "tags": [
+    "linux",
+    "commands",
+    "terminal",
+    "reference"
+  ],
+  "type": "reference"
+}
