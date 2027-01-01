@@ -1,0 +1,153 @@
+{
+  "id": "cs50x-data-structures-workshop",
+  "title": "CS50x Data Structures Workshop",
+  "description": "Build a mental model of linked lists, hash tables, collision chains, tries, and ownership.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/5/",
+  "hideSolution": true,
+  "validationNotice": "Preparation workshop only. These focused examples are not complete CS50 assignment solutions. Use the official distribution files and submit your own implementation in CS50 Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Less Comfortable",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "workshop.c",
+      "starter": "",
+      "template": "#include <stdio.h>\n\nint main(void)\n{\n    // Work through the selected objective.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "linked-list",
+      "title": "Trace a linked list",
+      "why": "Each node stores data and a pointer to the next node. Preserve the head pointer.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Each node stores data and a pointer to the next node. Preserve the head pointer."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\ntypedef struct node\n{\n    int value;\n    struct node *next;\n} node;\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "insert",
+      "title": "Insert without losing the list",
+      "why": "Update links in an order that preserves access to the existing nodes.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Update links in an order that preserves access to the existing nodes."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\n// Allocate a node, set its next pointer, then update the head.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hash",
+      "title": "Choose a hash strategy",
+      "why": "A hash function maps a key to a bucket. Different keys can map to the same bucket.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: A hash function maps a key to a bucket. Different keys can map to the same bucket."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\n// Normalize a key, compute a bucket, and keep it in range.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "collision",
+      "title": "Resolve collisions",
+      "why": "Separate chaining stores multiple entries in a bucket's linked list.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Separate chaining stores multiple entries in a bucket's linked list."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\n// Traverse a bucket chain and compare each stored key.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "trie",
+      "title": "Trace a trie",
+      "why": "Each character selects a child path; terminal markers identify complete words.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Each character selects a child path; terminal markers identify complete words."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\n// Follow one child per character and test the terminal marker.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unload",
+      "title": "Free a structure",
+      "why": "Release every allocated node and child structure, not just the top-level pointer.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Release every allocated node and child structure, not just the top-level pointer."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\n// Traverse safely while preserving the next pointer before free.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    }
+  ]
+}

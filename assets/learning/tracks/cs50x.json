@@ -1,8 +1,8 @@
 {
   "id": "cs50x",
   "title": "CS50x Companion",
-  "status": "initial-curated-coverage",
-  "note": "Curriculum companion. Validate against the exact current official syllabus and assignment requirements before claiming exam completeness.",
+  "status": "expanded-curated-coverage",
+  "note": "Expanded companion coverage. Less Comfortable is the primary supported path; More Comfortable remains an optional independent challenge. Companions provide focused scaffolding, not complete assignment solutions. Validate against the exact current official syllabus and assignment requirements before claiming exam completeness.",
   "modules": [
     {
       "title": "Before Week 0: Foundations",
@@ -100,6 +100,10 @@
         {
           "resourceId": "programming-c-control-flow",
           "status": "available"
+        },
+        {
+          "resourceId": "cs50x-standard-c-library-workshop",
+          "status": "available"
         }
       ]
     },
@@ -126,6 +130,10 @@
         {
           "resourceId": "programming-recursion",
           "status": "available"
+        },
+        {
+          "resourceId": "cs50x-algorithm-workshop",
+          "status": "available"
         }
       ]
     },
@@ -139,6 +147,18 @@
         {
           "resourceId": "programming-c-dynamimemory",
           "status": "available"
+        },
+        {
+          "resourceId": "cs50x-memory-pointer-lab",
+          "status": "available"
+        },
+        {
+          "resourceId": "cs50x-dynamic-memory-lab",
+          "status": "available"
+        },
+        {
+          "resourceId": "cs50x-file-io-workshop",
+          "status": "available"
         }
       ]
     },
@@ -147,6 +167,10 @@
       "resources": [
         {
           "resourceId": "programming-c-data-structures",
+          "status": "available"
+        },
+        {
+          "resourceId": "cs50x-data-structures-workshop",
           "status": "available"
         }
       ]

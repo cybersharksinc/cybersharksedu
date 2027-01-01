@@ -1,0 +1,10 @@
+{
+  "title": "CS50x Memory and Pointer Workshop",
+  "description": "Trace addresses, pointer values, dereferencing, arrays, strings, and lifetime. This is a learning model, not a real memory debugger.",
+  "category": "Programming",
+  "tags": [
+    "CS50x",
+    "C",
+    "Less Comfortable"
+  ]
+}

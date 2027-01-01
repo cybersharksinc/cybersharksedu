@@ -1,0 +1,10 @@
+{
+  "title": "CS50x Dynamic Memory Lab",
+  "description": "Practice allocation, validation, resizing, ownership, freeing, and diagnosing memory errors.",
+  "category": "Programming",
+  "tags": [
+    "CS50x",
+    "C",
+    "Less Comfortable"
+  ]
+}

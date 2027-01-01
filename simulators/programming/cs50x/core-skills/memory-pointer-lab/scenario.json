@@ -1,0 +1,132 @@
+{
+  "id": "cs50x-memory-pointer-lab",
+  "title": "CS50x Memory and Pointer Workshop",
+  "description": "Trace addresses, pointer values, dereferencing, arrays, strings, and lifetime. This is a learning model, not a real memory debugger.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/4/",
+  "hideSolution": true,
+  "validationNotice": "Preparation workshop only. These focused examples are not complete CS50 assignment solutions. Use the official distribution files and submit your own implementation in CS50 Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Less Comfortable",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "workshop.c",
+      "starter": "",
+      "template": "#include <stdio.h>\n\nint main(void)\n{\n    // Work through the selected objective.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "address-value",
+      "title": "Separate address from value",
+      "why": "A pointer stores an address. Dereferencing accesses the object at that address.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: A pointer stores an address. Dereferencing accesses the object at that address."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nint score = 42;\nint *ptr = &score;\n// Trace score, &score, ptr, and *ptr.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pointer-update",
+      "title": "Trace pointer updates",
+      "why": "Changing *ptr changes the pointed-to object; changing ptr changes the address stored in the pointer.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Changing *ptr changes the pointed-to object; changing ptr changes the address stored in the pointer."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nint first = 10;\nint second = 20;\nint *ptr = &first;\n// Predict *ptr before and after ptr = &second.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "array-decay",
+      "title": "Connect arrays and pointers",
+      "why": "Array indexing is related to pointer arithmetic. Keep bounds within the array.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Array indexing is related to pointer arithmetic. Keep bounds within the array."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nint values[] = {3, 6, 9, 12};\nint *ptr = values;\n// Compare values[2] and *(ptr + 2).\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "string-terminator",
+      "title": "Inspect C strings",
+      "why": "A C string is a char sequence terminated by the null character \\0.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: A C string is a char sequence terminated by the null character \\0."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nchar word[] = \"cat\";\n// Identify each character and the terminating null byte.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lifetime",
+      "title": "Recognize invalid lifetime",
+      "why": "Never return or retain a pointer to an automatic local object after its lifetime ends.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Never return or retain a pointer to an automatic local object after its lifetime ends."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\n// Compare a pointer to a local variable with a pointer\n// to dynamically allocated memory.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    }
+  ]
+}

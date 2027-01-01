@@ -1,0 +1,10 @@
+{
+  "title": "CS50x Data Structures Workshop",
+  "description": "Build a mental model of linked lists, hash tables, collision chains, tries, and ownership.",
+  "category": "Programming",
+  "tags": [
+    "CS50x",
+    "C",
+    "Less Comfortable"
+  ]
+}

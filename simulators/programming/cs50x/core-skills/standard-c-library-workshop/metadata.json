@@ -1,0 +1,10 @@
+{
+  "title": "CS50x Standard C Library Workshop",
+  "description": "Distinguish CS50 convenience functions from standard C, choose appropriate APIs, and handle errors.",
+  "category": "Programming",
+  "tags": [
+    "CS50x",
+    "C",
+    "Less Comfortable"
+  ]
+}

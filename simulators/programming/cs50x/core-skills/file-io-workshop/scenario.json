@@ -1,0 +1,132 @@
+{
+  "id": "cs50x-file-io-workshop",
+  "title": "CS50x C File I/O Workshop",
+  "description": "Practice streams, modes, checking failures, formatted and binary I/O, block processing, and cleanup.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/4/",
+  "hideSolution": true,
+  "validationNotice": "Preparation workshop only. These focused examples are not complete CS50 assignment solutions. Use the official distribution files and submit your own implementation in CS50 Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Less Comfortable",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "workshop.c",
+      "starter": "",
+      "template": "#include <stdio.h>\n\nint main(void)\n{\n    // Work through the selected objective.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "open-check",
+      "title": "Open and check a stream",
+      "why": "fopen returns NULL when opening fails. Choose a mode that matches the task.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: fopen returns NULL when opening fails. Choose a mode that matches the task."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nFILE *input = fopen(\"input.txt\", \"r\");\nif (input == NULL)\n{\n    return 1;\n}\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "read",
+      "title": "Read safely",
+      "why": "Check the return value of fgets, fscanf, fread, or fgetc before using data.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Check the return value of fgets, fscanf, fread, or fgetc before using data."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nchar buffer[128];\nwhile (fgets(buffer, sizeof buffer, input) != NULL)\n{\n    // Process this line.\n}\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "write",
+      "title": "Write and verify",
+      "why": "Use the appropriate output function and check for errors when reliability matters.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Use the appropriate output function and check for errors when reliability matters."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nif (fputs(buffer, output) == EOF)\n{\n    // Handle write failure.\n}\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "binary",
+      "title": "Understand binary blocks",
+      "why": "fread and fwrite operate on blocks with explicit element sizes and counts.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: fread and fwrite operate on blocks with explicit element sizes and counts."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nunsigned char block[512];\nsize_t count = fread(block, 1, sizeof block, input);\n// Process only count bytes.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "close",
+      "title": "Close resources",
+      "why": "Close streams on every appropriate exit path and check errors when needed.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Close streams on every appropriate exit path and check errors when needed."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nfclose(input);\ninput = NULL;\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    }
+  ]
+}

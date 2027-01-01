@@ -1,0 +1,132 @@
+{
+  "id": "cs50x-standard-c-library-workshop",
+  "title": "CS50x Standard C Library Workshop",
+  "description": "Distinguish CS50 convenience functions from standard C, choose appropriate APIs, and handle errors.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/1/",
+  "hideSolution": true,
+  "validationNotice": "Preparation workshop only. These focused examples are not complete CS50 assignment solutions. Use the official distribution files and submit your own implementation in CS50 Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Less Comfortable",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "workshop.c",
+      "starter": "",
+      "template": "#include <stdio.h>\n\nint main(void)\n{\n    // Work through the selected objective.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "headers",
+      "title": "Identify the header",
+      "why": "Find the standard header that declares a function; distinguish it from cs50.h.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Find the standard header that declares a function; distinguish it from cs50.h."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\n// Examples: stdio.h, stdlib.h, string.h, ctype.h\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "input",
+      "title": "Read input safely",
+      "why": "Compare get_int with fgets plus strtol. Validate conversion and trailing input.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Compare get_int with fgets plus strtol. Validate conversion and trailing input."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nchar buffer[100];\nif (fgets(buffer, sizeof buffer, stdin) != NULL)\n{\n    // Convert with strtol and inspect endptr.\n}\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "strings",
+      "title": "Use standard string tools",
+      "why": "Use strlen, strcmp, strcpy carefully, and understand buffer capacity.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Use strlen, strcmp, strcpy carefully, and understand buffer capacity."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nif (strcmp(left, right) == 0)\n{\n    // The strings contain the same sequence.\n}\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "characters",
+      "title": "Classify characters safely",
+      "why": "Use ctype functions with EOF or an unsigned char value.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Use ctype functions with EOF or an unsigned char value."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nif (isdigit((unsigned char) character))\n{\n    // Character is a decimal digit.\n}\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "errors",
+      "title": "Check return values",
+      "why": "Understand sentinel values, errno where relevant, and documented failure behavior.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Understand sentinel values, errno where relevant, and documented failure behavior."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nchar *end = NULL;\nlong value = strtol(buffer, &end, 10);\n// Validate that conversion occurred and input is acceptable.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "CS50x C File I/O Workshop",
+  "description": "Practice streams, modes, checking failures, formatted and binary I/O, block processing, and cleanup.",
+  "category": "Programming",
+  "tags": [
+    "CS50x",
+    "C",
+    "Less Comfortable"
+  ]
+}

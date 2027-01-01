@@ -1,0 +1,132 @@
+{
+  "id": "cs50x-dynamic-memory-lab",
+  "title": "CS50x Dynamic Memory Lab",
+  "description": "Practice allocation, validation, resizing, ownership, freeing, and diagnosing memory errors.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/4/",
+  "hideSolution": true,
+  "validationNotice": "Preparation workshop only. These focused examples are not complete CS50 assignment solutions. Use the official distribution files and submit your own implementation in CS50 Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Less Comfortable",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "workshop.c",
+      "starter": "",
+      "template": "#include <stdio.h>\n\nint main(void)\n{\n    // Work through the selected objective.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "allocate",
+      "title": "Allocate the right amount",
+      "why": "Use sizeof on the pointed-to type and check whether allocation succeeded.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Use sizeof on the pointed-to type and check whether allocation succeeded."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nint *scores = malloc(count * sizeof *scores);\n// Check for NULL before using scores.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "initialize",
+      "title": "Initialize allocated memory",
+      "why": "Allocated memory is not automatically initialized to useful values.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Allocated memory is not automatically initialized to useful values."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nfor (int i = 0; i < count; i++)\n{\n    scores[i] = 0;\n}\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "resize",
+      "title": "Resize safely",
+      "why": "Use a temporary pointer with realloc so the original allocation is not lost on failure.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Use a temporary pointer with realloc so the original allocation is not lost on failure."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nint *temporary = realloc(scores, new_count * sizeof *scores);\n// Check temporary before replacing scores.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "release",
+      "title": "Release owned memory",
+      "why": "Free each allocation exactly once after its final use. Do not use it afterward.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Free each allocation exactly once after its final use. Do not use it afterward."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nfree(scores);\nscores = NULL;\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "diagnose",
+      "title": "Diagnose memory bugs",
+      "why": "Distinguish leak, double free, use-after-free, out-of-bounds access, and failed allocation.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Distinguish leak, double free, use-after-free, out-of-bounds access, and failed allocation."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\n// For each bug, identify the invalid operation and repair strategy.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    }
+  ]
+}

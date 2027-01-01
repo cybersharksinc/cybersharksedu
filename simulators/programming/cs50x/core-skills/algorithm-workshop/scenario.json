@@ -1,0 +1,132 @@
+{
+  "id": "cs50x-algorithm-workshop",
+  "title": "CS50x Algorithm Workshop",
+  "description": "Trace search and sorting algorithms, compare work performed, and reason about correctness and efficiency.",
+  "engine": "coding",
+  "officialUrl": "https://cs50.harvard.edu/x/2026/psets/3/",
+  "hideSolution": true,
+  "validationNotice": "Preparation workshop only. These focused examples are not complete CS50 assignment solutions. Use the official distribution files and submit your own implementation in CS50 Codespaces.",
+  "courses": [
+    "CS50x Companion"
+  ],
+  "tags": [
+    "CS50x",
+    "Less Comfortable",
+    "C"
+  ],
+  "languages": {
+    "c": {
+      "filename": "workshop.c",
+      "starter": "",
+      "template": "#include <stdio.h>\n\nint main(void)\n{\n    // Work through the selected objective.\n    return 0;\n}\n",
+      "tests": []
+    }
+  },
+  "objectives": [
+    {
+      "id": "linear-search",
+      "title": "Trace linear search",
+      "why": "Track each comparison and identify the stopping condition.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Track each comparison and identify the stopping condition."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nint values[] = {4, 8, 15, 16, 23, 42};\nint target = 23;\n// Count comparisons while searching from left to right.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "binary-search",
+      "title": "Trace binary search",
+      "why": "Maintain low, high, and middle bounds. The input must be sorted.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Maintain low, high, and middle bounds. The input must be sorted."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nint values[] = {4, 8, 15, 16, 23, 42};\nint target = 23;\n// Update low or high after each comparison.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "selection-sort",
+      "title": "Trace selection sort",
+      "why": "Find the smallest remaining value, then swap it into position.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Find the smallest remaining value, then swap it into position."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nint values[] = {5, 2, 4, 1, 3};\n// Track the unsorted suffix and minimum index.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bubble-sort",
+      "title": "Trace bubble sort",
+      "why": "Compare adjacent values and track whether a pass made a swap.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Compare adjacent values and track whether a pass made a swap."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\nint values[] = {5, 2, 4, 1, 3};\n// Repeat passes until no swaps are needed.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "complexity",
+      "title": "Explain growth",
+      "why": "Compare how the number of operations changes as input size grows.",
+      "hints": {
+        "c": [
+          {
+            "text": "CONCEPT: Compare how the number of operations changes as input size grows."
+          },
+          {
+            "text": "STRATEGY: State what must be true before and after this operation. Trace one small example by hand before writing code."
+          },
+          {
+            "text": "IMPLEMENTATION PLAN: Identify the relevant object, variable, or function. Implement only this behavior, then test a normal case and an edge case."
+          },
+          {
+            "text": "FOCUSED EXAMPLE: This demonstrates one technique, not the complete objective. Decide where it belongs, adapt names and types to your program, add comments, and explain why it works.\n// Compare n, n*n, and log2(n) for several input sizes.\nSTILL YOUR WORK: Integrate this with the surrounding program and test boundary conditions."
+          }
+        ]
+      }
+    }
+  ]
+}
