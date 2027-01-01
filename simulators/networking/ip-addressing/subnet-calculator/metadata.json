@@ -1,7 +1,7 @@
 {
   "id": "digital-subnet",
-  "title": "IPv4 Subnet Calculation Lab",
-  "description": "Calculate IPv4 network, broadcast, and usable host ranges.",
+  "title": "Subnet Masks & CIDR Lab",
+  "description": "Explore an IPv4 mask with a slider, select network bits from a decimal mask, and convert a binary mask to dotted decimal and CIDR.",
   "category": "Networking",
   "tags": [
     "digital-representation",
@@ -9,5 +9,5 @@
     "subnet"
   ],
   "type": "simulator",
-  "version": "1.0.0"
+  "version": "1.2.0"
 }

@@ -1,0 +1,15 @@
+{
+  "id": "digital-rgb",
+  "title": "RGB Color Lab",
+  "mode": "rgb",
+  "objectives": [
+    "Create pure red.",
+    "Create pure cyan.",
+    "Create white."
+  ],
+  "hints": [
+    "Red is 255,0,0.",
+    "Cyan is 0,255,255.",
+    "White is 255 in every channel."
+  ]
+}

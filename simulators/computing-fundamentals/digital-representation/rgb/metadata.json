@@ -1,0 +1,13 @@
+{
+  "id": "digital-rgb",
+  "title": "RGB Color Lab",
+  "description": "Combine three eight-bit channels to encode color.",
+  "category": "Programming",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "rgb"
+  ],
+  "type": "simulator",
+  "version": "1.0.0"
+}

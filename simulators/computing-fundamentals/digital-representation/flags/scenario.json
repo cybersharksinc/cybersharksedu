@@ -1,0 +1,15 @@
+{
+  "id": "digital-flags",
+  "title": "Binary Flags Lab",
+  "mode": "flags",
+  "objectives": [
+    "Enable Shield with Invincible off. Watch a hit take one health instead of two.",
+    "Enable Fast with Paused off. Watch the runner move at double speed.",
+    "Enable Invincible and Key together. Watch the runner reach and pass the gate."
+  ],
+  "hints": [
+    "Shield is the rightmost bit (weight 1). It reduces damage; Invincible prevents damage completely.",
+    "Fast is weight 8. If the runner isn’t moving, check Paused at weight 32.",
+    "Invincible is weight 64 and Key is weight 2. Try enabling both while leaving Visible on."
+  ]
+}

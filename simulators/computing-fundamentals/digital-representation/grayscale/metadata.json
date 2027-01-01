@@ -1,0 +1,13 @@
+{
+  "id": "digital-grayscale",
+  "title": "Grayscale Pixel Lab",
+  "description": "Explore how one byte controls a grayscale pixel.",
+  "category": "Programming",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "grayscale"
+  ],
+  "type": "simulator",
+  "version": "1.0.0"
+}

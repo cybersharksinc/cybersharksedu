@@ -1,0 +1,13 @@
+{
+  "id": "digital-gates",
+  "title": "Logic Gates Lab",
+  "description": "Investigate truth tables and construct a half-adder.",
+  "category": "Programming",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "gates"
+  ],
+  "type": "simulator",
+  "version": "1.0.0"
+}

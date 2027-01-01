@@ -45,7 +45,7 @@
   if (engine === 'terminal') scripts.push('terminal/terminal-survival.js');
   if (engine === 'ai') scripts.push('ai/ai.js');
   if (engine === 'cyber') scripts.push('cyber/cyber.js');
-  if (engine === 'binary') scripts.push('binary/bit-editor.js', 'binary/digital-labs.js');
+  if (engine === 'binary') scripts.push('binary/bit-editor.js', 'binary/applications.js', 'binary/digital-labs.js');
 
   async function load() {
     try {

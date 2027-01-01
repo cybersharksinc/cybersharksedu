@@ -1,0 +1,13 @@
+{
+  "id": "digital-segments",
+  "title": "Seven-Segment Display Lab",
+  "description": "Control a digital display using eight independent bits.",
+  "category": "Programming",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "segments"
+  ],
+  "type": "simulator",
+  "version": "1.0.0"
+}

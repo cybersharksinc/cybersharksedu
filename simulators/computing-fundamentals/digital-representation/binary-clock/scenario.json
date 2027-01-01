@@ -1,0 +1,14 @@
+{
+  "id": "digital-clock",
+  "title": "Binary Clock Lab",
+  "mode": "clock",
+  "objectives": [
+    "Use the bit controls to encode 13:42:05 in ordinary binary.",
+    "Use the bit controls to encode 13:42:05 in binary-coded decimal."
+  ],
+  "hints": [
+    "Ordinary binary: use the bit weights in each entire row. Set only the weights that add to that part of the time.",
+    "BCD: take the two decimal digits separately. For example, 12 is 0001 0010 in BCD.",
+    "The target seconds are 05. In BCD, the first four bits encode 0 and the last four encode 5."
+  ]
+}

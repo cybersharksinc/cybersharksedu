@@ -1,0 +1,13 @@
+{
+  "id": "digital-flags",
+  "title": "Binary Flags Lab",
+  "description": "Toggle named bits to control an animated dungeon run and see each flag affect the game.",
+  "category": "Programming",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "flags"
+  ],
+  "type": "simulator",
+  "version": "1.2.0"
+}

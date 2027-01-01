@@ -1,0 +1,15 @@
+{
+  "id": "digital-bitmap",
+  "title": "Bitmap Image Lab",
+  "mode": "bitmap",
+  "objectives": [
+    "Use the bit grid to light at least one pixel.",
+    "Build 10101010 in the first row.",
+    "Build the opposite pattern in the second row."
+  ],
+  "hints": [
+    "Each editable bit changes one pixel in the same row and column in the preview.",
+    "In row 1, start with 1 and alternate between 1 and 0.",
+    "To make the inverse in row 2, swap each 1 for 0 and each 0 for 1."
+  ]
+}

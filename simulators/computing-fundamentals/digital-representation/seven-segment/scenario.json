@@ -1,0 +1,15 @@
+{
+  "id": "digital-segments",
+  "title": "Seven-Segment Display Lab",
+  "mode": "segments",
+  "objectives": [
+    "Display the digit 2.",
+    "Display the digit 8.",
+    "Switch on the decimal point."
+  ],
+  "hints": [
+    "A digit is a pattern of lit segments.",
+    "Eight requires all seven lettered segments.",
+    "The eighth bit controls the decimal point."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "digital-bitmap",
+  "title": "Bitmap Image Lab",
+  "description": "Edit rows of binary digits and watch the matching pixels change in a live 8×8 monochrome preview.",
+  "category": "Programming",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "bitmap"
+  ],
+  "type": "simulator",
+  "version": "1.1.0"
+}

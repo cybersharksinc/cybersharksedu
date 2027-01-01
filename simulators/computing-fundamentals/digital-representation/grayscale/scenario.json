@@ -1,0 +1,15 @@
+{
+  "id": "digital-grayscale",
+  "title": "Grayscale Pixel Lab",
+  "mode": "grayscale",
+  "objectives": [
+    "Construct black (0).",
+    "Construct white (255).",
+    "Construct middle gray (128)."
+  ],
+  "hints": [
+    "All bits off means zero brightness.",
+    "All bits on means 255 brightness.",
+    "The highest-value bit alone represents 128."
+  ]
+}

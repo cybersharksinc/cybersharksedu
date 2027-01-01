@@ -1,15 +1,52 @@
 {
   "id": "digital-subnet",
-  "title": "IPv4 Subnet Calculation Lab",
+  "title": "Subnet Masks & CIDR Lab",
   "mode": "subnet",
   "objectives": [
-    "Determine the network address.",
-    "Determine the broadcast address.",
-    "Determine the usable host range."
+    "Explore how the slider changes the subnet mask and boundary.",
+    "Select the network bits for a given decimal mask.",
+    "Convert a binary mask to both decimal and CIDR."
   ],
   "hints": [
-    "Host bits = 32 minus the prefix.",
-    "The network is IP AND mask.",
-    "Broadcast sets all host bits to 1."
-  ]
+    "Move the slider to compare the four octets at two prefixes.",
+    "The prefix counts the leading 1s. All remaining bits are host bits."
+  ],
+  "practice": {
+    "bits": {
+      "prefixes": [
+        20,
+        27,
+        13,
+        30,
+        18,
+        9,
+        25,
+        32,
+        0
+      ],
+      "hints": [
+        "A subnet mask has a run of 1s on the left, followed by 0s.",
+        "An octet of 255 is all 1s; an octet of 0 is all 0s.",
+        "For any partial octet, add the leading bit weights until their sum matches the decimal value."
+      ]
+    },
+    "convert": {
+      "prefixes": [
+        26,
+        22,
+        11,
+        29,
+        17,
+        7,
+        31,
+        0,
+        32
+      ],
+      "hints": [
+        "Each group of eight bits is one decimal octet.",
+        "Add only the weights where a 1 appears: 128, 64, 32, 16, 8, 4, 2, 1.",
+        "The CIDR prefix is the total number of 1s in the entire binary mask."
+      ]
+    }
+  }
 }

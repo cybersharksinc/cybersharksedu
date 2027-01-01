@@ -1,0 +1,13 @@
+{
+  "id": "digital-clock",
+  "title": "Binary Clock Lab",
+  "description": "Toggle bits to set a 24-hour clock in ordinary binary and in binary-coded decimal.",
+  "category": "Programming",
+  "tags": [
+    "digital-representation",
+    "binary",
+    "clock"
+  ],
+  "type": "simulator",
+  "version": "1.1.0"
+}

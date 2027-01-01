@@ -1,0 +1,15 @@
+{
+  "id": "digital-gates",
+  "title": "Logic Gates Lab",
+  "mode": "gates",
+  "objectives": [
+    "Produce AND output 1.",
+    "Produce XOR output 1.",
+    "Verify a half-adder sum and carry."
+  ],
+  "hints": [
+    "AND needs both inputs to be 1.",
+    "XOR is 1 when the inputs differ.",
+    "A half-adder uses XOR for sum and AND for carry."
+  ]
+}
