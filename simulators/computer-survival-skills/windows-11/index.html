@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Windows 11 Survival Skills | Cybersharks Inc.</title>
+
+    <meta name="cs-simulator-title" content="Windows 11 Survival Skills">
+    <meta name="cs-reference-label" content="Computer Skills Reference">
+    <meta name="cs-reference-url" content="resources/references/computer-survival-skills/index.html">
+    <meta name="cs-reference-data" content="resources/references/computer-survival-skills/skills.json">
+
+    <link
+      rel="stylesheet"
+      href="../../../assets/simulators/desktop/desktop.css"
+    >
+    <link
+      rel="stylesheet"
+      href="../../../assets/simulators/gui/survival-skills.css"
+    >
+  </head>
+
+  <body data-cs-engine="survival" data-cs-sim="windows">
+    <div id="cs-survival-app"></div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        // Resolve the repository root from this simulator's URL.
+        const marker = '/simulators/';
+        const index = location.pathname.indexOf(marker);
+        const sitePath = index >= 0
+          ? location.pathname.slice(0, index + 1)
+          : '/';
+
+        // Load shared desktop behavior before the simulator framework.
+        const desktopScript = document.createElement('script');
+        desktopScript.src = sitePath + 'assets/simulators/desktop/desktop.js';
+
+        desktopScript.onload = () => {
+          const loader = document.createElement('script');
+          loader.src = sitePath + 'assets/simulators/loader.js';
+
+          loader.onerror = () => {
+            document.getElementById('cs-survival-app').textContent =
+              'The simulator framework could not be loaded.';
+          };
+
+          document.head.append(loader);
+        };
+
+        desktopScript.onerror = () => {
+          document.getElementById('cs-survival-app').textContent =
+            'The desktop environment could not be loaded.';
+        };
+
+        document.head.append(desktopScript);
+      })();
+    </script>
+  </body>
+</html>

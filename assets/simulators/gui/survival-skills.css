@@ -2,6 +2,11 @@
  * Computer Survival Skills
  *
  * Scenario and instructional styling.
+ * Shared desktop shell styling is provided by desktop/desktop.css.
+ *//*
+ * Computer Survival Skills
+ *
+ * Scenario and instructional styling.
  * Shared desktop shell styling is provided by assets/simulators/desktop/desktop.css.
  */
 
@@ -804,5 +809,313 @@ button:disabled {
 
   .cs-desktop[data-platform="ubuntu"] .cs-ubuntu-dock__item--show-applications {
     flex-basis: 40px;
+  }
+}
+
+
+/*
+ * Windows 11 desktop shell.
+ * The shared window manager and application components remain platform-neutral.
+ */
+
+.cs-desktop[data-platform="windows"] .cs-desktop-shell {
+  grid-template-rows: minmax(520px, 1fr) 54px;
+  min-height: 620px;
+}
+
+.cs-desktop[data-platform="windows"] .cs-desktop-workspace {
+  min-height: 566px;
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 70% 48%, #2878bd 0, #164a7e 31%, transparent 68%),
+    linear-gradient(135deg, #071e3a, #102d53);
+}
+
+.cs-desktop[data-platform="windows"] .cs-desktop-icons {
+  top: 18px;
+  left: 18px;
+  grid-auto-flow: row;
+  grid-template-rows: none;
+}
+
+.cs-desktop[data-platform="windows"] .cs-desktop-windows {
+  inset: 16px 18px 16px 118px;
+}
+
+.cs-windows-taskbar {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 14px;
+  border-top: 1px solid #ffffff28;
+  background: #dce7f3eF;
+  color: #1d2b3a;
+  backdrop-filter: blur(18px);
+}
+
+.cs-windows-taskbar__left,
+.cs-windows-taskbar__center,
+.cs-windows-taskbar__right {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.cs-windows-taskbar__center {
+  justify-content: center;
+}
+
+.cs-windows-taskbar__right {
+  justify-content: flex-end;
+  gap: 13px;
+  font-size: 12px;
+}
+
+.cs-windows-taskbar__weather {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #24364a;
+  font-size: 17px;
+}
+
+.cs-windows-taskbar__weather span:last-child {
+  display: grid;
+  gap: 0;
+}
+
+.cs-windows-taskbar__weather strong {
+  font-size: 11px;
+}
+
+.cs-windows-taskbar__weather small {
+  color: #53677b;
+  font-size: 9px;
+}
+
+.cs-windows-taskbar__button {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cs-windows-taskbar__button:hover,
+.cs-windows-taskbar__button:focus-visible {
+  border-color: #9db5ce;
+  background: #ffffffa8;
+}
+
+.cs-windows-taskbar__search {
+  display: flex;
+  width: 150px;
+  height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid #b4c4d4;
+  border-radius: 18px;
+  background: #f5f8fb;
+  color: #4b5d70;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.cs-windows-taskbar__running {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 15px;
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: #2879ca;
+}
+
+.cs-windows-taskbar__clock {
+  color: #26384a;
+  font-size: 10px;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.cs-windows-start-icon {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2px;
+  transform: skewY(-5deg);
+}
+
+.cs-windows-start-icon i {
+  display: block;
+  background: #1674c8;
+}
+
+.cs-windows-start-menu {
+  position: absolute;
+  z-index: 12;
+  bottom: 18px;
+  left: 50%;
+  width: min(540px, calc(100% - 32px));
+  padding: 22px;
+  transform: translateX(-50%);
+  border: 1px solid #ffffffa8;
+  border-radius: 12px;
+  background: #e8eef5f2;
+  color: #1e2c3b;
+  box-shadow: 0 18px 55px #0007;
+  backdrop-filter: blur(22px);
+}
+
+.cs-windows-start-menu__search {
+  display: flex;
+  height: 38px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #aebdcb;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #607184;
+  font-size: 11px;
+}
+
+.cs-windows-start-menu__heading {
+  display: flex;
+  justify-content: space-between;
+  margin: 22px 2px 12px;
+  font-size: 12px;
+}
+
+.cs-windows-start-menu__heading span {
+  color: #536c84;
+  font-size: 11px;
+}
+
+.cs-windows-start-menu__apps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cs-windows-start-menu__apps button {
+  display: grid;
+  min-height: 84px;
+  justify-items: center;
+  align-content: center;
+  gap: 7px;
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #243548;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.cs-windows-start-menu__apps button:hover {
+  border-color: #b7c8d9;
+  background: #ffffffa8;
+}
+
+.cs-windows-start-menu__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px -22px -22px;
+  padding: 13px 22px;
+  border-top: 1px solid #c7d3df;
+  background: #dce5ee;
+  font-size: 11px;
+}
+
+.cs-windows-start-menu__footer button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cs-windows-start-menu__footer button:hover {
+  background: #ffffffa8;
+}
+
+.cs-app-icon--browser::before {
+  position: absolute;
+  inset: 2px;
+  border: 2px solid #b7d8f3;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg, transparent 44%, #ffffff 45% 51%, transparent 52%),
+    conic-gradient(#1c8bd6, #45c5a5, #1c8bd6);
+  content: "";
+}
+
+.cs-app-icon--browser::after {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  background: #e9f4fb;
+  content: "";
+}
+
+.cs-desktop[data-platform="windows"] .cs-desktop-window {
+  border-radius: 8px;
+}
+
+.cs-desktop[data-platform="windows"] .cs-desktop-window__titlebar {
+  min-height: 38px;
+  background: #f4f7fa;
+}
+
+@media (max-width: 760px) {
+  .cs-desktop[data-platform="windows"] .cs-desktop-shell {
+    grid-template-rows: minmax(520px, 1fr) 54px;
+  }
+
+  .cs-desktop[data-platform="windows"] .cs-desktop-workspace {
+    min-height: 520px;
+  }
+
+  .cs-windows-taskbar {
+    grid-template-columns: 1fr auto;
+    padding: 4px 7px;
+  }
+
+  .cs-windows-taskbar__left,
+  .cs-windows-taskbar__search,
+  .cs-windows-taskbar__right > span:not(.cs-windows-taskbar__clock) {
+    display: none;
+  }
+
+  .cs-windows-taskbar__center {
+    justify-content: flex-start;
+  }
+
+  .cs-windows-start-menu {
+    bottom: 12px;
+    padding: 14px;
+  }
+
+  .cs-windows-start-menu__footer {
+    margin: 14px -14px -14px;
+    padding: 10px 14px;
   }
 }

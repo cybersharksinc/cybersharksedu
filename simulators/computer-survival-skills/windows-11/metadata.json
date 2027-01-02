@@ -1,0 +1,15 @@
+{
+  "title": "Windows 11 Survival Skills",
+  "description": "Practice everyday Windows 11 desktop skills using a simulated desktop, Start menu, taskbar, File Explorer, and application windows.",
+  "category": "Computer Survival Skills",
+  "tags": [
+    "Windows 11",
+    "Desktop",
+    "File Explorer",
+    "Operating Systems",
+    "Computer Skills"
+  ],
+  "published": true,
+  "engine": "survival",
+  "platform": "windows"
+}

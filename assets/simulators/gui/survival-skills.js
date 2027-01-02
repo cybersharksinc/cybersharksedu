@@ -178,6 +178,7 @@ function desktopAction(op){
  if(op==='pastefile'){if(state.folder!=='Documents/CyberTraining'||!state.clipboardFile){state.message='Open CyberTraining and copy instructions.txt first.';render();return}state.files[state.folder]=['instructions.txt'];action('pastefile');return}
  if(op==='rename'){if(state.folder!=='Documents/CyberTraining'||!state.files[state.folder]?.includes('instructions.txt')){state.message='Open the copied file inside CyberTraining first.';render();return}const n=prompt('Rename to:','notes.txt');if(n==='notes.txt'){state.files[state.folder]=['notes.txt'];state.selectedFile='notes.txt';action('rename')}else{state.message='Rename the copy to notes.txt.';render()}return}
  if(op==='terminal'){state.terminal=true;state.launcher=false;action('terminal');return}
+ if(op==='browser'){state.message='The practice browser is available in the Browser Survival Skills activity.';state.launcher=false;render();return}
  if(op==='screenshot'){state.screenshot=true;const dir=type==='chromeos'?'Downloads':'Pictures';state.files[dir].push('Screenshot.png');action('screenshot','Screenshot.png saved in '+dir);return}
  if(op==='findshot'){const dir=type==='chromeos'?'Downloads':'Pictures';state.folder=dir;state.filesOpen=true;if(state.files[dir].includes('Screenshot.png'))action('findshot');else{state.message='Take a screenshot first.';render()}return}
 }
@@ -203,7 +204,7 @@ function browserView() {
 }
 const os={
  ubuntu:{bar:'Activities · Ubuntu Desktop',launcher:'Activities',files:'Files (Nautilus)',terminal:'Terminal',shot:'Print Screen',termShortcut:'Ctrl+Alt+T'},
- windows:{bar:'Windows 11 · Taskbar',launcher:'Start',files:'File Explorer',terminal:'Windows Terminal',shot:'Win+Shift+S',termShortcut:'Start → Terminal'},
+ windows:{bar:'Windows 11 · Taskbar',launcher:'Start',files:'File Explorer',terminal:'Terminal',shot:'Win+Shift+S',termShortcut:'Start → Terminal'},
  macos:{bar:'macOS · Menu Bar',launcher:'Spotlight',files:'Finder',terminal:'Terminal',shot:'⌘+Shift+5',termShortcut:'⌘+Space → Terminal'},
  chromeos:{bar:'ChromeOS · Shelf',launcher:'Launcher',files:'Files',terminal:'Crosh',shot:'Screenshot key',termShortcut:'Ctrl+Alt+T'}
 };
@@ -331,22 +332,30 @@ function desktopView() {
       aria-label="${esc(x.terminal)}"
     >
       <header class="cs-desktop-window__titlebar" data-window-drag>
-        <strong class="cs-desktop-window__title">${esc(x.terminal)}</strong>
+        <strong class="cs-desktop-window__title">${type === 'windows' ? 'Windows PowerShell' : esc(x.terminal)}</strong>
         ${windowControls}
       </header>
       <div class="cs-desktop-window__content">
         <div class="log">
-          student@cybersharks:~$ pwd
-          /home/student
-          ${type === 'chromeos'
-            ? '\nCrosh is a limited ChromeOS shell, not a full Linux terminal.'
-            : ''}
+          ${type === 'windows'
+            ? `PS C:\\Users\\Student> Get-Location
+Path
+----
+C:\\Users\\Student`
+            : type === 'ubuntu'
+              ? `student@cybersharks:~$ pwd
+/home/student`
+              : type === 'macos'
+                ? `student@MacBook ~ % pwd
+/Users/student`
+                : `crosh> help
+Crosh is a limited ChromeOS shell, not a full Linux terminal.`}
         </div>
       </div>
     </section>
   ` : '';
 
-  const launcher = state.launcher ? `
+  const launcher = state.launcher && platform !== 'windows' ? `
     <section class="cs-desktop-launcher" aria-label="${esc(x.launcher)} applications">
       <h3>Applications</h3>
       <div class="cs-desktop-launcher__grid">
@@ -366,9 +375,8 @@ function desktopView() {
     </section>
   ` : '';
 
-  const ubuntuDock = platform === 'ubuntu' ? `
+  const platformDock = platform === 'ubuntu' ? `
     <nav class="cs-ubuntu-dock" aria-label="Ubuntu favorites">
-
       <button
         type="button"
         class="cs-ubuntu-dock__item"
@@ -416,18 +424,82 @@ function desktopView() {
         aria-label="Show Applications"
       >
         <span class="cs-app-icon cs-app-icon--grid" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
         </span>
       </button>
     </nav>
+  ` : platform === 'windows' ? `
+    <footer class="cs-windows-taskbar" aria-label="Windows taskbar">
+      <div class="cs-windows-taskbar__left">
+        <span class="cs-windows-taskbar__weather">
+          <span aria-hidden="true">☀</span>
+          <span><strong>18°C</strong><small>Clear skies</small></span>
+        </span>
+      </div>
+
+      <div class="cs-windows-taskbar__center">
+        <button
+          type="button"
+          class="cs-windows-taskbar__button cs-windows-taskbar__start"
+          data-action="desktop:launcher"
+          aria-label="Start"
+          title="Start"
+        >
+          <span class="cs-windows-start-icon" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="cs-windows-taskbar__search"
+          data-action="desktop:launcher"
+        >
+          <span aria-hidden="true">⌕</span>
+          Search
+        </button>
+
+        <button
+          type="button"
+          class="cs-windows-taskbar__button"
+          data-action="desktop:filemanager"
+          aria-label="File Explorer"
+          title="File Explorer"
+        >
+          <span class="cs-app-icon cs-app-icon--files" aria-hidden="true"></span>
+          ${state.filesOpen ? '<span class="cs-windows-taskbar__running"></span>' : ''}
+        </button>
+
+        <button
+          type="button"
+          class="cs-windows-taskbar__button"
+          data-action="desktop:terminal"
+          aria-label="Terminal"
+          title="Terminal"
+        >
+          <span class="cs-app-icon cs-app-icon--terminal" aria-hidden="true"></span>
+          ${state.terminal ? '<span class="cs-windows-taskbar__running"></span>' : ''}
+        </button>
+
+        <button
+          type="button"
+          class="cs-windows-taskbar__button"
+          data-action="info:settings"
+          aria-label="Settings"
+          title="Settings"
+        >
+          <span class="cs-app-icon cs-app-icon--settings" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="cs-windows-taskbar__right">
+        <span title="Network connected">◖</span>
+        <span title="Volume">◖</span>
+        <span class="cs-windows-taskbar__clock">10:24 AM<br>1/1/2027</span>
+      </div>
+    </footer>
   ` : `
     <footer class="cs-desktop-dock" aria-label="Application dock">
       <button type="button" class="cs-desktop-dock__item" data-action="desktop:launcher" aria-label="${esc(x.launcher)}">◈</button>
@@ -437,38 +509,83 @@ function desktopView() {
     </footer>
   `;
 
+  const platformTopbar = platform === 'windows' ? '' : `
+    <header class="cs-ubuntu-topbar">
+      <div class="cs-ubuntu-topbar__left">
+        <button
+          type="button"
+          class="cs-ubuntu-topbar__activities"
+          data-action="desktop:launcher"
+          aria-label="Activities"
+          title="Activities"
+        >
+          Activities
+        </button>
+        <span class="cs-ubuntu-topbar__app">
+          ${state.filesOpen ? 'Files' : state.terminal ? 'Terminal' : 'Ubuntu Desktop'}
+        </span>
+      </div>
+      <div class="cs-ubuntu-topbar__center">Jan 1 · 10:24</div>
+      <div class="cs-ubuntu-topbar__right">
+        <span aria-label="Network connected">◖</span>
+        <span aria-label="Volume">◖</span>
+        <span aria-label="Power">⏻</span>
+      </div>
+    </header>
+  `;
+
+  const windowsStartMenu = platform === 'windows' && state.launcher ? `
+    <section class="cs-windows-start-menu" aria-label="Start menu">
+      <div class="cs-windows-start-menu__search">
+        <span aria-hidden="true">⌕</span>
+        <span>Search for apps, settings, and documents</span>
+      </div>
+      <div class="cs-windows-start-menu__heading">
+        <strong>Pinned</strong>
+        <span>All apps　›</span>
+      </div>
+      <div class="cs-windows-start-menu__apps">
+        <button type="button" data-action="desktop:filemanager">
+          <span class="cs-app-icon cs-app-icon--files" aria-hidden="true"></span>
+          File Explorer
+        </button>
+        <button type="button" data-action="desktop:terminal">
+          <span class="cs-app-icon cs-app-icon--terminal" aria-hidden="true"></span>
+          PowerShell
+        </button>
+        <button type="button" data-action="info:settings">
+          <span class="cs-app-icon cs-app-icon--settings" aria-hidden="true"></span>
+          Settings
+        </button>
+        <button type="button" data-action="desktop:browser">
+          <span class="cs-app-icon cs-app-icon--browser" aria-hidden="true"></span>
+          Browser
+        </button>
+      </div>
+      <div class="cs-windows-start-menu__footer">
+        <span>Student</span>
+        <button type="button" aria-label="Power options">⏻</button>
+      </div>
+    </section>
+  ` : '';
+
+
   return `
     <div class="cs-desktop" data-platform="${platform}">
       <div class="cs-desktop-shell">
-        <header class="cs-ubuntu-topbar">
-          <div class="cs-ubuntu-topbar__left">
-            <button
-              type="button"
-              class="cs-ubuntu-topbar__activities"
-              data-action="desktop:launcher"
-              aria-label="Activities"
-              title="Activities"
-            >
-              Activities
-            </button>
-            <span class="cs-ubuntu-topbar__app">${state.filesOpen ? 'Files' : state.terminal ? 'Terminal' : 'Ubuntu Desktop'}</span>
-          </div>
-          <div class="cs-ubuntu-topbar__center">Jan 1 · 10:24</div>
-          <div class="cs-ubuntu-topbar__right">
-            <span aria-label="Network connected">◖</span>
-            <span aria-label="Volume">◖</span>
-            <span aria-label="Power">⏻</span>
-          </div>
-        </header>
+        ${platformTopbar}
 
         <div class="cs-desktop-workspace">
-          ${platform === 'ubuntu' ? ubuntuDock : ''}
+          ${platform === 'ubuntu' ? platformDock : ''}
           <div class="cs-desktop-icons" aria-label="Desktop shortcuts">
             ${desktopIcon('<span class="cs-app-icon cs-app-icon--home" aria-hidden="true"></span>', 'Home', 'desktop:filemanager', 'files')}
             ${desktopIcon('<span class="cs-app-icon cs-app-icon--folder" aria-hidden="true"></span>', 'Documents', 'desktop:documents', 'files')}
+            ${platform === 'windows' ? desktopIcon('<span class="cs-app-icon cs-app-icon--browser" aria-hidden="true"></span>', 'Microsoft Edge', 'desktop:browser', 'browser') : ''}
+            ${platform === 'windows' ? desktopIcon('<span class="cs-app-icon cs-app-icon--trash" aria-hidden="true"></span>', 'Recycle Bin', 'info:trash', 'trash') : ''}
           </div>
 
           ${launcher}
+          ${windowsStartMenu}
 
           <div class="cs-desktop-windows">
             ${fileManager}
@@ -476,7 +593,7 @@ function desktopView() {
           </div>
         </div>
 
-        ${platform === 'ubuntu' ? '' : ubuntuDock}
+        ${platform === 'windows' ? platformDock : platform === 'ubuntu' ? '' : platformDock}
       </div>
     </div>
   `;
