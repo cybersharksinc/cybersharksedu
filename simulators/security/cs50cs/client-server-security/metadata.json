@@ -1,0 +1,15 @@
+{
+  "title": "Client vs Server: School Portal",
+  "category": "CS50CS Web Security",
+  "description": "Inspect client state, compare authentication with authorization, and trace access decisions.",
+  "tags": [
+    "CS50CS",
+    "Web Security",
+    "Interactive"
+  ],
+  "courses": [
+    "CS50CS",
+    "Cybersecurity"
+  ],
+  "published": true
+}

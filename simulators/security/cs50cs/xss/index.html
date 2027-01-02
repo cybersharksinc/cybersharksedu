@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="cs-simulator-title" content="XSS: Comment Board">
+  <title>XSS: Comment Board | Cybersharks</title>
+  <link rel="stylesheet" href="../../../../assets/simulators/browser/security-browser.css">
+</head>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">Cybersharks / CS50CS</div>
+      <h1>XSS: Comment Board</h1>
+      <p>Compare markup interpreted as HTML with text-only rendering in a controlled fictional site.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. Objectives verified.</p>
+    </aside>
+    <article>
+      <h2>Investigation workstation</h2>
+      <p class="ai-muted">Fictional, self-contained environment. No real network requests or injected code execute.</p>
+      <div id="workstation" class="cs50-work"></div>
+      <p id="status" class="ai-status" aria-live="polite"></p>
+      <div class="ai-toolbar"><button id="check">Check state</button><button id="reset">Reset lab</button></div>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const marker = '/simulators/';
+      const at = location.pathname.indexOf(marker);
+      const root = at >= 0 ? location.pathname.slice(0, at + 1) : '../../../../';
+      const loader = document.createElement('script');
+      loader.src = root + 'assets/simulators/loader.js';
+      document.head.append(loader);
+    })();
+  </script>
+  <script src="../../../../assets/simulators/browser/security-workspace.js" defer></script>
+  <script src="../../../../assets/simulators/browser/security-browser.js" defer></script>
+  <script src="lab.js" defer></script>
+</body>
+</html>

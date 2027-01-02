@@ -1,0 +1,15 @@
+{
+  "title": "CSRF: Unwanted Request",
+  "category": "CS50CS Web Security",
+  "description": "Trace cookies, intent, CSRF tokens, and server-side request validation.",
+  "tags": [
+    "CS50CS",
+    "Web Security",
+    "Interactive"
+  ],
+  "courses": [
+    "CS50CS",
+    "Cybersecurity"
+  ],
+  "published": true
+}

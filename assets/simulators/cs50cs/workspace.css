@@ -1,0 +1,12 @@
+/* CS50CS-specific workspaces; shared shell is owned by the existing simulator framework. */
+.cs50-work {display:grid;gap:14px}.cs50-card {background:#0b131d;border:1px solid #355069;border-radius:8px;padding:15px;min-width:0}
+.cs50-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cs50-row {display:flex;flex-wrap:wrap;gap:9px;align-items:center}.cs50-work label {display:block;color:#b6c7d6;margin:7px 0}
+.cs50-work input,.cs50-work select,.cs50-work textarea {width:100%;max-width:100%;background:#08111b;border:1px solid #567087;color:#edf7ff;padding:9px;border-radius:5px}
+.cs50-work textarea {min-height:75px}.cs50-code {font:13px/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#050d15;border:1px solid #29475a;padding:12px;border-radius:5px}
+.cs50-note {border-left:3px solid #14d9f4;padding:9px 12px;background:#102435}.cs50-good {border-left-color:#b8ff36}.cs50-bad {border-left-color:#ffbd59}
+.cs50-tab[aria-pressed=true],.cs50-choice[aria-pressed=true] {background:#123d4c;border:2px solid #14d9f4;color:white}
+.cs50-flow {display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.cs50-node {border:1px solid #14d9f4;border-radius:7px;padding:13px;text-align:center;min-width:110px;background:#12303d}.cs50-arrow {color:#b8ff36;font-size:22px}
+.cs50-browser {border:1px solid #53728a;border-radius:8px;overflow:hidden}.cs50-browser-head {padding:9px;background:#1c3144;font:12px ui-monospace,monospace}.cs50-browser-body {padding:14px;background:#f1f5fa;color:#152334}.cs50-browser-body p {color:#25384c}
+.cs50-log {max-height:190px;overflow:auto}.cs50-log p {margin:6px 0;font:12px/1.5 ui-monospace,monospace}
+.cs50-work .cs50-choice {min-width:110px}.cs50-small {font-size:12px;color:#a6bccc}.cs50-pill {display:inline-block;background:#164254;border:1px solid #4a879d;border-radius:4px;padding:3px 8px;margin:3px}

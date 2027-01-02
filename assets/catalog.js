@@ -51,6 +51,19 @@
     return parts[0] === kind ? parts.slice(1, -1) : [];
   };
 
+  // Shared natural ordering: Week 2 precedes Week 10, while unnumbered
+  // resources sort alphabetically. Keep catalog ordering in one place.
+  const resourceCollator = new Intl.Collator('en', {
+    numeric: true,
+    sensitivity: 'base'
+  });
+  const compareLabels = (left, right) => resourceCollator.compare(
+    String(left ?? ''), String(right ?? '')
+  );
+  const compareResources = (left, right) =>
+    compareLabels(left.title || left.name, right.title || right.name) ||
+    compareLabels(left.url, right.url);
+
   const folderPath = item => pathParts(item).join('/');
   const isIndex = item => String(item.url || '').split(/[?#]/)[0].split('/').pop() === 'index.html';
   const hashFor = path => `#${new URLSearchParams({ path })}`;
@@ -107,7 +120,7 @@
         }
       }
 
-      const categories = [...new Set(items.map(item => item.category || 'Uncategorized'))].sort();
+      const categories = [...new Set(items.map(item => item.category || 'Uncategorized'))].sort(compareLabels);
       for (const name of categories) {
         const option = document.createElement('option');
         option.value = name;
@@ -128,6 +141,8 @@
           [item.title, item.description, item.category, folderPath(item), ...(item.tags || []), ...(item.courses || [])]
             .join(' ').toLowerCase().includes(query)
         );
+
+        matching.sort(compareResources);
 
         if (query || selectedCategory) {
           breadcrumbs.innerHTML = `<a href="${escapeHtml(hashFor(scope))}">All ${escapeHtml(sectionTitle)}</a> / Search results`;
@@ -193,7 +208,10 @@
         }
 
         const folderCards = [...childFolders.entries()]
-          .sort(([left], [right]) => left.localeCompare(right))
+          .sort(([left], [right]) => compareLabels(
+            landingPages.get(left)?.title || prettyName(left.split('/').at(-1)),
+            landingPages.get(right)?.title || prettyName(right.split('/').at(-1))
+          ) || compareLabels(left, right))
           .map(([folder, count]) => {
             const landing = landingPages.get(folder);
             const title = landing?.title || prettyName(folder.split('/').at(-1));
@@ -209,7 +227,7 @@
             );
           });
 
-        const fileCards = directFiles.map(item => card(
+        const fileCards = directFiles.sort(compareResources).map(item => card(
           item.title,
           item.description,
           `Open ${noun}`,

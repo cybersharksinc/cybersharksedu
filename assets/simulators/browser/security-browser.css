@@ -1,0 +1,37 @@
+/* Additive CS50CS DevTools extension; does not override site or shared framework styles. */
+@import url('./browser.css');
+.cs-security-browser { margin: 12px 0; }
+.cs-security-browser .cs-browser-tab .cs-security-tab-title { display:block; padding:10px 14px; font-size:12px; }
+.cs-security-tab-add { padding:8px; }
+.cs-security-address { background:#101929; color:#eaf7ff; padding:9px 14px; border-radius:7px; flex:1; font:13px ui-monospace,monospace; overflow-wrap:anywhere; }
+.cs-security-webpage { background:#f7f9fc; color:#19283a; min-height:195px; padding:18px; font:15px/1.5 system-ui,sans-serif; }
+.cs-security-webpage h3 { color:#10233b; margin:0 0 9px; font-size:22px; }
+.cs-security-webpage p { color:#3e526b; }
+.cs-security-webpage button { background:#225aa6; color:white; border:0; border-radius:5px; padding:9px 13px; cursor:pointer; }
+.cs-security-webpage input, .cs-security-webpage textarea { color:#13253d; background:#fff; border:1px solid #8da2b8; padding:8px; border-radius:5px; max-width:100%; }
+.cs-security-webpage .cs-security-pagecard { background:white; padding:14px; border:1px solid #d5dfea; border-radius:9px; margin:10px 0; }
+.cs-security-devtools { background:#101825; color:#e8f2ff; border-top:3px solid #445f85; }
+.cs-security-devtools-head { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; font-size:12px; }
+.cs-security-panel-tabs { display:flex; gap:2px; flex-wrap:wrap; padding:0 8px; border-bottom:1px solid #39475d; }
+.cs-security-panel-tabs button { border:0; background:transparent; color:#cbd8eb; padding:10px; border-bottom:3px solid transparent; cursor:pointer; }
+.cs-security-panel-tabs button[aria-selected="true"] { color:#85e6ff; border-color:#14d9f4; background:#203246; }
+.cs-security-panel { padding:14px; min-height:135px; overflow-x:auto; }
+.cs-security-panel p { color:#cbd8eb; }
+.cs-security-panel button { padding:8px 12px; background:#254765; color:white; border:1px solid #517ba0; border-radius:5px; margin:4px; cursor:pointer; }
+.cs-security-panel button[aria-pressed="true"] { background:#165367; outline:2px solid #14d9f4; }
+.cs-security-panel select, .cs-security-panel input { background:#17283b; color:white; padding:7px; border:1px solid #7892ad; border-radius:4px; }
+.cs-security-code { margin:8px 0; background:#09121d; border:1px solid #35475b; padding:8px; color:#d6f4ff; overflow:auto; font:13px/1.55 ui-monospace,monospace; }
+.cs-security-line { display:flex; white-space:pre; gap:14px; }
+.cs-security-number { color:#7089a6; min-width:2ch; user-select:none; text-align:right; }
+.cs-security-requests { display:grid; gap:7px; }
+.cs-security-request { display:flex; gap:12px; padding:8px; border:1px solid #34465c; border-radius:5px; overflow-wrap:anywhere; }
+.cs-security-request code { white-space:pre-wrap; }
+.cs-security-note { margin:0; padding:10px 14px; background:#182b3b; color:#bdd4e8; font-size:12px; }
+.cs-security-result { padding:10px; margin:10px 0; border-left:4px solid #14d9f4; background:#e6f5fb; color:#16324c; }
+.cs-security-danger { border-color:#dc7757; background:#fff1eb; }
+.cs-security-success { border-color:#3d9d65; background:#e9f8ef; }
+.cs-security-field { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+.cs-security-field label { font-weight:600; }
+.cs-security-field button { white-space:normal; }
+.cs-security-status { color:#f3e5b0; }
+@media(max-width:650px) { .cs-security-webpage { padding:12px; } .cs-security-panel { padding:9px; } .cs-security-panel-tabs button { padding:7px; } }

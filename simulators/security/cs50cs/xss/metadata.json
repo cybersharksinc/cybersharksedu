@@ -1,0 +1,15 @@
+{
+  "title": "XSS: Comment Board",
+  "category": "CS50CS Web Security",
+  "description": "Compare markup interpreted as HTML with text-only rendering in a controlled fictional site.",
+  "tags": [
+    "CS50CS",
+    "Web Security",
+    "Interactive"
+  ],
+  "courses": [
+    "CS50CS",
+    "Cybersecurity"
+  ],
+  "published": true
+}
