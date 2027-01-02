@@ -8,6 +8,8 @@
     <meta name="cs-reference-label" content="Computer Skills Reference">
     <meta name="cs-reference-url" content="resources/references/computer-survival-skills/index.html">
     <meta name="cs-reference-data" content="resources/references/computer-survival-skills/skills.json">
+    <link rel="stylesheet" href="../../../assets/simulators/desktop/desktop.css">
+    <link rel="stylesheet" href="../../../assets/simulators/gui/survival-skills.css">
   </head>
   <body data-cs-engine="survival" data-cs-sim="ubuntu">
     <div id="cs-survival-app"></div>
@@ -16,18 +18,32 @@
       (() => {
         'use strict';
 
-        // Determine the site root regardless of the simulator's folder depth.
+        // Resolve the repository root from the simulator URL.
         const marker = '/simulators/';
         const index = location.pathname.indexOf(marker);
         const sitePath = index >= 0 ? location.pathname.slice(0, index + 1) : '/';
 
-        const loader = document.createElement('script');
-        loader.src = sitePath + 'assets/simulators/loader.js';
-        loader.onerror = () => {
-          document.getElementById('cs-survival-app').textContent =
-            'The simulator framework could not be loaded.';
+        // Load the shared desktop behavior before the simulator framework.
+        const desktopScript = document.createElement('script');
+        desktopScript.src = sitePath + 'assets/simulators/desktop/desktop.js';
+
+        desktopScript.onload = () => {
+          const loader = document.createElement('script');
+          loader.src = sitePath + 'assets/simulators/loader.js';
+          loader.onerror = () => {
+            document.getElementById('cs-survival-app').textContent =
+              'The simulator framework could not be loaded.';
+          };
+
+          document.head.append(loader);
         };
-        document.head.append(loader);
+
+        desktopScript.onerror = () => {
+          document.getElementById('cs-survival-app').textContent =
+            'The desktop environment could not be loaded.';
+        };
+
+        document.head.append(desktopScript);
       })();
     </script>
   </body>

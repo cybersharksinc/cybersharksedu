@@ -207,21 +207,279 @@ const os={
  macos:{bar:'macOS · Menu Bar',launcher:'Spotlight',files:'Finder',terminal:'Terminal',shot:'⌘+Shift+5',termShortcut:'⌘+Space → Terminal'},
  chromeos:{bar:'ChromeOS · Shelf',launcher:'Launcher',files:'Files',terminal:'Crosh',shot:'Screenshot key',termShortcut:'Ctrl+Alt+T'}
 };
-function desktopView(){
- const x=os[type],dir=state.folder,dirs=dir==='Home'?['Documents','Downloads','Pictures']:dir==='Documents'?['CyberTraining'].filter(v=>state.folders.has('Documents/'+v)):[];
- const files=state.files[dir]||[];
- return `<div class="desktop"><div class="topbar"><strong>${esc(x.bar)}</strong><span>● Wi-Fi · 10:24</span></div>
- <div class="controls" style="padding:5px 10px">${button(x.launcher,'desktop:launcher')}${button(x.files,'desktop:filemanager')}${button(x.terminal,'desktop:terminal')}${button('Screenshot ('+x.shot+')','desktop:screenshot')}</div>
- <div class="workspace">
- ${state.launcher?`<div class="overlay"><strong>${esc(x.launcher)} / Apps</strong><div>${button(x.files,'desktop:filemanager')}${button(x.terminal,'desktop:terminal')}${button('Settings','info:settings')}</div></div>`:''}
- ${state.filesOpen?`<div class="window"><div class="window-head"><strong>${esc(x.files)} · ${esc(dir)}</strong>${button('Home','folder:Home')}${button('Documents','desktop:documents')}</div>
- <div class="window-body"><div class="controls">${button('New folder','desktop:mkdir')}${button('Copy','desktop:copyfile')}${button('Paste','desktop:pastefile')}${button('Rename','desktop:rename')}${button('Pictures','folder:Pictures')}${button('Downloads','folder:Downloads')}</div>
- ${dirs.map(d=>`<div class="file-row" data-folder="${esc(dir==='Home'?d:'Documents/'+d)}">📁 <span>${esc(d)}</span></div>`).join('')}
- ${files.map(f=>`<div class="file-row${state.selectedFile===f?' selected':''}" data-file="${esc(f)}">📄 <span>${esc(f)}</span></div>`).join('')}
- ${!dirs.length&&!files.length?'<p style="color:#456">This folder is empty.</p>':''}
- </div></div>`:''}
- ${state.terminal?`<div class="overlay" style="font-family:monospace"><strong>${esc(x.terminal)}</strong><p style="color:#cfe">student@cybersharks:~$ pwd</p><p style="color:#cfe">/home/student</p>${type==='chromeos'?'<p>Crosh is a limited ChromeOS shell, not a full Linux terminal.</p>':''}</div>`:''}
- </div></div>`;
+function desktopView() {
+  const platform = type === 'ubuntu' ? 'ubuntu' : type === 'windows' ? 'windows' : 'generic';
+  const x = os[type];
+  const dir = state.folder;
+  const dirs = dir === 'Home'
+    ? ['Documents', 'Downloads', 'Pictures']
+    : dir === 'Documents'
+      ? ['CyberTraining'].filter(name => state.folders.has('Documents/' + name))
+      : [];
+  const files = state.files[dir] || [];
+
+  const desktopIcon = (glyph, label, action, appId) => `
+    <button
+      type="button"
+      class="cs-desktop-icon"
+      data-action="${esc(action)}"
+      data-desktop-launch="${esc(appId || '')}"
+    >
+      <span class="cs-desktop-icon__glyph" aria-hidden="true">${glyph}</span>
+      <span class="cs-desktop-icon__label">${esc(label)}</span>
+    </button>
+  `;
+
+  const windowControls = `
+    <div class="cs-desktop-window__controls">
+      <button
+        type="button"
+        class="cs-desktop-window__control"
+        data-window-minimize
+        aria-label="Minimize window"
+      >−</button>
+      <button
+        type="button"
+        class="cs-desktop-window__control"
+        data-window-maximize
+        aria-label="Maximize window"
+      >□</button>
+      <button
+        type="button"
+        class="cs-desktop-window__control cs-desktop-window__control--close"
+        data-window-close
+        aria-label="Close window"
+      >×</button>
+    </div>
+  `;
+
+  const fileManager = state.filesOpen ? `
+    <section
+      class="cs-desktop-window is-active"
+      data-desktop-app="files"
+      data-window-id="files"
+      aria-label="${esc(x.files)}"
+    >
+      <header class="cs-desktop-window__titlebar" data-window-drag>
+        <strong class="cs-desktop-window__title">${esc(x.files)} · ${esc(dir)}</strong>
+        ${windowControls}
+      </header>
+
+      <div class="cs-desktop-window__content">
+        <div class="controls">
+          ${button('Home', 'folder:Home')}
+          ${button('Documents', 'desktop:documents')}
+          ${button('New folder', 'desktop:mkdir')}
+          ${button('Copy', 'desktop:copyfile')}
+          ${button('Paste', 'desktop:pastefile')}
+          ${button('Rename', 'desktop:rename')}
+          ${button('Pictures', 'folder:Pictures')}
+          ${button('Downloads', 'folder:Downloads')}
+        </div>
+
+        <div class="cs-file-manager">
+          <nav class="cs-file-manager__sidebar" aria-label="File locations">
+            ${['Home', 'Documents', 'Downloads', 'Pictures'].map(name => `
+              <button
+                type="button"
+                class="cs-file-manager__location${dir === name ? ' is-active' : ''}"
+                data-action="folder:${name}"
+              >
+                <span aria-hidden="true">${name === 'Home' ? '⌂' : '▣'}</span>
+                ${name}
+              </button>
+            `).join('')}
+          </nav>
+
+          <div class="cs-file-manager__items">
+            ${dirs.map(name => `
+              <button
+                type="button"
+                class="file-row"
+                data-folder="${esc(dir === 'Home' ? name : 'Documents/' + name)}"
+              >
+                <span aria-hidden="true">📁</span>
+                <span>${esc(name)}</span>
+              </button>
+            `).join('')}
+
+            ${files.map(name => `
+              <button
+                type="button"
+                class="file-row${state.selectedFile === name ? ' selected' : ''}"
+                data-file="${esc(name)}"
+              >
+                <span aria-hidden="true">📄</span>
+                <span>${esc(name)}</span>
+              </button>
+            `).join('')}
+
+            ${!dirs.length && !files.length
+              ? '<p class="cs-file-manager__empty">This folder is empty.</p>'
+              : ''}
+          </div>
+        </div>
+      </div>
+    </section>
+  ` : '';
+
+  const terminalWindow = state.terminal ? `
+    <section
+      class="cs-desktop-window"
+      data-desktop-app="terminal"
+      data-window-id="terminal"
+      aria-label="${esc(x.terminal)}"
+    >
+      <header class="cs-desktop-window__titlebar" data-window-drag>
+        <strong class="cs-desktop-window__title">${esc(x.terminal)}</strong>
+        ${windowControls}
+      </header>
+      <div class="cs-desktop-window__content">
+        <div class="log">
+          student@cybersharks:~$ pwd
+          /home/student
+          ${type === 'chromeos'
+            ? '\nCrosh is a limited ChromeOS shell, not a full Linux terminal.'
+            : ''}
+        </div>
+      </div>
+    </section>
+  ` : '';
+
+  const launcher = state.launcher ? `
+    <section class="cs-desktop-launcher" aria-label="${esc(x.launcher)} applications">
+      <h3>Applications</h3>
+      <div class="cs-desktop-launcher__grid">
+        <button type="button" data-action="desktop:filemanager">
+          <span class="cs-app-icon cs-app-icon--files" aria-hidden="true"></span>
+          <span>${esc(x.files)}</span>
+        </button>
+        <button type="button" data-action="desktop:terminal">
+          <span class="cs-app-icon cs-app-icon--terminal" aria-hidden="true"></span>
+          <span>${esc(x.terminal)}</span>
+        </button>
+        <button type="button" data-action="info:settings">
+          <span class="cs-app-icon cs-app-icon--settings" aria-hidden="true"></span>
+          <span>Settings</span>
+        </button>
+      </div>
+    </section>
+  ` : '';
+
+  const ubuntuDock = platform === 'ubuntu' ? `
+    <nav class="cs-ubuntu-dock" aria-label="Ubuntu favorites">
+
+      <button
+        type="button"
+        class="cs-ubuntu-dock__item"
+        data-action="desktop:filemanager"
+        title="Files"
+        aria-label="Files"
+      >
+        <span class="cs-app-icon cs-app-icon--files" aria-hidden="true"></span>
+        ${state.filesOpen ? '<span class="cs-ubuntu-dock__running"></span>' : ''}
+      </button>
+      <button
+        type="button"
+        class="cs-ubuntu-dock__item"
+        data-action="desktop:terminal"
+        title="Terminal"
+        aria-label="Terminal"
+      >
+        <span class="cs-app-icon cs-app-icon--terminal" aria-hidden="true"></span>
+        ${state.terminal ? '<span class="cs-ubuntu-dock__running"></span>' : ''}
+      </button>
+      <button
+        type="button"
+        class="cs-ubuntu-dock__item"
+        data-action="info:settings"
+        title="Settings"
+        aria-label="Settings"
+      >
+        <span class="cs-app-icon cs-app-icon--settings" aria-hidden="true"></span>
+      </button>
+      <button
+        type="button"
+        class="cs-ubuntu-dock__item"
+        data-action="info:trash"
+        title="Trash"
+        aria-label="Trash"
+      >
+        <span class="cs-app-icon cs-app-icon--trash" aria-hidden="true"></span>
+      </button>
+      <span class="cs-ubuntu-dock__separator"></span>
+      <button
+        type="button"
+        class="cs-ubuntu-dock__item cs-ubuntu-dock__item--show-applications"
+        data-action="desktop:launcher"
+        title="Show Applications"
+        aria-label="Show Applications"
+      >
+        <span class="cs-app-icon cs-app-icon--grid" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </nav>
+  ` : `
+    <footer class="cs-desktop-dock" aria-label="Application dock">
+      <button type="button" class="cs-desktop-dock__item" data-action="desktop:launcher" aria-label="${esc(x.launcher)}">◈</button>
+      <button type="button" class="cs-desktop-dock__item" data-action="desktop:filemanager" aria-label="${esc(x.files)}">▣</button>
+      <button type="button" class="cs-desktop-dock__item" data-action="desktop:terminal" aria-label="${esc(x.terminal)}">▤</button>
+      <button type="button" class="cs-desktop-dock__item" data-action="desktop:screenshot" aria-label="Screenshot">▧</button>
+    </footer>
+  `;
+
+  return `
+    <div class="cs-desktop" data-platform="${platform}">
+      <div class="cs-desktop-shell">
+        <header class="cs-ubuntu-topbar">
+          <div class="cs-ubuntu-topbar__left">
+            <button
+              type="button"
+              class="cs-ubuntu-topbar__activities"
+              data-action="desktop:launcher"
+              aria-label="Activities"
+              title="Activities"
+            >
+              Activities
+            </button>
+            <span class="cs-ubuntu-topbar__app">${state.filesOpen ? 'Files' : state.terminal ? 'Terminal' : 'Ubuntu Desktop'}</span>
+          </div>
+          <div class="cs-ubuntu-topbar__center">Jan 1 · 10:24</div>
+          <div class="cs-ubuntu-topbar__right">
+            <span aria-label="Network connected">◖</span>
+            <span aria-label="Volume">◖</span>
+            <span aria-label="Power">⏻</span>
+          </div>
+        </header>
+
+        <div class="cs-desktop-workspace">
+          ${platform === 'ubuntu' ? ubuntuDock : ''}
+          <div class="cs-desktop-icons" aria-label="Desktop shortcuts">
+            ${desktopIcon('<span class="cs-app-icon cs-app-icon--home" aria-hidden="true"></span>', 'Home', 'desktop:filemanager', 'files')}
+            ${desktopIcon('<span class="cs-app-icon cs-app-icon--folder" aria-hidden="true"></span>', 'Documents', 'desktop:documents', 'files')}
+          </div>
+
+          ${launcher}
+
+          <div class="cs-desktop-windows">
+            ${fileManager}
+            ${terminalWindow}
+          </div>
+        </div>
+
+        ${platform === 'ubuntu' ? '' : ubuntuDock}
+      </div>
+    </div>
+  `;
 }
 function taskList() {
   return tasks.map((task, index) => {
@@ -270,6 +528,7 @@ function render(){
  ${state.message?`<div class="hint" role="status">${esc(state.message)}</div>`:''}
  <h2 style="margin-top:18px">Activity log</h2><div class="log">${esc(state.history.slice(-8).map(x=>x.action).join('\n')||'No activity yet.')}</div>
  <div class="foot">Keyboard shortcuts may be intercepted by your browser or operating system. Use the corresponding menu or on-screen action when needed.</div></section></div></main>`;
+ window.CybersharksDesktop?.enhance(root);
 }
 function download(name,text,mime='text/plain'){
  const blob=new Blob([text],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);

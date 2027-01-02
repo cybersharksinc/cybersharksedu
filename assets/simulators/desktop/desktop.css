@@ -1,0 +1,366 @@
+/*
+ * Cybersharks Shared Desktop Environment
+ *
+ * Shared desktop shell and window presentation.
+ * Platform-specific differences are selected with data-platform.
+ */
+
+.cs-desktop {
+  --desktop-ink: #edf4ff;
+  --desktop-muted: #a9bacb;
+  --desktop-panel: #182635;
+  --desktop-border: #526579;
+  --desktop-accent: #58e7ff;
+  --desktop-taskbar: #111923;
+
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #43566c;
+  border-radius: 9px;
+  background: #111923;
+  color: var(--desktop-ink);
+  font: 13px/1.45 Inter, system-ui, sans-serif;
+  isolation: isolate;
+}
+
+.cs-desktop *,
+.cs-desktop *::before,
+.cs-desktop *::after {
+  box-sizing: border-box;
+}
+
+.cs-desktop button {
+  font: inherit;
+}
+
+.cs-desktop button:focus-visible {
+  outline: 2px solid var(--desktop-accent);
+  outline-offset: 2px;
+}
+
+.cs-desktop-shell {
+  display: grid;
+  grid-template-rows: 38px minmax(440px, 1fr) 52px;
+  min-height: 540px;
+}
+
+.cs-desktop-topbar {
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 15px;
+  background: #171e29;
+  color: #f4f7fb;
+  border-bottom: 1px solid #ffffff16;
+  font-size: 12px;
+}
+
+.cs-desktop-topbar__left,
+.cs-desktop-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.cs-desktop-topbar__activities {
+  font-weight: 700;
+}
+
+.cs-desktop-topbar__status {
+  color: #c0ccd8;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-desktop-workspace {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 77% 30%, #d36b4b 0, #9d4162 23%, transparent 57%),
+    radial-gradient(ellipse at 20% 88%, #3e2b66 0, transparent 48%),
+    linear-gradient(135deg, #281d43, #502d55 52%, #1c2942);
+}
+
+.cs-desktop[data-platform="windows"] .cs-desktop-workspace {
+  background:
+    radial-gradient(ellipse at 70% 48%, #2878bd 0, #164a7e 31%, transparent 68%),
+    linear-gradient(135deg, #071e3a, #102d53);
+}
+
+.cs-desktop[data-platform="generic"] .cs-desktop-workspace {
+  background:
+    radial-gradient(ellipse at 80% 18%, #4a3476 0, transparent 44%),
+    radial-gradient(ellipse at 15% 90%, #07516a 0, transparent 48%),
+    linear-gradient(135deg, #102b40, #151c32);
+}
+
+.cs-desktop-icons {
+  position: absolute;
+  z-index: 1;
+  top: 17px;
+  left: 15px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(5, min-content);
+  gap: 10px;
+}
+
+.cs-desktop-icon {
+  display: grid;
+  width: 82px;
+  min-height: 78px;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  padding: 7px 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #ffffff;
+  cursor: default;
+  text-align: center;
+  text-shadow: 0 1px 4px #000b;
+}
+
+.cs-desktop-icon:hover,
+.cs-desktop-icon.is-selected {
+  border-color: #b9e8ff99;
+  background: #5ba6d53b;
+}
+
+.cs-desktop-icon__glyph {
+  font-size: 29px;
+  line-height: 1.1;
+}
+
+.cs-desktop-icon__label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+
+.cs-desktop-windows {
+  position: absolute;
+  z-index: 3;
+  inset: 20px 24px 20px 118px;
+  pointer-events: none;
+}
+
+.cs-desktop-window {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: flex;
+  width: min(760px, calc(100% - 36px));
+  max-height: calc(100% - 36px);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #8797a7;
+  border-radius: 9px;
+  background: #f5f7fa;
+  color: #1d2935;
+  box-shadow: 0 18px 48px #0009;
+  pointer-events: auto;
+}
+
+.cs-desktop-window[hidden] {
+  display: none;
+}
+
+.cs-desktop-window.is-active {
+  outline: 1px solid #8eeaff88;
+}
+
+.cs-desktop-window.is-maximized {
+  inset: 0 !important;
+  width: 100%;
+  max-height: 100%;
+  border-radius: 0;
+}
+
+.cs-desktop-window__titlebar {
+  display: flex;
+  min-height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 8px 5px 13px;
+  border-bottom: 1px solid #c7d0d9;
+  background: linear-gradient(#f7f9fb, #e4eaf0);
+  color: #263443;
+  cursor: grab;
+  user-select: none;
+}
+
+.cs-desktop-window__titlebar:active {
+  cursor: grabbing;
+}
+
+.cs-desktop-window__title {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-desktop-window__controls {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.cs-desktop-window__control {
+  display: grid;
+  width: 27px;
+  height: 25px;
+  place-items: center;
+  border: 1px solid #bdc8d2;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #253444;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.cs-desktop-window__control:hover {
+  background: #dceaf4;
+}
+
+.cs-desktop-window__control--close:hover {
+  border-color: #c64c58;
+  background: #c64c58;
+  color: #ffffff;
+}
+
+.cs-desktop-window__content {
+  min-height: 0;
+  overflow: auto;
+  padding: 15px;
+  background: #f8fafc;
+  color: #1d2935;
+}
+
+.cs-desktop-dock {
+  z-index: 20;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-top: 1px solid #ffffff20;
+  background: #151b27eF;
+  backdrop-filter: blur(12px);
+}
+
+.cs-desktop-dock__item {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: #ffffff12;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 21px;
+}
+
+.cs-desktop-dock__item:hover,
+.cs-desktop-dock__item.is-active {
+  border-color: #ffffff55;
+  background: #ffffff28;
+}
+
+.cs-desktop-taskbar {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.cs-desktop-taskbar__item {
+  max-width: 180px;
+  overflow: hidden;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: #ffffff14;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-desktop-taskbar__item.is-active {
+  border-color: #7bdfff;
+  background: #ffffff25;
+}
+
+.cs-desktop-notification {
+  position: absolute;
+  z-index: 30;
+  right: 14px;
+  bottom: 62px;
+  max-width: min(340px, calc(100% - 28px));
+  padding: 11px 14px;
+  border: 1px solid #526579;
+  border-left: 3px solid #58e7ff;
+  border-radius: 6px;
+  background: #142333;
+  color: #edf4ff;
+  box-shadow: 0 8px 24px #0008;
+  font-size: 12px;
+}
+
+.cs-desktop-notification--warning {
+  border-left-color: #ffbd59;
+}
+
+.cs-desktop-notification--danger {
+  border-left-color: #ff657a;
+}
+
+@media (max-width: 760px) {
+  .cs-desktop-shell {
+    grid-template-rows: 36px minmax(480px, 1fr) 48px;
+  }
+
+  .cs-desktop-workspace {
+    min-height: 480px;
+  }
+
+  .cs-desktop-icons {
+    top: 8px;
+    left: 7px;
+    gap: 5px;
+  }
+
+  .cs-desktop-icon {
+    width: 65px;
+    min-height: 67px;
+  }
+
+  .cs-desktop-icon__glyph {
+    font-size: 24px;
+  }
+
+  .cs-desktop-windows {
+    inset: 10px 8px 10px 83px;
+  }
+
+  .cs-desktop-window {
+    width: calc(100% - 12px);
+  }
+
+  .cs-desktop-window__content {
+    padding: 10px;
+  }
+}

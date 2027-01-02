@@ -1,30 +1,808 @@
+/*
+ * Computer Survival Skills
+ *
+ * Scenario and instructional styling.
+ * Shared desktop shell styling is provided by assets/simulators/desktop/desktop.css.
+ */
 
-:root{color-scheme:dark;--bg:#080b12;--panel:#111c2b;--panel2:#17283b;--ink:#edf4ff;--muted:#9fb2c6;--cyan:#58e7ff;--purple:#9b6dff;--lime:#b7ff45;--line:#35485f}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#452c6b44,transparent 45%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-main{max-width:1280px;margin:auto;padding:22px 20px 60px}.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:.15em;font:600 12px monospace}
-h1{font-size:clamp(28px,4vw,46px);line-height:1.1;margin:8px 0}h2{font-size:18px;margin:0 0 12px}p{color:var(--muted)}
-.layout{display:grid;grid-template-columns:minmax(245px,310px) minmax(0,1fr);gap:18px;margin-top:20px}.panel{border:1px solid var(--line);background:#101927;border-radius:7px;padding:18px;min-width:0}
-label{display:block;font-size:13px;margin:8px 0 4px;color:#c4d5e6}input,textarea{background:#091522;border:1px solid #4b6179;color:var(--ink);border-radius:5px;padding:9px;width:100%}
-button.action,.btn{border:1px solid #45667d;background:#1a3045;color:var(--ink);padding:8px 11px;border-radius:5px;margin:2px;display:inline-flex;align-items:center;gap:5px}
-button.action:hover,.btn:hover{border-color:var(--cyan)}button.primary{background:#4a3187;border-color:#9871ef}
-button:disabled{opacity:.45;cursor:not-allowed}.hint{background:#1b2d40;border-left:3px solid var(--cyan);padding:9px;margin:8px 0;color:#d3e2ee}
-.task{padding:12px 0;border-bottom:1px solid #27384a}.task .mark{color:#92a7b9;margin-right:8px}.task.done .mark{color:var(--lime)}.task.done{color:#d7f7df}.task small{display:block;color:#91a8bc;margin-left:25px}
-.controls{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.desktop{border:1px solid #3a5067;background:#122438;border-radius:8px;min-height:340px;overflow:hidden;position:relative}
-.topbar{background:#202e43;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:13px}
-.workspace{padding:15px;min-height:270px;background:linear-gradient(135deg,#102c40,#172037 60%,#2b2250)}
-.window{background:#e9eef6;color:#1b2734;border-radius:8px;box-shadow:0 15px 40px #0007;overflow:hidden;max-width:750px;margin:auto}
-.window-head{display:flex;justify-content:space-between;align-items:center;background:#d3dce8;padding:8px 12px;color:#192536;gap:8px}
-.window-body{padding:14px;min-height:200px}.window button{color:#162b40;background:#f6f9fc;border:1px solid #9bafc3;padding:6px 9px;border-radius:5px}
-.window button:hover{background:#c9e5f6}.window input,.window textarea{background:white;color:#172233;border:1px solid #9bb0c4}
-.file-row{display:flex;align-items:center;gap:8px;border:1px solid transparent;padding:8px;border-radius:5px;cursor:pointer}
-.file-row:hover,.file-row.selected{background:#d5e9fa;border-color:#84b3d5}.file-row span{flex:1}.file-row button{font-size:12px}
-.menu{display:flex;flex-wrap:wrap;gap:5px;padding:6px;background:#d8e3ee;border-bottom:1px solid #b2c3d2}.menu button{background:transparent;border:0}
-.menu-popup{background:white;color:#15283a;border:1px solid #9caec0;padding:8px;display:flex;gap:5px;flex-wrap:wrap}
-.context{border:1px dashed #7da1bc;background:#eff6fc;padding:10px;margin:10px 0}
-.pill{display:inline-block;font:12px monospace;padding:3px 7px;border:1px solid #4d6781;border-radius:3px;color:#a5dff3}
-.log{background:#08131f;border:1px solid #2d4b61;padding:10px;max-height:140px;overflow:auto;color:#b9d7e7;font:12px/1.6 monospace;white-space:pre-wrap}
-kbd{border:1px solid #8da0b4;padding:2px 5px;border-radius:4px;background:#dce5ef;color:#213244}
-.notice{color:#b5e7f3;font-size:13px}.overlay{background:#0c1c2bdc;border:1px solid var(--cyan);padding:14px;margin:12px 0;border-radius:6px}
-.status{color:var(--lime);font:13px monospace}.small{font-size:12px}.foot{margin-top:12px;color:#9fb2c6}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.workspace{padding:8px}.panel{padding:12px}}
+:root {
+  color-scheme: dark;
+  --bg: #080b12;
+  --panel: #111c2b;
+  --panel-2: #17283b;
+  --ink: #edf4ff;
+  --muted: #9fb2c6;
+  --cyan: #58e7ff;
+  --purple: #9b6dff;
+  --lime: #b7ff45;
+  --line: #35485f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 80% 0, #452c6b44, transparent 45%),
+    var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, Arial, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+main {
+  max-width: 1280px;
+  margin: auto;
+  padding: 22px 20px 60px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font: 600 12px monospace;
+}
+
+h1 {
+  margin: 8px 0;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.1;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+p {
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(245px, 310px) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #101927;
+}
+
+label {
+  display: block;
+  margin: 8px 0 4px;
+  color: #c4d5e6;
+  font-size: 13px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #4b6179;
+  border-radius: 5px;
+  background: #091522;
+  color: var(--ink);
+}
+
+button.action,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 2px;
+  padding: 8px 11px;
+  border: 1px solid #45667d;
+  border-radius: 5px;
+  background: #1a3045;
+  color: var(--ink);
+}
+
+button.action:hover,
+.btn:hover {
+  border-color: var(--cyan);
+}
+
+button.primary {
+  border-color: #9871ef;
+  background: #4a3187;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin: 8px 0;
+  padding: 9px;
+  border-left: 3px solid var(--cyan);
+  background: #1b2d40;
+  color: #d3e2ee;
+}
+
+.task {
+  padding: 12px 0;
+  border-bottom: 1px solid #27384a;
+}
+
+.task .mark {
+  margin-right: 8px;
+  color: #92a7b9;
+}
+
+.task.done .mark {
+  color: var(--lime);
+}
+
+.task.done {
+  color: #d7f7df;
+}
+
+.task small {
+  display: block;
+  margin-left: 25px;
+  color: #91a8bc;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 12px 0;
+}
+
+.notice {
+  color: #b5e7f3;
+  font-size: 13px;
+}
+
+.status {
+  color: var(--lime);
+  font: 13px monospace;
+}
+
+.small {
+  font-size: 12px;
+}
+
+.foot {
+  margin-top: 12px;
+  color: #9fb2c6;
+}
+
+.log {
+  max-height: 140px;
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid #2d4b61;
+  background: #08131f;
+  color: #b9d7e7;
+  font: 12px/1.6 monospace;
+  white-space: pre-wrap;
+}
+
+.cs-file-manager {
+  display: grid;
+  min-height: 220px;
+  grid-template-columns: 155px minmax(0, 1fr);
+  border: 1px solid #d3dbe3;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.cs-file-manager__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px;
+  border-right: 1px solid #d9e0e7;
+  background: #eef2f6;
+}
+
+.cs-file-manager__location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #273746;
+  cursor: pointer;
+  text-align: left;
+  font-size: 12px;
+}
+
+.cs-file-manager__location:hover,
+.cs-file-manager__location.is-active {
+  background: #d8e8f5;
+}
+
+.cs-file-manager__items {
+  min-width: 0;
+  padding: 10px;
+}
+
+.cs-file-manager__empty {
+  color: #66788a;
+  font-size: 12px;
+}
+
+.file-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #233447;
+  cursor: pointer;
+  text-align: left;
+}
+
+.file-row:hover,
+.file-row.selected {
+  border-color: #84b3d5;
+  background: #d5e9fa;
+}
+
+.file-row span:last-child {
+  flex: 1;
+}
+
+.cs-desktop-launcher {
+  position: absolute;
+  z-index: 8;
+  top: 55px;
+  left: 50%;
+  width: min(420px, calc(100% - 24px));
+  padding: 18px;
+  transform: translateX(-50%);
+  border: 1px solid #8ca0b5;
+  border-radius: 10px;
+  background: #182536f2;
+  color: #f2f6fb;
+  box-shadow: 0 18px 40px #0008;
+  backdrop-filter: blur(16px);
+}
+
+.cs-desktop-launcher h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+.cs-desktop-launcher__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cs-desktop-launcher__grid button {
+  padding: 12px;
+  border: 1px solid #52677d;
+  border-radius: 6px;
+  background: #26394e;
+  color: #ffffff;
+  text-align: left;
+}
+
+.cs-desktop-launcher__grid button:hover {
+  border-color: var(--cyan);
+  background: #304a63;
+}
+
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .cs-file-manager {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  .cs-file-manager__sidebar {
+    padding: 5px;
+  }
+}
+
+
+/*
+ * Desktop layout integration safeguards.
+ *
+ * The site-wide stylesheet contains generic main, section, and article rules.
+ * The simulated desktop must not inherit page-container sizing or padding.
+ */
+
+.cs-desktop {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.cs-desktop-shell {
+  width: 100%;
+  min-width: 0;
+  min-height: 620px;
+}
+
+.cs-desktop-workspace {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 520px;
+  margin: 0;
+  padding: 0;
+}
+
+.cs-desktop-workspace main,
+.cs-desktop main,
+.cs-desktop section,
+.cs-desktop article {
+  max-width: none;
+}
+
+.cs-desktop .cs-desktop-windows {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+
+.cs-desktop-window {
+  min-width: min(520px, calc(100% - 24px));
+}
+
+.cs-desktop-window__content {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .cs-desktop-shell {
+    min-height: 620px;
+  }
+
+  .cs-desktop-workspace {
+    min-height: 520px;
+  }
+
+  .cs-desktop-window {
+    min-width: 0;
+  }
+}
+
+
+/*
+ * Ubuntu GNOME shell refinements.
+ * The GNOME Activities control stays at the top-left; the Ubuntu dock
+ * runs vertically along the left edge of the workspace.
+ */
+
+.cs-desktop[data-platform="ubuntu"] .cs-desktop-shell {
+  grid-template-rows: 32px minmax(480px, 1fr);
+  min-height: 620px;
+}
+
+.cs-desktop[data-platform="ubuntu"] .cs-desktop-workspace {
+  min-height: 588px;
+  padding: 0 0 0 62px;
+}
+
+.cs-ubuntu-topbar {
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  background: #24202b;
+  color: #f6f2f8;
+  font-size: 12px;
+}
+
+.cs-ubuntu-topbar__left,
+.cs-ubuntu-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cs-ubuntu-topbar__right {
+  justify-content: flex-end;
+  color: #e6e0e9;
+}
+
+.cs-ubuntu-topbar__activities {
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cs-ubuntu-topbar__activities:hover,
+.cs-ubuntu-topbar__activities:focus-visible {
+  background: #ffffff20;
+}
+
+.cs-ubuntu-topbar__app,
+.cs-ubuntu-topbar__center {
+  color: #e7e0eb;
+  font-size: 11px;
+}
+
+.cs-ubuntu-dock {
+  position: absolute;
+  z-index: 15;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  width: 62px;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 7px;
+  border-right: 1px solid #ffffff1c;
+  background: #201c29eF;
+  backdrop-filter: blur(12px);
+}
+
+.cs-ubuntu-dock__item {
+  position: relative;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #ffffff12;
+  cursor: pointer;
+}
+
+.cs-ubuntu-dock__item:hover,
+.cs-ubuntu-dock__item:focus-visible {
+  border-color: #ffffff55;
+  background: #ffffff25;
+}
+
+.cs-ubuntu-dock__item--activities {
+  margin-bottom: 4px;
+}
+
+.cs-ubuntu-dock__running {
+  position: absolute;
+  top: 12px;
+  right: -5px;
+  width: 3px;
+  height: 20px;
+  border-radius: 3px;
+  background: #ffffff;
+}
+
+.cs-ubuntu-dock__separator {
+  width: 34px;
+  height: 1px;
+  margin: 3px 0;
+  background: #ffffff40;
+}
+
+.cs-desktop[data-platform="ubuntu"] .cs-desktop-icons {
+  top: 18px;
+  left: 76px;
+  grid-auto-flow: row;
+  grid-template-rows: none;
+  grid-auto-rows: min-content;
+}
+
+.cs-desktop[data-platform="ubuntu"] .cs-desktop-windows {
+  inset: 18px 20px 18px 175px;
+}
+
+.cs-desktop[data-platform="ubuntu"] .cs-desktop-window {
+  top: 12px;
+  left: 12px;
+  width: min(850px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+}
+
+.cs-app-icon {
+  position: relative;
+  display: inline-block;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+}
+
+.cs-app-icon--files::before {
+  position: absolute;
+  top: 6px;
+  left: 2px;
+  width: 23px;
+  height: 16px;
+  border: 1px solid #d5a94f;
+  border-radius: 3px;
+  background: linear-gradient(#f7d77d, #d89a35);
+  content: "";
+}
+
+.cs-app-icon--files::after {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  width: 10px;
+  height: 6px;
+  border: 1px solid #d5a94f;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: #f6d276;
+  content: "";
+}
+
+.cs-app-icon--folder::before {
+  position: absolute;
+  top: 7px;
+  left: 2px;
+  width: 23px;
+  height: 15px;
+  border: 1px solid #9ab4c8;
+  border-radius: 3px;
+  background: linear-gradient(#d7e4ed, #8da8ba);
+  content: "";
+}
+
+.cs-app-icon--home::before {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  transform: rotate(45deg);
+  border: 1px solid #d6e5f2;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #f5f8fb, #8ba5ba);
+  content: "";
+}
+
+.cs-app-icon--home::after {
+  position: absolute;
+  top: 14px;
+  left: 10px;
+  width: 9px;
+  height: 10px;
+  border: 1px solid #60798e;
+  background: #e9f1f7;
+  content: "";
+}
+
+.cs-app-icon--terminal::before {
+  position: absolute;
+  inset: 2px;
+  border: 1px solid #8da3b5;
+  border-radius: 5px;
+  background: #263544;
+  content: "›_";
+  color: #a9f3c2;
+  font: 700 15px/23px monospace;
+  text-align: center;
+}
+
+.cs-app-icon--settings::before {
+  position: absolute;
+  inset: 3px;
+  border: 4px dotted #c7d1dc;
+  border-radius: 50%;
+  background: #758697;
+  content: "";
+}
+
+.cs-app-icon--grid::before {
+  position: absolute;
+  inset: 4px;
+  background:
+    linear-gradient(#f5f5f5 0 0) 0 0 / 7px 7px,
+    linear-gradient(#f5f5f5 0 0) 100% 0 / 7px 7px,
+    linear-gradient(#f5f5f5 0 0) 0 100% / 7px 7px,
+    linear-gradient(#f5f5f5 0 0) 100% 100% / 7px 7px;
+  background-repeat: no-repeat;
+}
+
+.cs-app-icon--trash::before {
+  position: absolute;
+  top: 7px;
+  left: 6px;
+  width: 15px;
+  height: 17px;
+  border: 1px solid #d2dce5;
+  border-radius: 2px 2px 5px 5px;
+  background: linear-gradient(#eef3f7, #8b9cac);
+  content: "";
+}
+
+.cs-app-icon--trash::after {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  width: 17px;
+  height: 3px;
+  border-radius: 2px;
+  background: #d7e1e9;
+  content: "";
+}
+
+.cs-desktop-launcher__grid button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 760px) {
+  .cs-desktop[data-platform="ubuntu"] .cs-desktop-workspace {
+    min-height: 588px;
+    padding-left: 54px;
+  }
+
+  .cs-ubuntu-dock {
+    width: 54px;
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+
+  .cs-ubuntu-dock__item {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cs-desktop[data-platform="ubuntu"] .cs-desktop-icons {
+    left: 60px;
+  }
+
+  .cs-desktop[data-platform="ubuntu"] .cs-desktop-windows {
+    inset: 12px 8px 12px 132px;
+  }
+
+  .cs-ubuntu-topbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .cs-ubuntu-topbar__center {
+    display: none;
+  }
+}
+
+
+
+
+/*
+ * Ubuntu Show Applications dock icon.
+ * GNOME uses a nine-dot grid for the application overview control.
+ */
+
+.cs-ubuntu-dock__item--show-applications {
+  margin-top: auto;
+  margin-bottom: 3px;
+}
+
+.cs-app-icon--grid {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  grid-template-columns: repeat(3, 5px);
+  grid-template-rows: repeat(3, 5px);
+  align-content: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.cs-app-icon--grid span {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: #f7f4fa;
+  box-shadow: 0 1px 2px #0006;
+}
+
+.cs-ubuntu-dock__item--show-applications:hover .cs-app-icon--grid span {
+  background: #ffffff;
+}
+
+
+
+
+/*
+ * Ubuntu GNOME dock layout.
+ *
+ * Favorite applications and Trash stay grouped at the top.
+ * The flexible spacer pushes the separator and Show Applications control
+ * to the bottom of the full-height dock.
+ */
+
+.cs-desktop[data-platform="ubuntu"] .cs-desktop-workspace {
+  position: relative;
+  height: 588px;
+  min-height: 588px;
+}
+
+.cs-desktop[data-platform="ubuntu"] .cs-ubuntu-dock {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  width: 62px;
+  height: 100%;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 12px 7px;
+  box-sizing: border-box;
+}
+
+.cs-desktop[data-platform="ubuntu"] .cs-ubuntu-dock__separator {
+  flex: 0 0 1px;
+  margin: auto 0 0;
+}
+
+.cs-desktop[data-platform="ubuntu"] .cs-ubuntu-dock__item--show-applications {
+  flex: 0 0 44px;
+  order: 10;
+  margin: 0 0 3px;
+}
+
+@media (max-width: 760px) {
+  .cs-desktop[data-platform="ubuntu"] .cs-desktop-workspace {
+    height: 588px;
+    min-height: 588px;
+  }
+
+  .cs-desktop[data-platform="ubuntu"] .cs-ubuntu-dock {
+    width: 54px;
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+
+  .cs-desktop[data-platform="ubuntu"] .cs-ubuntu-dock__item--show-applications {
+    flex-basis: 40px;
+  }
+}
