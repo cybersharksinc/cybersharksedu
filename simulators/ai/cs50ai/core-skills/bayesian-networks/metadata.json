@@ -1,0 +1,7 @@
+{
+  "title": "Probability and Bayesian Networks",
+  "description": "Work with a small causal Bayesian network. Set evidence, enumerate joint cases, and calculate how evidence changes a hypothesis probability.",
+  "category": "CS50AI Core Skills",
+  "engine": "ai",
+  "path": "simulators/ai/cs50ai/core-skills/bayesian-networks/index.html"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Constraint Satisfaction Workshop",
+  "description": "Solve a scheduling problem by assigning variables to domains, checking constraints, and using backtracking when a choice creates a conflict.",
+  "category": "CS50AI Core Skills",
+  "engine": "ai",
+  "path": "simulators/ai/cs50ai/core-skills/constraint-satisfaction/index.html"
+}

@@ -1,0 +1,449 @@
+{
+  "id": "cs50ai-knowledge",
+  "version": "2.0.0",
+  "title": "CS50AI: Knowledge",
+  "category": "CS50AI",
+  "tags": [
+    "CS50AI",
+    "Computer Science",
+    "knowledge"
+  ],
+  "warmup": {
+    "id": "warmup",
+    "title": "Opening prediction: Knowledge",
+    "prompt": "An IT technician must infer which services are affected by an outage without guessing. Which approach is most defensible?",
+    "choices": [
+      "A conclusion is guaranteed only if it is true in every model satisfying the premises",
+      "Any plausible conclusion is logically entailed",
+      "A single true example proves a general rule",
+      "If Q is true, P must be true whenever P implies Q"
+    ],
+    "code": [],
+    "explanation": "Compare your initial prediction with the precise models, assumptions and worked examples in the lesson."
+  },
+  "slides": [
+    {
+      "type": "diagram",
+      "title": "The problem we are trying to solve",
+      "body": "An IT technician must infer which services are affected by an outage without guessing.",
+      "steps": [
+        {
+          "title": "Question",
+          "detail": "Identify the exact outcome the system must produce."
+        },
+        {
+          "title": "Representation",
+          "detail": "Decide what information is available and what assumptions it makes."
+        },
+        {
+          "title": "Method",
+          "detail": "Use a precise algorithm and inspect intermediate results."
+        },
+        {
+          "title": "Verification",
+          "detail": "Test the result on new examples and explain its limitations."
+        }
+      ],
+      "note": "We will return to this scenario throughout the lesson.",
+      "layout": "auto",
+      "id": "knowledge-01",
+      "eyebrow": "SCENARIO"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Propositions have definite truth values",
+      "body": "A proposition is a statement that can be true or false. Let P mean “the database is offline” and Q mean “customer records cannot be retrieved.” Logical symbols represent statements, not vague feelings.",
+      "cards": [
+        {
+          "term": "AND (∧)",
+          "definition": "Both true",
+          "example": "P = database offline; Q = records unavailable. P ∧ Q requires both to be true; P ∨ Q requires at least one."
+        },
+        {
+          "term": "OR (∨)",
+          "definition": "At least one true",
+          "example": "P = database offline; Q = records unavailable. P ∧ Q requires both to be true; P ∨ Q requires at least one."
+        }
+      ],
+      "layout": "two-column",
+      "id": "knowledge-02",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Propositions have definite truth values",
+      "body": "P = database offline; Q = records unavailable. P ∧ Q requires both to be true; P ∨ Q requires at least one.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "A proposition is a statement that can be true or false."
+        },
+        {
+          "title": "AND (∧)",
+          "detail": "Both true"
+        },
+        {
+          "title": "OR (∨)",
+          "detail": "At least one true"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "knowledge-03",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Implication is a rule, not its reverse",
+      "body": "P → Q means whenever P is true, Q must be true. If P is false, the rule alone does not establish Q. From Q alone you cannot infer P; another cause might explain Q.",
+      "cards": [
+        {
+          "term": "Valid",
+          "definition": "P and P → Q imply Q",
+          "example": "Database offline → records unavailable. Records unavailable does not prove database offline: an API failure is another possibility."
+        },
+        {
+          "term": "Invalid",
+          "definition": "Q does not imply P",
+          "example": "Database offline → records unavailable. Records unavailable does not prove database offline: an API failure is another possibility."
+        }
+      ],
+      "layout": "two-column",
+      "id": "knowledge-04",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Implication is a rule, not its reverse",
+      "body": "Database offline → records unavailable. Records unavailable does not prove database offline: an API failure is another possibility.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "P → Q means whenever P is true, Q must be true."
+        },
+        {
+          "title": "Valid",
+          "detail": "P and P → Q imply Q"
+        },
+        {
+          "title": "Invalid",
+          "detail": "Q does not imply P"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "knowledge-05",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "A knowledge base collects constraints",
+      "body": "A knowledge base (KB) is a set of sentences assumed true. A model assigns truth values to propositions. A model satisfies the KB if every sentence is true under that assignment.",
+      "cards": [
+        {
+          "term": "Knowledge base",
+          "definition": "Rules and observed facts",
+          "example": "KB: P; P → Q. Models satisfying both premises must set P=true and Q=true."
+        },
+        {
+          "term": "Model",
+          "definition": "A complete truth assignment",
+          "example": "KB: P; P → Q. Models satisfying both premises must set P=true and Q=true."
+        }
+      ],
+      "layout": "two-column",
+      "id": "knowledge-06",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: A knowledge base collects constraints",
+      "body": "KB: P; P → Q. Models satisfying both premises must set P=true and Q=true.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "A knowledge base (KB) is a set of sentences assumed true."
+        },
+        {
+          "title": "Knowledge base",
+          "detail": "Rules and observed facts"
+        },
+        {
+          "title": "Model",
+          "detail": "A complete truth assignment"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "knowledge-07",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: apply the method",
+      "body": "KB contains P and P → Q. Which conclusion is guaranteed?",
+      "choices": [
+        "Q",
+        "¬Q",
+        "¬P",
+        "P ↔ Q"
+      ],
+      "answer": 0,
+      "feedback": "Modus ponens derives Q from P and P → Q.",
+      "id": "knowledge-08",
+      "eyebrow": "CHECK / APPLICATION"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Entailment is stronger than plausibility",
+      "body": "KB entails Q, written KB ⊨ Q, when every model satisfying KB also makes Q true. To disprove entailment, find one countermodel satisfying KB but making Q false.",
+      "cards": [
+        {
+          "term": "Entailed",
+          "definition": "No satisfying countermodel",
+          "example": "KB contains P → Q but not P. The assignment P=false, Q=false satisfies the rule and makes Q false, so Q is not entailed."
+        },
+        {
+          "term": "Not entailed",
+          "definition": "At least one countermodel",
+          "example": "KB contains P → Q but not P. The assignment P=false, Q=false satisfies the rule and makes Q false, so Q is not entailed."
+        }
+      ],
+      "layout": "two-column",
+      "id": "knowledge-09",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Entailment is stronger than plausibility",
+      "body": "KB contains P → Q but not P. The assignment P=false, Q=false satisfies the rule and makes Q false, so Q is not entailed.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "KB entails Q, written KB ⊨ Q, when every model satisfying KB also makes Q true."
+        },
+        {
+          "title": "Entailed",
+          "detail": "No satisfying countermodel"
+        },
+        {
+          "title": "Not entailed",
+          "detail": "At least one countermodel"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "knowledge-10",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Inference rules let us derive consequences",
+      "body": "Modus ponens takes P and P → Q and concludes Q. Resolution works on clauses, often after converting sentences into conjunctive normal form (CNF): an AND of OR-clauses.",
+      "cards": [
+        {
+          "term": "Modus ponens",
+          "definition": "P, P → Q, therefore Q",
+          "example": "Clauses (P ∨ R) and (¬P ∨ Q) can resolve on P to give (R ∨ Q)."
+        },
+        {
+          "term": "Resolution",
+          "definition": "Eliminate complementary literals",
+          "example": "Clauses (P ∨ R) and (¬P ∨ Q) can resolve on P to give (R ∨ Q)."
+        }
+      ],
+      "layout": "two-column",
+      "id": "knowledge-11",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Inference rules let us derive consequences",
+      "body": "Clauses (P ∨ R) and (¬P ∨ Q) can resolve on P to give (R ∨ Q).",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Modus ponens takes P and P → Q and concludes Q."
+        },
+        {
+          "title": "Modus ponens",
+          "detail": "P, P → Q, therefore Q"
+        },
+        {
+          "title": "Resolution",
+          "detail": "Eliminate complementary literals"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "knowledge-12",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "First-order logic talks about objects",
+      "body": "Propositional logic treats whole sentences as symbols. First-order logic adds predicates, variables and quantifiers: ∀ means every object, ∃ means at least one object.",
+      "cards": [
+        {
+          "term": "Universal (∀)",
+          "definition": "Every object",
+          "example": "∀x (Server(x) → Monitored(x)) says every server is monitored. ∃x Server(x) says at least one server exists."
+        },
+        {
+          "term": "Existential (∃)",
+          "definition": "At least one object",
+          "example": "∀x (Server(x) → Monitored(x)) says every server is monitored. ∃x Server(x) says at least one server exists."
+        }
+      ],
+      "layout": "two-column",
+      "id": "knowledge-13",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: First-order logic talks about objects",
+      "body": "∀x (Server(x) → Monitored(x)) says every server is monitored. ∃x Server(x) says at least one server exists.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Propositional logic treats whole sentences as symbols."
+        },
+        {
+          "title": "Universal (∀)",
+          "detail": "Every object"
+        },
+        {
+          "title": "Existential (∃)",
+          "detail": "At least one object"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "knowledge-14",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "diagram",
+      "title": "Troubleshooting inference",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "Observed",
+          "detail": "Database is offline (P)"
+        },
+        {
+          "title": "Rule",
+          "detail": "P → records unavailable (Q)"
+        },
+        {
+          "title": "Conclusion",
+          "detail": "Q follows by modus ponens"
+        }
+      ],
+      "note": "Do not reverse the arrow: records unavailable alone cannot prove the database is offline.",
+      "layout": "auto",
+      "id": "knowledge-15",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "diagram",
+      "title": "Countermodel test",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "Premise",
+          "detail": "P → Q"
+        },
+        {
+          "title": "Assignment",
+          "detail": "P=false, Q=false"
+        },
+        {
+          "title": "Result",
+          "detail": "Premise true, query Q false"
+        }
+      ],
+      "note": "A single satisfying countermodel proves the query is not entailed.",
+      "layout": "auto",
+      "id": "knowledge-16",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "code",
+      "title": "Model checking idea",
+      "body": "Read the Python example and connect each line to the concept and worked example. This is a technique demonstration, not a project-set solution.",
+      "code": [
+        "for p in (False, True):",
+        "    for q in (False, True):",
+        "        implication = (not p) or q",
+        "        kb = implication  # only P -> Q",
+        "        if kb and not q:",
+        "            print(\"Countermodel:\", p, q)"
+      ],
+      "note": "A countermodel must satisfy the entire KB and falsify the query. This small example illustrates the method.",
+      "id": "knowledge-17",
+      "eyebrow": "PYTHON / UNDER THE HOOD"
+    },
+    {
+      "type": "evidence",
+      "title": "Analyze claims, not just answers",
+      "body": "Before revealing each explanation, decide whether the claim follows from the evidence. Identify the missing assumption or calculation.",
+      "claims": [
+        {
+          "title": "Case 1",
+          "claim": "The website is down, therefore the database is down.",
+          "context": "This reverses the implication. Website failure can have many causes; the premises do not entail database failure."
+        },
+        {
+          "title": "Case 2",
+          "claim": "Every monitored server is patched; Server A is monitored.",
+          "context": "If the universal rule is established, Server A is patched by applying it to that object."
+        }
+      ],
+      "layout": "two-column",
+      "id": "knowledge-18",
+      "eyebrow": "CHECK / ANALYSIS"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: calculate or diagnose",
+      "body": "KB contains only P → Q. Which assignment disproves entailment of Q?",
+      "choices": [
+        "P=true, Q=true",
+        "P=false, Q=false",
+        "P=true, Q=false",
+        "P=false, Q=true"
+      ],
+      "answer": 1,
+      "feedback": "When P is false, the implication is true even if Q is false; that is a countermodel.",
+      "id": "knowledge-19",
+      "eyebrow": "CHECK / REASONING"
+    },
+    {
+      "type": "opinion",
+      "title": "Transfer challenge: defend a decision",
+      "body": "Given three service-dependency rules and two observations, identify a guaranteed conclusion and construct a countermodel for one tempting but unsupported conclusion.",
+      "choices": [
+        "I can justify a method with evidence",
+        "I need to test my assumptions",
+        "I need another worked example"
+      ],
+      "followup": "Explain your reasoning and name a test or counterexample that could challenge your conclusion.",
+      "responsePrompt": "Write your explanation or question. Do not just name the algorithm.",
+      "id": "knowledge-20",
+      "eyebrow": "CHECK / SYNTHESIS"
+    }
+  ],
+  "completion": {
+    "summary": "You have practiced the mechanisms and reasoning behind knowledge. Use the official lecture and the independent Cybersharks simulator to practice before the CS50AI project.",
+    "related": [
+      {
+        "title": "Official CS50AI course",
+        "description": "Lectures and project specifications",
+        "url": "https://cs50.harvard.edu/ai/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {}
+  }
+}

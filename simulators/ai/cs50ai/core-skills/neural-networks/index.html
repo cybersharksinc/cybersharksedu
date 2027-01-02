@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cs-simulator-title" content="Neural Network Workshop">
+  <title>Neural Network Workshop | Cybersharks</title>
+  <link rel="stylesheet" href="../../../../assets/simulators/ai/cs50ai-labs.css">
+</head>
+<body data-cs-engine="ai">
+  <main class="ai-layout">
+    <aside>
+      <div class="ai-eyebrow">CS50AI</div>
+      <h1>Neural Network Workshop</h1>
+      <p>Build and train a tiny neural network. Adjust weights and biases, calculate neuron activations, inspect loss, and make a gradient update.</p>
+      <div class="progress"><div id="bar"></div></div>
+      <small id="progress"></small>
+      <h2>Mission checklist</h2>
+      <div id="tasks"></div>
+      <p id="success" class="success" hidden>✓ Mission complete. All objectives verified.</p>
+    </aside>
+    <article>
+      <div id="workspace" class="cs-lab" aria-live="polite"></div>
+      <div class="ai-toolbar"><button id="check" type="button">Check state</button><button id="reset" type="button">Reset lab</button></div>
+    </article>
+  </main>
+  <script>
+    (() => { const marker='/simulators/'; const at=location.pathname.indexOf(marker); const root=at>=0?location.pathname.slice(0,at+1):'../../../../'; const s=document.createElement('script'); s.src=root+'assets/simulators/loader.js'; document.head.append(s); })();
+  </script>
+  <script src="lab.js"></script>
+</body>
+</html>

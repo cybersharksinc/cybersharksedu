@@ -1,0 +1,500 @@
+{
+  "id": "cs50ai-language",
+  "version": "2.0.0",
+  "title": "CS50AI: Language",
+  "category": "CS50AI",
+  "tags": [
+    "CS50AI",
+    "Computer Science",
+    "language"
+  ],
+  "warmup": {
+    "id": "warmup",
+    "title": "Opening prediction: Language",
+    "prompt": "Build a system that reads support tickets and identifies the most likely issue category. Which approach is most defensible?",
+    "choices": [
+      "Words must be segmented and represented before many NLP algorithms can operate",
+      "Bigrams always repeat the same word twice",
+      "A parser only counts words",
+      "Every tokenizer divides text in the same way"
+    ],
+    "code": [],
+    "explanation": "Compare your initial prediction with the precise models, assumptions and worked examples in the lesson."
+  },
+  "slides": [
+    {
+      "type": "diagram",
+      "title": "The problem we are trying to solve",
+      "body": "Build a system that reads support tickets and identifies the most likely issue category.",
+      "steps": [
+        {
+          "title": "Question",
+          "detail": "Identify the exact outcome the system must produce."
+        },
+        {
+          "title": "Representation",
+          "detail": "Decide what information is available and what assumptions it makes."
+        },
+        {
+          "title": "Method",
+          "detail": "Use a precise algorithm and inspect intermediate results."
+        },
+        {
+          "title": "Verification",
+          "detail": "Test the result on new examples and explain its limitations."
+        }
+      ],
+      "note": "We will return to this scenario throughout the lesson.",
+      "layout": "auto",
+      "id": "language-01",
+      "eyebrow": "SCENARIO"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Tokenization defines the units",
+      "body": "A token can be a word, punctuation mark, subword or special structural marker depending on the tokenizer. The representation determines what later algorithms can count or compare.",
+      "cards": [
+        {
+          "term": "Word token",
+          "definition": "Whole word unit",
+          "example": "“The model learns.” → [the, model, learns, .] for a simple word-and-punctuation tokenizer. A subword tokenizer may split differently."
+        },
+        {
+          "term": "Subword token",
+          "definition": "Part of a word",
+          "example": "“The model learns.” → [the, model, learns, .] for a simple word-and-punctuation tokenizer. A subword tokenizer may split differently."
+        }
+      ],
+      "layout": "two-column",
+      "id": "language-02",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Tokenization defines the units",
+      "body": "“The model learns.” → [the, model, learns, .] for a simple word-and-punctuation tokenizer. A subword tokenizer may split differently.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "A token can be a word, punctuation mark, subword or special structural marker depending on the tokenizer."
+        },
+        {
+          "title": "Word token",
+          "detail": "Whole word unit"
+        },
+        {
+          "title": "Subword token",
+          "detail": "Part of a word"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "language-03",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "N-grams preserve local sequence",
+      "body": "An n-gram is a contiguous sequence of n tokens. Unigrams contain one token; bigrams contain adjacent pairs. N tokens produce N−1 overlapping bigrams when N≥2.",
+      "cards": [
+        {
+          "term": "Unigram",
+          "definition": "One token",
+          "example": "Tokens [the, model, learns, .] → bigrams [the model], [model learns], [learns .]. Each adjacent pair overlaps with the next."
+        },
+        {
+          "term": "Bigram",
+          "definition": "Two adjacent tokens",
+          "example": "Tokens [the, model, learns, .] → bigrams [the model], [model learns], [learns .]. Each adjacent pair overlaps with the next."
+        }
+      ],
+      "layout": "two-column",
+      "id": "language-04",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: N-grams preserve local sequence",
+      "body": "Tokens [the, model, learns, .] → bigrams [the model], [model learns], [learns .]. Each adjacent pair overlaps with the next.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "An n-gram is a contiguous sequence of n tokens."
+        },
+        {
+          "title": "Unigram",
+          "detail": "One token"
+        },
+        {
+          "title": "Bigram",
+          "detail": "Two adjacent tokens"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "language-05",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Markov models predict from context",
+      "body": "An n-gram language model estimates the next token from the preceding n−1 tokens. It can generate plausible local sequences without understanding the meaning of a complete sentence.",
+      "cards": [
+        {
+          "term": "Context",
+          "definition": "Previous tokens",
+          "example": "After “network”, a tiny training corpus might give P(error|network)=0.6 and P(device|network)=0.4."
+        },
+        {
+          "term": "Next-token distribution",
+          "definition": "Estimated alternatives",
+          "example": "After “network”, a tiny training corpus might give P(error|network)=0.6 and P(device|network)=0.4."
+        }
+      ],
+      "layout": "two-column",
+      "id": "language-06",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Markov models predict from context",
+      "body": "After “network”, a tiny training corpus might give P(error|network)=0.6 and P(device|network)=0.4.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "An n-gram language model estimates the next token from the preceding n−1 tokens."
+        },
+        {
+          "title": "Context",
+          "detail": "Previous tokens"
+        },
+        {
+          "title": "Next-token distribution",
+          "detail": "Estimated alternatives"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "language-07",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: apply the method",
+      "body": "Tokens are [the, model, learns, .]. Which is a valid bigram?",
+      "choices": [
+        "model + model",
+        "the + learns",
+        "model + learns",
+        "learns + the"
+      ],
+      "answer": 2,
+      "feedback": "The two tokens must be adjacent in the original order.",
+      "id": "language-08",
+      "eyebrow": "CHECK / APPLICATION"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Bag-of-words loses order",
+      "body": "Bag-of-words counts terms but usually discards their positions. It can help classify topics but cannot distinguish every meaning that depends on word order.",
+      "cards": [
+        {
+          "term": "Count vector",
+          "definition": "Term frequencies",
+          "example": "“dog bites person” and “person bites dog” have the same bag-of-words counts, yet mean different things."
+        },
+        {
+          "term": "Lost information",
+          "definition": "Sequence and syntax",
+          "example": "“dog bites person” and “person bites dog” have the same bag-of-words counts, yet mean different things."
+        }
+      ],
+      "layout": "two-column",
+      "id": "language-09",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Bag-of-words loses order",
+      "body": "“dog bites person” and “person bites dog” have the same bag-of-words counts, yet mean different things.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Bag-of-words counts terms but usually discards their positions."
+        },
+        {
+          "title": "Count vector",
+          "detail": "Term frequencies"
+        },
+        {
+          "title": "Lost information",
+          "detail": "Sequence and syntax"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "language-10",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "TF-IDF emphasizes informative terms",
+      "body": "Term frequency (TF) measures occurrence within a document. Inverse document frequency (IDF) downweights words appearing in many documents. TF-IDF can highlight terms that distinguish a ticket from others.",
+      "cards": [
+        {
+          "term": "TF",
+          "definition": "Frequency in document",
+          "example": "“the” occurs in nearly every ticket; “certificate” occurs in a smaller subset. The latter can carry more discriminative weight."
+        },
+        {
+          "term": "IDF",
+          "definition": "Rarity across documents",
+          "example": "“the” occurs in nearly every ticket; “certificate” occurs in a smaller subset. The latter can carry more discriminative weight."
+        }
+      ],
+      "layout": "two-column",
+      "id": "language-11",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: TF-IDF emphasizes informative terms",
+      "body": "“the” occurs in nearly every ticket; “certificate” occurs in a smaller subset. The latter can carry more discriminative weight.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Term frequency (TF) measures occurrence within a document."
+        },
+        {
+          "title": "TF",
+          "detail": "Frequency in document"
+        },
+        {
+          "title": "IDF",
+          "detail": "Rarity across documents"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "language-12",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Grammars and parsing analyze structure",
+      "body": "A context-free grammar defines rules such as S → NP VP. Parsing determines whether a sentence can be built using the grammar and what structure it has. Syntax trees can help identify noun phrases.",
+      "cards": [
+        {
+          "term": "Grammar rule",
+          "definition": "Allowed production",
+          "example": "“the server failed” → S [NP the server] [VP failed]. “server the failed” does not fit the same simple grammar."
+        },
+        {
+          "term": "Parse tree",
+          "definition": "Derived structure",
+          "example": "“the server failed” → S [NP the server] [VP failed]. “server the failed” does not fit the same simple grammar."
+        }
+      ],
+      "layout": "two-column",
+      "id": "language-13",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Grammars and parsing analyze structure",
+      "body": "“the server failed” → S [NP the server] [VP failed]. “server the failed” does not fit the same simple grammar.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "A context-free grammar defines rules such as S → NP VP."
+        },
+        {
+          "title": "Grammar rule",
+          "detail": "Allowed production"
+        },
+        {
+          "title": "Parse tree",
+          "detail": "Derived structure"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "language-14",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Attention relates tokens across context",
+      "body": "Transformers use attention to weight relationships among token representations. Positional information is necessary because word order matters. Modern language models can also receive role or message-boundary tokens not visible in the user’s text.",
+      "cards": [
+        {
+          "term": "Attention",
+          "definition": "Context-dependent relationships",
+          "example": "“The server failed because it overheated.” Attention may connect “it” with “server”; a tokenizer may also include system/user/assistant delimiters."
+        },
+        {
+          "term": "Structural tokens",
+          "definition": "Message boundaries and roles",
+          "example": "“The server failed because it overheated.” Attention may connect “it” with “server”; a tokenizer may also include system/user/assistant delimiters."
+        }
+      ],
+      "layout": "two-column",
+      "id": "language-15",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Attention relates tokens across context",
+      "body": "“The server failed because it overheated.” Attention may connect “it” with “server”; a tokenizer may also include system/user/assistant delimiters.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Transformers use attention to weight relationships among token representations."
+        },
+        {
+          "title": "Attention",
+          "detail": "Context-dependent relationships"
+        },
+        {
+          "title": "Structural tokens",
+          "detail": "Message boundaries and roles"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "language-16",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "diagram",
+      "title": "Tokenization and bigrams",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "Text",
+          "detail": "The model learns."
+        },
+        {
+          "title": "Tokens",
+          "detail": "the | model | learns | ."
+        },
+        {
+          "title": "Bigrams",
+          "detail": "the+model | model+learns | learns+."
+        },
+        {
+          "title": "Count",
+          "detail": "4 tokens → 3 bigrams"
+        }
+      ],
+      "note": "A bigram is two neighboring tokens, never a word concatenated with itself unless the input actually repeats it.",
+      "layout": "auto",
+      "id": "language-17",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "diagram",
+      "title": "Parsing a support ticket",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "Input",
+          "detail": "the server failed"
+        },
+        {
+          "title": "NP",
+          "detail": "the server"
+        },
+        {
+          "title": "VP",
+          "detail": "failed"
+        },
+        {
+          "title": "S",
+          "detail": "NP + VP"
+        }
+      ],
+      "note": "A parse tree represents grammatical structure; a word-count model cannot express that structure.",
+      "layout": "auto",
+      "id": "language-18",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "code",
+      "title": "Create overlapping bigrams",
+      "body": "Read the Python example and connect each line to the concept and worked example. This is a technique demonstration, not a project-set solution.",
+      "code": [
+        "import re",
+        "text = \"The model learns.\"",
+        "tokens = re.findall(r\"\\w+|[^\\w\\s]\", text.lower())",
+        "bigrams = list(zip(tokens, tokens[1:]))",
+        "print(tokens)",
+        "print(bigrams)"
+      ],
+      "note": "zip pairs each token with its immediate successor. A tokenizer used by an LLM may split text differently.",
+      "id": "language-19",
+      "eyebrow": "PYTHON / UNDER THE HOOD"
+    },
+    {
+      "type": "evidence",
+      "title": "Analyze claims, not just answers",
+      "body": "Before revealing each explanation, decide whether the claim follows from the evidence. Identify the missing assumption or calculation.",
+      "claims": [
+        {
+          "title": "Case 1",
+          "claim": "A word-and-punctuation tokenizer always matches a commercial LLM tokenizer.",
+          "context": "Tokenizers differ: many use subwords and structural tokens, so token counts can vary."
+        },
+        {
+          "title": "Case 2",
+          "claim": "A support ticket containing “certificate” may receive higher TF-IDF weight for that term than for “the”.",
+          "context": "A relatively rare term can carry more weight than a ubiquitous term, depending on document statistics."
+        }
+      ],
+      "layout": "two-column",
+      "id": "language-20",
+      "eyebrow": "CHECK / ANALYSIS"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: calculate or diagnose",
+      "body": "Which representation loses the difference between “dog bites person” and “person bites dog”?",
+      "choices": [
+        "Parse tree",
+        "Bag-of-words",
+        "Ordered bigrams",
+        "Positional embeddings"
+      ],
+      "answer": 1,
+      "feedback": "Bag-of-words typically retains term counts but not their order.",
+      "id": "language-21",
+      "eyebrow": "CHECK / REASONING"
+    },
+    {
+      "type": "opinion",
+      "title": "Transfer challenge: defend a decision",
+      "body": "Compare how bag-of-words, bigrams and parsing represent the same sentence. Identify one piece of information each retains or loses.",
+      "choices": [
+        "I can justify a method with evidence",
+        "I need to test my assumptions",
+        "I need another worked example"
+      ],
+      "followup": "Explain your reasoning and name a test or counterexample that could challenge your conclusion.",
+      "responsePrompt": "Write your explanation or question. Do not just name the algorithm.",
+      "id": "language-22",
+      "eyebrow": "CHECK / SYNTHESIS"
+    }
+  ],
+  "completion": {
+    "summary": "You have practiced the mechanisms and reasoning behind language. Use the official lecture and the independent Cybersharks simulator to practice before the CS50AI project.",
+    "related": [
+      {
+        "title": "Official CS50AI course",
+        "description": "Lectures and project specifications",
+        "url": "https://cs50.harvard.edu/ai/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {}
+  }
+}

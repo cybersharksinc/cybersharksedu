@@ -1,0 +1,453 @@
+{
+  "id": "cs50ai-optimization",
+  "version": "2.0.0",
+  "title": "CS50AI: Optimization",
+  "category": "CS50AI",
+  "tags": [
+    "CS50AI",
+    "Computer Science",
+    "optimization"
+  ],
+  "warmup": {
+    "id": "warmup",
+    "title": "Opening prediction: Optimization",
+    "prompt": "Schedule exams without assigning two courses with shared students to the same time slot. Which approach is most defensible?",
+    "choices": [
+      "Choose a random schedule and stop",
+      "Define variables, domains and constraints before assigning slots",
+      "Schedule the largest class first without checking conflicts",
+      "Assign every exam to the earliest slot"
+    ],
+    "code": [],
+    "explanation": "Compare your initial prediction with the precise models, assumptions and worked examples in the lesson."
+  },
+  "slides": [
+    {
+      "type": "diagram",
+      "title": "The problem we are trying to solve",
+      "body": "Schedule exams without assigning two courses with shared students to the same time slot.",
+      "steps": [
+        {
+          "title": "Question",
+          "detail": "Identify the exact outcome the system must produce."
+        },
+        {
+          "title": "Representation",
+          "detail": "Decide what information is available and what assumptions it makes."
+        },
+        {
+          "title": "Method",
+          "detail": "Use a precise algorithm and inspect intermediate results."
+        },
+        {
+          "title": "Verification",
+          "detail": "Test the result on new examples and explain its limitations."
+        }
+      ],
+      "note": "We will return to this scenario throughout the lesson.",
+      "layout": "auto",
+      "id": "optimization-01",
+      "eyebrow": "SCENARIO"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Optimization asks for the best feasible solution",
+      "body": "An objective function scores solutions. Constraints specify which solutions are allowed. A schedule can be feasible but not ideal: it avoids conflicts yet uses more time slots than necessary.",
+      "cards": [
+        {
+          "term": "Feasible",
+          "definition": "Satisfies every constraint",
+          "example": "Objective: minimize total slots. Constraint: Exams A and B cannot overlap if students take both."
+        },
+        {
+          "term": "Optimal",
+          "definition": "Best objective among feasible solutions",
+          "example": "Objective: minimize total slots. Constraint: Exams A and B cannot overlap if students take both."
+        }
+      ],
+      "layout": "two-column",
+      "id": "optimization-02",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Optimization asks for the best feasible solution",
+      "body": "Objective: minimize total slots. Constraint: Exams A and B cannot overlap if students take both.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "An objective function scores solutions."
+        },
+        {
+          "title": "Feasible",
+          "detail": "Satisfies every constraint"
+        },
+        {
+          "title": "Optimal",
+          "detail": "Best objective among feasible solutions"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "optimization-03",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Hill climbing can get stuck",
+      "body": "Local search changes the current solution to a neighboring solution. Hill climbing selects a better neighbor but can stop at a local maximum or plateau. A restart can escape by beginning elsewhere.",
+      "cards": [
+        {
+          "term": "Neighbor",
+          "definition": "One small change",
+          "example": "A schedule using 5 slots has neighbors using 4 or 6. Hill climbing selects 4, but may get stuck even if a 3-slot solution exists elsewhere."
+        },
+        {
+          "term": "Local optimum",
+          "definition": "No improving neighbor",
+          "example": "A schedule using 5 slots has neighbors using 4 or 6. Hill climbing selects 4, but may get stuck even if a 3-slot solution exists elsewhere."
+        }
+      ],
+      "layout": "two-column",
+      "id": "optimization-04",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Hill climbing can get stuck",
+      "body": "A schedule using 5 slots has neighbors using 4 or 6. Hill climbing selects 4, but may get stuck even if a 3-slot solution exists elsewhere.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Local search changes the current solution to a neighboring solution."
+        },
+        {
+          "title": "Neighbor",
+          "detail": "One small change"
+        },
+        {
+          "title": "Local optimum",
+          "detail": "No improving neighbor"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "optimization-05",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Simulated annealing sometimes accepts worse moves",
+      "body": "Annealing allows some worse moves early to escape local optima. As temperature decreases, such moves become less likely. This trades short-term improvement for broader exploration.",
+      "cards": [
+        {
+          "term": "High temperature",
+          "definition": "Explore more freely",
+          "example": "At high temperature, an extra-conflict schedule might be accepted temporarily; at low temperature it is rarely accepted."
+        },
+        {
+          "term": "Low temperature",
+          "definition": "Favor improvements",
+          "example": "At high temperature, an extra-conflict schedule might be accepted temporarily; at low temperature it is rarely accepted."
+        }
+      ],
+      "layout": "two-column",
+      "id": "optimization-06",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Simulated annealing sometimes accepts worse moves",
+      "body": "At high temperature, an extra-conflict schedule might be accepted temporarily; at low temperature it is rarely accepted.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Annealing allows some worse moves early to escape local optima."
+        },
+        {
+          "title": "High temperature",
+          "detail": "Explore more freely"
+        },
+        {
+          "title": "Low temperature",
+          "detail": "Favor improvements"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "optimization-07",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: apply the method",
+      "body": "A=Morning and B=Morning, but A and B share students. What is violated?",
+      "choices": [
+        "The objective function",
+        "A domain",
+        "A constraint",
+        "The search frontier"
+      ],
+      "answer": 2,
+      "feedback": "The A≠B constraint is broken by assigning the same slot.",
+      "id": "optimization-08",
+      "eyebrow": "CHECK / APPLICATION"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Constraint satisfaction models assignments",
+      "body": "A CSP has variables, domains and constraints. Each exam is a variable; its domain is available time slots; constraints disallow conflicts. The solver must assign each variable one allowed value.",
+      "cards": [
+        {
+          "term": "Variable",
+          "definition": "Exam to schedule",
+          "example": "A, B, C each have domain {Morning, Afternoon}. Constraints: A≠B and B≠C. A=Morning, B=Afternoon, C=Morning works."
+        },
+        {
+          "term": "Domain",
+          "definition": "Allowed time slots",
+          "example": "A, B, C each have domain {Morning, Afternoon}. Constraints: A≠B and B≠C. A=Morning, B=Afternoon, C=Morning works."
+        }
+      ],
+      "layout": "two-column",
+      "id": "optimization-09",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Constraint satisfaction models assignments",
+      "body": "A, B, C each have domain {Morning, Afternoon}. Constraints: A≠B and B≠C. A=Morning, B=Afternoon, C=Morning works.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "A CSP has variables, domains and constraints."
+        },
+        {
+          "title": "Variable",
+          "detail": "Exam to schedule"
+        },
+        {
+          "title": "Domain",
+          "detail": "Allowed time slots"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "optimization-10",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Backtracking reverses bad choices",
+      "body": "Backtracking assigns values one at a time, checks constraints, and undoes assignments that cannot lead to a solution. Forward checking removes values from neighbors after each assignment.",
+      "cards": [
+        {
+          "term": "Backtrack",
+          "definition": "Undo failed branch",
+          "example": "Set A=Morning. Then B cannot be Morning, so B=Afternoon. C cannot be Afternoon, leaving Morning."
+        },
+        {
+          "term": "Forward check",
+          "definition": "Prune neighbor domains",
+          "example": "Set A=Morning. Then B cannot be Morning, so B=Afternoon. C cannot be Afternoon, leaving Morning."
+        }
+      ],
+      "layout": "two-column",
+      "id": "optimization-11",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Backtracking reverses bad choices",
+      "body": "Set A=Morning. Then B cannot be Morning, so B=Afternoon. C cannot be Afternoon, leaving Morning.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Backtracking assigns values one at a time, checks constraints, and undoes assignments that cannot lead to a solution."
+        },
+        {
+          "title": "Backtrack",
+          "detail": "Undo failed branch"
+        },
+        {
+          "title": "Forward check",
+          "detail": "Prune neighbor domains"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "optimization-12",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Linear programming has linear relationships",
+      "body": "Linear programming optimizes a linear objective subject to linear equality/inequality constraints. It suits continuous decisions like allocating hours or resources; integer requirements need additional modeling.",
+      "cards": [
+        {
+          "term": "Objective",
+          "definition": "3x + 2y",
+          "example": "Maximize 3x+2y subject to x+y≤10 and x,y≥0. The coefficients represent value per unit."
+        },
+        {
+          "term": "Constraint",
+          "definition": "x + y ≤ 10",
+          "example": "Maximize 3x+2y subject to x+y≤10 and x,y≥0. The coefficients represent value per unit."
+        }
+      ],
+      "layout": "two-column",
+      "id": "optimization-13",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Linear programming has linear relationships",
+      "body": "Maximize 3x+2y subject to x+y≤10 and x,y≥0. The coefficients represent value per unit.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Linear programming optimizes a linear objective subject to linear equality/inequality constraints."
+        },
+        {
+          "title": "Objective",
+          "detail": "3x + 2y"
+        },
+        {
+          "title": "Constraint",
+          "detail": "x + y ≤ 10"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "optimization-14",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "diagram",
+      "title": "Scheduling with forward checking",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "Initial",
+          "detail": "A,B,C each: Morning or Afternoon"
+        },
+        {
+          "title": "Assign A",
+          "detail": "A = Morning"
+        },
+        {
+          "title": "Prune B",
+          "detail": "B cannot be Morning"
+        },
+        {
+          "title": "Assign B",
+          "detail": "B = Afternoon; C must be Morning"
+        }
+      ],
+      "note": "The domain reduction is the reasoning, not a button that simply announces “valid.”",
+      "layout": "auto",
+      "id": "optimization-15",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "diagram",
+      "title": "Local versus global optimum",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "Current",
+          "detail": "Cost 12"
+        },
+        {
+          "title": "Neighbor",
+          "detail": "Cost 10"
+        },
+        {
+          "title": "Other region",
+          "detail": "Cost 7"
+        }
+      ],
+      "note": "Hill climbing can reach 10 and stop if all its immediate neighbors are worse, even when 7 exists elsewhere.",
+      "layout": "auto",
+      "id": "optimization-16",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "code",
+      "title": "Constraint checking",
+      "body": "Read the Python example and connect each line to the concept and worked example. This is a technique demonstration, not a project-set solution.",
+      "code": [
+        "def valid(assignment):",
+        "    for left, right in [(\"A\", \"B\"), (\"B\", \"C\")]:",
+        "        if left in assignment and right in assignment:",
+        "            if assignment[left] == assignment[right]:",
+        "                return False",
+        "    return True"
+      ],
+      "note": "This is a small generic CSP checker. Backtracking uses it to reject conflicting partial assignments.",
+      "id": "optimization-17",
+      "eyebrow": "PYTHON / UNDER THE HOOD"
+    },
+    {
+      "type": "evidence",
+      "title": "Analyze claims, not just answers",
+      "body": "Before revealing each explanation, decide whether the claim follows from the evidence. Identify the missing assumption or calculation.",
+      "claims": [
+        {
+          "title": "Case 1",
+          "claim": "The first conflict-free schedule uses 5 slots, so it must be optimal.",
+          "context": "Feasibility does not prove optimality; another valid schedule may use fewer slots."
+        },
+        {
+          "title": "Case 2",
+          "claim": "After A=Morning, B has domain {Afternoon} because A≠B.",
+          "context": "This is forward checking: remove values incompatible with the current assignment."
+        }
+      ],
+      "layout": "two-column",
+      "id": "optimization-18",
+      "eyebrow": "CHECK / ANALYSIS"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: calculate or diagnose",
+      "body": "Why might simulated annealing accept a worse move?",
+      "choices": [
+        "To explore beyond local optima",
+        "To guarantee every move improves",
+        "To avoid using an objective function",
+        "To remove the need for constraints"
+      ],
+      "answer": 0,
+      "feedback": "Occasional worse moves can escape a local optimum.",
+      "id": "optimization-19",
+      "eyebrow": "CHECK / REASONING"
+    },
+    {
+      "type": "opinion",
+      "title": "Transfer challenge: defend a decision",
+      "body": "Construct a three-exam schedule with two slots and explain a domain reduction that would happen after your first assignment.",
+      "choices": [
+        "I can justify a method with evidence",
+        "I need to test my assumptions",
+        "I need another worked example"
+      ],
+      "followup": "Explain your reasoning and name a test or counterexample that could challenge your conclusion.",
+      "responsePrompt": "Write your explanation or question. Do not just name the algorithm.",
+      "id": "optimization-20",
+      "eyebrow": "CHECK / SYNTHESIS"
+    }
+  ],
+  "completion": {
+    "summary": "You have practiced the mechanisms and reasoning behind optimization. Use the official lecture and the independent Cybersharks simulator to practice before the CS50AI project.",
+    "related": [
+      {
+        "title": "Official CS50AI course",
+        "description": "Lectures and project specifications",
+        "url": "https://cs50.harvard.edu/ai/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {}
+  }
+}

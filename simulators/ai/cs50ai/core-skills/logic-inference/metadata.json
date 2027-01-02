@@ -1,0 +1,7 @@
+{
+  "title": "Logic and Inference Lab",
+  "description": "Build a knowledge base, test truth assignments, and determine whether a conclusion follows in every model that satisfies the premises.",
+  "category": "CS50AI Core Skills",
+  "engine": "ai",
+  "path": "simulators/ai/cs50ai/core-skills/logic-inference/index.html"
+}

@@ -1,0 +1,9 @@
+{
+  "title": "CS50AI: Neural Networks",
+  "description": "Build a small model that decides whether an email needs a phishing review.",
+  "category": "CS50AI",
+  "tags": [
+    "CS50AI",
+    "neural-networks"
+  ]
+}

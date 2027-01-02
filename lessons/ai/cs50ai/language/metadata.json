@@ -1,0 +1,9 @@
+{
+  "title": "CS50AI: Language",
+  "description": "Build a system that reads support tickets and identifies the most likely issue category.",
+  "category": "CS50AI",
+  "tags": [
+    "CS50AI",
+    "language"
+  ]
+}

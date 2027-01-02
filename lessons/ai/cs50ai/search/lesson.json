@@ -1,0 +1,458 @@
+{
+  "id": "cs50ai-search",
+  "version": "2.0.0",
+  "title": "CS50AI: Search",
+  "category": "CS50AI",
+  "tags": [
+    "CS50AI",
+    "Computer Science",
+    "search"
+  ],
+  "warmup": {
+    "id": "warmup",
+    "title": "Opening prediction: Search",
+    "prompt": "A rescue robot must reach a medical supply room through corridors with different travel times. Which approach is most defensible?",
+    "choices": [
+      "Choose the first corridor that looks closest to the room",
+      "Represent the corridors and compare possible routes",
+      "Move randomly until the destination appears",
+      "Assume the fewest turns is always fastest"
+    ],
+    "code": [],
+    "explanation": "Compare your initial prediction with the precise models, assumptions and worked examples in the lesson."
+  },
+  "slides": [
+    {
+      "type": "diagram",
+      "title": "The problem we are trying to solve",
+      "body": "A rescue robot must reach a medical supply room through corridors with different travel times.",
+      "steps": [
+        {
+          "title": "Question",
+          "detail": "Identify the exact outcome the system must produce."
+        },
+        {
+          "title": "Representation",
+          "detail": "Decide what information is available and what assumptions it makes."
+        },
+        {
+          "title": "Method",
+          "detail": "Use a precise algorithm and inspect intermediate results."
+        },
+        {
+          "title": "Verification",
+          "detail": "Test the result on new examples and explain its limitations."
+        }
+      ],
+      "note": "We will return to this scenario throughout the lesson.",
+      "layout": "auto",
+      "id": "search-01",
+      "eyebrow": "SCENARIO"
+    },
+    {
+      "type": "concept-cards",
+      "title": "A search problem is a model of possible moves",
+      "body": "A state records where the robot is. An action is a legal move along a corridor. The transition model says where that move leads; the goal test recognizes the supply room. Path cost sums travel times. Without these pieces, a search algorithm has no precise problem to solve.",
+      "cards": [
+        {
+          "term": "State",
+          "definition": "Current location",
+          "example": "State: Lobby → action: East corridor → state: Clinic. Cost: 4 minutes. Goal: Supply room."
+        },
+        {
+          "term": "Action",
+          "definition": "Move along a connected corridor",
+          "example": "State: Lobby → action: East corridor → state: Clinic. Cost: 4 minutes. Goal: Supply room."
+        }
+      ],
+      "layout": "two-column",
+      "id": "search-02",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: A search problem is a model of possible moves",
+      "body": "State: Lobby → action: East corridor → state: Clinic. Cost: 4 minutes. Goal: Supply room.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "A state records where the robot is."
+        },
+        {
+          "title": "State",
+          "detail": "Current location"
+        },
+        {
+          "title": "Action",
+          "detail": "Move along a connected corridor"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "search-03",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "The frontier determines what gets explored",
+      "body": "The frontier contains discovered but not yet expanded states. The explored set contains states already processed. BFS removes the shallowest state; DFS removes the deepest. Both can reach a goal, but their routes and work may differ.",
+      "cards": [
+        {
+          "term": "BFS",
+          "definition": "Queue: first in, first out",
+          "example": "Lobby connects to Clinic and Stairs. BFS explores both neighbors before looking two moves away; DFS can follow Clinic deeper first."
+        },
+        {
+          "term": "DFS",
+          "definition": "Stack: last in, first out",
+          "example": "Lobby connects to Clinic and Stairs. BFS explores both neighbors before looking two moves away; DFS can follow Clinic deeper first."
+        }
+      ],
+      "layout": "two-column",
+      "id": "search-04",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: The frontier determines what gets explored",
+      "body": "Lobby connects to Clinic and Stairs. BFS explores both neighbors before looking two moves away; DFS can follow Clinic deeper first.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "The frontier contains discovered but not yet expanded states."
+        },
+        {
+          "title": "BFS",
+          "detail": "Queue: first in, first out"
+        },
+        {
+          "title": "DFS",
+          "detail": "Stack: last in, first out"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "search-05",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Shortest number of steps is not cheapest cost",
+      "body": "With equal edge costs, BFS finds a path with the fewest edges. With varying corridor times, fewer corridors can take longer. DFS has no general optimality guarantee.",
+      "cards": [
+        {
+          "term": "Fewest edges",
+          "definition": "2 edges, 18 minutes",
+          "example": "Lobby → Supply: 2 edges costing 9 + 9 = 18 minutes. Lobby → Clinic → Lab → Supply: 3 edges costing 2 + 2 + 2 = 6 minutes."
+        },
+        {
+          "term": "Least cost",
+          "definition": "3 edges, 6 minutes",
+          "example": "Lobby → Supply: 2 edges costing 9 + 9 = 18 minutes. Lobby → Clinic → Lab → Supply: 3 edges costing 2 + 2 + 2 = 6 minutes."
+        }
+      ],
+      "layout": "two-column",
+      "id": "search-06",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Shortest number of steps is not cheapest cost",
+      "body": "Lobby → Supply: 2 edges costing 9 + 9 = 18 minutes. Lobby → Clinic → Lab → Supply: 3 edges costing 2 + 2 + 2 = 6 minutes.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "With equal edge costs, BFS finds a path with the fewest edges."
+        },
+        {
+          "title": "Fewest edges",
+          "detail": "2 edges, 18 minutes"
+        },
+        {
+          "title": "Least cost",
+          "detail": "3 edges, 6 minutes"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "search-07",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: apply the method",
+      "body": "A robot must minimize travel time across corridors with different costs. Which priority fits A*?",
+      "choices": [
+        "g(n) + h(n)",
+        "h(n) only",
+        "Depth of the state",
+        "Alphabetical order of locations"
+      ],
+      "answer": 0,
+      "feedback": "A* combines cost already paid with estimated remaining cost.",
+      "id": "search-08",
+      "eyebrow": "CHECK / APPLICATION"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Heuristics estimate what remains",
+      "body": "A heuristic h(n) estimates the remaining cost from node n to the goal. Greedy best-first selects the smallest h(n), which can favor a tempting but expensive route. A* selects the smallest f(n) = g(n) + h(n), where g is cost already paid.",
+      "cards": [
+        {
+          "term": "Greedy",
+          "definition": "Priority h(n)",
+          "example": "At Clinic, g = 4 and h = 5, so f = 9. At Stairs, g = 7 and h = 1, so f = 8. A* prioritizes Stairs even though Clinic cost less to reach."
+        },
+        {
+          "term": "A*",
+          "definition": "Priority g(n) + h(n)",
+          "example": "At Clinic, g = 4 and h = 5, so f = 9. At Stairs, g = 7 and h = 1, so f = 8. A* prioritizes Stairs even though Clinic cost less to reach."
+        }
+      ],
+      "layout": "two-column",
+      "id": "search-09",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Heuristics estimate what remains",
+      "body": "At Clinic, g = 4 and h = 5, so f = 9. At Stairs, g = 7 and h = 1, so f = 8. A* prioritizes Stairs even though Clinic cost less to reach.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "A heuristic h(n) estimates the remaining cost from node n to the goal."
+        },
+        {
+          "title": "Greedy",
+          "detail": "Priority h(n)"
+        },
+        {
+          "title": "A*",
+          "detail": "Priority g(n) + h(n)"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "search-10",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "When does A* find an optimal path?",
+      "body": "An admissible heuristic never overestimates the actual remaining cheapest cost. With suitable graph-search handling, such as a consistent heuristic or correct reopening of states, A* can guarantee an optimal path. A poor heuristic can remove that guarantee.",
+      "cards": [
+        {
+          "term": "Admissible",
+          "definition": "Estimate ≤ true remaining cost",
+          "example": "Actual cheapest remaining cost = 7. h = 5 is admissible; h = 10 overestimates and is not admissible."
+        },
+        {
+          "term": "Overestimate",
+          "definition": "Estimate > true remaining cost",
+          "example": "Actual cheapest remaining cost = 7. h = 5 is admissible; h = 10 overestimates and is not admissible."
+        }
+      ],
+      "layout": "two-column",
+      "id": "search-11",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: When does A* find an optimal path?",
+      "body": "Actual cheapest remaining cost = 7. h = 5 is admissible; h = 10 overestimates and is not admissible.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "An admissible heuristic never overestimates the actual remaining cheapest cost."
+        },
+        {
+          "title": "Admissible",
+          "detail": "Estimate ≤ true remaining cost"
+        },
+        {
+          "title": "Overestimate",
+          "detail": "Estimate > true remaining cost"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "search-12",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Game trees model an opponent",
+      "body": "In a two-player zero-sum game, MAX chooses the highest backed-up value; MIN chooses the lowest. Evaluate terminal outcomes from the bottom up. Alpha-beta pruning avoids examining branches that cannot change the final choice.",
+      "cards": [
+        {
+          "term": "MIN",
+          "definition": "Opponent selects lower value",
+          "example": "Left MIN has leaves 3 and 5, so returns 3. Right MIN has 2 and 9, so returns 2. Root MAX chooses max(3,2) = 3."
+        },
+        {
+          "term": "MAX",
+          "definition": "Agent selects higher value",
+          "example": "Left MIN has leaves 3 and 5, so returns 3. Right MIN has 2 and 9, so returns 2. Root MAX chooses max(3,2) = 3."
+        }
+      ],
+      "layout": "two-column",
+      "id": "search-13",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Game trees model an opponent",
+      "body": "Left MIN has leaves 3 and 5, so returns 3. Right MIN has 2 and 9, so returns 2. Root MAX chooses max(3,2) = 3.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "In a two-player zero-sum game, MAX chooses the highest backed-up value; MIN chooses the lowest."
+        },
+        {
+          "title": "MIN",
+          "detail": "Opponent selects lower value"
+        },
+        {
+          "title": "MAX",
+          "detail": "Agent selects higher value"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "search-14",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "diagram",
+      "title": "Compare algorithms on the same map",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "BFS",
+          "detail": "Fewest edges with equal step cost"
+        },
+        {
+          "title": "DFS",
+          "detail": "Deep exploration; may miss cheapest route"
+        },
+        {
+          "title": "Greedy",
+          "detail": "Uses h(n) alone"
+        },
+        {
+          "title": "A*",
+          "detail": "Uses g(n) + h(n)"
+        }
+      ],
+      "note": "If all corridors cost the same, BFS is a good baseline. If costs vary and a useful admissible heuristic exists, A* can find the cheapest route.",
+      "layout": "auto",
+      "id": "search-15",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "diagram",
+      "title": "Minimax calculation",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "Left branch",
+          "detail": "min(3,5) = 3"
+        },
+        {
+          "title": "Right branch",
+          "detail": "min(2,9) = 2"
+        },
+        {
+          "title": "Root",
+          "detail": "max(3,2) = 3"
+        }
+      ],
+      "note": "The opponent gets to choose within each branch. MAX selects the branch with the best guaranteed outcome.",
+      "layout": "auto",
+      "id": "search-16",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "code",
+      "title": "Frontier handling in Python",
+      "body": "Read the Python example and connect each line to the concept and worked example. This is a technique demonstration, not a project-set solution.",
+      "code": [
+        "from collections import deque",
+        "frontier = deque([start])",
+        "visited = {start}",
+        "while frontier:",
+        "    node = frontier.popleft()  # BFS",
+        "    if node == goal:",
+        "        break",
+        "    for neighbor in graph[node]:",
+        "        if neighbor not in visited:",
+        "            visited.add(neighbor)",
+        "            frontier.append(neighbor)"
+      ],
+      "note": "This is a general BFS pattern, not a CS50AI project solution. Track parents separately to reconstruct a path.",
+      "id": "search-17",
+      "eyebrow": "PYTHON / UNDER THE HOOD"
+    },
+    {
+      "type": "evidence",
+      "title": "Analyze claims, not just answers",
+      "body": "Before revealing each explanation, decide whether the claim follows from the evidence. Identify the missing assumption or calculation.",
+      "claims": [
+        {
+          "title": "Case 1",
+          "claim": "A map designer says BFS always finds the fastest route.",
+          "context": "Counterexample: two edges cost 18 minutes while three edges cost 6. BFS minimizes edges under equal step costs, not arbitrary travel time."
+        },
+        {
+          "title": "Case 2",
+          "claim": "A heuristic says the remaining cost is 12 when the cheapest remaining path costs 8.",
+          "context": "This heuristic overestimates and is not admissible; A* optimality assumptions need review."
+        }
+      ],
+      "layout": "two-column",
+      "id": "search-18",
+      "eyebrow": "CHECK / ANALYSIS"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: calculate or diagnose",
+      "body": "A MIN node has terminal outcomes 8 and 2. What value does it return?",
+      "choices": [
+        "8",
+        "2",
+        "10",
+        "6"
+      ],
+      "answer": 1,
+      "feedback": "MIN chooses the smaller utility, 2.",
+      "id": "search-19",
+      "eyebrow": "CHECK / REASONING"
+    },
+    {
+      "type": "opinion",
+      "title": "Transfer challenge: defend a decision",
+      "body": "Choose a search strategy for a hospital delivery robot, justify the choice using costs and available heuristics, and identify one test that could reveal a bad assumption.",
+      "choices": [
+        "I can justify a method with evidence",
+        "I need to test my assumptions",
+        "I need another worked example"
+      ],
+      "followup": "Explain your reasoning and name a test or counterexample that could challenge your conclusion.",
+      "responsePrompt": "Write your explanation or question. Do not just name the algorithm.",
+      "id": "search-20",
+      "eyebrow": "CHECK / SYNTHESIS"
+    }
+  ],
+  "completion": {
+    "summary": "You have practiced the mechanisms and reasoning behind search. Use the official lecture and the independent Cybersharks simulator to practice before the CS50AI project.",
+    "related": [
+      {
+        "title": "Official CS50AI course",
+        "description": "Lectures and project specifications",
+        "url": "https://cs50.harvard.edu/ai/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {}
+  }
+}

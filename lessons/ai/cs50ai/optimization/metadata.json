@@ -1,0 +1,9 @@
+{
+  "title": "CS50AI: Optimization",
+  "description": "Schedule exams without assigning two courses with shared students to the same time slot.",
+  "category": "CS50AI",
+  "tags": [
+    "CS50AI",
+    "optimization"
+  ]
+}

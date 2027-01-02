@@ -1,0 +1,7 @@
+{
+  "title": "Game Tree Explorer",
+  "description": "Evaluate a game tree from its leaves upward. Enter terminal utilities, propagate MIN and MAX values one level at a time, and inspect alpha-beta pruning.",
+  "category": "CS50AI Core Skills",
+  "engine": "ai",
+  "path": "simulators/ai/cs50ai/core-skills/game-trees/index.html"
+}

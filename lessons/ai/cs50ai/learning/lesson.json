@@ -1,0 +1,452 @@
+{
+  "id": "cs50ai-learning",
+  "version": "2.0.0",
+  "title": "CS50AI: Learning",
+  "category": "CS50AI",
+  "tags": [
+    "CS50AI",
+    "Computer Science",
+    "learning"
+  ],
+  "warmup": {
+    "id": "warmup",
+    "title": "Opening prediction: Learning",
+    "prompt": "Train a model to identify suspicious shopping transactions without memorizing the training examples. Which approach is most defensible?",
+    "choices": [
+      "Accuracy on training data alone proves generalization",
+      "Keep test examples separate from training",
+      "Choose the model with the most parameters automatically",
+      "Evaluate only the examples the model has already seen"
+    ],
+    "code": [],
+    "explanation": "Compare your initial prediction with the precise models, assumptions and worked examples in the lesson."
+  },
+  "slides": [
+    {
+      "type": "diagram",
+      "title": "The problem we are trying to solve",
+      "body": "Train a model to identify suspicious shopping transactions without memorizing the training examples.",
+      "steps": [
+        {
+          "title": "Question",
+          "detail": "Identify the exact outcome the system must produce."
+        },
+        {
+          "title": "Representation",
+          "detail": "Decide what information is available and what assumptions it makes."
+        },
+        {
+          "title": "Method",
+          "detail": "Use a precise algorithm and inspect intermediate results."
+        },
+        {
+          "title": "Verification",
+          "detail": "Test the result on new examples and explain its limitations."
+        }
+      ],
+      "note": "We will return to this scenario throughout the lesson.",
+      "layout": "auto",
+      "id": "learning-01",
+      "eyebrow": "SCENARIO"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Learning uses data to infer patterns",
+      "body": "In supervised learning, labeled examples pair inputs with expected outputs. Classification predicts a category; regression predicts a number. Unsupervised learning finds patterns without supplied labels.",
+      "cards": [
+        {
+          "term": "Classification",
+          "definition": "Category output",
+          "example": "Input: transaction amount and purchase frequency. Label: suspicious or normal. Regression alternative: predict dollar amount."
+        },
+        {
+          "term": "Regression",
+          "definition": "Numerical output",
+          "example": "Input: transaction amount and purchase frequency. Label: suspicious or normal. Regression alternative: predict dollar amount."
+        }
+      ],
+      "layout": "two-column",
+      "id": "learning-02",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Learning uses data to infer patterns",
+      "body": "Input: transaction amount and purchase frequency. Label: suspicious or normal. Regression alternative: predict dollar amount.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "In supervised learning, labeled examples pair inputs with expected outputs."
+        },
+        {
+          "title": "Classification",
+          "detail": "Category output"
+        },
+        {
+          "title": "Regression",
+          "detail": "Numerical output"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "learning-03",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Nearest neighbors uses similarity",
+      "body": "k-nearest neighbors compares a new example with stored labeled examples and votes among nearby points. Feature scaling matters because one large-number feature can dominate distance.",
+      "cards": [
+        {
+          "term": "k",
+          "definition": "Number of neighbors",
+          "example": "New purchase at $95 and 3 transactions/minute is near labeled suspicious examples; a k=3 vote predicts the majority class."
+        },
+        {
+          "term": "Distance",
+          "definition": "Similarity measure",
+          "example": "New purchase at $95 and 3 transactions/minute is near labeled suspicious examples; a k=3 vote predicts the majority class."
+        }
+      ],
+      "layout": "two-column",
+      "id": "learning-04",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Nearest neighbors uses similarity",
+      "body": "New purchase at $95 and 3 transactions/minute is near labeled suspicious examples; a k=3 vote predicts the majority class.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "k-nearest neighbors compares a new example with stored labeled examples and votes among nearby points."
+        },
+        {
+          "title": "k",
+          "detail": "Number of neighbors"
+        },
+        {
+          "title": "Distance",
+          "detail": "Similarity measure"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "learning-05",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Decision boundaries separate classes",
+      "body": "A perceptron forms a weighted sum of features plus a bias, then applies a threshold. Support vector machines seek a separating boundary with a large margin; nonlinear kernels can represent curved boundaries.",
+      "cards": [
+        {
+          "term": "Weights",
+          "definition": "Feature influence",
+          "example": "Score = 0.04×amount + 1.2×frequency − 5. For $100 and 2/min, score=1.4, above a zero threshold."
+        },
+        {
+          "term": "Bias",
+          "definition": "Moves decision boundary",
+          "example": "Score = 0.04×amount + 1.2×frequency − 5. For $100 and 2/min, score=1.4, above a zero threshold."
+        }
+      ],
+      "layout": "two-column",
+      "id": "learning-06",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Decision boundaries separate classes",
+      "body": "Score = 0.04×amount + 1.2×frequency − 5. For $100 and 2/min, score=1.4, above a zero threshold.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "A perceptron forms a weighted sum of features plus a bias, then applies a threshold."
+        },
+        {
+          "title": "Weights",
+          "detail": "Feature influence"
+        },
+        {
+          "title": "Bias",
+          "detail": "Moves decision boundary"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "learning-07",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: apply the method",
+      "body": "A model flags 20 transactions, 15 truly suspicious. What is precision?",
+      "choices": [
+        "50%",
+        "75%",
+        "80%",
+        "100%"
+      ],
+      "answer": 1,
+      "feedback": "Precision = true positives / all predicted positives = 15/20.",
+      "id": "learning-08",
+      "eyebrow": "CHECK / APPLICATION"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Training and testing answer different questions",
+      "body": "Training performance shows fit to seen data. Test performance estimates generalization to unseen data. Overfitting means a model learns quirks of training examples rather than useful patterns.",
+      "cards": [
+        {
+          "term": "Training",
+          "definition": "Fit model parameters",
+          "example": "A model gets 100% on training purchases but 60% on new purchases. That is a warning sign, not proof of success."
+        },
+        {
+          "term": "Testing",
+          "definition": "Estimate unseen performance",
+          "example": "A model gets 100% on training purchases but 60% on new purchases. That is a warning sign, not proof of success."
+        }
+      ],
+      "layout": "two-column",
+      "id": "learning-09",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Training and testing answer different questions",
+      "body": "A model gets 100% on training purchases but 60% on new purchases. That is a warning sign, not proof of success.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Training performance shows fit to seen data."
+        },
+        {
+          "title": "Training",
+          "detail": "Fit model parameters"
+        },
+        {
+          "title": "Testing",
+          "detail": "Estimate unseen performance"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "learning-10",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Metrics must match the problem",
+      "body": "Accuracy is (TP+TN)/total. Precision is TP/(TP+FP): of items flagged, how many were truly suspicious? Recall is TP/(TP+FN): of truly suspicious items, how many were caught?",
+      "cards": [
+        {
+          "term": "Precision",
+          "definition": "Trustworthiness of flags",
+          "example": "20 flagged: 15 correct, 5 false alarms → precision 15/20=75%. 30 truly suspicious, 15 caught → recall 15/30=50%."
+        },
+        {
+          "term": "Recall",
+          "definition": "Coverage of true cases",
+          "example": "20 flagged: 15 correct, 5 false alarms → precision 15/20=75%. 30 truly suspicious, 15 caught → recall 15/30=50%."
+        }
+      ],
+      "layout": "two-column",
+      "id": "learning-11",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Metrics must match the problem",
+      "body": "20 flagged: 15 correct, 5 false alarms → precision 15/20=75%. 30 truly suspicious, 15 caught → recall 15/30=50%.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Accuracy is (TP+TN)/total."
+        },
+        {
+          "title": "Precision",
+          "detail": "Trustworthiness of flags"
+        },
+        {
+          "title": "Recall",
+          "detail": "Coverage of true cases"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "learning-12",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Reinforcement learning uses rewards",
+      "body": "An agent chooses actions in states and receives rewards. Exploration tries unfamiliar actions; exploitation selects actions currently believed best. Q-learning updates an estimate of future value.",
+      "cards": [
+        {
+          "term": "α",
+          "definition": "Learning rate",
+          "example": "Qnew = Qold + α[r + γ max Q(next,·) − Qold]. With Qold=2, α=.5, r=4, γ=.9, next max=3, Qnew=4.35."
+        },
+        {
+          "term": "γ",
+          "definition": "Future reward discount",
+          "example": "Qnew = Qold + α[r + γ max Q(next,·) − Qold]. With Qold=2, α=.5, r=4, γ=.9, next max=3, Qnew=4.35."
+        }
+      ],
+      "layout": "two-column",
+      "id": "learning-13",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Reinforcement learning uses rewards",
+      "body": "Qnew = Qold + α[r + γ max Q(next,·) − Qold]. With Qold=2, α=.5, r=4, γ=.9, next max=3, Qnew=4.35.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "An agent chooses actions in states and receives rewards."
+        },
+        {
+          "title": "α",
+          "detail": "Learning rate"
+        },
+        {
+          "title": "γ",
+          "detail": "Future reward discount"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "learning-14",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "diagram",
+      "title": "Confusion matrix in context",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "True positive",
+          "detail": "15 suspicious transactions flagged"
+        },
+        {
+          "title": "False positive",
+          "detail": "5 normal transactions flagged"
+        },
+        {
+          "title": "False negative",
+          "detail": "15 suspicious transactions missed"
+        },
+        {
+          "title": "Precision / recall",
+          "detail": "15/20=75% / 15/30=50%"
+        }
+      ],
+      "note": "High accuracy can hide poor recall when suspicious events are rare.",
+      "layout": "auto",
+      "id": "learning-15",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "diagram",
+      "title": "Q-learning arithmetic",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "Target",
+          "detail": "4 + .9×3 = 6.7"
+        },
+        {
+          "title": "Difference",
+          "detail": "6.7 − 2 = 4.7"
+        },
+        {
+          "title": "Update",
+          "detail": "2 + .5×4.7 = 4.35"
+        }
+      ],
+      "note": "A Q-value is an estimate of future return, not the immediate reward alone.",
+      "layout": "auto",
+      "id": "learning-16",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "code",
+      "title": "Evaluate a classifier",
+      "body": "Read the Python example and connect each line to the concept and worked example. This is a technique demonstration, not a project-set solution.",
+      "code": [
+        "tp, fp, fn = 15, 5, 15",
+        "precision = tp / (tp + fp)",
+        "recall = tp / (tp + fn)",
+        "print(f\"precision={precision:.0%}\")",
+        "print(f\"recall={recall:.0%}\")"
+      ],
+      "note": "A separate held-out dataset should provide these counts; do not evaluate only on training data.",
+      "id": "learning-17",
+      "eyebrow": "PYTHON / UNDER THE HOOD"
+    },
+    {
+      "type": "evidence",
+      "title": "Analyze claims, not just answers",
+      "body": "Before revealing each explanation, decide whether the claim follows from the evidence. Identify the missing assumption or calculation.",
+      "claims": [
+        {
+          "title": "Case 1",
+          "claim": "A bank reports 99% accuracy on a dataset with 99% normal transactions.",
+          "context": "A model predicting “normal” every time also gets 99%; inspect recall and class balance."
+        },
+        {
+          "title": "Case 2",
+          "claim": "An agent chooses the highest Q-value every time from the start.",
+          "context": "Without exploration it may never discover better actions; an exploration strategy matters."
+        }
+      ],
+      "layout": "two-column",
+      "id": "learning-18",
+      "eyebrow": "CHECK / ANALYSIS"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: calculate or diagnose",
+      "body": "Which observation suggests overfitting?",
+      "choices": [
+        "Similar train and test accuracy",
+        "Training 99%, testing 55%",
+        "Both accuracies improve",
+        "More test examples collected"
+      ],
+      "answer": 1,
+      "feedback": "Large train/test performance gaps suggest memorization or overfitting.",
+      "id": "learning-19",
+      "eyebrow": "CHECK / REASONING"
+    },
+    {
+      "type": "opinion",
+      "title": "Transfer challenge: defend a decision",
+      "body": "Recommend a metric for a fraud detector where missing suspicious activity is costly, and explain the tradeoff with false alarms.",
+      "choices": [
+        "I can justify a method with evidence",
+        "I need to test my assumptions",
+        "I need another worked example"
+      ],
+      "followup": "Explain your reasoning and name a test or counterexample that could challenge your conclusion.",
+      "responsePrompt": "Write your explanation or question. Do not just name the algorithm.",
+      "id": "learning-20",
+      "eyebrow": "CHECK / SYNTHESIS"
+    }
+  ],
+  "completion": {
+    "summary": "You have practiced the mechanisms and reasoning behind learning. Use the official lecture and the independent Cybersharks simulator to practice before the CS50AI project.",
+    "related": [
+      {
+        "title": "Official CS50AI course",
+        "description": "Lectures and project specifications",
+        "url": "https://cs50.harvard.edu/ai/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {}
+  }
+}

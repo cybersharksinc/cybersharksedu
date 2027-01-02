@@ -1,0 +1,188 @@
+{
+  "id": "cs50ai",
+  "title": "CS50AI Companion",
+  "status": "initial-curated-coverage",
+  "note": "Companion curriculum aligned to the seven official CS50AI lecture units and eleven projects. Not a substitute for official course requirements.",
+  "modules": [
+    {
+      "title": "Lecture 0: Search",
+      "resources": [
+        {
+          "resourceId": "cs50ai-search",
+          "status": "available",
+          "path": "lessons/ai/cs50ai/search/"
+        }
+      ]
+    },
+    {
+      "title": "Lecture 1: Knowledge",
+      "resources": [
+        {
+          "resourceId": "cs50ai-knowledge",
+          "status": "available",
+          "path": "lessons/ai/cs50ai/knowledge/"
+        }
+      ]
+    },
+    {
+      "title": "Lecture 2: Uncertainty",
+      "resources": [
+        {
+          "resourceId": "cs50ai-uncertainty",
+          "status": "available",
+          "path": "lessons/ai/cs50ai/uncertainty/"
+        }
+      ]
+    },
+    {
+      "title": "Lecture 3: Optimization",
+      "resources": [
+        {
+          "resourceId": "cs50ai-optimization",
+          "status": "available",
+          "path": "lessons/ai/cs50ai/optimization/"
+        }
+      ]
+    },
+    {
+      "title": "Lecture 4: Learning",
+      "resources": [
+        {
+          "resourceId": "cs50ai-learning",
+          "status": "available",
+          "path": "lessons/ai/cs50ai/learning/"
+        }
+      ]
+    },
+    {
+      "title": "Lecture 5: Neural Networks",
+      "resources": [
+        {
+          "resourceId": "cs50ai-neural-networks",
+          "status": "available",
+          "path": "lessons/ai/cs50ai/neural-networks/"
+        }
+      ]
+    },
+    {
+      "title": "Lecture 6: Language",
+      "resources": [
+        {
+          "resourceId": "cs50ai-language",
+          "status": "available",
+          "path": "lessons/ai/cs50ai/language/"
+        }
+      ]
+    },
+    {
+      "title": "Project preparation: Degrees",
+      "resources": [
+        {
+          "resourceId": "project-0-degrees",
+          "status": "preparation-outline",
+          "path": "simulators/ai/cs50ai/projects/project-0-degrees/"
+        }
+      ]
+    },
+    {
+      "title": "Project preparation: Tic-Tac-Toe",
+      "resources": [
+        {
+          "resourceId": "project-0-tic-tac-toe",
+          "status": "preparation-outline",
+          "path": "simulators/ai/cs50ai/projects/project-0-tic-tac-toe/"
+        }
+      ]
+    },
+    {
+      "title": "Project preparation: Knights",
+      "resources": [
+        {
+          "resourceId": "project-1-knights",
+          "status": "preparation-outline",
+          "path": "simulators/ai/cs50ai/projects/project-1-knights/"
+        }
+      ]
+    },
+    {
+      "title": "Project preparation: Minesweeper",
+      "resources": [
+        {
+          "resourceId": "project-1-minesweeper",
+          "status": "preparation-outline",
+          "path": "simulators/ai/cs50ai/projects/project-1-minesweeper/"
+        }
+      ]
+    },
+    {
+      "title": "Project preparation: PageRank",
+      "resources": [
+        {
+          "resourceId": "project-2-page-rank",
+          "status": "preparation-outline",
+          "path": "simulators/ai/cs50ai/projects/project-2-page-rank/"
+        }
+      ]
+    },
+    {
+      "title": "Project preparation: Heredity",
+      "resources": [
+        {
+          "resourceId": "project-2-heredity",
+          "status": "preparation-outline",
+          "path": "simulators/ai/cs50ai/projects/project-2-heredity/"
+        }
+      ]
+    },
+    {
+      "title": "Project preparation: Crossword",
+      "resources": [
+        {
+          "resourceId": "project-3-crossword",
+          "status": "preparation-outline",
+          "path": "simulators/ai/cs50ai/projects/project-3-crossword/"
+        }
+      ]
+    },
+    {
+      "title": "Project preparation: Shopping",
+      "resources": [
+        {
+          "resourceId": "project-4-shopping",
+          "status": "preparation-outline",
+          "path": "simulators/ai/cs50ai/projects/project-4-shopping/"
+        }
+      ]
+    },
+    {
+      "title": "Project preparation: Nim",
+      "resources": [
+        {
+          "resourceId": "project-4-nim",
+          "status": "preparation-outline",
+          "path": "simulators/ai/cs50ai/projects/project-4-nim/"
+        }
+      ]
+    },
+    {
+      "title": "Project preparation: Traffic",
+      "resources": [
+        {
+          "resourceId": "project-5-traffic",
+          "status": "preparation-outline",
+          "path": "simulators/ai/cs50ai/projects/project-5-traffic/"
+        }
+      ]
+    },
+    {
+      "title": "Project preparation: Parser",
+      "resources": [
+        {
+          "resourceId": "project-6-parser",
+          "status": "preparation-outline",
+          "path": "simulators/ai/cs50ai/projects/project-6-parser/"
+        }
+      ]
+    }
+  ]
+}

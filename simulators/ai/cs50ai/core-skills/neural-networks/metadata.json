@@ -1,0 +1,7 @@
+{
+  "title": "Neural Network Workshop",
+  "description": "Build and train a tiny neural network. Adjust weights and biases, calculate neuron activations, inspect loss, and make a gradient update.",
+  "category": "CS50AI Core Skills",
+  "engine": "ai",
+  "path": "simulators/ai/cs50ai/core-skills/neural-networks/index.html"
+}

@@ -1,0 +1,500 @@
+{
+  "id": "cs50ai-neural-networks",
+  "version": "2.0.0",
+  "title": "CS50AI: Neural Networks",
+  "category": "CS50AI",
+  "tags": [
+    "CS50AI",
+    "Computer Science",
+    "neural-networks"
+  ],
+  "warmup": {
+    "id": "warmup",
+    "title": "Opening prediction: Neural Networks",
+    "prompt": "Build a small model that decides whether an email needs a phishing review. Which approach is most defensible?",
+    "choices": [
+      "A network uses weighted evidence to produce an output",
+      "Every weight is a probability",
+      "More layers guarantee correct decisions",
+      "A model can explain every decision with certainty"
+    ],
+    "code": [],
+    "explanation": "Compare your initial prediction with the precise models, assumptions and worked examples in the lesson."
+  },
+  "slides": [
+    {
+      "type": "diagram",
+      "title": "The problem we are trying to solve",
+      "body": "Build a small model that decides whether an email needs a phishing review.",
+      "steps": [
+        {
+          "title": "Question",
+          "detail": "Identify the exact outcome the system must produce."
+        },
+        {
+          "title": "Representation",
+          "detail": "Decide what information is available and what assumptions it makes."
+        },
+        {
+          "title": "Method",
+          "detail": "Use a precise algorithm and inspect intermediate results."
+        },
+        {
+          "title": "Verification",
+          "detail": "Test the result on new examples and explain its limitations."
+        }
+      ],
+      "note": "We will return to this scenario throughout the lesson.",
+      "layout": "auto",
+      "id": "neural-networks-01",
+      "eyebrow": "SCENARIO"
+    },
+    {
+      "type": "concept-cards",
+      "title": "A neuron combines signals",
+      "body": "Inputs represent measurable features. Weights determine how strongly each feature influences the decision. A bias shifts the threshold. A neuron computes z = w₁x₁ + w₂x₂ + b before applying an activation.",
+      "cards": [
+        {
+          "term": "Input",
+          "definition": "Measured feature",
+          "example": "Email: urgent wording x₁=1, known sender x₂=1. w₁=2, w₂=−1, b=−0.5. z=2−1−0.5=0.5."
+        },
+        {
+          "term": "Weight",
+          "definition": "Strength and direction of influence",
+          "example": "Email: urgent wording x₁=1, known sender x₂=1. w₁=2, w₂=−1, b=−0.5. z=2−1−0.5=0.5."
+        }
+      ],
+      "layout": "two-column",
+      "id": "neural-networks-02",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: A neuron combines signals",
+      "body": "Email: urgent wording x₁=1, known sender x₂=1. w₁=2, w₂=−1, b=−0.5. z=2−1−0.5=0.5.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Inputs represent measurable features."
+        },
+        {
+          "title": "Input",
+          "detail": "Measured feature"
+        },
+        {
+          "title": "Weight",
+          "detail": "Strength and direction of influence"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "neural-networks-03",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Activation changes a raw score",
+      "body": "A step activation outputs 0 or 1. ReLU outputs max(0,z). Sigmoid maps z to a value between 0 and 1, often used as a binary classification score. It is not automatically a calibrated probability.",
+      "cards": [
+        {
+          "term": "ReLU",
+          "definition": "max(0,z)",
+          "example": "For z=0.5, sigmoid = 1/(1+e^(−0.5)) ≈ 0.622. A threshold of 0.5 would flag this email."
+        },
+        {
+          "term": "Sigmoid",
+          "definition": "1/(1+e^(−z))",
+          "example": "For z=0.5, sigmoid = 1/(1+e^(−0.5)) ≈ 0.622. A threshold of 0.5 would flag this email."
+        }
+      ],
+      "layout": "two-column",
+      "id": "neural-networks-04",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Activation changes a raw score",
+      "body": "For z=0.5, sigmoid = 1/(1+e^(−0.5)) ≈ 0.622. A threshold of 0.5 would flag this email.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "A step activation outputs 0 or 1."
+        },
+        {
+          "title": "ReLU",
+          "detail": "max(0,z)"
+        },
+        {
+          "title": "Sigmoid",
+          "detail": "1/(1+e^(−z))"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "neural-networks-05",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "A prediction needs a decision rule",
+      "body": "The model’s numerical output becomes an action only after a rule such as “flag if score ≥ 0.5.” Different thresholds change false positives and false negatives. The selected email and current model decision should both be visible.",
+      "cards": [
+        {
+          "term": "Score",
+          "definition": "Model output",
+          "example": "Score 0.62 with threshold 0.50 → FLAG. Raise threshold to 0.70 → DO NOT FLAG. Same weights; different decision policy."
+        },
+        {
+          "term": "Threshold",
+          "definition": "Policy for acting on score",
+          "example": "Score 0.62 with threshold 0.50 → FLAG. Raise threshold to 0.70 → DO NOT FLAG. Same weights; different decision policy."
+        }
+      ],
+      "layout": "two-column",
+      "id": "neural-networks-06",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: A prediction needs a decision rule",
+      "body": "Score 0.62 with threshold 0.50 → FLAG. Raise threshold to 0.70 → DO NOT FLAG. Same weights; different decision policy.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "The model’s numerical output becomes an action only after a rule such as “flag if score ≥ 0."
+        },
+        {
+          "title": "Score",
+          "detail": "Model output"
+        },
+        {
+          "title": "Threshold",
+          "detail": "Policy for acting on score"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "neural-networks-07",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: apply the method",
+      "body": "For z=0.5 and a sigmoid score ≈0.622, what happens with a 0.70 flagging threshold?",
+      "choices": [
+        "Flag for review",
+        "Do not flag",
+        "Recalculate the weights automatically",
+        "The output becomes zero"
+      ],
+      "answer": 1,
+      "feedback": "0.622 is below 0.70, so the policy does not flag it.",
+      "id": "neural-networks-08",
+      "eyebrow": "CHECK / APPLICATION"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Layers build intermediate representations",
+      "body": "Hidden layers transform input features into intermediate signals. In image recognition, early filters may respond to edges while later layers combine patterns. A network’s learned features are not always human-readable.",
+      "cards": [
+        {
+          "term": "Input layer",
+          "definition": "Original features",
+          "example": "A simplified 2×2 image enters as four grayscale values. Hidden neurons combine them; output neurons score possible classes."
+        },
+        {
+          "term": "Hidden layer",
+          "definition": "Intermediate representation",
+          "example": "A simplified 2×2 image enters as four grayscale values. Hidden neurons combine them; output neurons score possible classes."
+        }
+      ],
+      "layout": "two-column",
+      "id": "neural-networks-09",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Layers build intermediate representations",
+      "body": "A simplified 2×2 image enters as four grayscale values. Hidden neurons combine them; output neurons score possible classes.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Hidden layers transform input features into intermediate signals."
+        },
+        {
+          "title": "Input layer",
+          "detail": "Original features"
+        },
+        {
+          "title": "Hidden layer",
+          "detail": "Intermediate representation"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "neural-networks-10",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Loss measures how wrong a prediction is",
+      "body": "A loss function compares a prediction with the expected target. Training seeks parameters that reduce loss over examples, not just one chosen input. A high-confidence wrong prediction usually incurs more loss.",
+      "cards": [
+        {
+          "term": "Prediction",
+          "definition": "Current output",
+          "example": "For target y=1 and prediction p=.2, squared error (1−.2)²=.64; for p=.8 it is .04. Real classifiers often use cross-entropy instead."
+        },
+        {
+          "term": "Loss",
+          "definition": "Difference from target",
+          "example": "For target y=1 and prediction p=.2, squared error (1−.2)²=.64; for p=.8 it is .04. Real classifiers often use cross-entropy instead."
+        }
+      ],
+      "layout": "two-column",
+      "id": "neural-networks-11",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Loss measures how wrong a prediction is",
+      "body": "For target y=1 and prediction p=.2, squared error (1−.2)²=.64; for p=.8 it is .04. Real classifiers often use cross-entropy instead.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "A loss function compares a prediction with the expected target."
+        },
+        {
+          "title": "Prediction",
+          "detail": "Current output"
+        },
+        {
+          "title": "Loss",
+          "detail": "Difference from target"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "neural-networks-12",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Backpropagation adjusts weights",
+      "body": "Forward propagation computes predictions. Backpropagation applies the chain rule to compute gradients of loss with respect to parameters. Gradient descent updates each weight in the direction that reduces loss.",
+      "cards": [
+        {
+          "term": "Gradient",
+          "definition": "Sensitivity of loss",
+          "example": "If weight=0.8, learning rate=.1 and gradient=.3, updated weight=0.8−.1×.3=0.77."
+        },
+        {
+          "term": "Learning rate",
+          "definition": "Update size",
+          "example": "If weight=0.8, learning rate=.1 and gradient=.3, updated weight=0.8−.1×.3=0.77."
+        }
+      ],
+      "layout": "two-column",
+      "id": "neural-networks-13",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Backpropagation adjusts weights",
+      "body": "If weight=0.8, learning rate=.1 and gradient=.3, updated weight=0.8−.1×.3=0.77.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Forward propagation computes predictions."
+        },
+        {
+          "title": "Gradient",
+          "detail": "Sensitivity of loss"
+        },
+        {
+          "title": "Learning rate",
+          "detail": "Update size"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "neural-networks-14",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Convolutions detect local patterns",
+      "body": "Convolutional neural networks apply small filters across an image, reusing weights at different positions. Pooling or strided layers can reduce spatial resolution. This is useful for CS50AI Traffic-style image classification.",
+      "cards": [
+        {
+          "term": "Filter",
+          "definition": "Small shared weight grid",
+          "example": "A 3×3 edge filter slides across a road-sign image and produces a feature map of responses to edges."
+        },
+        {
+          "term": "Feature map",
+          "definition": "Filter responses by position",
+          "example": "A 3×3 edge filter slides across a road-sign image and produces a feature map of responses to edges."
+        }
+      ],
+      "layout": "two-column",
+      "id": "neural-networks-15",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Convolutions detect local patterns",
+      "body": "A 3×3 edge filter slides across a road-sign image and produces a feature map of responses to edges.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Convolutional neural networks apply small filters across an image, reusing weights at different positions."
+        },
+        {
+          "title": "Filter",
+          "detail": "Small shared weight grid"
+        },
+        {
+          "title": "Feature map",
+          "detail": "Filter responses by position"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "neural-networks-16",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "diagram",
+      "title": "Email classification from input to action",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "Features",
+          "detail": "Urgency=1, known sender=1"
+        },
+        {
+          "title": "Weighted sum",
+          "detail": "2×1 + (−1)×1 − 0.5 = 0.5"
+        },
+        {
+          "title": "Sigmoid",
+          "detail": "1/(1+e^(−0.5)) ≈ 0.622"
+        },
+        {
+          "title": "Decision",
+          "detail": "0.622 ≥ 0.5 → flag for review"
+        }
+      ],
+      "note": "A flag means “send to human review,” not proof the message is malicious.",
+      "layout": "auto",
+      "id": "neural-networks-17",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "diagram",
+      "title": "Training update",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "Current weight",
+          "detail": "0.80"
+        },
+        {
+          "title": "Gradient",
+          "detail": "+0.30"
+        },
+        {
+          "title": "Learning rate",
+          "detail": "0.10"
+        },
+        {
+          "title": "New weight",
+          "detail": "0.80 − 0.10×0.30 = 0.77"
+        }
+      ],
+      "note": "A gradient is not a replacement weight; it tells us how loss changes as the weight changes.",
+      "layout": "auto",
+      "id": "neural-networks-18",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "code",
+      "title": "Forward pass for one neuron",
+      "body": "Read the Python example and connect each line to the concept and worked example. This is a technique demonstration, not a project-set solution.",
+      "code": [
+        "import math",
+        "urgency, known_sender = 1, 1",
+        "z = 2 * urgency - 1 * known_sender - 0.5",
+        "score = 1 / (1 + math.exp(-z))",
+        "decision = \"FLAG\" if score >= 0.5 else \"PASS\"",
+        "print(round(score, 3), decision)"
+      ],
+      "note": "This is a toy linear classifier; real email systems need representative training data and careful validation.",
+      "id": "neural-networks-19",
+      "eyebrow": "PYTHON / UNDER THE HOOD"
+    },
+    {
+      "type": "evidence",
+      "title": "Analyze claims, not just answers",
+      "body": "Before revealing each explanation, decide whether the claim follows from the evidence. Identify the missing assumption or calculation.",
+      "claims": [
+        {
+          "title": "Case 1",
+          "claim": "A score of 0.9 proves an email is malicious.",
+          "context": "A high model score is not proof; calibration, errors, training data, and review procedures matter."
+        },
+        {
+          "title": "Case 2",
+          "claim": "Changing the classification threshold changes the output without retraining.",
+          "context": "Correct. The numerical score stays the same while the action policy changes."
+        }
+      ],
+      "layout": "two-column",
+      "id": "neural-networks-20",
+      "eyebrow": "CHECK / ANALYSIS"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: calculate or diagnose",
+      "body": "A weight is 0.8, gradient is 0.3 and learning rate is 0.1. New weight?",
+      "choices": [
+        "0.83",
+        "0.77",
+        "0.50",
+        "1.10"
+      ],
+      "answer": 1,
+      "feedback": "Gradient descent subtracts learning rate × gradient: 0.8−0.03=0.77.",
+      "id": "neural-networks-21",
+      "eyebrow": "CHECK / REASONING"
+    },
+    {
+      "type": "opinion",
+      "title": "Transfer challenge: defend a decision",
+      "body": "Explain how two different email examples produce different model scores, and describe one limitation of using the model to block messages automatically.",
+      "choices": [
+        "I can justify a method with evidence",
+        "I need to test my assumptions",
+        "I need another worked example"
+      ],
+      "followup": "Explain your reasoning and name a test or counterexample that could challenge your conclusion.",
+      "responsePrompt": "Write your explanation or question. Do not just name the algorithm.",
+      "id": "neural-networks-22",
+      "eyebrow": "CHECK / SYNTHESIS"
+    }
+  ],
+  "completion": {
+    "summary": "You have practiced the mechanisms and reasoning behind neural networks. Use the official lecture and the independent Cybersharks simulator to practice before the CS50AI project.",
+    "related": [
+      {
+        "title": "Official CS50AI course",
+        "description": "Lectures and project specifications",
+        "url": "https://cs50.harvard.edu/ai/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {}
+  }
+}

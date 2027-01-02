@@ -1,0 +1,7 @@
+{
+  "title": "NLP: Tokens, Bigrams, and Context",
+  "description": "Compare at least two phrases, inspect tokenization and bigrams, then examine extra tokens and metadata that may be added by a chat-processing pipeline.",
+  "category": "CS50AI Core Skills",
+  "engine": "ai",
+  "path": "simulators/ai/cs50ai/core-skills/nlp-workshop/index.html"
+}

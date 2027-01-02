@@ -1,0 +1,453 @@
+{
+  "id": "cs50ai-uncertainty",
+  "version": "2.0.0",
+  "title": "CS50AI: Uncertainty",
+  "category": "CS50AI",
+  "tags": [
+    "CS50AI",
+    "Computer Science",
+    "uncertainty"
+  ],
+  "warmup": {
+    "id": "warmup",
+    "title": "Opening prediction: Uncertainty",
+    "prompt": "An office alarm sounds. Does that mean a break-in occurred? Which approach is most defensible?",
+    "choices": [
+      "An alarm proves a break-in",
+      "The relevant quantity is P(break-in | alarm)",
+      "The relevant quantity is P(alarm | break-in) only",
+      "A 1% prior means evidence can never change the estimate"
+    ],
+    "code": [],
+    "explanation": "Compare your initial prediction with the precise models, assumptions and worked examples in the lesson."
+  },
+  "slides": [
+    {
+      "type": "diagram",
+      "title": "The problem we are trying to solve",
+      "body": "An office alarm sounds. Does that mean a break-in occurred?",
+      "steps": [
+        {
+          "title": "Question",
+          "detail": "Identify the exact outcome the system must produce."
+        },
+        {
+          "title": "Representation",
+          "detail": "Decide what information is available and what assumptions it makes."
+        },
+        {
+          "title": "Method",
+          "detail": "Use a precise algorithm and inspect intermediate results."
+        },
+        {
+          "title": "Verification",
+          "detail": "Test the result on new examples and explain its limitations."
+        }
+      ],
+      "note": "We will return to this scenario throughout the lesson.",
+      "layout": "auto",
+      "id": "uncertainty-01",
+      "eyebrow": "SCENARIO"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Probability describes uncertainty",
+      "body": "A probability is a number between 0 and 1. A prior describes belief before new evidence. P(B) means probability of a break-in; P(A|B) means probability of an alarm given a break-in. The order matters.",
+      "cards": [
+        {
+          "term": "Prior",
+          "definition": "Before evidence",
+          "example": "P(break-in)=0.01 means 1 in 100 situations before alarm evidence. P(alarm | break-in)=0.90 means alarms occur in 90% of break-ins."
+        },
+        {
+          "term": "Likelihood",
+          "definition": "How likely evidence is under a cause",
+          "example": "P(break-in)=0.01 means 1 in 100 situations before alarm evidence. P(alarm | break-in)=0.90 means alarms occur in 90% of break-ins."
+        }
+      ],
+      "layout": "two-column",
+      "id": "uncertainty-02",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Probability describes uncertainty",
+      "body": "P(break-in)=0.01 means 1 in 100 situations before alarm evidence. P(alarm | break-in)=0.90 means alarms occur in 90% of break-ins.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "A probability is a number between 0 and 1."
+        },
+        {
+          "title": "Prior",
+          "detail": "Before evidence"
+        },
+        {
+          "title": "Likelihood",
+          "detail": "How likely evidence is under a cause"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "uncertainty-03",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Conditional probability changes the question",
+      "body": "P(B|A) asks about break-ins among cases with alarms. P(A|B) asks about alarms among break-ins. These are generally different because alarms also occur for other reasons.",
+      "cards": [
+        {
+          "term": "P(B|A)",
+          "definition": "Break-in given alarm",
+          "example": "Of 1,000 days, suppose 10 involve a break-in; 9 of those set off alarms. But false alarms can occur on many other days."
+        },
+        {
+          "term": "P(A|B)",
+          "definition": "Alarm given break-in",
+          "example": "Of 1,000 days, suppose 10 involve a break-in; 9 of those set off alarms. But false alarms can occur on many other days."
+        }
+      ],
+      "layout": "two-column",
+      "id": "uncertainty-04",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Conditional probability changes the question",
+      "body": "Of 1,000 days, suppose 10 involve a break-in; 9 of those set off alarms. But false alarms can occur on many other days.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "P(B|A) asks about break-ins among cases with alarms."
+        },
+        {
+          "title": "P(B|A)",
+          "detail": "Break-in given alarm"
+        },
+        {
+          "title": "P(A|B)",
+          "detail": "Alarm given break-in"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "uncertainty-05",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Bayes updates belief using evidence",
+      "body": "Bayes’ rule: P(B|A) = P(A|B) × P(B) / P(A). The numerator is the probability of both a break-in and an alarm; the denominator is the probability of an alarm for any reason.",
+      "cards": [
+        {
+          "term": "Numerator",
+          "definition": "0.90 × 0.01 = 0.009",
+          "example": "Suppose P(B)=0.01, P(A|B)=0.90 and P(A|¬B)=0.05. P(A)=0.90×0.01 + 0.05×0.99 = 0.0585. Posterior = 0.009/0.0585 ≈ 0.154."
+        },
+        {
+          "term": "Denominator",
+          "definition": "0.009 + 0.0495 = 0.0585",
+          "example": "Suppose P(B)=0.01, P(A|B)=0.90 and P(A|¬B)=0.05. P(A)=0.90×0.01 + 0.05×0.99 = 0.0585. Posterior = 0.009/0.0585 ≈ 0.154."
+        }
+      ],
+      "layout": "two-column",
+      "id": "uncertainty-06",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Bayes updates belief using evidence",
+      "body": "Suppose P(B)=0.01, P(A|B)=0.90 and P(A|¬B)=0.05. P(A)=0.90×0.01 + 0.05×0.99 = 0.0585. Posterior = 0.009/0.0585 ≈ 0.154.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Bayes’ rule: P(B|A) = P(A|B) × P(B) / P(A)."
+        },
+        {
+          "title": "Numerator",
+          "detail": "0.90 × 0.01 = 0.009"
+        },
+        {
+          "title": "Denominator",
+          "detail": "0.009 + 0.0495 = 0.0585"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "uncertainty-07",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: apply the method",
+      "body": "An alarm is sounding. Which probability answers “How likely was a break-in?”",
+      "choices": [
+        "P(alarm | break-in)",
+        "P(break-in | alarm)",
+        "P(break-in and no alarm)",
+        "P(no alarm | break-in)"
+      ],
+      "answer": 1,
+      "feedback": "The evidence is the alarm, so it belongs after the conditional bar.",
+      "id": "uncertainty-08",
+      "eyebrow": "CHECK / APPLICATION"
+    },
+    {
+      "type": "concept-cards",
+      "title": "A Bayesian network encodes dependencies",
+      "body": "A Bayesian network is a directed acyclic graph. Nodes are random variables; arrows indicate which conditional probabilities must be specified. The arrows do not automatically prove a causal mechanism.",
+      "cards": [
+        {
+          "term": "Node",
+          "definition": "Event or variable",
+          "example": "Break-in → Alarm ← Electrical fault. Alarm → Security call. The alarm depends on two possible triggers; the call depends on whether it sounds."
+        },
+        {
+          "term": "Arrow",
+          "definition": "Conditional dependency",
+          "example": "Break-in → Alarm ← Electrical fault. Alarm → Security call. The alarm depends on two possible triggers; the call depends on whether it sounds."
+        }
+      ],
+      "layout": "two-column",
+      "id": "uncertainty-09",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: A Bayesian network encodes dependencies",
+      "body": "Break-in → Alarm ← Electrical fault. Alarm → Security call. The alarm depends on two possible triggers; the call depends on whether it sounds.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "A Bayesian network is a directed acyclic graph."
+        },
+        {
+          "title": "Node",
+          "detail": "Event or variable"
+        },
+        {
+          "title": "Arrow",
+          "detail": "Conditional dependency"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "uncertainty-10",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Joint probability and marginalization",
+      "body": "A joint distribution assigns probability to combinations such as P(B,A). To get P(A), sum joint probabilities across the possibilities for B. This is marginalization.",
+      "cards": [
+        {
+          "term": "Joint",
+          "definition": "Both conditions together",
+          "example": "P(A)=P(A,B)+P(A,¬B)=0.009+0.0495=0.0585."
+        },
+        {
+          "term": "Marginal",
+          "definition": "Sum over hidden variable values",
+          "example": "P(A)=P(A,B)+P(A,¬B)=0.009+0.0495=0.0585."
+        }
+      ],
+      "layout": "two-column",
+      "id": "uncertainty-11",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Joint probability and marginalization",
+      "body": "P(A)=P(A,B)+P(A,¬B)=0.009+0.0495=0.0585.",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "A joint distribution assigns probability to combinations such as P(B,A)."
+        },
+        {
+          "title": "Joint",
+          "detail": "Both conditions together"
+        },
+        {
+          "title": "Marginal",
+          "detail": "Sum over hidden variable values"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "uncertainty-12",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "concept-cards",
+      "title": "Sampling and Markov models",
+      "body": "Sampling approximates probabilities by repeatedly drawing possible outcomes. Markov models assume the next state depends on the current state, not the full past, given the model. PageRank applies repeated probabilistic transitions over linked pages.",
+      "cards": [
+        {
+          "term": "Sampling",
+          "definition": "Approximate by repeated trials",
+          "example": "In a 10,000-trial alarm simulation, count alarm days and break-in-plus-alarm days; their ratio approximates P(B|A)."
+        },
+        {
+          "term": "Markov",
+          "definition": "Next-state distribution from current state",
+          "example": "In a 10,000-trial alarm simulation, count alarm days and break-in-plus-alarm days; their ratio approximates P(B|A)."
+        }
+      ],
+      "layout": "two-column",
+      "id": "uncertainty-13",
+      "eyebrow": "CONCEPT / MECHANISM"
+    },
+    {
+      "type": "diagram",
+      "title": "Worked example: Sampling and Markov models",
+      "body": "In a 10,000-trial alarm simulation, count alarm days and break-in-plus-alarm days; their ratio approximates P(B|A).",
+      "steps": [
+        {
+          "title": "Interpret",
+          "detail": "Sampling approximates probabilities by repeatedly drawing possible outcomes."
+        },
+        {
+          "title": "Sampling",
+          "detail": "Approximate by repeated trials"
+        },
+        {
+          "title": "Markov",
+          "detail": "Next-state distribution from current state"
+        }
+      ],
+      "note": "Explain what changes if one assumption or input changes.",
+      "layout": "auto",
+      "id": "uncertainty-14",
+      "eyebrow": "WORKED EXAMPLE"
+    },
+    {
+      "type": "diagram",
+      "title": "Alarm calculation with real numbers",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "Prior",
+          "detail": "1% of days involve a break-in"
+        },
+        {
+          "title": "True alarm",
+          "detail": "90% of break-ins trigger an alarm"
+        },
+        {
+          "title": "False alarm",
+          "detail": "5% of non-break-ins trigger an alarm"
+        },
+        {
+          "title": "Posterior",
+          "detail": "0.009 ÷ 0.0585 ≈ 15.4%"
+        }
+      ],
+      "note": "The alarm raises the estimated chance of a break-in from 1% to about 15.4%; it does not establish certainty.",
+      "layout": "auto",
+      "id": "uncertainty-15",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "diagram",
+      "title": "PageRank intuition",
+      "body": "Follow each intermediate value rather than jumping to the final answer.",
+      "steps": [
+        {
+          "title": "Page A",
+          "detail": "Links to B and C"
+        },
+        {
+          "title": "Page B",
+          "detail": "Links to C"
+        },
+        {
+          "title": "Page C",
+          "detail": "Links to A"
+        }
+      ],
+      "note": "Rank flows along links; damping allows occasional jumps, helping avoid traps and dangling structures.",
+      "layout": "auto",
+      "id": "uncertainty-16",
+      "eyebrow": "WORKED CALCULATION"
+    },
+    {
+      "type": "code",
+      "title": "Bayes calculation in Python",
+      "body": "Read the Python example and connect each line to the concept and worked example. This is a technique demonstration, not a project-set solution.",
+      "code": [
+        "prior = 0.01",
+        "true_alarm = 0.90",
+        "false_alarm = 0.05",
+        "p_alarm = true_alarm * prior + false_alarm * (1 - prior)",
+        "posterior = true_alarm * prior / p_alarm",
+        "print(f\"{posterior:.1%}\")  # 15.4%"
+      ],
+      "note": "Keep the conditioning direction clear: this computes break-in GIVEN an alarm.",
+      "id": "uncertainty-17",
+      "eyebrow": "PYTHON / UNDER THE HOOD"
+    },
+    {
+      "type": "evidence",
+      "title": "Analyze claims, not just answers",
+      "body": "Before revealing each explanation, decide whether the claim follows from the evidence. Identify the missing assumption or calculation.",
+      "claims": [
+        {
+          "title": "Case 1",
+          "claim": "The alarm sounds, so the chance of a break-in is 90%.",
+          "context": "90% is P(alarm|break-in), not P(break-in|alarm). The base rate and false-alarm rate also matter."
+        },
+        {
+          "title": "Case 2",
+          "claim": "A simulation produces 1,500 break-ins among 10,000 alarm events.",
+          "context": "The estimated conditional probability is 1,500/10,000 = 15%; sampling error and assumptions still matter."
+        }
+      ],
+      "layout": "two-column",
+      "id": "uncertainty-18",
+      "eyebrow": "CHECK / ANALYSIS"
+    },
+    {
+      "type": "quiz",
+      "title": "Check on learning: calculate or diagnose",
+      "body": "Given P(B)=.01, P(A|B)=.9 and P(A|¬B)=.05, approximately what is P(B|A)?",
+      "choices": [
+        "1%",
+        "5%",
+        "15.4%",
+        "90%"
+      ],
+      "answer": 2,
+      "feedback": "Compute P(A)=.009+.0495=.0585, then .009/.0585≈.154.",
+      "id": "uncertainty-19",
+      "eyebrow": "CHECK / REASONING"
+    },
+    {
+      "type": "opinion",
+      "title": "Transfer challenge: defend a decision",
+      "body": "Explain why a highly sensitive alarm can still have a low probability of indicating a real break-in when break-ins are rare.",
+      "choices": [
+        "I can justify a method with evidence",
+        "I need to test my assumptions",
+        "I need another worked example"
+      ],
+      "followup": "Explain your reasoning and name a test or counterexample that could challenge your conclusion.",
+      "responsePrompt": "Write your explanation or question. Do not just name the algorithm.",
+      "id": "uncertainty-20",
+      "eyebrow": "CHECK / SYNTHESIS"
+    }
+  ],
+  "completion": {
+    "summary": "You have practiced the mechanisms and reasoning behind uncertainty. Use the official lecture and the independent Cybersharks simulator to practice before the CS50AI project.",
+    "related": [
+      {
+        "title": "Official CS50AI course",
+        "description": "Lectures and project specifications",
+        "url": "https://cs50.harvard.edu/ai/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {}
+  }
+}

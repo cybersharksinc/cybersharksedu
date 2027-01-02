@@ -1,0 +1,20 @@
+
+.cs-lab { display:grid; gap:16px; }
+.cs-lab-panel { background:#0b131d; border:1px solid #344b60; border-radius:8px; padding:16px; }
+.cs-lab-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+.cs-lab label { display:grid; gap:5px; color:#c8d7e4; }
+.cs-lab input,.cs-lab select,.cs-lab textarea { width:100%; background:#101f2d; color:#effaff; border:1px solid #476075; border-radius:5px; padding:9px; }
+.cs-lab button { margin:3px; }
+.cs-lab button.selected,.cs-lab button[aria-pressed=true] { border-color:#b8ff36; background:#263b2b; }
+.cs-lab .primary { border-color:#14d9f4; }
+.cs-lab .status { min-height:44px; padding:10px; background:#101f2d; border-left:3px solid #14d9f4; }
+.cs-lab .good { border-left-color:#b8ff36; color:#dfffba; }
+.cs-lab .bad { border-left-color:#ffbd59; color:#ffe0aa; }
+.cs-lab .muted { color:#9db1c2; }
+.cs-lab .chips { display:flex; flex-wrap:wrap; gap:7px; }
+.cs-lab .chip { padding:7px 10px; background:#182b3d; border:1px solid #476075; border-radius:5px; }
+.cs-lab svg { max-width:100%; height:auto; }
+.cs-lab table { width:100%; border-collapse:collapse; }
+.cs-lab th,.cs-lab td { border-bottom:1px solid #34495c; padding:8px; text-align:left; }
+.cs-lab th { color:#14d9f4; }
+@media(max-width:700px){.cs-lab-panel{padding:12px}}

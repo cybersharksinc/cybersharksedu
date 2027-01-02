@@ -1,0 +1,7 @@
+{
+  "title": "Reinforcement Learning Lab",
+  "description": "Train an agent in a small grid world. Choose actions, observe rewards and next states, and update Q-values using the Bellman equation.",
+  "category": "CS50AI Core Skills",
+  "engine": "ai",
+  "path": "simulators/ai/cs50ai/core-skills/reinforcement-learning/index.html"
+}

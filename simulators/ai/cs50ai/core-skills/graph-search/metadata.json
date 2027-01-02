@@ -1,0 +1,7 @@
+{
+  "title": "Graph Search Explorer",
+  "description": "Explore an actual weighted map. Choose the next frontier node yourself, watch the frontier and explored set change, and compare BFS, DFS, greedy best-first, and A*.",
+  "category": "CS50AI Core Skills",
+  "engine": "ai",
+  "path": "simulators/ai/cs50ai/core-skills/graph-search/index.html"
+}

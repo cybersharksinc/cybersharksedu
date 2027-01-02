@@ -1,0 +1,9 @@
+{
+  "title": "CS50AI: Learning",
+  "description": "Train a model to identify suspicious shopping transactions without memorizing the training examples.",
+  "category": "CS50AI",
+  "tags": [
+    "CS50AI",
+    "learning"
+  ]
+}

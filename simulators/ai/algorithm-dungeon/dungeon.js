@@ -26,7 +26,7 @@
     { name: 'Dragon Shortcut', theme: 'A*', description: 'Mixed terrain costs reward informed route selection.', rows: ['###########','#S.ppggp.G#','#.#######.#','#.........#','#.#####.#.#','#...g.....#','#.#######.#','#.........#','###########'] }
   ];
   const CAMPAIGN_KEY = 'cybersharks.algorithm-dungeon.campaign.v1';
-  const ALGORITHMS = ['BFS', 'DFS', 'A*'];
+  const ALGORITHMS = ['BFS', 'DFS', 'Greedy', 'A*'];
   const state = {
     played: new Set(), runsByLevel: new Map(), compared: new Set(),
     explored: false, finished: false, animation: null, last: null,
@@ -94,7 +94,7 @@
       const runs = Object.entries(entry.runs || {});
       if (runs.some(([, result]) => result.medal === 'Gold')) xp += 50;
       if (entry.runs[LEVELS[index].theme]) xp += 25;
-      if (runs.length === 3) xp += 75;
+      if (runs.length === 4) xp += 75;
     }
     if (LEVELS.every((_, index) => state.campaign.levels[index]?.firstClear)) xp += 250;
     return xp;
@@ -120,7 +120,7 @@
     $('campaign-achievements').textContent = [
       completed === LEVELS.length ? 'Cartographer' : '',
       Object.values(state.campaign.levels).filter(entry =>
-        Object.keys(entry.runs || {}).length === 3
+        Object.keys(entry.runs || {}).length === 4
       ).length >= 3 ? 'Algorithm Scholar' : '',
       gold >= 5 ? 'Treasure Hunter' : ''
     ].filter(Boolean).join(' · ') || 'No achievements unlocked yet';
@@ -164,7 +164,7 @@
     const visited = new Set();
     const trace = [];
     while (frontier.length) {
-      if (algorithm === 'A*') frontier.sort((a, b) => a.priority - b.priority || a.cost - b.cost);
+      if (algorithm === 'A*' || algorithm === 'Greedy') frontier.sort((a, b) => a.priority - b.priority || a.cost - b.cost);
       const node = algorithm === 'DFS' ? frontier.pop() : frontier.shift();
       if (visited.has(node.key)) continue;
       visited.add(node.key);
@@ -180,7 +180,7 @@
       if (algorithm === 'DFS') nextCells.reverse();
       for (const next of nextCells) {
         if (visited.has(next)) continue;
-        const stepCost = algorithm === 'A*' ? COST[cellAt(level, next)] : 1;
+        const stepCost = (algorithm === 'A*' || algorithm === 'Greedy') ? COST[cellAt(level, next)] : 1;
         const candidate = node.cost + stepCost;
         if (algorithm === 'DFS') {
           if (best.has(next)) continue;
@@ -190,7 +190,7 @@
           best.set(next, candidate);
         }
         parent.set(next, node.key);
-        frontier.push({ key: next, cost: candidate, priority: candidate + (algorithm === 'A*' ? heuristic(next, goal) : 0) });
+        frontier.push({ key: next, cost: candidate, priority: algorithm === 'Greedy' ? heuristic(next, goal) : candidate + (algorithm === 'A*' ? heuristic(next, goal) : 0) });
       }
     }
     return { algorithm, trace, path: [], cost: Infinity, explored: trace.length };
@@ -244,7 +244,7 @@
           state.runsByLevel.set(levelIndex, new Set());
         }
         state.runsByLevel.get(levelIndex).add(algorithm);
-        if (state.runsByLevel.get(levelIndex).size === 3) {
+        if (state.runsByLevel.get(levelIndex).size === 4) {
           state.compared.add(levelIndex);
           showComparison(levelIndex);
         }
@@ -326,7 +326,7 @@
       <section class="ai-panel">
         <div class="ai-toolbar">
           <label>Level <select id="level"></select></label>
-          <label for="algorithm">Search algorithm <select id="algorithm"><option>BFS</option><option>DFS</option><option>A*</option></select></label>
+          <label for="algorithm">Search algorithm <select id="algorithm"><option>BFS</option><option>DFS</option><option>Greedy</option><option>A*</option></select></label>
           <details class="dungeon-algorithm-help" id="algorithm-help">
             <summary aria-label="Show algorithm explanation">ⓘ How this algorithm works</summary>
             <p id="algorithm-explanation" role="status"></p>
@@ -350,7 +350,7 @@
         <p><strong>Achievements:</strong> <span id="campaign-achievements"></span></p>
         <details>
           <summary>How scoring works</summary>
-          <p>Each level: 100 XP for the first clear, 50 XP for earning gold, 25 XP for running the level's featured algorithm, and 75 XP for completing all three algorithms. Clearing all nine levels earns 250 XP. Each award is earned at most once per level.</p>
+          <p>Each level: 100 XP for the first clear, 50 XP for earning gold, 25 XP for running the level's featured algorithm, and 75 XP for completing all four algorithms. Clearing all nine levels earns 250 XP. Each award is earned at most once per level.</p>
           <p>Gold requires an optimal-cost route and at most 1.5 times the A* search effort. Silver is awarded for an optimal route or a route costing at most 1.25 times optimal. Otherwise, a successful route earns bronze. Search effort and path quality are shown separately.</p>
         </details>
         <button id="clear-campaign" type="button" class="ai-secondary-action">Clear saved campaign</button>
@@ -358,7 +358,7 @@
       <section class="ai-panel" id="comparison-panel">
         <h3>Compare search methods</h3>
         <div id="comparison"></div>
-        <p class="ai-muted">Finish all three algorithms on one level to complete the final objective. Compare automatically calculates all three routes for the selected level, but previews do not count as completed runs or earn campaign XP.</p>
+        <p class="ai-muted">Finish all four algorithms on one level to complete the final objective. Compare automatically calculates all four routes for the selected level, but previews do not count as completed runs or earn campaign XP.</p>
         <p class="ai-muted">BFS finds the fewest steps on uniform-cost maps. DFS follows a branch deeply and depends on neighbor order. A* uses terrain cost plus an admissible Manhattan-distance heuristic to find the cheapest path.</p>
       </section>
     `;
@@ -371,11 +371,12 @@
     const tasks = [
       { label: 'Complete an adventure with BFS', hint: 'Choose BFS and run a level.', why: 'BFS explores by distance from the start.' },
       { label: 'Complete an adventure with DFS', hint: 'Choose DFS and run a level.', why: 'DFS explores one branch before backtracking.' },
+      { label: 'Complete an adventure with Greedy', hint: 'Choose Greedy to prioritize cells with the smallest estimated distance to the exit, regardless of path cost so far.', why: 'Greedy best-first uses the heuristic alone and may choose an expensive route.' },
       { label: 'Complete an adventure with A*', hint: 'Choose A* and run a level.', why: 'A* uses known costs and a heuristic to prioritize promising paths.' },
-      { label: 'Complete BFS, DFS, and A* on the same level', hint: 'Keep the same level selected and finish each of the three algorithms. The comparison appears automatically.', why: 'Comparing completed runs on the same map reveals differences in path cost and exploration effort.' }
+      { label: 'Complete BFS, DFS, Greedy, and A* on the same level', hint: 'Keep the same level selected and finish each of the four algorithms. The comparison appears automatically.', why: 'Comparing completed runs on the same map reveals differences in path cost and exploration effort.' }
     ];
     mission = window.CS_AI.createMission(tasks, index => [
-      state.played.has('BFS'), state.played.has('DFS'), state.played.has('A*'), state.compared.size > 0
+      state.played.has('BFS'), state.played.has('DFS'), state.played.has('Greedy'), state.played.has('A*'), state.compared.size > 0
     ][index], () => {
       stopAnimation();
       state.played.clear();
@@ -398,11 +399,12 @@
       const level = LEVELS[Number($('level').value)];
       $('level-description').textContent = `${level.name}: ${level.description}`;
       $('comparison').replaceChildren();
-      $('status').textContent = 'Choose an algorithm to run, or compare all three routes.';
+      $('status').textContent = 'Choose an algorithm to run, or compare all four routes.';
       renderBoard(level, new Set(), new Set(), findTile(level, 'S'));
     }
     const algorithmDescriptions = {
       BFS: 'Breadth-First Search explores nearby cells in layers. On maps where every move has the same cost, it guarantees a route with the fewest steps. It does not account for expensive terrain.',
+      Greedy: 'Greedy Best-First Search expands the cell that appears closest to the exit using the heuristic only. It ignores the cost already paid, so it can find an expensive route.',
       DFS: 'Depth-First Search follows one branch as far as it can before backtracking. Its result depends on exploration order, and the first route it finds may not be the shortest or cheapest.',
       'A*': 'A-Star Search prioritizes cells using movement cost so far plus an estimate of distance to the exit. With this dungeon’s admissible heuristic, it finds a lowest-cost route even when terrain costs differ.'
     };
