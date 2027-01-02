@@ -1,0 +1,18 @@
+/* Local CS50CS instructional diagrams. Does not alter shared lesson controls. */
+.cs50cs-diagram {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 0 0 14px;
+  background: #080f19;
+  border: 1px solid #33435a;
+  border-radius: 12px;
+}
+.cs50cs-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+}
+@media (max-width: 640px) {
+  .cs50cs-diagram { padding: 6px; }
+}

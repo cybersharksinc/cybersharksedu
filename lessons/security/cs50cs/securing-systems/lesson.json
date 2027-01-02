@@ -1,0 +1,545 @@
+{
+  "id": "cs50cs-unit-2-selfstudy",
+  "version": "2027.01-artifact-examples",
+  "title": "CS50CS Unit 2: Securing Systems",
+  "category": "CS50CS · Introduction to Cybersecurity",
+  "tags": [
+    "CS50CS",
+    "self-study",
+    "Securing Systems"
+  ],
+  "warmup": {
+    "id": "cs50cs-2-warmup",
+    "title": "Before we begin: Securing Systems",
+    "prompt": "A security decision should be based on what the system actually does. What is the strongest first step when evaluating a security claim?",
+    "choices": [
+      "Accept a familiar-sounding claim",
+      "Identify the mechanism and evidence",
+      "Assume all security tools work the same way",
+      "Choose the most complicated solution"
+    ],
+    "explanation": "Start with the actual mechanism, then evaluate the evidence, the relevant threat, and the limits of the defense."
+  },
+  "slides": [
+    {
+      "id": "cs2-2",
+      "type": "underhood",
+      "title": "What this unit is about",
+      "eyebrow": "UNIT 2 · LEARNING TARGETS",
+      "body": "Defend Harden and monitor",
+      "note": "Read each concept explanation and worked example before completing the official assignment. These lessons support independent study; they are not an answer key.",
+      "facts": [
+        "Explain how systems communicate over networks and how attackers discover exposed services. Distinguish viruses, worms, botnets, zero-days, and insider threats. Understand HTTPS, X.509, SSH, VPNs, penetration testing, and availability attacks.",
+        "Recon",
+        "Find what exists",
+        "Exploit"
+      ]
+    },
+    {
+      "id": "cs2-3",
+      "type": "concept-cards",
+      "title": "Insider threats and distributed projects",
+      "eyebrow": "UNIT 2 · EXPLAIN AND EXPLORE",
+      "body": "Insiders have legitimate access, which changes both risk and detection. Least privilege, separation of duties, audit trails, and review of access can limit mistakes or misuse.",
+      "cards": [
+        {
+          "term": "Insider threat",
+          "definition": "Risk caused by someone with legitimate access, such as a participant, employee, vendor, or volunteer.",
+          "example": "A volunteer on a distributed project can upload data but should not be able to change production security settings."
+        },
+        {
+          "term": "Why distributed systems care",
+          "definition": "Many participants and endpoints create more trust relationships, more data paths, and more chances for misuse or tampering.",
+          "example": "Insiders have legitimate access, which changes both risk and detection. Least privilege, separation of duties, audit trails, and review of access can limit mistakes or misuse."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs2-3-artifact",
+      "type": "code",
+      "title": "Inspect an access-control decision",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "A trusted insider can still make mistakes or misuse access. Limiting permissions reduces the possible impact without assuming every insider is malicious.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Role: Student assistant",
+        "Allowed: view assigned tickets; add work notes",
+        "Denied: export all student records; change server firewall",
+        "",
+        "Principle: least privilege"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs2-4",
+      "type": "concept-cards",
+      "title": "Zero-days and patch timing",
+      "eyebrow": "UNIT 2 · EXPLAIN AND EXPLORE",
+      "body": "A zero-day vulnerability is one for which defenders have had no advance opportunity to deploy a fix before exploitation or disclosure. Risk depends on exposure, exploitability, and mitigations; patching is only one layer.",
+      "cards": [
+        {
+          "term": "Unknown flaw",
+          "definition": "Vendor/defenders do not have a fix yet",
+          "example": "A vendor has not yet released a fix. Temporarily disabling an exposed feature or restricting network access may reduce risk."
+        },
+        {
+          "term": "Exploit appears",
+          "definition": "Attackers use the weakness",
+          "example": "A zero-day vulnerability is one for which defenders have had no advance opportunity to deploy a fix before exploitation or disclosure. Risk depends on exposure, exploitability, and mitigations; patching is only one layer."
+        },
+        {
+          "term": "Detection gap",
+          "definition": "Security tools may not recognize it yet",
+          "example": "Security tools may not recognize it yet"
+        },
+        {
+          "term": "Patch/mitigate",
+          "definition": "Fix, workaround, or reduce exposure",
+          "example": "Fix, workaround, or reduce exposure"
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs2-4-artifact",
+      "type": "code",
+      "title": "Read a vulnerability response timeline",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "A zero-day is about defenders lacking prior opportunity to patch, not a guarantee that an exploit works on every machine. Exposure and mitigations determine immediate risk.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Day 0: flaw exploited before fix is available",
+        "Day 1: vendor confirms issue",
+        "Day 2: temporary mitigation published",
+        "Day 6: security patch released",
+        "Day 7: organization deploys patch"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs2-5",
+      "type": "concept-cards",
+      "title": "Ports and port scanning",
+      "eyebrow": "UNIT 2 · EXPLAIN AND EXPLORE",
+      "body": "A port identifies an application endpoint on a host, not a physical doorway. Scans can report open, closed, or filtered responses. The observation alone does not establish a compromise.",
+      "cards": [
+        {
+          "term": "Port",
+          "definition": "A numbered doorway for a network service, such as web, mail, or remote access.",
+          "example": "A scan finds TCP 443 open: that is consistent with an HTTPS service. It does not prove the service is vulnerable."
+        },
+        {
+          "term": "Port scan",
+          "definition": "A scan checks which doors appear open, closed, or filtered.",
+          "example": "A port identifies an application endpoint on a host, not a physical doorway. Scans can report open, closed, or filtered responses. The observation alone does not establish a compromise."
+        },
+        {
+          "term": "Threat use",
+          "definition": "Attackers use scans for reconnaissance before choosing an exploit.",
+          "example": "Attackers use scans for reconnaissance before choosing an exploit."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs2-5-artifact",
+      "type": "code",
+      "title": "Interpret real-looking port scan output",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Open means a service appears reachable, closed means the host rejected the connection, and filtered means a firewall or network behavior prevented a clear determination. An open port is not proof of a vulnerability.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "PORT      STATE    SERVICE",
+        "22/tcp    open     ssh",
+        "80/tcp    closed   http",
+        "443/tcp   open     https",
+        "445/tcp   filtered microsoft-ds"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs2-5-visual",
+      "type": "evidence",
+      "title": "See it happen: Ports and port scanning",
+      "eyebrow": "UNIT 2 · VISUAL WORKED EXAMPLE",
+      "body": "A port identifies an application endpoint on a host, not a physical doorway. Scans can report open, closed, or filtered responses. The observation alone does not establish a compromise.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "A scan finds TCP 443 open: that is consistent with an HTTPS service. It does not prove the service is vulnerable.",
+          "context": "A port identifies an application endpoint on a host, not a physical doorway. Scans can report open, closed, or filtered responses. The observation alone does not establish a compromise."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Ports: services on one device",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. A port identifies an application endpoint on a host, not a physical doorway. Scans can report open, closed, or filtered responses. The observation alone does not establish a compromise."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs2-5-check",
+      "type": "quiz",
+      "title": "Apply: Ports and port scanning",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "A scan reports TCP port 443 open on a server. What can you conclude?",
+      "choices": [
+        "An HTTPS-like service may be listening; this does not prove compromise",
+        "The server is certainly infected",
+        "The service has no authentication",
+        "A DDoS attack is occurring"
+      ],
+      "answer": 0,
+      "feedback": "An open port is a service observation, not evidence of exploitation."
+    },
+    {
+      "id": "cs2-6",
+      "type": "concept-cards",
+      "title": "Malware families: virus vs. worm vs. botnet",
+      "eyebrow": "UNIT 2 · EXPLAIN AND EXPLORE",
+      "body": "A virus generally infects host files and propagates when those files run. A worm can spread autonomously across systems. A botnet is a collection of compromised devices under coordinated control, regardless of how they were infected.",
+      "cards": [
+        {
+          "term": "Virus",
+          "definition": "Attaches to or modifies other files/programs and usually needs user/system action to spread.",
+          "example": "One infected document spreads when users open it; a worm scans and exploits other hosts; a botnet sends coordinated traffic from thousands of devices."
+        },
+        {
+          "term": "Worm",
+          "definition": "Self-propagates across networks by exploiting weaknesses; does not need to attach to a host file.",
+          "example": "A virus generally infects host files and propagates when those files run. A worm can spread autonomously across systems. A botnet is a collection of compromised devices under coordinated control, regardless of how they were infected."
+        },
+        {
+          "term": "Botnet",
+          "definition": "Many infected devices controlled together, often used for spam, credential attacks, or DDoS.",
+          "example": "Many infected devices controlled together, often used for spam, credential attacks, or DDoS."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs2-6-artifact",
+      "type": "code",
+      "title": "Compare how malware spreads",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "These labels describe different characteristics. A worm can install botnet malware; a botnet is defined by coordinated control, not by one particular infection method.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Virus: infected document runs -> infects another file",
+        "Worm: infected host -> scans -> spreads without user opening file",
+        "Botnet: controller -> many compromised devices -> coordinated actions"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs2-6-visual",
+      "type": "evidence",
+      "title": "See it happen: Malware families: virus vs. worm vs. botnet",
+      "eyebrow": "UNIT 2 · VISUAL WORKED EXAMPLE",
+      "body": "A virus generally infects host files and propagates when those files run. A worm can spread autonomously across systems. A botnet is a collection of compromised devices under coordinated control, regardless of how they were infected.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "One infected document spreads when users open it; a worm scans and exploits other hosts; a botnet sends coordinated traffic from thousands of devices.",
+          "context": "A virus generally infects host files and propagates when those files run. A worm can spread autonomously across systems. A botnet is a collection of compromised devices under coordinated control, regardless of how they were infected."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Virus, worm, and botnet relationships",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. A virus generally infects host files and propagates when those files run. A worm can spread autonomously across systems. A botnet is a collection of compromised devices under coordinated control, regardless of how they were infected."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs2-7",
+      "type": "concept-cards",
+      "title": "Cookies, supercookies, and system risk",
+      "eyebrow": "UNIT 2 · EXPLAIN AND EXPLORE",
+      "body": "Cookies store state such as session identifiers or preferences. Persistent identifiers and other tracking techniques can recognize visitors across time; privacy depends on cookie attributes, site behavior, and browser protections.",
+      "cards": [
+        {
+          "term": "Cookies",
+          "definition": "Small data stored by the browser, often used for sessions, preferences, and tracking.",
+          "example": "Deleting one cookie may not stop tracking if the same site reconstructs an identifier from other browser signals."
+        },
+        {
+          "term": "Supercookies",
+          "definition": "Tracking mechanisms designed to be harder to remove or avoid than ordinary cookies.",
+          "example": "Cookies store state such as session identifiers or preferences. Persistent identifiers and other tracking techniques can recognize visitors across time; privacy depends on cookie attributes, site behavior, and browser protections."
+        },
+        {
+          "term": "Threat",
+          "definition": "Persistent tracking can follow users across sites or rebuild identifiers after deletion.",
+          "example": "Persistent tracking can follow users across sites or rebuild identifiers after deletion."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs2-7-artifact",
+      "type": "code",
+      "title": "See session cookie traffic",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "The server sets a cookie; the browser sends it on later eligible requests. Secure restricts transmission to HTTPS, HttpOnly blocks JavaScript access to that cookie, and SameSite affects cross-site sending. None makes a stolen session harmless.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "HTTP/1.1 200 OK",
+        "Set-Cookie: session=abc123; Secure; HttpOnly; SameSite=Lax",
+        "",
+        "Next request:",
+        "GET /account HTTP/1.1",
+        "Cookie: session=abc123"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs2-8",
+      "type": "concept-cards",
+      "title": "Security through obscurity",
+      "eyebrow": "UNIT 2 · EXPLAIN AND EXPLORE",
+      "body": "Obscurity can reduce casual discovery but does not replace authentication or secure configuration. Assume hidden URLs and undocumented services may eventually be discovered.",
+      "cards": [
+        {
+          "term": "What it means",
+          "definition": "Relying on secrecy about how something works or where it is located rather than on strong controls.",
+          "example": "Moving /admin to /secret-admin-2027 may reduce noise, but a discovered page still needs authorization checks and MFA."
+        },
+        {
+          "term": "Example",
+          "definition": "Moving an admin login page to a hidden URL may reduce noise, but it is not a substitute for authentication, MFA, logging, and patching.",
+          "example": "Obscurity can reduce casual discovery but does not replace authentication or secure configuration. Assume hidden URLs and undocumented services may eventually be discovered."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs2-8-artifact",
+      "type": "code",
+      "title": "A hidden URL is not authorization",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Attackers can discover URLs through links, logs, guesses, or leaks. The server must check whether the requester has permission, regardless of how secret the path seems.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "GET /secret-admin-2027 HTTP/1.1",
+        "Host: portal.example.org",
+        "",
+        "Weak defense: rely on obscure path",
+        "Strong defense: authenticate + authorize each request"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs2-9",
+      "type": "concept-cards",
+      "title": "SSH vs. VPN",
+      "eyebrow": "UNIT 2 · EXPLAIN AND EXPLORE",
+      "body": "SSH authenticates and encrypts a remote administration session. A VPN creates an encrypted network tunnel to a gateway, changing the route for selected traffic. Neither automatically guarantees the security of the remote endpoint.",
+      "cards": [
+        {
+          "term": "SSH",
+          "definition": "Secure Shell. Encrypted remote command-line access to a specific server or device, assuming you have credentials and permission.",
+          "example": "Use SSH to administer a Linux server; use a VPN to access a private network remotely. An administrator may use both together."
+        },
+        {
+          "term": "VPN",
+          "definition": "Virtual Private Network. Creates an encrypted tunnel so network traffic appears to come through another network endpoint.",
+          "example": "SSH authenticates and encrypts a remote administration session. A VPN creates an encrypted network tunnel to a gateway, changing the route for selected traffic. Neither automatically guarantees the security of the remote endpoint."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs2-9-artifact",
+      "type": "code",
+      "title": "Compare SSH and VPN packet paths",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "SSH secures a specific remote session. A VPN routes selected network traffic through a tunnel to a gateway. Neither guarantees that the endpoint itself is safe.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "SSH: laptop -> encrypted remote shell -> server",
+        "VPN: laptop -> encrypted tunnel -> VPN gateway -> internal network",
+        "",
+        "Both may be used together."
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs2-9-visual",
+      "type": "evidence",
+      "title": "See it happen: SSH vs. VPN",
+      "eyebrow": "UNIT 2 · VISUAL WORKED EXAMPLE",
+      "body": "SSH authenticates and encrypts a remote administration session. A VPN creates an encrypted network tunnel to a gateway, changing the route for selected traffic. Neither automatically guarantees the security of the remote endpoint.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "Use SSH to administer a Linux server; use a VPN to access a private network remotely. An administrator may use both together.",
+          "context": "SSH authenticates and encrypts a remote administration session. A VPN creates an encrypted network tunnel to a gateway, changing the route for selected traffic. Neither automatically guarantees the security of the remote endpoint."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "SSH and VPN protect different paths",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. SSH authenticates and encrypts a remote administration session. A VPN creates an encrypted network tunnel to a gateway, changing the route for selected traffic. Neither automatically guarantees the security of the remote endpoint."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs2-9-check",
+      "type": "quiz",
+      "title": "Apply: SSH vs. VPN",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "An administrator needs an encrypted command-line session on a specific Linux server. Which fits best?",
+      "choices": [
+        "DNS",
+        "SSH",
+        "A tracking cookie",
+        "A certificate transparency log"
+      ],
+      "answer": 1,
+      "feedback": "SSH provides authenticated encrypted remote command-line access."
+    },
+    {
+      "id": "cs2-10",
+      "type": "concept-cards",
+      "title": "X.509 and HTTPS trust",
+      "eyebrow": "UNIT 2 · EXPLAIN AND EXPLORE",
+      "body": "In HTTPS, TLS protects transport and a certificate helps the browser authenticate the server name. X.509 certificates include identity information and a public key; the browser validates signatures, hostname, validity period, and trust chain.",
+      "cards": [
+        {
+          "term": "Website",
+          "definition": "Has a public/private key pair",
+          "example": "A certificate is validly signed for a different hostname: the browser should still warn, because the identity does not match the requested site."
+        },
+        {
+          "term": "Certificate",
+          "definition": "Binds a domain identity to a public key",
+          "example": "In HTTPS, TLS protects transport and a certificate helps the browser authenticate the server name. X.509 certificates include identity information and a public key; the browser validates signatures, hostname, validity period, and trust chain."
+        },
+        {
+          "term": "CA",
+          "definition": "Trusted authority signs the certificate",
+          "example": "Trusted authority signs the certificate"
+        },
+        {
+          "term": "Browser",
+          "definition": "Verifies the certificate before trusting TLS",
+          "example": "Verifies the certificate before trusting TLS"
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs2-10-artifact",
+      "type": "code",
+      "title": "Read a certificate summary",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "The browser checks the requested hostname against SAN, validates signatures through a trusted chain, and checks time validity. A valid certificate authenticates a domain connection; it does not certify that the website is ethical.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Subject: CN=www.example.org",
+        "Subject Alternative Name: DNS:www.example.org",
+        "Issuer: Example Intermediate CA",
+        "Validity: 2026-01-01 to 2027-01-01",
+        "Public Key Algorithm: RSA",
+        "Signature Algorithm: sha256WithRSAEncryption"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs2-10-visual",
+      "type": "evidence",
+      "title": "See it happen: X.509 and HTTPS trust",
+      "eyebrow": "UNIT 2 · VISUAL WORKED EXAMPLE",
+      "body": "In HTTPS, TLS protects transport and a certificate helps the browser authenticate the server name. X.509 certificates include identity information and a public key; the browser validates signatures, hostname, validity period, and trust chain.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "A certificate is validly signed for a different hostname: the browser should still warn, because the identity does not match the requested site.",
+          "context": "In HTTPS, TLS protects transport and a certificate helps the browser authenticate the server name. X.509 certificates include identity information and a public key; the browser validates signatures, hostname, validity period, and trust chain."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Certificate trust chain and hostname checks",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. In HTTPS, TLS protects transport and a certificate helps the browser authenticate the server name. X.509 certificates include identity information and a public key; the browser validates signatures, hostname, validity period, and trust chain."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs2-10-check",
+      "type": "quiz",
+      "title": "Apply: X.509 and HTTPS trust",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "A TLS certificate has a valid signature but names a different website. What should the browser do?",
+      "choices": [
+        "Accept it because the signature is valid",
+        "Ignore the hostname",
+        "Reject the identity mismatch",
+        "Disable encryption"
+      ],
+      "answer": 2,
+      "feedback": "The hostname must match as well as the certificate chain and other validation requirements."
+    },
+    {
+      "id": "cs2-11",
+      "type": "concept-cards",
+      "title": "Pen testing and DDoS",
+      "eyebrow": "UNIT 2 · EXPLAIN AND EXPLORE",
+      "body": "Penetration testing is authorized testing with defined scope and reporting. A DDoS attack overwhelms availability using distributed traffic. HTTP 5xx responses may occur during overload, but status codes alone do not prove DDoS.",
+      "cards": [
+        {
+          "term": "Penetration testing",
+          "definition": "Authorized security testing that tries to find exploitable weaknesses before attackers do.",
+          "example": "A sudden traffic spike and many 503 errors suggest an availability problem; compare baselines, sources, and server metrics before concluding it is an attack."
+        },
+        {
+          "term": "DDoS",
+          "definition": "Many systems flood a target with traffic or requests, exhausting availability-related resources.",
+          "example": "Penetration testing is authorized testing with defined scope and reporting. A DDoS attack overwhelms availability using distributed traffic. HTTP 5xx responses may occur during overload, but status codes alone do not prove DDoS."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs2-11-artifact",
+      "type": "code",
+      "title": "Distinguish authorized testing from DDoS",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "An outage alone does not prove an attack. Investigators compare traffic volume, source distribution, application logs, and infrastructure health.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Authorized pentest: defined scope + permission + reporting",
+        "DDoS: many sources overwhelm a service or its network",
+        "",
+        "Availability symptom: users cannot reach the service"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs2-12",
+      "type": "underhood",
+      "title": "Before you start Assignment 2",
+      "eyebrow": "UNIT 2 · SELF-CHECK",
+      "body": "Use this checklist to identify topics to revisit before starting the official CS50CS assignment. Explain each item in your own words and give an example.",
+      "note": "If you can only repeat a definition, return to the worked example and try predicting a different outcome.",
+      "facts": [
+        "Apply insider-threat thinking to distributed projects. Explain zero-day, port scanning, supercookies, worms, viruses, and botnets. Give a technological example of security through obscurity. Distinguish SSH from VPN and explain what X.509 certificates do. Explain why organizations perform penetration tests. Use HTTP status-code families to reason about DDoS symptoms."
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "You completed the Securing Systems independent-study lesson. Revisit any reasoning checks you missed and use the official CS50CS assignment to apply these concepts.",
+    "related": [
+      {
+        "title": "CS50CS official course",
+        "description": "Original course materials and assignments",
+        "url": "https://cs50.harvard.edu/cybersecurity/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

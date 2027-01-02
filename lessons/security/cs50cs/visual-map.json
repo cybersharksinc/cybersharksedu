@@ -1,0 +1,98 @@
+{
+  "cs0-4-visual": {
+    "kind": "password-space",
+    "caption": "Password search space: each extra character multiplies possibilities"
+  },
+  "cs0-7-visual": {
+    "kind": "factors",
+    "caption": "Authentication factors: independent kinds of evidence"
+  },
+  "cs0-8-visual": {
+    "kind": "phishing",
+    "caption": "Phishing: from message to lookalike sign-in"
+  },
+  "cs1-4-visual": {
+    "kind": "deletion",
+    "caption": "Deleting a file versus destroying its recoverable content"
+  },
+  "cs1-5-visual": {
+    "kind": "hash",
+    "caption": "Same password, different salts, different derived hashes"
+  },
+  "cs1-7-visual": {
+    "kind": "keyexchange",
+    "caption": "Key exchange and authentication serve different purposes"
+  },
+  "cs1-8-visual": {
+    "kind": "signature",
+    "caption": "Signing and verifying a message"
+  },
+  "cs1-9-visual": {
+    "kind": "e2ee",
+    "caption": "Transport encryption compared with end-to-end encryption"
+  },
+  "cs1-11-visual": {
+    "kind": "qubit",
+    "caption": "A qubit: amplitudes, measurement, and probabilities"
+  },
+  "cs2-5-visual": {
+    "kind": "ports",
+    "caption": "Ports: services on one device"
+  },
+  "cs2-6-visual": {
+    "kind": "malware",
+    "caption": "Virus, worm, and botnet relationships"
+  },
+  "cs2-9-visual": {
+    "kind": "tunnels",
+    "caption": "SSH and VPN protect different paths"
+  },
+  "cs2-10-visual": {
+    "kind": "tls",
+    "caption": "Certificate trust chain and hostname checks"
+  },
+  "cs3-4-visual": {
+    "kind": "xss",
+    "caption": "The same input: HTML interpretation versus literal text"
+  },
+  "cs3-5-visual": {
+    "kind": "sql",
+    "caption": "SQL structure and parameter values"
+  },
+  "cs3-6-visual": {
+    "kind": "validation",
+    "caption": "Client validation can be bypassed; server rules remain"
+  },
+  "cs3-7-visual": {
+    "kind": "xsscsrf",
+    "caption": "XSS versus CSRF: opposite trust boundaries"
+  },
+  "cs3-12-visual": {
+    "kind": "memory",
+    "caption": "A bounds check prevents reading unrelated memory"
+  },
+  "cs4-3-visual": {
+    "kind": "referer",
+    "caption": "Referrer data shared with another website"
+  },
+  "cs4-4-visual": {
+    "kind": "fingerprint",
+    "caption": "Small browser signals combine into a fingerprint"
+  },
+  "cs4-6-visual": {
+    "kind": "cookies",
+    "caption": "Session cookie versus cross-site tracker"
+  },
+  "cs4-7-visual": {
+    "kind": "tor",
+    "caption": "Tor: entry, middle, exit, and destination"
+  },
+  "cs4-8-visual": {
+    "kind": "dns",
+    "caption": "DNS resolution and HTTPS are different steps"
+  },
+  "cs4-11-visual": {
+    "kind": "logs",
+    "caption": "What a web server log may reveal"
+  }
+}

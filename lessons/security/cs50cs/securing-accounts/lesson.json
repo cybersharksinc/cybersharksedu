@@ -1,0 +1,461 @@
+{
+  "id": "cs50cs-unit-0-selfstudy",
+  "version": "2027.01-artifact-examples",
+  "title": "CS50CS Unit 0: Securing Accounts",
+  "category": "CS50CS · Introduction to Cybersecurity",
+  "tags": [
+    "CS50CS",
+    "self-study",
+    "Securing Accounts"
+  ],
+  "warmup": {
+    "id": "cs50cs-0-warmup",
+    "title": "Before we begin: Securing Accounts",
+    "prompt": "A security decision should be based on what the system actually does. What is the strongest first step when evaluating a security claim?",
+    "choices": [
+      "Accept a familiar-sounding claim",
+      "Identify the mechanism and evidence",
+      "Assume all security tools work the same way",
+      "Choose the most complicated solution"
+    ],
+    "explanation": "Start with the actual mechanism, then evaluate the evidence, the relevant threat, and the limits of the defense."
+  },
+  "slides": [
+    {
+      "id": "cs0-2",
+      "type": "underhood",
+      "title": "What this unit is about",
+      "eyebrow": "UNIT 0 · LEARNING TARGETS",
+      "body": "Authorization What are they allowed to access?",
+      "note": "Read each concept explanation and worked example before completing the official assignment. These lessons support independent study; they are not an answer key.",
+      "facts": [
+        "Explain why account security is a balance between security and usability. Estimate how password length and character set affect guessing time. Recognize credential stuffing, phishing, MFA factors, and password-manager tradeoffs.",
+        "Identity",
+        "Who is trying to log in?",
+        "Authentication"
+      ]
+    },
+    {
+      "id": "cs0-3",
+      "type": "concept-cards",
+      "title": "Passwords are a design trade-off",
+      "eyebrow": "UNIT 0 · EXPLAIN AND EXPLORE",
+      "body": "A password is only one part of an account system. A long unique password resists guessing, but a phished password can still be stolen. The best design makes safer choices easier: unique passwords in a manager, phishing-resistant MFA, and secure account recovery.",
+      "cards": [
+        {
+          "term": "More secure",
+          "definition": "Long, unique, difficult to guess, resistant to reuse attacks.",
+          "example": "A policy requiring a new password every 30 days may produce predictable variations such as Winter1!, Winter2!, Winter3!. Compare that with one long unique password stored in a manager."
+        },
+        {
+          "term": "More usable",
+          "definition": "Memorable, quick to type, recoverable when forgotten.",
+          "example": "A password is only one part of an account system. A long unique password resists guessing, but a phished password can still be stolen. The best design makes safer choices easier: unique passwords in a manager, phishing-resistant MFA, and secure account recovery."
+        },
+        {
+          "term": "The danger",
+          "definition": "Rules that frustrate users can push them toward predictable shortcuts.",
+          "example": "Rules that frustrate users can push them toward predictable shortcuts."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs0-3-artifact",
+      "type": "code",
+      "title": "A password rule as a real account policy",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "A long unique password helps against guessing, but cannot stop an attacker who convinces its owner to type it into a fake site. Password managers and phishing-resistant MFA address different risks.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "ACCOUNT POLICY: example school portal",
+        "Minimum length: 14 characters",
+        "Known-compromised passwords: rejected",
+        "Password reuse across accounts: discouraged",
+        "MFA: required for administrators"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs0-4",
+      "type": "concept-cards",
+      "title": "Estimating password guessing time",
+      "eyebrow": "UNIT 0 · EXPLAIN AND EXPLORE",
+      "body": "For an alphabet of N possible characters and a password of length L, there are N^L possible strings if each position is independently and uniformly chosen. A real attack may try likely passwords first; the formula estimates a search space, not guaranteed cracking time.",
+      "cards": [
+        {
+          "term": "The basic idea",
+          "definition": "Character set",
+          "example": "Four random lowercase letters: 26 × 26 × 26 × 26 = 456,976 candidates. At 100 guesses/second, a full sweep takes about 4,570 seconds. The average for a uniformly random target is roughly half that."
+        },
+        {
+          "term": "How many positions?",
+          "definition": "Keyspace",
+          "example": "For an alphabet of N possible characters and a password of length L, there are N^L possible strings if each position is independently and uniformly chosen. A real attack may try likely passwords first; the formula estimates a search space, not guaranteed cracking time."
+        },
+        {
+          "term": "keyspace ÷ guesses/sec",
+          "definition": "Example method, not the assignment answer: 4 lowercase letters → 26 choices each → 26⁴ possibilities. At one guess per second, divide 26⁴ by 1.",
+          "example": "Example method, not the assignment answer: 4 lowercase letters → 26 choices each → 26⁴ possibilities. At one guess per second, divide 26⁴ by 1."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs0-4-artifact",
+      "type": "code",
+      "title": "Work the guessing calculation",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "These are simplified rates, not realistic estimates for all attacks. Online login throttling and slow password hashing dramatically affect attack speed. Human-chosen passwords are not uniformly random.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "4 random lowercase characters",
+        "Alphabet size = 26; length = 4",
+        "Possibilities = 26^4 = 456,976",
+        "At 100 guesses/second: 4,569.76 seconds for all",
+        "At 1,000 guesses/second: 456.976 seconds for all"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs0-4-visual",
+      "type": "evidence",
+      "title": "See it happen: Estimating password guessing time",
+      "eyebrow": "UNIT 0 · VISUAL WORKED EXAMPLE",
+      "body": "For an alphabet of N possible characters and a password of length L, there are N^L possible strings if each position is independently and uniformly chosen. A real attack may try likely passwords first; the formula estimates a search space, not guaranteed cracking time.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "Four random lowercase letters: 26 × 26 × 26 × 26 = 456,976 candidates. At 100 guesses/second, a full sweep takes about 4,570 seconds. The average for a uniformly random target is roughly half that.",
+          "context": "For an alphabet of N possible characters and a password of length L, there are N^L possible strings if each position is independently and uniformly chosen. A real attack may try likely passwords first; the formula estimates a search space, not guaranteed cracking time."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Password search space: each extra character multiplies possibilities",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. For an alphabet of N possible characters and a password of length L, there are N^L possible strings if each position is independently and uniformly chosen. A real attack may try likely passwords first; the formula estimates a search space, not guaranteed cracking time."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs0-4-check",
+      "type": "quiz",
+      "title": "Apply: Estimating password guessing time",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "A 4-character password uses 26 equally likely lowercase letters. How many candidate strings are possible?",
+      "choices": [
+        "104",
+        "456,976",
+        "26,000",
+        "16,777,216"
+      ],
+      "answer": 1,
+      "feedback": "26^4 = 456,976. This is a search-space estimate, not a guaranteed cracking time."
+    },
+    {
+      "id": "cs0-5",
+      "type": "concept-cards",
+      "title": "Why passphrases can work",
+      "eyebrow": "UNIT 0 · EXPLAIN AND EXPLORE",
+      "body": "A passphrase is useful when it is long and not an obvious quotation or predictable phrase. Randomly chosen words can be memorable while creating a large search space.",
+      "cards": [
+        {
+          "term": "Computers care about search space",
+          "definition": "A longer password can create many more possibilities, even if it uses ordinary words. Length often matters more than “weirdness.”",
+          "example": "Compare a common phrase like ilovemycat with four independently selected random words. Length alone does not protect predictable choices."
+        },
+        {
+          "term": "Humans care about memory",
+          "definition": "A phrase or memorable sequence can be easier to remember than a short, complex-looking string full of substitutions.",
+          "example": "A passphrase is useful when it is long and not an obvious quotation or predictable phrase. Randomly chosen words can be memorable while creating a large search space."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs0-5-artifact",
+      "type": "code",
+      "title": "Compare a predictable phrase with random words",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "The security of the four-word example comes from independent random selection, not merely the number of words. An attacker can guess popular quotes and common phrases early.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Predictable:  ILOVEYOU2027",
+        "Random words: glacier | orbit | lantern | pebble",
+        "4 independent choices from 2,048 words each",
+        "Search space = 2048^4 = 17,592,186,044,416"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs0-6",
+      "type": "concept-cards",
+      "title": "Credential attacks are not all the same",
+      "eyebrow": "UNIT 0 · EXPLAIN AND EXPLORE",
+      "body": "The distinguishing question is how an attacker chooses candidates. Brute force searches possibilities for a target; spraying tries a few popular passwords across many accounts; stuffing tests previously stolen username/password pairs on other sites.",
+      "cards": [
+        {
+          "term": "Brute force",
+          "definition": "Try many possible passwords for one account until one works.",
+          "example": "A breached shopping-site password is tried on an email account: credential stuffing. A single common password is tried against 500 accounts: password spraying."
+        },
+        {
+          "term": "Password spraying",
+          "definition": "Try a few common passwords across many accounts to avoid lockouts.",
+          "example": "The distinguishing question is how an attacker chooses candidates. Brute force searches possibilities for a target; spraying tries a few popular passwords across many accounts; stuffing tests previously stolen username/password pairs on other sites."
+        },
+        {
+          "term": "Credential stuffing",
+          "definition": "Use usernames/passwords leaked from one service to log in to another service.",
+          "example": "Use usernames/passwords leaked from one service to log in to another service."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs0-6-artifact",
+      "type": "code",
+      "title": "Three suspicious authentication log patterns",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "The log alone does not prove how credentials were obtained. The pattern helps an analyst choose what additional evidence to inspect.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "09:00 alice: wrong password (winter2027)",
+        "09:00 bob: wrong password (winter2027)",
+        "09:00 carol: wrong password (winter2027)",
+        "PATTERN A: one password, many users = spraying",
+        "",
+        "09:05 alice@example: login attempt from new device",
+        "09:05 bob@example: login attempt from new device",
+        "PATTERN B: breached account pairs = stuffing",
+        "",
+        "09:10 alice: 1000 guesses against one account",
+        "PATTERN C: brute-force guessing"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs0-6-check",
+      "type": "quiz",
+      "title": "Apply: Credential attacks are not all the same",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "An attacker tries one common password against hundreds of different accounts. What is this?",
+      "choices": [
+        "Credential stuffing",
+        "Offline hash cracking",
+        "Password spraying",
+        "Key exchange"
+      ],
+      "answer": 2,
+      "feedback": "Spraying tests a small number of popular passwords across many accounts."
+    },
+    {
+      "id": "cs0-7",
+      "type": "concept-cards",
+      "title": "Authentication factors",
+      "eyebrow": "UNIT 0 · EXPLAIN AND EXPLORE",
+      "body": "A factor is a category of proof, not simply a second prompt. Two passwords are still two knowledge checks. Passkeys commonly use public-key cryptography and device-bound credentials, often unlocked by a PIN or biometric.",
+      "cards": [
+        {
+          "term": "Knowledge",
+          "definition": "Something you know. Examples: password type, PIN type, answer-to-a-secret-question type.",
+          "example": "Password + authenticator app combines knowledge and possession. A password + security question remains in the knowledge category."
+        },
+        {
+          "term": "Possession",
+          "definition": "Something you have. Examples: phone, hardware key, authenticator app, smart card.",
+          "example": "A factor is a category of proof, not simply a second prompt. Two passwords are still two knowledge checks. Passkeys commonly use public-key cryptography and device-bound credentials, often unlocked by a PIN or biometric."
+        },
+        {
+          "term": "Inherence",
+          "definition": "Something you are. Examples: fingerprint, face, voice, other biometric trait.",
+          "example": "Something you are. Examples: fingerprint, face, voice, other biometric trait."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs0-7-artifact",
+      "type": "code",
+      "title": "Recognize authentication factors",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "A passkey uses public-key cryptography and is bound to a relying party, helping resist lookalike phishing sites. Unlocking a passkey with a fingerprint does not send the fingerprint to the website.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Knowledge: something you know -> password or PIN",
+        "Possession: something you have -> security key",
+        "Inherence: something you are -> fingerprint",
+        "",
+        "Password + security question = same category twice",
+        "Password + security key = two categories"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs0-7-visual",
+      "type": "evidence",
+      "title": "See it happen: Authentication factors",
+      "eyebrow": "UNIT 0 · VISUAL WORKED EXAMPLE",
+      "body": "A factor is a category of proof, not simply a second prompt. Two passwords are still two knowledge checks. Passkeys commonly use public-key cryptography and device-bound credentials, often unlocked by a PIN or biometric.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "Password + authenticator app combines knowledge and possession. A password + security question remains in the knowledge category.",
+          "context": "A factor is a category of proof, not simply a second prompt. Two passwords are still two knowledge checks. Passkeys commonly use public-key cryptography and device-bound credentials, often unlocked by a PIN or biometric."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Authentication factors: independent kinds of evidence",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. A factor is a category of proof, not simply a second prompt. Two passwords are still two knowledge checks. Passkeys commonly use public-key cryptography and device-bound credentials, often unlocked by a PIN or biometric."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs0-8",
+      "type": "concept-cards",
+      "title": "Why phishing is hard to stop",
+      "eyebrow": "UNIT 0 · EXPLAIN AND EXPLORE",
+      "body": "Phishing succeeds by manipulating trust and urgency. A convincing message may direct someone to a lookalike site or ask them to approve a sign-in. Verify requests using a separate trusted channel, not the link in the message.",
+      "cards": [
+        {
+          "term": "Technical look",
+          "definition": "Fake login pages and look-alike domains can seem real.",
+          "example": "A message says your account expires in 10 minutes and asks you to sign in at a lookalike domain. Examine the destination, request, and urgency separately."
+        },
+        {
+          "term": "Human pressure",
+          "definition": "Urgency, fear, authority, curiosity, or reward.",
+          "example": "Phishing succeeds by manipulating trust and urgency. A convincing message may direct someone to a lookalike site or ask them to approve a sign-in. Verify requests using a separate trusted channel, not the link in the message."
+        },
+        {
+          "term": "Legitimate channels",
+          "definition": "Email, texts, QR codes, chats, and phone calls can all be used.",
+          "example": "Email, texts, QR codes, chats, and phone calls can all be used."
+        },
+        {
+          "term": "Result",
+          "definition": "User reveals credentials or approves an action.",
+          "example": "User reveals credentials or approves an action."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs0-8-artifact",
+      "type": "code",
+      "title": "Read a phishing message like an analyst",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "The display name and link text can be chosen by the sender. Students should compare the actual domain with a trusted one and verify the request through a separate known channel.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "From: IT Help Desk <help@school-support.example>",
+        "Subject: URGENT: account locked in 10 minutes",
+        "Link text: School Login",
+        "Actual target: https://school-login.example.net/signin",
+        "Requested action: enter school password"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs0-8-visual",
+      "type": "evidence",
+      "title": "See it happen: Why phishing is hard to stop",
+      "eyebrow": "UNIT 0 · VISUAL WORKED EXAMPLE",
+      "body": "Phishing succeeds by manipulating trust and urgency. A convincing message may direct someone to a lookalike site or ask them to approve a sign-in. Verify requests using a separate trusted channel, not the link in the message.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "A message says your account expires in 10 minutes and asks you to sign in at a lookalike domain. Examine the destination, request, and urgency separately.",
+          "context": "Phishing succeeds by manipulating trust and urgency. A convincing message may direct someone to a lookalike site or ask them to approve a sign-in. Verify requests using a separate trusted channel, not the link in the message."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Phishing: from message to lookalike sign-in",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. Phishing succeeds by manipulating trust and urgency. A convincing message may direct someone to a lookalike site or ask them to approve a sign-in. Verify requests using a separate trusted channel, not the link in the message."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs0-8-check",
+      "type": "quiz",
+      "title": "Apply: Why phishing is hard to stop",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "An email claims your account will be disabled and links to a lookalike login page. What should you do?",
+      "choices": [
+        "Enter the password quickly",
+        "Use the email link to confirm",
+        "Send your password to support",
+        "Navigate independently to the known service"
+      ],
+      "answer": 3,
+      "feedback": "A separately trusted route avoids following the attacker-controlled link."
+    },
+    {
+      "id": "cs0-9",
+      "type": "concept-cards",
+      "title": "Password managers: why companies like them",
+      "eyebrow": "UNIT 0 · EXPLAIN AND EXPLORE",
+      "body": "A password manager can generate and autofill different random passwords for each site. Site-specific autofill can also help users notice suspicious domains. The master password, recovery options, and device security remain important.",
+      "cards": [
+        {
+          "term": "Stronger passwords",
+          "definition": "Generate long random passwords users do not need to memorize.",
+          "example": "If a reused password leaks, several accounts may be at risk. If each account has a unique password, the breach is less likely to spread to other services."
+        },
+        {
+          "term": "Unique passwords",
+          "definition": "Reduce damage from credential stuffing because each site has a different password.",
+          "example": "A password manager can generate and autofill different random passwords for each site. Site-specific autofill can also help users notice suspicious domains. The master password, recovery options, and device security remain important."
+        },
+        {
+          "term": "Tradeoffs",
+          "definition": "A manager becomes a high-value target, so the master password and recovery process matter.",
+          "example": "A manager becomes a high-value target, so the master password and recovery process matter."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs0-9-artifact",
+      "type": "code",
+      "title": "What unique passwords change after a breach",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "The manager does not remove all risk. Protect the vault with a strong master password, appropriate MFA, secure recovery, and a maintained device.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Site A password: tR8!k4Pq... (unique)",
+        "Site B password: M7x#2aLv... (unique)",
+        "Site C password: z6Q!9rBt... (unique)",
+        "",
+        "If Site A leaks: the leaked password is not valid at B or C."
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs0-10",
+      "type": "underhood",
+      "title": "Before you start Assignment 0",
+      "eyebrow": "UNIT 0 · SELF-CHECK",
+      "body": "Use this checklist to identify topics to revisit before starting the official CS50CS assignment. Explain each item in your own words and give an example.",
+      "note": "If you can only repeat a definition, return to the worked example and try predicting a different outcome.",
+      "facts": [
+        "Use the formula character_set^length to estimate password keyspace. Explain why usability problems can weaken real-world security. Distinguish brute force, spraying, and credential stuffing. Give a category-level example of a knowledge factor without revealing a real secret. Explain why phishing is a social and technical problem. Explain why a company might require password managers."
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "You completed the Securing Accounts independent-study lesson. Revisit any reasoning checks you missed and use the official CS50CS assignment to apply these concepts.",
+    "related": [
+      {
+        "title": "CS50CS official course",
+        "description": "Original course materials and assignments",
+        "url": "https://cs50.harvard.edu/cybersecurity/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

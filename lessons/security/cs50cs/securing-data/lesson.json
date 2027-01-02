@@ -1,0 +1,624 @@
+{
+  "id": "cs50cs-unit-1-selfstudy",
+  "version": "2027.01-artifact-examples",
+  "title": "CS50CS Unit 1: Securing Data",
+  "category": "CS50CS · Introduction to Cybersecurity",
+  "tags": [
+    "CS50CS",
+    "self-study",
+    "Securing Data"
+  ],
+  "warmup": {
+    "id": "cs50cs-1-warmup",
+    "title": "Before we begin: Securing Data",
+    "prompt": "A security decision should be based on what the system actually does. What is the strongest first step when evaluating a security claim?",
+    "choices": [
+      "Accept a familiar-sounding claim",
+      "Identify the mechanism and evidence",
+      "Assume all security tools work the same way",
+      "Choose the most complicated solution"
+    ],
+    "explanation": "Start with the actual mechanism, then evaluate the evidence, the relevant threat, and the limits of the defense."
+  },
+  "slides": [
+    {
+      "id": "cs1-2",
+      "type": "underhood",
+      "title": "What this unit is about",
+      "eyebrow": "UNIT 1 · LEARNING TARGETS",
+      "body": "End-to-end Only endpoints can read",
+      "note": "Read each concept explanation and worked example before completing the official assignment. These lessons support independent study; they are not an answer key.",
+      "facts": [
+        "Protect stored data and data moving across networks. Distinguish hashing, encryption, ciphers, codes, and digital signatures. Explain how salts, key exchange, certificates, and secure deletion change risk.",
+        "At rest",
+        "Stored on disk/database",
+        "In transit"
+      ]
+    },
+    {
+      "id": "cs1-3",
+      "type": "concept-cards",
+      "title": "Hack vs. leak",
+      "eyebrow": "UNIT 1 · EXPLAIN AND EXPLORE",
+      "body": "A hack describes unauthorized compromise of a system; a leak describes exposure of information. The two can overlap, but a misconfigured public storage bucket can leak data without an attacker breaking in.",
+      "cards": [
+        {
+          "term": "Database hack",
+          "definition": "An attacker gains unauthorized access by exploiting a weakness, stealing credentials, or bypassing controls.",
+          "example": "A database backup is accidentally published on a public web server. That is a leak even if nobody exploited a vulnerability."
+        },
+        {
+          "term": "Database leak",
+          "definition": "Data becomes exposed or released, sometimes because of misconfiguration, mishandling, or accidental publication.",
+          "example": "A hack describes unauthorized compromise of a system; a leak describes exposure of information. The two can overlap, but a misconfigured public storage bucket can leak data without an attacker breaking in."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs1-3-artifact",
+      "type": "code",
+      "title": "Recognize a data leak without a hack",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "If a private backup is publicly readable due to a configuration mistake, data is exposed even without a software exploit. A breach and a leak can overlap, but they are not synonyms.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "storage.example.org/backups/customers.csv",
+        "HTTP/1.1 200 OK",
+        "Content-Type: text/csv",
+        "",
+        "name,email",
+        "Taylor,taylor@example.net"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs1-4",
+      "type": "concept-cards",
+      "title": "Deleting is not always erasing",
+      "eyebrow": "UNIT 1 · EXPLAIN AND EXPLORE",
+      "body": "Ordinary deletion often removes a filesystem reference rather than immediately overwriting every stored block. SSD wear-leveling and backups make simple overwriting unreliable. Full-disk encryption and secure key destruction can reduce recovery risk.",
+      "cards": [
+        {
+          "term": "Delete file",
+          "definition": "Remove normal reference to it",
+          "example": "Deleting a document does not guarantee it is absent from snapshots, sync services, backups, or unallocated disk space."
+        },
+        {
+          "term": "Empty trash",
+          "definition": "Make space available for reuse",
+          "example": "Ordinary deletion often removes a filesystem reference rather than immediately overwriting every stored block. SSD wear-leveling and backups make simple overwriting unreliable. Full-disk encryption and secure key destruction can reduce recovery risk."
+        },
+        {
+          "term": "Data remains",
+          "definition": "Old bits may still exist until overwritten",
+          "example": "Old bits may still exist until overwritten"
+        },
+        {
+          "term": "Secure erase",
+          "definition": "Encrypt first or overwrite where practical",
+          "example": "Encrypt first or overwrite where practical"
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs1-4-artifact",
+      "type": "code",
+      "title": "What deleting a file changes",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Deleting a filename is not necessarily overwriting every physical copy. Encryption and secure key handling are particularly important for devices with SSDs and backups.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Before: directory entry -> block 125 -> file content",
+        "After:  directory entry removed",
+        "        block 125 may still hold old bytes",
+        "Backups/snapshots may retain additional copies"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs1-4-visual",
+      "type": "evidence",
+      "title": "See it happen: Deleting is not always erasing",
+      "eyebrow": "UNIT 1 · VISUAL WORKED EXAMPLE",
+      "body": "Ordinary deletion often removes a filesystem reference rather than immediately overwriting every stored block. SSD wear-leveling and backups make simple overwriting unreliable. Full-disk encryption and secure key destruction can reduce recovery risk.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "Deleting a document does not guarantee it is absent from snapshots, sync services, backups, or unallocated disk space.",
+          "context": "Ordinary deletion often removes a filesystem reference rather than immediately overwriting every stored block. SSD wear-leveling and backups make simple overwriting unreliable. Full-disk encryption and secure key destruction can reduce recovery risk."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Deleting a file versus destroying its recoverable content",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. Ordinary deletion often removes a filesystem reference rather than immediately overwriting every stored block. SSD wear-leveling and backups make simple overwriting unreliable. Full-disk encryption and secure key destruction can reduce recovery risk."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs1-5",
+      "type": "concept-cards",
+      "title": "Hashing, salting, and password storage",
+      "eyebrow": "UNIT 1 · EXPLAIN AND EXPLORE",
+      "body": "A password hash is a one-way verifier, not an encrypted password. Each user gets a unique random salt. The server stores the salt, hashing parameters, and derived hash; at login it recomputes the derivation for the candidate password and compares the result. Use a deliberately slow password hashing algorithm such as Argon2id, not a fast general-purpose hash alone.",
+      "cards": [
+        {
+          "term": "Password",
+          "definition": "User types a secret",
+          "example": "Alice and Bob both use Shark2027!. Without salt their hashes match. With different salts, their derived hashes differ even though the plaintext passwords are the same."
+        },
+        {
+          "term": "Salt",
+          "definition": "Unique random value added before hashing",
+          "example": "A password hash is a one-way verifier, not an encrypted password. Each user gets a unique random salt. The server stores the salt, hashing parameters, and derived hash; at login it recomputes the derivation for the candidate password and compares the result. Use a deliberately slow password hashing algorithm such as Argon2id, not a fast general-purpose hash alone."
+        },
+        {
+          "term": "Hash",
+          "definition": "One-way fixed-length digest",
+          "example": "One-way fixed-length digest"
+        },
+        {
+          "term": "Stored record",
+          "definition": "Salt + hash, not the raw password",
+          "example": "Salt + hash, not the raw password"
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs1-5-artifact",
+      "type": "code",
+      "title": "Follow a real salted-hash transformation",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "These are actual SHA-256 outputs for the exact toy input strings, not secure password-storage instructions. Real systems use Argon2id or another purpose-built password hashing algorithm with random salts and tuned cost parameters. At login, the server derives a hash using the stored salt and compares it to the stored verifier.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Plaintext password: Shark2027!",
+        "Salt A (hex): a7f2c9",
+        "Salt B (hex): d4b831",
+        "Toy input A: Shark2027!a7f2c9",
+        "Toy input B: Shark2027!d4b831",
+        "SHA-256(A): 330536d840bfc83a1f2309cc1b3c5494cfe1b69862d9594ddbef1ff9cb745c9e",
+        "SHA-256(B): b651cba6cd30666ca8c5b0b7114193ffd82eada5e20d1318c8258edcfaefd3ea"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs1-5-visual",
+      "type": "evidence",
+      "title": "See it happen: Hashing, salting, and password storage",
+      "eyebrow": "UNIT 1 · VISUAL WORKED EXAMPLE",
+      "body": "A password hash is a one-way verifier, not an encrypted password. Each user gets a unique random salt. The server stores the salt, hashing parameters, and derived hash; at login it recomputes the derivation for the candidate password and compares the result. Use a deliberately slow password hashing algorithm such as Argon2id, not a fast general-purpose hash alone.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "Alice and Bob both use Shark2027!. Without salt their hashes match. With different salts, their derived hashes differ even though the plaintext passwords are the same.",
+          "context": "A password hash is a one-way verifier, not an encrypted password. Each user gets a unique random salt. The server stores the salt, hashing parameters, and derived hash; at login it recomputes the derivation for the candidate password and compares the result. Use a deliberately slow password hashing algorithm such as Argon2id, not a fast general-purpose hash alone."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Same password, different salts, different derived hashes",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. A password hash is a one-way verifier, not an encrypted password. Each user gets a unique random salt. The server stores the salt, hashing parameters, and derived hash; at login it recomputes the derivation for the candidate password and compares the result. Use a deliberately slow password hashing algorithm such as Argon2id, not a fast general-purpose hash alone."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs1-5-check",
+      "type": "quiz",
+      "title": "Apply: Hashing, salting, and password storage",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "Two users choose the same password. Why should their stored password hashes differ?",
+      "choices": [
+        "Each user receives a unique random salt",
+        "The password is encrypted twice",
+        "Their browsers use different fonts",
+        "Hashes change automatically every login"
+      ],
+      "answer": 0,
+      "feedback": "Unique salts prevent identical passwords from yielding identical stored derivations."
+    },
+    {
+      "id": "cs1-6",
+      "type": "concept-cards",
+      "title": "Cipher vs. hash",
+      "eyebrow": "UNIT 1 · EXPLAIN AND EXPLORE",
+      "body": "Encryption is reversible for someone who holds the correct key. Hashing maps input to a digest and is not intended to recover the original. A file hash detects changes only when the expected digest comes from a trustworthy source.",
+      "cards": [
+        {
+          "term": "Cipher / encryption",
+          "definition": "Reversible with the right key. Used when someone needs to recover the original message later.",
+          "example": "A publisher posts a trusted SHA-256 digest for an installer. A mismatch after download suggests corruption or tampering; a matching digest alone does not prove the publisher is trustworthy."
+        },
+        {
+          "term": "Hash",
+          "definition": "Not intended to be reversible. Used for integrity checks, password verification, and fingerprints of data.",
+          "example": "Encryption is reversible for someone who holds the correct key. Hashing maps input to a digest and is not intended to recover the original. A file hash detects changes only when the expected digest comes from a trustworthy source."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs1-6-artifact",
+      "type": "code",
+      "title": "Hashing and encryption produce different artifacts",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "SHA-256 gives a fixed-length digest, not a recoverable encrypted message. For passwords use a dedicated slow password-hashing algorithm; for confidential files use authenticated encryption.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "SHA-256(\"hello\"):",
+        "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+        "",
+        "Encryption: plaintext + key -> ciphertext",
+        "Decryption: ciphertext + correct key -> plaintext"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs1-7",
+      "type": "concept-cards",
+      "title": "Key exchange: sharing a secret on an open network",
+      "eyebrow": "UNIT 1 · EXPLAIN AND EXPLORE",
+      "body": "Diffie-Hellman lets two parties derive a shared secret using public messages and private values. A passive observer can see the public exchange but cannot feasibly derive the secret under the scheme’s assumptions. Without authentication, a person-in-the-middle could exchange keys with both parties.",
+      "cards": [
+        {
+          "term": "Public setup",
+          "definition": "Alice and Bob exchange public values",
+          "example": "Alice and Bob exchange public values and independently compute the same session secret. A certificate or authenticated signature helps them know they are communicating with the intended peer."
+        },
+        {
+          "term": "Private inputs",
+          "definition": "Each side keeps a private value secret",
+          "example": "Diffie-Hellman lets two parties derive a shared secret using public messages and private values. A passive observer can see the public exchange but cannot feasibly derive the secret under the scheme’s assumptions. Without authentication, a person-in-the-middle could exchange keys with both parties."
+        },
+        {
+          "term": "Math step",
+          "definition": "Both compute the same shared secret",
+          "example": "Both compute the same shared secret"
+        },
+        {
+          "term": "Encrypted session",
+          "definition": "Shared secret protects traffic",
+          "example": "Shared secret protects traffic"
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs1-7-artifact",
+      "type": "code",
+      "title": "Toy Diffie-Hellman exchange with actual numbers",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "The numbers are intentionally tiny and insecure. Both parties derive the same value without sending their private exponent. Authentication is still needed to prevent an active attacker from substituting public values.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Public prime p = 23; public base g = 5",
+        "Alice private a = 6; public A = 5^6 mod 23 = 8",
+        "Bob private b = 15; public B = 5^15 mod 23 = 19",
+        "Alice computes 19^6 mod 23 = 2",
+        "Bob computes 8^15 mod 23 = 2",
+        "Shared secret (toy) = 2"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs1-7-visual",
+      "type": "evidence",
+      "title": "See it happen: Key exchange: sharing a secret on an open network",
+      "eyebrow": "UNIT 1 · VISUAL WORKED EXAMPLE",
+      "body": "Diffie-Hellman lets two parties derive a shared secret using public messages and private values. A passive observer can see the public exchange but cannot feasibly derive the secret under the scheme’s assumptions. Without authentication, a person-in-the-middle could exchange keys with both parties.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "Alice and Bob exchange public values and independently compute the same session secret. A certificate or authenticated signature helps them know they are communicating with the intended peer.",
+          "context": "Diffie-Hellman lets two parties derive a shared secret using public messages and private values. A passive observer can see the public exchange but cannot feasibly derive the secret under the scheme’s assumptions. Without authentication, a person-in-the-middle could exchange keys with both parties."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Key exchange and authentication serve different purposes",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. Diffie-Hellman lets two parties derive a shared secret using public messages and private values. A passive observer can see the public exchange but cannot feasibly derive the secret under the scheme’s assumptions. Without authentication, a person-in-the-middle could exchange keys with both parties."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs1-7-check",
+      "type": "quiz",
+      "title": "Apply: Key exchange: sharing a secret on an open network",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "Alice and Bob agree on a session secret over a public network. What additional problem must they solve?",
+      "choices": [
+        "Make the secret a URL",
+        "Authenticate the peer to resist impersonation",
+        "Publish both private keys",
+        "Disable certificates"
+      ],
+      "answer": 1,
+      "feedback": "Key exchange alone does not prove who is on the other side."
+    },
+    {
+      "id": "cs1-8",
+      "type": "concept-cards",
+      "title": "Digital signatures prove integrity and identity",
+      "eyebrow": "UNIT 1 · EXPLAIN AND EXPLORE",
+      "body": "A digital signature is made using a private key and checked using the corresponding public key. Verification supports integrity and attribution to that key, but the recipient must still establish whose key it is. Certificates bind an identity to a public key through a trust process.",
+      "cards": [
+        {
+          "term": "Sender signs",
+          "definition": "Private key creates a signature for the document",
+          "example": "A signed update verifies mathematically, but the verification key was downloaded from an attacker’s site. The signature alone does not establish the update’s legitimate origin."
+        },
+        {
+          "term": "Receiver verifies",
+          "definition": "Public key checks whether signature matches",
+          "example": "A digital signature is made using a private key and checked using the corresponding public key. Verification supports integrity and attribution to that key, but the recipient must still establish whose key it is. Certificates bind an identity to a public key through a trust process."
+        },
+        {
+          "term": "Trust question",
+          "definition": "How do you know that public key belongs to the sender?",
+          "example": "How do you know that public key belongs to the sender?"
+        },
+        {
+          "term": "Certificates",
+          "definition": "A trusted authority can bind identity to a public key",
+          "example": "A trusted authority can bind identity to a public key"
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs1-8-artifact",
+      "type": "code",
+      "title": "Read a signed software release record",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "A signature establishes that a matching private key signed the content. It does not prove the signer is trustworthy unless the public key was authenticated.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "release.zip",
+        "sha256: 2cf24d... (example shortened digest)",
+        "signature: <binary signature bytes>",
+        "signer public key: trusted vendor key",
+        "",
+        "Verify(signature, digest, public key) -> pass/fail"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs1-8-visual",
+      "type": "evidence",
+      "title": "See it happen: Digital signatures prove integrity and identity",
+      "eyebrow": "UNIT 1 · VISUAL WORKED EXAMPLE",
+      "body": "A digital signature is made using a private key and checked using the corresponding public key. Verification supports integrity and attribution to that key, but the recipient must still establish whose key it is. Certificates bind an identity to a public key through a trust process.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "A signed update verifies mathematically, but the verification key was downloaded from an attacker’s site. The signature alone does not establish the update’s legitimate origin.",
+          "context": "A digital signature is made using a private key and checked using the corresponding public key. Verification supports integrity and attribution to that key, but the recipient must still establish whose key it is. Certificates bind an identity to a public key through a trust process."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Signing and verifying a message",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. A digital signature is made using a private key and checked using the corresponding public key. Verification supports integrity and attribution to that key, but the recipient must still establish whose key it is. Certificates bind an identity to a public key through a trust process."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs1-9",
+      "type": "concept-cards",
+      "title": "In transit is not the same as end-to-end",
+      "eyebrow": "UNIT 1 · EXPLAIN AND EXPLORE",
+      "body": "TLS protects a connection between endpoints of that TLS session. If a service decrypts messages at its server, the provider may see the content. In end-to-end encryption, message content is encrypted so only communicating endpoints hold the decryption keys.",
+      "cards": [
+        {
+          "term": "Encrypted in transit",
+          "definition": "Traffic is protected between each connection point, such as your browser and a service.",
+          "example": "Browser → webmail server uses HTTPS, but the provider processes mail. In a properly designed E2EE messenger, the provider relays ciphertext without message-content keys."
+        },
+        {
+          "term": "Service can still process it",
+          "definition": "If the provider decrypts messages on its servers, the provider may be able to access content.",
+          "example": "TLS protects a connection between endpoints of that TLS session. If a service decrypts messages at its server, the provider may see the content. In end-to-end encryption, message content is encrypted so only communicating endpoints hold the decryption keys."
+        },
+        {
+          "term": "End-to-end encrypted",
+          "definition": "Only the endpoints hold keys needed to read the content; intermediaries carry ciphertext.",
+          "example": "Only the endpoints hold keys needed to read the content; intermediaries carry ciphertext."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs1-9-artifact",
+      "type": "code",
+      "title": "Where does the provider see plaintext?",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "TLS protects transport to the service endpoint. End-to-end encryption additionally aims to keep message content inaccessible to the service provider. Metadata and endpoint compromise remain concerns.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Ordinary HTTPS webmail:",
+        "Browser --TLS--> Provider server (decrypts/processes mail)",
+        "",
+        "End-to-end encrypted messaging:",
+        "Sender encrypts -> Provider relays ciphertext -> Recipient decrypts"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs1-9-visual",
+      "type": "evidence",
+      "title": "See it happen: In transit is not the same as end-to-end",
+      "eyebrow": "UNIT 1 · VISUAL WORKED EXAMPLE",
+      "body": "TLS protects a connection between endpoints of that TLS session. If a service decrypts messages at its server, the provider may see the content. In end-to-end encryption, message content is encrypted so only communicating endpoints hold the decryption keys.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "Browser → webmail server uses HTTPS, but the provider processes mail. In a properly designed E2EE messenger, the provider relays ciphertext without message-content keys.",
+          "context": "TLS protects a connection between endpoints of that TLS session. If a service decrypts messages at its server, the provider may see the content. In end-to-end encryption, message content is encrypted so only communicating endpoints hold the decryption keys."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Transport encryption compared with end-to-end encryption",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. TLS protects a connection between endpoints of that TLS session. If a service decrypts messages at its server, the provider may see the content. In end-to-end encryption, message content is encrypted so only communicating endpoints hold the decryption keys."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs1-9-check",
+      "type": "quiz",
+      "title": "Apply: In transit is not the same as end-to-end",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "A messaging provider can decrypt and process users’ message content. Which claim is justified?",
+      "choices": [
+        "The service necessarily uses no encryption",
+        "The connection must be HTTP",
+        "Transport encryption may exist, but the provider is an endpoint with access",
+        "Every relay knows the sender’s password"
+      ],
+      "answer": 2,
+      "feedback": "HTTPS can protect traffic while the service still accesses plaintext at its endpoint."
+    },
+    {
+      "id": "cs1-10",
+      "type": "concept-cards",
+      "title": "Classical ciphers: practice the method",
+      "eyebrow": "UNIT 1 · EXPLAIN AND EXPLORE",
+      "body": "A Caesar cipher replaces each letter with one shifted by a fixed number of positions. It illustrates reversible encryption but has only a tiny keyspace and is not secure for modern use.",
+      "cards": [
+        {
+          "term": "Khoor, zruog!",
+          "definition": "Try shifting back 3",
+          "example": "Shift Khoor back by three positions: K→H, h→e, o→l, o→l, r→o. The plaintext begins Hello."
+        },
+        {
+          "term": "K→H, h→e, o→l, o→l, r→o",
+          "definition": "Do not assume a cipher is secure just because the message looks unreadable.",
+          "example": "A Caesar cipher replaces each letter with one shifted by a fixed number of positions. It illustrates reversible encryption but has only a tiny keyspace and is not secure for modern use."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs1-10-artifact",
+      "type": "code",
+      "title": "Work through a Caesar cipher",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Each letter is shifted by the same amount. The method is easy to reverse because it has very few possible keys and is not suitable for protecting modern information.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Plaintext: HELLO",
+        "Shift: +3",
+        "H -> K",
+        "E -> H",
+        "L -> O",
+        "L -> O",
+        "O -> R",
+        "Ciphertext: KHOOR"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs1-11",
+      "type": "concept-cards",
+      "title": "Quantum computing: why it matters here",
+      "eyebrow": "UNIT 1 · EXPLAIN AND EXPLORE",
+      "body": "A classical bit has a definite 0 or 1 when read. A qubit is a quantum system whose state can be a superposition of basis states |0⟩ and |1⟩. Measuring it in that basis yields one classical outcome, with probabilities determined by amplitudes. Interference lets certain algorithms amplify useful outcomes; it does not let us simply read all answers at once.",
+      "cards": [
+        {
+          "term": "Traditional computers",
+          "definition": "Use bits that are represented as 0 or 1 during computation.",
+          "example": "Shor’s algorithm could undermine RSA and elliptic-curve systems on sufficiently capable fault-tolerant quantum hardware. Grover’s algorithm affects brute-force search differently, so symmetric keys can be sized accordingly."
+        },
+        {
+          "term": "Quantum computers",
+          "definition": "Use qubits and quantum effects that allow different kinds of algorithms.",
+          "example": "A classical bit has a definite 0 or 1 when read. A qubit is a quantum system whose state can be a superposition of basis states |0⟩ and |1⟩. Measuring it in that basis yields one classical outcome, with probabilities determined by amplitudes. Interference lets certain algorithms amplify useful outcomes; it does not let us simply read all answers at once."
+        },
+        {
+          "term": "Security impact",
+          "definition": "Some public-key systems could be weakened by sufficiently powerful quantum computers.",
+          "example": "Some public-key systems could be weakened by sufficiently powerful quantum computers."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs1-11-artifact",
+      "type": "code",
+      "title": "What a qubit measurement actually means",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "A qubit is not two readable classical bits at once. Superposition and interference let some quantum algorithms change probabilities of outcomes. Large fault-tolerant quantum computers could threaten RSA and ECC via Shor’s algorithm.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Classical bit: measured value 0 or 1",
+        "Qubit state: alpha|0> + beta|1>",
+        "Example: alpha = sqrt(0.75), beta = sqrt(0.25)",
+        "P(measure 0) = |alpha|^2 = 75%",
+        "P(measure 1) = |beta|^2 = 25%"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs1-11-visual",
+      "type": "evidence",
+      "title": "See it happen: Quantum computing: why it matters here",
+      "eyebrow": "UNIT 1 · VISUAL WORKED EXAMPLE",
+      "body": "A classical bit has a definite 0 or 1 when read. A qubit is a quantum system whose state can be a superposition of basis states |0⟩ and |1⟩. Measuring it in that basis yields one classical outcome, with probabilities determined by amplitudes. Interference lets certain algorithms amplify useful outcomes; it does not let us simply read all answers at once.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "Shor’s algorithm could undermine RSA and elliptic-curve systems on sufficiently capable fault-tolerant quantum hardware. Grover’s algorithm affects brute-force search differently, so symmetric keys can be sized accordingly.",
+          "context": "A classical bit has a definite 0 or 1 when read. A qubit is a quantum system whose state can be a superposition of basis states |0⟩ and |1⟩. Measuring it in that basis yields one classical outcome, with probabilities determined by amplitudes. Interference lets certain algorithms amplify useful outcomes; it does not let us simply read all answers at once."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "A qubit: amplitudes, measurement, and probabilities",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. A classical bit has a definite 0 or 1 when read. A qubit is a quantum system whose state can be a superposition of basis states |0⟩ and |1⟩. Measuring it in that basis yields one classical outcome, with probabilities determined by amplitudes. Interference lets certain algorithms amplify useful outcomes; it does not let us simply read all answers at once."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs1-11-check",
+      "type": "quiz",
+      "title": "Apply: Quantum computing: why it matters here",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "What happens when a qubit is measured in the computational basis?",
+      "choices": [
+        "All answers are revealed",
+        "Its amplitudes are displayed directly",
+        "The result is always 0",
+        "One classical result, 0 or 1, is observed"
+      ],
+      "answer": 3,
+      "feedback": "Measurement produces a classical outcome, with probabilities determined by the qubit state."
+    },
+    {
+      "id": "cs1-12",
+      "type": "underhood",
+      "title": "Before you start Assignment 1",
+      "eyebrow": "UNIT 1 · SELF-CHECK",
+      "body": "Use this checklist to identify topics to revisit before starting the official CS50CS assignment. Explain each item in your own words and give an example.",
+      "note": "If you can only repeat a definition, return to the worked example and try predicting a different outcome.",
+      "facts": [
+        "Distinguish hack vs. leak and deletion vs. secure erasure. Explain what a salt does before password hashing. Compare hashes, ciphers, encryption, and digital signatures. Explain what key exchange accomplishes and why certificates matter. Distinguish encryption in transit from end-to-end encryption. Use a simple substitution/shift process to decode a message."
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "You completed the Securing Data independent-study lesson. Revisit any reasoning checks you missed and use the official CS50CS assignment to apply these concepts.",
+    "related": [
+      {
+        "title": "CS50CS official course",
+        "description": "Original course materials and assignments",
+        "url": "https://cs50.harvard.edu/cybersecurity/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

@@ -1,0 +1,612 @@
+{
+  "id": "cs50cs-unit-4-selfstudy",
+  "version": "2027.01-artifact-examples",
+  "title": "CS50CS Unit 4: Preserving Privacy",
+  "category": "CS50CS · Introduction to Cybersecurity",
+  "tags": [
+    "CS50CS",
+    "self-study",
+    "Preserving Privacy"
+  ],
+  "warmup": {
+    "id": "cs50cs-4-warmup",
+    "title": "Before we begin: Preserving Privacy",
+    "prompt": "A security decision should be based on what the system actually does. What is the strongest first step when evaluating a security claim?",
+    "choices": [
+      "Accept a familiar-sounding claim",
+      "Identify the mechanism and evidence",
+      "Assume all security tools work the same way",
+      "Choose the most complicated solution"
+    ],
+    "explanation": "Start with the actual mechanism, then evaluate the evidence, the relevant threat, and the limits of the defense."
+  },
+  "slides": [
+    {
+      "id": "cs4-2",
+      "type": "underhood",
+      "title": "What this unit is about",
+      "eyebrow": "UNIT 4 · LEARNING TARGETS",
+      "body": "Network May observe destinations/traffic metadata",
+      "note": "Read each concept explanation and worked example before completing the official assignment. These lessons support independent study; they are not an answer key.",
+      "facts": [
+        "Identify what browsers and web requests can reveal. Explain cookies, private browsing, fingerprinting, user profiles, and sandboxes. Understand DNS, Tor, VPNs, referrer policies, user-agent headers, and server logs.",
+        "Browser",
+        "Sends requests",
+        "Website"
+      ]
+    },
+    {
+      "id": "cs4-3",
+      "type": "concept-cards",
+      "title": "Referrer information",
+      "eyebrow": "UNIT 4 · EXPLAIN AND EXPLORE",
+      "body": "The HTTP Referer header can reveal the page that initiated a request. Depending on policy and browser defaults, the full URL, only the origin, or no referrer may be sent. Referrer-Policy lets a site reduce unnecessary disclosure.",
+      "cards": [
+        {
+          "term": "Referer header",
+          "definition": "Can tell a site which page led the browser to request the current resource.",
+          "example": "A page URL contains a private search term. A cross-site image request could disclose a referrer unless policy limits what is sent."
+        },
+        {
+          "term": "Risk",
+          "definition": "Full URLs can reveal searches, page paths, IDs, or other context a user did not intend to share.",
+          "example": "The HTTP Referer header can reveal the page that initiated a request. Depending on policy and browser defaults, the full URL, only the origin, or no referrer may be sent. Referrer-Policy lets a site reduce unnecessary disclosure."
+        },
+        {
+          "term": "origin policy",
+          "definition": "<meta name=\"referrer\" content=\"origin\"> sends only the site origin, not the full path/query.",
+          "example": "<meta name=\"referrer\" content=\"origin\"> sends only the site origin, not the full path/query."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs4-3-artifact",
+      "type": "code",
+      "title": "Find Referer in the HTTP request, not the URL",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Referer is a separate HTTP request header; it is not a field inside the destination URL. Referrer-Policy can limit the value to an origin or omit it. URL parameters such as utm_source are visible in the address bar and are not the Referer header.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "ADDRESS BAR (destination):",
+        "https://resources.example.org/guide",
+        "",
+        "REQUEST HEADERS (DevTools -> Network -> Headers):",
+        "GET /guide HTTP/1.1",
+        "Host: resources.example.org",
+        "Referer: https://school.example.edu/courses/privacy",
+        "",
+        "URL tracking parameter (different mechanism):",
+        "https://shop.example.org/?utm_source=newsletter"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs4-3-visual",
+      "type": "evidence",
+      "title": "See it happen: Referrer information",
+      "eyebrow": "UNIT 4 · VISUAL WORKED EXAMPLE",
+      "body": "The HTTP Referer header can reveal the page that initiated a request. Depending on policy and browser defaults, the full URL, only the origin, or no referrer may be sent. Referrer-Policy lets a site reduce unnecessary disclosure.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "A page URL contains a private search term. A cross-site image request could disclose a referrer unless policy limits what is sent.",
+          "context": "The HTTP Referer header can reveal the page that initiated a request. Depending on policy and browser defaults, the full URL, only the origin, or no referrer may be sent. Referrer-Policy lets a site reduce unnecessary disclosure."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Referrer data shared with another website",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. The HTTP Referer header can reveal the page that initiated a request. Depending on policy and browser defaults, the full URL, only the origin, or no referrer may be sent. Referrer-Policy lets a site reduce unnecessary disclosure."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs4-4",
+      "type": "concept-cards",
+      "title": "User-Agent and browser fingerprints",
+      "eyebrow": "UNIT 4 · EXPLAIN AND EXPLORE",
+      "body": "User-Agent is one request header, but fingerprinting combines many weak signals such as screen dimensions, fonts, language, time zone, and browser features. No single signal must be unique; their combination may be identifying.",
+      "cards": [
+        {
+          "term": "User-Agent header",
+          "definition": "Usually identifies browser family/version and operating system/platform information sent with web requests.",
+          "example": "Two visitors block cookies, but one browser’s unusual combination of language, fonts, and screen size remains recognizable."
+        },
+        {
+          "term": "Fingerprinting",
+          "definition": "Combining many small signals—headers, screen size, fonts, settings, time zone, device features—to recognize a browser.",
+          "example": "User-Agent is one request header, but fingerprinting combines many weak signals such as screen dimensions, fonts, language, time zone, and browser features. No single signal must be unique; their combination may be identifying."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs4-4-artifact",
+      "type": "code",
+      "title": "Read a realistic User-Agent header",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "X11/Linux x86_64 suggests a desktop Linux platform. Chrome/120 advertises a browser family/version. Safari/537.36 is a compatibility token, not proof that Safari is running. Headers can be spoofed or reduced for privacy. Multiple attributes together may enable fingerprinting.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "GET /guide HTTP/1.1",
+        "Host: resources.example.org",
+        "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept-Language: en-US,en;q=0.9"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs4-4-visual",
+      "type": "evidence",
+      "title": "See it happen: User-Agent and browser fingerprints",
+      "eyebrow": "UNIT 4 · VISUAL WORKED EXAMPLE",
+      "body": "User-Agent is one request header, but fingerprinting combines many weak signals such as screen dimensions, fonts, language, time zone, and browser features. No single signal must be unique; their combination may be identifying.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "Two visitors block cookies, but one browser’s unusual combination of language, fonts, and screen size remains recognizable.",
+          "context": "User-Agent is one request header, but fingerprinting combines many weak signals such as screen dimensions, fonts, language, time zone, and browser features. No single signal must be unique; their combination may be identifying."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Small browser signals combine into a fingerprint",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. User-Agent is one request header, but fingerprinting combines many weak signals such as screen dimensions, fonts, language, time zone, and browser features. No single signal must be unique; their combination may be identifying."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs4-4-check",
+      "type": "quiz",
+      "title": "Apply: User-Agent and browser fingerprints",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "A site recognizes a browser even though cookies are blocked. Which explanation is plausible?",
+      "choices": [
+        "Multiple browser attributes combine into a fingerprint",
+        "Private browsing always reveals passwords",
+        "DNS always contains the user’s name",
+        "TLS certificates identify the human user"
+      ],
+      "answer": 0,
+      "feedback": "A combination of browser/device signals can act as a fingerprint."
+    },
+    {
+      "id": "cs4-5",
+      "type": "concept-cards",
+      "title": "Private browsing: useful, but limited",
+      "eyebrow": "UNIT 4 · EXPLAIN AND EXPLORE",
+      "body": "Private browsing primarily reduces traces saved locally after the session ends. It does not hide traffic from websites, network administrators, or the ISP, and logging into an account still identifies the user to that service.",
+      "cards": [
+        {
+          "term": "Helps with local privacy",
+          "definition": "After the window closes, the browser usually does not keep local history, cookies, or form data from that session.",
+          "example": "A student uses a private window while signed into a school portal. The portal still knows which account made the requests."
+        },
+        {
+          "term": "Does not make you invisible",
+          "definition": "Websites, school networks, employers, ISPs, and accounts you log into may still identify activity.",
+          "example": "Private browsing primarily reduces traces saved locally after the session ends. It does not hide traffic from websites, network administrators, or the ISP, and logging into an account still identifies the user to that service."
+        },
+        {
+          "term": "Best use case",
+          "definition": "Keep one browsing session from affecting another on the same device.",
+          "example": "Keep one browsing session from affecting another on the same device."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs4-5-artifact",
+      "type": "code",
+      "title": "Compare normal and private browsing",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Private mode primarily limits local persistence after the private session ends. It does not make a signed-in account anonymous to its service.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Normal window: history and cookies persist locally",
+        "Private window: separate temporary session storage",
+        "",
+        "Still visible to website: signed-in account and requests",
+        "Still visible to network: destination-related metadata",
+        "Still visible to school admin: managed device activity"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs4-5-check",
+      "type": "quiz",
+      "title": "Apply: Private browsing: useful, but limited",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "A student uses a private browser window while signed into a school portal. Who can still recognize the account?",
+      "choices": [
+        "Nobody",
+        "The school portal",
+        "Only the keyboard",
+        "Only the local history database"
+      ],
+      "answer": 1,
+      "feedback": "Private mode changes local persistence, not account authentication on the website."
+    },
+    {
+      "id": "cs4-6",
+      "type": "concept-cards",
+      "title": "Session cookies and tracking cookies",
+      "eyebrow": "UNIT 4 · EXPLAIN AND EXPLORE",
+      "body": "HTTP requests are independent by default. A session cookie lets the site associate later requests with a session; tracking cookies can associate visits across time or sites. Secure, HttpOnly, and SameSite attributes mitigate different risks but do not make tracking impossible.",
+      "cards": [
+        {
+          "term": "Session cookies",
+          "definition": "Help a site remember state during a visit: logged-in status, cart contents, preferences, or a session ID.",
+          "example": "A shopping cart persists across pages because a session identifier connects the requests. An advertising identifier may be used for a different purpose."
+        },
+        {
+          "term": "Tracking cookies",
+          "definition": "Help recognize a browser across visits or sites, especially through advertising and analytics networks.",
+          "example": "HTTP requests are independent by default. A session cookie lets the site associate later requests with a session; tracking cookies can associate visits across time or sites. Secure, HttpOnly, and SameSite attributes mitigate different risks but do not make tracking impossible."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs4-6-artifact",
+      "type": "code",
+      "title": "See cookie setting and later transmission",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Cookies can maintain login state or preferences, but identifiers can also support tracking. The exact sending behavior depends on cookie attributes and browser policies.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "RESPONSE:",
+        "Set-Cookie: session=abc123; Secure; HttpOnly; SameSite=Lax",
+        "",
+        "LATER REQUEST:",
+        "Cookie: session=abc123",
+        "",
+        "Potential risk: if session token is stolen, it may be reused."
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs4-6-visual",
+      "type": "evidence",
+      "title": "See it happen: Session cookies and tracking cookies",
+      "eyebrow": "UNIT 4 · VISUAL WORKED EXAMPLE",
+      "body": "HTTP requests are independent by default. A session cookie lets the site associate later requests with a session; tracking cookies can associate visits across time or sites. Secure, HttpOnly, and SameSite attributes mitigate different risks but do not make tracking impossible.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "A shopping cart persists across pages because a session identifier connects the requests. An advertising identifier may be used for a different purpose.",
+          "context": "HTTP requests are independent by default. A session cookie lets the site associate later requests with a session; tracking cookies can associate visits across time or sites. Secure, HttpOnly, and SameSite attributes mitigate different risks but do not make tracking impossible."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Session cookie versus cross-site tracker",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. HTTP requests are independent by default. A session cookie lets the site associate later requests with a session; tracking cookies can associate visits across time or sites. Secure, HttpOnly, and SameSite attributes mitigate different risks but do not make tracking impossible."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs4-7",
+      "type": "concept-cards",
+      "title": "Tor: onion routing in one paragraph",
+      "eyebrow": "UNIT 4 · EXPLAIN AND EXPLORE",
+      "body": "Tor uses layered encryption and a multi-relay circuit to reduce the ability of one network observer to link the user with the destination. The entry relay sees the user’s IP, the middle relays neighboring hops, and the exit relay the destination for ordinary web circuits. HTTPS still protects application content from an exit relay.",
+      "cards": [
+        {
+          "term": "You",
+          "definition": "Encrypt traffic in layers",
+          "example": "A school network may see a connection to a Tor entry relay but not the final website. A site may see a Tor exit address but not the user’s original IP."
+        },
+        {
+          "term": "Entry relay",
+          "definition": "Sees you, not final site",
+          "example": "Tor uses layered encryption and a multi-relay circuit to reduce the ability of one network observer to link the user with the destination. The entry relay sees the user’s IP, the middle relays neighboring hops, and the exit relay the destination for ordinary web circuits. HTTPS still protects application content from an exit relay."
+        },
+        {
+          "term": "Middle relay",
+          "definition": "Passes traffic along",
+          "example": "Passes traffic along"
+        },
+        {
+          "term": "Exit relay",
+          "definition": "Sees final destination, not original user",
+          "example": "Sees final destination, not original user"
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs4-7-artifact",
+      "type": "code",
+      "title": "Trace an actual Tor circuit",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "The client wraps traffic in encryption layers. Each relay removes only its own layer. The exit can see unencrypted application traffic when HTTPS is absent. Logging into an identifying account can still identify the user.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Client IP -> Entry relay -> Middle relay -> Exit relay -> Site",
+        "",
+        "Entry knows: client IP; next relay",
+        "Middle knows: neighboring relays",
+        "Exit knows: destination site; preceding relay",
+        "Site sees: exit relay IP, not original client IP"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs4-7-visual",
+      "type": "evidence",
+      "title": "See it happen: Tor: onion routing in one paragraph",
+      "eyebrow": "UNIT 4 · VISUAL WORKED EXAMPLE",
+      "body": "Tor uses layered encryption and a multi-relay circuit to reduce the ability of one network observer to link the user with the destination. The entry relay sees the user’s IP, the middle relays neighboring hops, and the exit relay the destination for ordinary web circuits. HTTPS still protects application content from an exit relay.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "A school network may see a connection to a Tor entry relay but not the final website. A site may see a Tor exit address but not the user’s original IP.",
+          "context": "Tor uses layered encryption and a multi-relay circuit to reduce the ability of one network observer to link the user with the destination. The entry relay sees the user’s IP, the middle relays neighboring hops, and the exit relay the destination for ordinary web circuits. HTTPS still protects application content from an exit relay."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Tor: entry, middle, exit, and destination",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. Tor uses layered encryption and a multi-relay circuit to reduce the ability of one network observer to link the user with the destination. The entry relay sees the user’s IP, the middle relays neighboring hops, and the exit relay the destination for ordinary web circuits. HTTPS still protects application content from an exit relay."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs4-7-check",
+      "type": "quiz",
+      "title": "Apply: Tor: onion routing in one paragraph",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "For ordinary Tor web browsing, which relay knows the destination site but not the client’s original IP?",
+      "choices": [
+        "Entry relay",
+        "Middle relay",
+        "Exit relay",
+        "Every relay"
+      ],
+      "answer": 2,
+      "feedback": "The exit connects to the destination while the entry knows the client."
+    },
+    {
+      "id": "cs4-8",
+      "type": "concept-cards",
+      "title": "DNS names are human-friendly pointers",
+      "eyebrow": "UNIT 4 · EXPLAIN AND EXPLORE",
+      "body": "DNS translates names such as example.com into network addresses. DNS requests and metadata can reveal destinations to resolvers or observers, depending on transport and configuration; DNS encryption protects the query in transit to the resolver, not necessarily from the resolver.",
+      "cards": [
+        {
+          "term": "Domain name",
+          "definition": "A memorable name like example.com that people can read, type, and remember.",
+          "example": "Before connecting to a site, a device asks a resolver for an address. The resolver can observe the requested name even if the subsequent website connection uses HTTPS."
+        },
+        {
+          "term": "Network address",
+          "definition": "The actual address computers use to reach a server, similar to how a vanity phone number maps to digits.",
+          "example": "DNS translates names such as example.com into network addresses. DNS requests and metadata can reveal destinations to resolvers or observers, depending on transport and configuration; DNS encryption protects the query in transit to the resolver, not necessarily from the resolver."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs4-8-artifact",
+      "type": "code",
+      "title": "Watch a DNS lookup",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "DNS reveals the queried domain to the resolver under ordinary DNS, but it does not reveal the complete encrypted HTTPS page contents. DNS over HTTPS changes the path of the DNS query, not the destination service’s knowledge.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Query: example.org A?",
+        "Resolver response: example.org A 93.184.215.14",
+        "",
+        "Browser: connects to resolved address over HTTPS"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs4-8-visual",
+      "type": "evidence",
+      "title": "See it happen: DNS names are human-friendly pointers",
+      "eyebrow": "UNIT 4 · VISUAL WORKED EXAMPLE",
+      "body": "DNS translates names such as example.com into network addresses. DNS requests and metadata can reveal destinations to resolvers or observers, depending on transport and configuration; DNS encryption protects the query in transit to the resolver, not necessarily from the resolver.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "Before connecting to a site, a device asks a resolver for an address. The resolver can observe the requested name even if the subsequent website connection uses HTTPS.",
+          "context": "DNS translates names such as example.com into network addresses. DNS requests and metadata can reveal destinations to resolvers or observers, depending on transport and configuration; DNS encryption protects the query in transit to the resolver, not necessarily from the resolver."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "DNS resolution and HTTPS are different steps",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. DNS translates names such as example.com into network addresses. DNS requests and metadata can reveal destinations to resolvers or observers, depending on transport and configuration; DNS encryption protects the query in transit to the resolver, not necessarily from the resolver."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs4-8-check",
+      "type": "quiz",
+      "title": "Apply: DNS names are human-friendly pointers",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "A DNS resolver receives a query for example.com. What can it learn?",
+      "choices": [
+        "The website login password",
+        "The full HTTPS response body",
+        "Every file on the computer",
+        "The queried domain name"
+      ],
+      "answer": 3,
+      "feedback": "DNS resolvers see names they resolve; HTTPS content is a separate connection."
+    },
+    {
+      "id": "cs4-9",
+      "type": "concept-cards",
+      "title": "How user profiles get built",
+      "eyebrow": "UNIT 4 · EXPLAIN AND EXPLORE",
+      "body": "A profile may combine clicks, search history, purchases, location clues, account data, and device identifiers. Some inferences are inaccurate; profiling can still influence advertising, recommendations, or access decisions.",
+      "cards": [
+        {
+          "term": "Account activity",
+          "definition": "Searches, clicks, videos, logins",
+          "example": "A service infers an interest from repeated visits even though the user never explicitly declared that interest."
+        },
+        {
+          "term": "Identifiers",
+          "definition": "Cookies, IDs, device signals",
+          "example": "A profile may combine clicks, search history, purchases, location clues, account data, and device identifiers. Some inferences are inaccurate; profiling can still influence advertising, recommendations, or access decisions."
+        },
+        {
+          "term": "Ad networks",
+          "definition": "Track behavior across sites/apps",
+          "example": "Track behavior across sites/apps"
+        },
+        {
+          "term": "Profile",
+          "definition": "Inferences for personalization and advertising",
+          "example": "Inferences for personalization and advertising"
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs4-9-artifact",
+      "type": "code",
+      "title": "How a user profile accumulates",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Some signals are directly provided by the browser, others are inferred. A profile may be inaccurate, but can still affect ads, personalization, or decisions.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Visit 1: page=/sports; language=en-US",
+        "Visit 2: page=/gaming; screen=1920x1080",
+        "Visit 3: page=/shopping; cookie=id_78f",
+        "",
+        "Combined profile: interests + device characteristics + identifier"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs4-10",
+      "type": "concept-cards",
+      "title": "Browser sandboxes protect end-users",
+      "eyebrow": "UNIT 4 · EXPLAIN AND EXPLORE",
+      "body": "A browser sandbox limits what web content can access on the device. It reduces impact of a compromised page but cannot guarantee perfect isolation; browsers also need patching and permissions controls.",
+      "cards": [
+        {
+          "term": "The idea",
+          "definition": "Run risky web content inside a restricted environment with limited access to the rest of the device.",
+          "example": "A malicious page should not be able to read arbitrary local files simply because the page loaded."
+        },
+        {
+          "term": "Why it helps",
+          "definition": "If a page is malicious or compromised, sandboxing can limit damage and make escape harder.",
+          "example": "A browser sandbox limits what web content can access on the device. It reduces impact of a compromised page but cannot guarantee perfect isolation; browsers also need patching and permissions controls."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs4-10-artifact",
+      "type": "code",
+      "title": "Where browser sandbox boundaries help",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Origin isolation and OS process sandboxing are related but distinct protections. Browser vulnerabilities or permissive cross-origin policies can weaken boundaries.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Tab A: origin https://bank.example",
+        "Tab B: origin https://games.example",
+        "",
+        "Same-origin policy limits cross-origin script access.",
+        "Browser sandbox isolates many processes from the OS."
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs4-11",
+      "type": "concept-cards",
+      "title": "Web server logs record more than you think",
+      "eyebrow": "UNIT 4 · EXPLAIN AND EXPLORE",
+      "body": "Web servers commonly record IP addresses, timestamps, requested paths, status codes, and user-agent data. Referer may also be logged. Logs can help investigate incidents but create privacy and retention responsibilities.",
+      "cards": [
+        {
+          "term": "Who/when",
+          "definition": "IP address, timestamp, request count, session identifiers.",
+          "example": "A log entry for GET /account?token=... illustrates why sensitive values should not be placed in URLs."
+        },
+        {
+          "term": "What",
+          "definition": "Requested path, method, status code, file size.",
+          "example": "Web servers commonly record IP addresses, timestamps, requested paths, status codes, and user-agent data. Referer may also be logged. Logs can help investigate incidents but create privacy and retention responsibilities."
+        },
+        {
+          "term": "Client",
+          "definition": "User-Agent, browser/device clues.",
+          "example": "User-Agent, browser/device clues."
+        },
+        {
+          "term": "Path in",
+          "definition": "The page/address that sent the visitor to the resource.",
+          "example": "The page/address that sent the visitor to the resource."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs4-11-artifact",
+      "type": "code",
+      "title": "Read a web server access log",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "A log may record client IP, time, requested path and query, response status, bytes, and user agent. A log does not necessarily reveal the person behind the IP; shared networks, proxies, and VPNs complicate attribution.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "203.0.113.25 - - [01/Jan/2027:12:00:00 +0000]",
+        "\"GET /guide?topic=privacy HTTP/1.1\" 200 4821",
+        "\"Mozilla/5.0 ... Chrome/120.0.0.0\""
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs4-11-visual",
+      "type": "evidence",
+      "title": "See it happen: Web server logs record more than you think",
+      "eyebrow": "UNIT 4 · VISUAL WORKED EXAMPLE",
+      "body": "Web servers commonly record IP addresses, timestamps, requested paths, status codes, and user-agent data. Referer may also be logged. Logs can help investigate incidents but create privacy and retention responsibilities.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "A log entry for GET /account?token=... illustrates why sensitive values should not be placed in URLs.",
+          "context": "Web servers commonly record IP addresses, timestamps, requested paths, status codes, and user-agent data. Referer may also be logged. Logs can help investigate incidents but create privacy and retention responsibilities."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "What a web server log may reveal",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. Web servers commonly record IP addresses, timestamps, requested paths, status codes, and user-agent data. Referer may also be logged. Logs can help investigate incidents but create privacy and retention responsibilities."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs4-12",
+      "type": "underhood",
+      "title": "Before you start Assignment 4",
+      "eyebrow": "UNIT 4 · SELF-CHECK",
+      "body": "Use this checklist to identify topics to revisit before starting the official CS50CS assignment. Explain each item in your own words and give an example.",
+      "note": "If you can only repeat a definition, return to the worked example and try predicting a different outcome.",
+      "facts": [
+        "Explain how a referrer policy can reduce information shared with other sites. Identify what User-Agent and server logs can reveal. Explain the benefit and limits of private browsing. Explain why session cookies exist and how tracking differs. Summarize Tor onion routing in a paragraph. Explain DNS, browser profiling, fingerprinting, and sandboxing."
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "You completed the Preserving Privacy independent-study lesson. Revisit any reasoning checks you missed and use the official CS50CS assignment to apply these concepts.",
+    "related": [
+      {
+        "title": "CS50CS official course",
+        "description": "Original course materials and assignments",
+        "url": "https://cs50.harvard.edu/cybersecurity/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

@@ -1,0 +1,684 @@
+{
+  "id": "cs50cs-unit-3-selfstudy",
+  "version": "2027.01-artifact-examples",
+  "title": "CS50CS Unit 3: Securing Software",
+  "category": "CS50CS · Introduction to Cybersecurity",
+  "tags": [
+    "CS50CS",
+    "self-study",
+    "Securing Software"
+  ],
+  "warmup": {
+    "id": "cs50cs-3-warmup",
+    "title": "Before we begin: Securing Software",
+    "prompt": "A security decision should be based on what the system actually does. What is the strongest first step when evaluating a security claim?",
+    "choices": [
+      "Accept a familiar-sounding claim",
+      "Identify the mechanism and evidence",
+      "Assume all security tools work the same way",
+      "Choose the most complicated solution"
+    ],
+    "explanation": "Start with the actual mechanism, then evaluate the evidence, the relevant threat, and the limits of the defense."
+  },
+  "slides": [
+    {
+      "id": "cs3-2",
+      "type": "underhood",
+      "title": "What this unit is about",
+      "eyebrow": "UNIT 3 · LEARNING TARGETS",
+      "body": "Impact Leak, change, execute, crash",
+      "note": "Read each concept explanation and worked example before completing the official assignment. These lessons support independent study; they are not an answer key.",
+      "facts": [
+        "Identify how software turns untrusted input into risk. Compare XSS, CSRF, SQL injection, command injection, prepared statements, and CSP. Explain how open source, package managers, CVEs, patches, and memory bugs affect security.",
+        "Input",
+        "Data from user/browser",
+        "Interpretation"
+      ]
+    },
+    {
+      "id": "cs3-3",
+      "type": "concept-cards",
+      "title": "The core software-security question",
+      "eyebrow": "UNIT 3 · EXPLAIN AND EXPLORE",
+      "body": "Software vulnerabilities often arise when untrusted data crosses a boundary and becomes instructions. Always identify the interpreter: HTML parser, JavaScript engine, SQL database, shell, or another component. The right defense depends on the context.",
+      "cards": [
+        {
+          "term": "Safe interpretation",
+          "definition": "Untrusted input is treated as data. The program handles it as text, numbers, or choices.",
+          "example": "A comment should appear as text. If the application inserts it into the page as HTML, the browser can interpret tags rather than display them."
+        },
+        {
+          "term": "Dangerous interpretation",
+          "definition": "Untrusted input becomes part of a command, query, script, or page structure.",
+          "example": "Software vulnerabilities often arise when untrusted data crosses a boundary and becomes instructions. Always identify the interpreter: HTML parser, JavaScript engine, SQL database, shell, or another component. The right defense depends on the context."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs3-3-artifact",
+      "type": "code",
+      "title": "Track untrusted input through a program",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Input validation, safe output encoding, authorization, and parameterized database queries protect different boundaries. One control does not replace all the others.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Browser form -> HTTP request -> server application -> database",
+        "Untrusted data crosses boundaries at each stage.",
+        "",
+        "Question: where might data be interpreted as instructions?"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs3-4",
+      "type": "concept-cards",
+      "title": "Escaping and encoding",
+      "eyebrow": "UNIT 3 · EXPLAIN AND EXPLORE",
+      "body": "The browser interprets HTML tags as instructions for page structure. If a user comment contains <strong>Important</strong>, unsafe HTML insertion makes the word bold; text insertion displays the literal characters. If an attacker can inject active markup or script into a trusted page, that can become XSS. Encode output for the actual context, or use text-only APIs such as textContent.",
+      "cards": [
+        {
+          "term": "Input contains special characters",
+          "definition": "Quotes, angle brackets, semicolons, ampersands",
+          "example": "Unsafe: commentBox.innerHTML = userComment. Safer for plain comments: commentBox.textContent = userComment. The same input changes page formatting in the first case and displays literally in the second."
+        },
+        {
+          "term": "Wrong context",
+          "definition": "Browser, SQL engine, or shell interprets them as syntax",
+          "example": "The browser interprets HTML tags as instructions for page structure. If a user comment contains <strong>Important</strong>, unsafe HTML insertion makes the word bold; text insertion displays the literal characters. If an attacker can inject active markup or script into a trusted page, that can become XSS. Encode output for the actual context, or use text-only APIs such as textContent."
+        },
+        {
+          "term": "Escape/encode",
+          "definition": "Represent characters safely for that context",
+          "example": "Represent characters safely for that context"
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs3-4-artifact",
+      "type": "code",
+      "title": "See HTML interpretation and the safe alternative",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "The unsafe behavior shows the browser treating untrusted input as markup. An event handler in attacker-controlled markup can turn this into XSS. textContent displays untrusted comments literally. Different HTML attribute, URL, CSS, and JavaScript contexts require different protections.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "User comment:",
+        "Great lesson! <strong>Five stars!</strong>",
+        "",
+        "UNSAFE: commentBox.innerHTML = userComment;",
+        "Browser renders: Great lesson! Five stars! (bold)",
+        "",
+        "SAFE: commentBox.textContent = userComment;",
+        "Browser displays: Great lesson! <strong>Five stars!</strong>",
+        "",
+        "HTML text encoding: < -> &lt;   > -> &gt;   & -> &amp;"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs3-4-visual",
+      "type": "evidence",
+      "title": "See it happen: Escaping and encoding",
+      "eyebrow": "UNIT 3 · VISUAL WORKED EXAMPLE",
+      "body": "The browser interprets HTML tags as instructions for page structure. If a user comment contains <strong>Important</strong>, unsafe HTML insertion makes the word bold; text insertion displays the literal characters. If an attacker can inject active markup or script into a trusted page, that can become XSS. Encode output for the actual context, or use text-only APIs such as textContent.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "Unsafe: commentBox.innerHTML = userComment. Safer for plain comments: commentBox.textContent = userComment. The same input changes page formatting in the first case and displays literally in the second.",
+          "context": "The browser interprets HTML tags as instructions for page structure. If a user comment contains <strong>Important</strong>, unsafe HTML insertion makes the word bold; text insertion displays the literal characters. If an attacker can inject active markup or script into a trusted page, that can become XSS. Encode output for the actual context, or use text-only APIs such as textContent."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "The same input: HTML interpretation versus literal text",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. The browser interprets HTML tags as instructions for page structure. If a user comment contains <strong>Important</strong>, unsafe HTML insertion makes the word bold; text insertion displays the literal characters. If an attacker can inject active markup or script into a trusted page, that can become XSS. Encode output for the actual context, or use text-only APIs such as textContent."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs3-4-check",
+      "type": "quiz",
+      "title": "Apply: Escaping and encoding",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "A comment should display the literal text <strong>Hi</strong>. Which DOM API is appropriate?",
+      "choices": [
+        "innerHTML",
+        "eval",
+        "document.write",
+        "textContent"
+      ],
+      "answer": 3,
+      "feedback": "textContent inserts text without interpreting its contents as HTML markup."
+    },
+    {
+      "id": "cs3-5",
+      "type": "concept-cards",
+      "title": "SQL injection and prepared statements",
+      "eyebrow": "UNIT 3 · EXPLAIN AND EXPLORE",
+      "body": "SQL injection occurs when untrusted input changes the meaning of a SQL command. Concatenating a username into SQL can make quotes or operators part of the query. Prepared statements keep the SQL structure separate from bound parameter values, so the input remains data.",
+      "cards": [
+        {
+          "term": "Vulnerable pattern",
+          "definition": "Build SQL by concatenating text and user input. The database may treat user input as SQL code.",
+          "example": "Unsafe conceptual pattern: query = \"SELECT id FROM users WHERE name = '\" + name + \"'\". Safer: execute(\"SELECT id FROM users WHERE name = ?\", [name])."
+        },
+        {
+          "term": "Prepared statement",
+          "definition": "Send the SQL structure separately from parameter values. Input stays data, not code.",
+          "example": "SQL injection occurs when untrusted input changes the meaning of a SQL command. Concatenating a username into SQL can make quotes or operators part of the query. Prepared statements keep the SQL structure separate from bound parameter values, so the input remains data."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs3-5-artifact",
+      "type": "code",
+      "title": "Compare a vulnerable SQL query and a parameter",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "The unsafe query changes SQL logic. In the parameterized version, the same characters are a literal value to compare, not new SQL syntax. Parameterization does not prevent XSS in a webpage.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "User input: alice' OR '1'='1",
+        "",
+        "UNSAFE string concatenation:",
+        "SELECT * FROM users WHERE name = 'alice' OR '1'='1';",
+        "",
+        "SAFE parameterized statement:",
+        "SELECT * FROM users WHERE name = ?;",
+        "Bind parameter value: alice' OR '1'='1"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs3-5-visual",
+      "type": "evidence",
+      "title": "See it happen: SQL injection and prepared statements",
+      "eyebrow": "UNIT 3 · VISUAL WORKED EXAMPLE",
+      "body": "SQL injection occurs when untrusted input changes the meaning of a SQL command. Concatenating a username into SQL can make quotes or operators part of the query. Prepared statements keep the SQL structure separate from bound parameter values, so the input remains data.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "Unsafe conceptual pattern: query = \"SELECT id FROM users WHERE name = '\" + name + \"'\". Safer: execute(\"SELECT id FROM users WHERE name = ?\", [name]).",
+          "context": "SQL injection occurs when untrusted input changes the meaning of a SQL command. Concatenating a username into SQL can make quotes or operators part of the query. Prepared statements keep the SQL structure separate from bound parameter values, so the input remains data."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "SQL structure and parameter values",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. SQL injection occurs when untrusted input changes the meaning of a SQL command. Concatenating a username into SQL can make quotes or operators part of the query. Prepared statements keep the SQL structure separate from bound parameter values, so the input remains data."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs3-5-check",
+      "type": "quiz",
+      "title": "Apply: SQL injection and prepared statements",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "A username is bound as a value in a prepared SQL statement. Why is that safer?",
+      "choices": [
+        "The value cannot change the query structure",
+        "The database automatically encrypts the username",
+        "The server skips authorization",
+        "The browser blocks all quotes"
+      ],
+      "answer": 0,
+      "feedback": "Bound parameters remain values rather than becoming SQL syntax."
+    },
+    {
+      "id": "cs3-6",
+      "type": "concept-cards",
+      "title": "Client-side vs. server-side validation",
+      "eyebrow": "UNIT 3 · EXPLAIN AND EXPLORE",
+      "body": "Client-side validation provides immediate feedback but is controlled by the browser user. The server must independently enforce requirements and authorization before storing or acting on data. Bypassing a client check does not automatically expose data; harm depends on server behavior.",
+      "cards": [
+        {
+          "term": "Client-side validation",
+          "definition": "Runs in the browser. Useful for feedback and usability, but the user controls the client.",
+          "example": "A registration form blocks a six-character password in JavaScript. A crafted direct HTTP request bypasses that UI check. A correctly implemented server still rejects the short password."
+        },
+        {
+          "term": "Server-side validation",
+          "definition": "Runs on the system enforcing the rules. Necessary before trusting, storing, or acting on data.",
+          "example": "Client-side validation provides immediate feedback but is controlled by the browser user. The server must independently enforce requirements and authorization before storing or acting on data. Bypassing a client check does not automatically expose data; harm depends on server behavior."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs3-6-artifact",
+      "type": "code",
+      "title": "Watch a browser check get bypassed",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Client validation improves usability and catches mistakes quickly. The server must enforce business rules even when the request bypasses the browser interface. Bypassing client checks does not automatically expose data.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Browser JavaScript: if (age < 13) show error",
+        "Browser sends: POST /register age=12",
+        "",
+        "Modified HTTP request bypasses JavaScript:",
+        "POST /register age=12",
+        "",
+        "Server: independently validates age and rejects invalid input"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs3-6-visual",
+      "type": "evidence",
+      "title": "See it happen: Client-side vs. server-side validation",
+      "eyebrow": "UNIT 3 · VISUAL WORKED EXAMPLE",
+      "body": "Client-side validation provides immediate feedback but is controlled by the browser user. The server must independently enforce requirements and authorization before storing or acting on data. Bypassing a client check does not automatically expose data; harm depends on server behavior.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "A registration form blocks a six-character password in JavaScript. A crafted direct HTTP request bypasses that UI check. A correctly implemented server still rejects the short password.",
+          "context": "Client-side validation provides immediate feedback but is controlled by the browser user. The server must independently enforce requirements and authorization before storing or acting on data. Bypassing a client check does not automatically expose data; harm depends on server behavior."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "Client validation can be bypassed; server rules remain",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. Client-side validation provides immediate feedback but is controlled by the browser user. The server must independently enforce requirements and authorization before storing or acting on data. Bypassing a client check does not automatically expose data; harm depends on server behavior."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs3-6-check",
+      "type": "quiz",
+      "title": "Apply: Client-side vs. server-side validation",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "A form checks password length only with browser JavaScript. What remains possible?",
+      "choices": [
+        "The browser becomes the trusted server",
+        "A direct request bypasses the check",
+        "The database is automatically compromised",
+        "The server cannot receive requests"
+      ],
+      "answer": 1,
+      "feedback": "Client checks can be bypassed; server validation must independently enforce rules."
+    },
+    {
+      "id": "cs3-7",
+      "type": "concept-cards",
+      "title": "XSS vs. CSRF",
+      "eyebrow": "UNIT 3 · EXPLAIN AND EXPLORE",
+      "body": "XSS occurs when attacker-controlled content executes as script in the context of a trusted site. CSRF occurs when an attacker induces an authenticated browser to send an unwanted state-changing request. Defenses differ: output handling/CSP for XSS; CSRF tokens, SameSite cookies, and origin checks for CSRF.",
+      "cards": [
+        {
+          "term": "Cross-Site Scripting (XSS)",
+          "definition": "Attacker gets script/content to run in the context of a trusted website, often against other users.",
+          "example": "XSS: a stored comment causes script to run for later readers. CSRF: a malicious page tricks a signed-in browser into submitting a change to another service."
+        },
+        {
+          "term": "Cross-Site Request Forgery (CSRF)",
+          "definition": "Attacker tricks an authenticated user’s browser into sending an unwanted request to a trusted site.",
+          "example": "XSS occurs when attacker-controlled content executes as script in the context of a trusted site. CSRF occurs when an attacker induces an authenticated browser to send an unwanted state-changing request. Defenses differ: output handling/CSP for XSS; CSRF tokens, SameSite cookies, and origin checks for CSRF."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs3-7-artifact",
+      "type": "code",
+      "title": "Compare the two attacks side by side",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "XSS exploits unsafe interpretation of content in a trusted page. CSRF exploits a browser sending an unwanted authenticated request. Output encoding and CSRF tokens/SameSite protections address different mechanisms.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "XSS:",
+        "Untrusted comment -> page HTML -> script executes in site context",
+        "",
+        "CSRF:",
+        "Malicious page -> victim browser sends authenticated request",
+        "-> target site changes account setting (if defenses fail)"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs3-7-visual",
+      "type": "evidence",
+      "title": "See it happen: XSS vs. CSRF",
+      "eyebrow": "UNIT 3 · VISUAL WORKED EXAMPLE",
+      "body": "XSS occurs when attacker-controlled content executes as script in the context of a trusted site. CSRF occurs when an attacker induces an authenticated browser to send an unwanted state-changing request. Defenses differ: output handling/CSP for XSS; CSRF tokens, SameSite cookies, and origin checks for CSRF.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "XSS: a stored comment causes script to run for later readers. CSRF: a malicious page tricks a signed-in browser into submitting a change to another service.",
+          "context": "XSS occurs when attacker-controlled content executes as script in the context of a trusted site. CSRF occurs when an attacker induces an authenticated browser to send an unwanted state-changing request. Defenses differ: output handling/CSP for XSS; CSRF tokens, SameSite cookies, and origin checks for CSRF."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "XSS versus CSRF: opposite trust boundaries",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. XSS occurs when attacker-controlled content executes as script in the context of a trusted site. CSRF occurs when an attacker induces an authenticated browser to send an unwanted state-changing request. Defenses differ: output handling/CSP for XSS; CSRF tokens, SameSite cookies, and origin checks for CSRF."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs3-7-check",
+      "type": "quiz",
+      "title": "Apply: XSS vs. CSRF",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "A malicious page induces a logged-in browser to submit an unwanted account change. What class of attack is this?",
+      "choices": [
+        "Password spraying",
+        "XSS",
+        "CSRF",
+        "Offline brute force"
+      ],
+      "answer": 2,
+      "feedback": "CSRF exploits the browser’s authenticated relationship with another site."
+    },
+    {
+      "id": "cs3-8",
+      "type": "concept-cards",
+      "title": "Content Security Policy helps limit XSS impact",
+      "eyebrow": "UNIT 3 · EXPLAIN AND EXPLORE",
+      "body": "Content Security Policy (CSP) tells browsers which script sources and behaviors are allowed. A restrictive policy can block some injected scripts, but it is defense-in-depth and does not repair unsafe HTML insertion or all injection paths.",
+      "cards": [
+        {
+          "term": "Page loads",
+          "definition": "Browser receives HTML",
+          "example": "A policy disallowing inline scripts may block an injected inline event handler. The site must still correct the underlying unsafe output handling."
+        },
+        {
+          "term": "CSP rules",
+          "definition": "Allowed sources and behaviors are declared",
+          "example": "Content Security Policy (CSP) tells browsers which script sources and behaviors are allowed. A restrictive policy can block some injected scripts, but it is defense-in-depth and does not repair unsafe HTML insertion or all injection paths."
+        },
+        {
+          "term": "Injected script",
+          "definition": "Browser blocks disallowed content",
+          "example": "Browser blocks disallowed content"
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs3-8-artifact",
+      "type": "code",
+      "title": "Read an example Content Security Policy",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "This policy limits where scripts and other resources may load from. CSP is defense in depth, not a substitute for proper output encoding and safe DOM APIs.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none' "
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs3-9",
+      "type": "concept-cards",
+      "title": "GET vs. POST",
+      "eyebrow": "UNIT 3 · EXPLAIN AND EXPLORE",
+      "body": "GET is intended for retrieval and can place parameters in URLs, browser history, and logs. POST sends request data in the body and is appropriate for state changes, but is not automatically encrypted or authorized. HTTPS protects the connection.",
+      "cards": [
+        {
+          "term": "GET",
+          "definition": "Usually retrieves information. Parameters often appear in the URL and may be saved in history, logs, and bookmarks.",
+          "example": "A search query commonly uses GET. Updating an account password should use a protected state-changing request with authentication, server validation, and CSRF defenses."
+        },
+        {
+          "term": "POST",
+          "definition": "Usually submits data or performs an action. Data is sent in the request body and is more appropriate for form submissions and state changes.",
+          "example": "GET is intended for retrieval and can place parameters in URLs, browser history, and logs. POST sends request data in the body and is appropriate for state changes, but is not automatically encrypted or authorized. HTTPS protects the connection."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs3-9-artifact",
+      "type": "code",
+      "title": "Inspect GET and POST requests",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "GET query parameters are in the URL; POST data can be in the request body. Neither method automatically encrypts data. HTTPS provides transport protection, and servers must authorize state-changing operations.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "GET /search?q=security HTTP/1.1",
+        "Host: example.org",
+        "",
+        "POST /register HTTP/1.1",
+        "Host: example.org",
+        "Content-Type: application/x-www-form-urlencoded",
+        "",
+        "username=alex&newsletter=yes"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs3-10",
+      "type": "concept-cards",
+      "title": "Open source, app stores, and package managers",
+      "eyebrow": "UNIT 3 · EXPLAIN AND EXPLORE",
+      "body": "Open-source code can be audited, but visible code is not automatically safe. Package managers and app stores provide distribution, update, and verification mechanisms; attackers can still compromise packages or dependencies.",
+      "cards": [
+        {
+          "term": "Open source",
+          "definition": "Source code can be inspected, audited, improved, and fixed by more people. Visibility helps, but does not guarantee security.",
+          "example": "A package is popular and signed but has a newly discovered vulnerability. Updating and checking advisories remain necessary."
+        },
+        {
+          "term": "Package managers",
+          "definition": "Centralized tools install/update software from repositories, often with signatures and dependency management.",
+          "example": "Open-source code can be audited, but visible code is not automatically safe. Package managers and app stores provide distribution, update, and verification mechanisms; attackers can still compromise packages or dependencies."
+        },
+        {
+          "term": "App stores",
+          "definition": "Similar trust model: curated distribution, reviews, updates, and platform controls reduce arbitrary-download risk.",
+          "example": "Similar trust model: curated distribution, reviews, updates, and platform controls reduce arbitrary-download risk."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs3-10-artifact",
+      "type": "code",
+      "title": "Check a dependency before installing",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Open source enables inspection but does not guarantee review. App stores and package registries provide some screening, not absolute security. Dependencies can introduce supply-chain risk.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Package: example-parser",
+        "Version: 2.4.1",
+        "Publisher: example-maintainers",
+        "Dependencies: 17",
+        "Release date: 2026-11-18",
+        "",
+        "Questions: Is the publisher trusted? Is the package maintained?",
+        "Are dependencies necessary? Is a verified version pinned?"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs3-11",
+      "type": "concept-cards",
+      "title": "Cracking, reverse engineering, and malware analysis",
+      "eyebrow": "UNIT 3 · EXPLAIN AND EXPLORE",
+      "body": "Reverse engineering analyzes a program’s behavior or implementation; malware analysis applies such methods to suspicious software. Cracking often means bypassing usage restrictions. Authorization and purpose determine whether an activity is legitimate.",
+      "cards": [
+        {
+          "term": "Cracking",
+          "definition": "Bypassing licensing or payment controls by altering or manipulating software behavior.",
+          "example": "A defender analyzes a suspicious executable in an isolated environment to identify indicators and containment actions."
+        },
+        {
+          "term": "Reverse engineering",
+          "definition": "Studying how software works from binaries, behavior, or code structures.",
+          "example": "Reverse engineering analyzes a program’s behavior or implementation; malware analysis applies such methods to suspicious software. Cracking often means bypassing usage restrictions. Authorization and purpose determine whether an activity is legitimate."
+        },
+        {
+          "term": "Malware analysis",
+          "definition": "Examining suspicious software to understand capabilities, indicators, and defenses.",
+          "example": "Examining suspicious software to understand capabilities, indicators, and defenses."
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs3-11-artifact",
+      "type": "code",
+      "title": "See what reverse engineering investigates",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Reverse engineering can support malware analysis, interoperability, and vulnerability research. Authorization and safe isolation matter; the presence of disassembly alone does not imply wrongdoing.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Program binary -> disassembly -> control-flow graph",
+        "-> suspected behavior -> isolated test -> documented finding"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs3-12",
+      "type": "concept-cards",
+      "title": "Memory bugs and Heartbleed-style risk",
+      "eyebrow": "UNIT 3 · EXPLAIN AND EXPLORE",
+      "body": "A memory-safety bug may let a program read beyond a buffer and disclose data from adjacent memory. Heartbleed involved a missing bounds check in a TLS heartbeat implementation; remediation required patching and, where appropriate, replacing compromised keys.",
+      "cards": [
+        {
+          "term": "Program stores data in memory",
+          "definition": "Keys, messages, session data, buffers",
+          "example": "A request claims a message contains more bytes than were actually provided. If software trusts the claimed length, it may return unrelated memory."
+        },
+        {
+          "term": "Bounds check fails",
+          "definition": "Program reads or writes past intended area",
+          "example": "A memory-safety bug may let a program read beyond a buffer and disclose data from adjacent memory. Heartbleed involved a missing bounds check in a TLS heartbeat implementation; remediation required patching and, where appropriate, replacing compromised keys."
+        },
+        {
+          "term": "Sensitive data exposed",
+          "definition": "Attacker receives memory that was never meant to be shared",
+          "example": "Attacker receives memory that was never meant to be shared"
+        },
+        {
+          "term": "Patch/update",
+          "definition": "Fix code and rotate exposed secrets if needed",
+          "example": "Fix code and rotate exposed secrets if needed"
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs3-12-artifact",
+      "type": "code",
+      "title": "Why a length check matters",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "Out-of-bounds reads can expose memory that was never intended for the requester. This is the class of mistake illustrated by Heartbleed. The lesson is to validate boundaries before accessing memory.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "Received request: claimed_length = 64",
+        "Actual supplied payload length = 12",
+        "",
+        "UNSAFE: copy/read 64 bytes without verifying available length",
+        "SAFE: reject if claimed_length > actual_length"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs3-12-visual",
+      "type": "evidence",
+      "title": "See it happen: Memory bugs and Heartbleed-style risk",
+      "eyebrow": "UNIT 3 · VISUAL WORKED EXAMPLE",
+      "body": "A memory-safety bug may let a program read beyond a buffer and disclose data from adjacent memory. Heartbleed involved a missing bounds check in a TLS heartbeat implementation; remediation required patching and, where appropriate, replacing compromised keys.",
+      "claims": [
+        {
+          "title": "Worked scenario",
+          "claim": "A request claims a message contains more bytes than were actually provided. If software trusts the claimed length, it may return unrelated memory.",
+          "context": "A memory-safety bug may let a program read beyond a buffer and disclose data from adjacent memory. Heartbleed involved a missing bounds check in a TLS heartbeat implementation; remediation required patching and, where appropriate, replacing compromised keys."
+        },
+        {
+          "title": "What the diagram demonstrates",
+          "claim": "A bounds check prevents reading unrelated memory",
+          "context": "Explain what each stage represents, where trust changes, and what would happen if a control were absent. A memory-safety bug may let a program read beyond a buffer and disclose data from adjacent memory. Heartbleed involved a missing bounds check in a TLS heartbeat implementation; remediation required patching and, where appropriate, replacing compromised keys."
+        }
+      ],
+      "layout": "two-column"
+    },
+    {
+      "id": "cs3-12-check",
+      "type": "quiz",
+      "title": "Apply: Memory bugs and Heartbleed-style risk",
+      "eyebrow": "CHECK ON LEARNING · APPLICATION",
+      "body": "A server trusts a claimed buffer length larger than the supplied data and returns extra memory. What failed?",
+      "choices": [
+        "DNS resolution",
+        "Certificate expiry",
+        "Password salting",
+        "Bounds checking"
+      ],
+      "answer": 3,
+      "feedback": "The program must validate lengths before reading memory."
+    },
+    {
+      "id": "cs3-13",
+      "type": "concept-cards",
+      "title": "Vulnerability names and urgency",
+      "eyebrow": "UNIT 3 · EXPLAIN AND EXPLORE",
+      "body": "CVE identifiers name disclosed vulnerabilities. CVSS estimates severity, EPSS estimates likelihood of exploitation in a defined window, and the CISA KEV catalog lists vulnerabilities known to be exploited. Prioritization should also consider local exposure and business impact.",
+      "cards": [
+        {
+          "term": "CVE",
+          "definition": "Standard identifier for a publicly known vulnerability.",
+          "example": "Two equally severe vulnerabilities may deserve different urgency if one is internet-exposed and listed as actively exploited while the other is unreachable."
+        },
+        {
+          "term": "CVSS",
+          "definition": "Severity scoring system: how serious is the vulnerability?",
+          "example": "CVE identifiers name disclosed vulnerabilities. CVSS estimates severity, EPSS estimates likelihood of exploitation in a defined window, and the CISA KEV catalog lists vulnerabilities known to be exploited. Prioritization should also consider local exposure and business impact."
+        },
+        {
+          "term": "EPSS",
+          "definition": "Probability estimate: how likely is exploitation?",
+          "example": "Probability estimate: how likely is exploitation?"
+        },
+        {
+          "term": "KEV",
+          "definition": "Known exploited catalog: is it being used in the wild?",
+          "example": "Known exploited catalog: is it being used in the wild?"
+        }
+      ],
+      "layout": "auto"
+    },
+    {
+      "id": "cs3-13-artifact",
+      "type": "code",
+      "title": "Read a vulnerability record",
+      "eyebrow": "SEE THE REAL ARTIFACT · WORKED EXAMPLE",
+      "body": "A CVE is an identifier, not a severity rating. Severity, exploit availability, exposed assets, and business impact inform patch priority.",
+      "note": "Study the example line by line. Identify what each field or transformation represents, and explain how the security property changes when the control is absent. Values using example.org, example.net, or example.edu are classroom examples.",
+      "code": [
+        "CVE-2026-12345 (fictional classroom example)",
+        "Severity: High",
+        "Affected: ExampleApp versions 2.0-2.3",
+        "Impact: unauthorized information disclosure",
+        "Mitigation: disable exposed endpoint",
+        "Fix: update to version 2.4"
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "cs3-14",
+      "type": "underhood",
+      "title": "Before you start Assignment 3",
+      "eyebrow": "UNIT 3 · SELF-CHECK",
+      "body": "Use this checklist to identify topics to revisit before starting the official CS50CS assignment. Explain each item in your own words and give an example.",
+      "note": "If you can only repeat a definition, return to the worked example and try predicting a different outcome.",
+      "facts": [
+        "Distinguish software cracking, reverse engineering, and defensive analysis conceptually. Compare XSS and CSRF in terms of what is being abused. Explain escaping, server-side validation, SQL injection, and prepared statements. Explain why CSP helps defend against XSS. Give a situation where POST is more appropriate than GET. Explain why Heartbleed threatened user security without needing exploit instructions."
+      ]
+    }
+  ],
+  "completion": {
+    "summary": "You completed the Securing Software independent-study lesson. Revisit any reasoning checks you missed and use the official CS50CS assignment to apply these concepts.",
+    "related": [
+      {
+        "title": "CS50CS official course",
+        "description": "Original course materials and assignments",
+        "url": "https://cs50.harvard.edu/cybersecurity/",
+        "kind": "external"
+      }
+    ],
+    "nextByTrack": {},
+    "otherNext": []
+  }
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CS50CS Unit 0: Securing Accounts | Cybersharks</title>
+  <link rel="stylesheet" href="../cs50cs-visuals.css">
+</head>
+<body>
+  <div id="lesson-root" data-lesson="lesson.json"></div>
+  <script src="../cs50cs-visuals.js" defer></script>
+  <script>
+    (() => {
+      const marker = '/lessons/';
+      const position = location.pathname.indexOf(marker);
+      const root = position >= 0 ? location.pathname.slice(0, position + 1) : '/';
+      const script = document.createElement('script');
+      script.src = root + 'assets/lessons/loader.js';
+      document.head.append(script);
+    })();
+  </script>
+</body>
+</html>
