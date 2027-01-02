@@ -16,7 +16,7 @@
     }};
   }
   function render(s) {
-    const B=window.CS_SECURITY_BROWSER;
+    const B=window.CS_BROWSER_DEVTOOLS;
     const website=`<h3>North Valley School Portal</h3><p>Signed in as <strong>student01</strong> · authenticated session role: student</p><div class="cs-security-pagecard"><strong>My dashboard</strong><p>Assignments, announcements, and class resources.</p></div>${s.role==='admin'?'<div class="cs-security-pagecard"><strong>Administration</strong><p>Browser shows the admin link because the local role is admin.</p><button data-act="request">Open restricted student records</button></div>':'<p>Administration link hidden for this account.</p>'}${s.request?`<div class="cs-security-result ${s.request==='200'?'cs-security-danger':'cs-security-success'}"><strong>${s.request==='200'?'200 OK: fictional records returned':'403 Forbidden: request denied'}</strong><p>${s.request==='200'?'The server trusted a browser-supplied role.':'The server verified the actual session role.'}</p></div>`:''}`;
     let content='Use the tabs to inspect the simulated application. The website above stays visible while DevTools changes.';
     if(s.panel==='Sources')content=`<h3>Sources: portal.js</h3>${B.code(`const sessionUser = "student01";\nlet role = "${s.role}"; // browser-managed UI state\nif (role === "admin") {\n  showAdminNavigation();\n}\n// UI visibility does NOT enforce server authorization.`)}<p>Which line hides the link? What would happen if the browser variable changed?</p>`;
@@ -28,6 +28,6 @@
     return B.render({title:'School Portal',url:'https://portal.school.example/dashboard',panel:s.panel,website,content,note:'All requests, records, and browser tools are fictional. The authenticated user remains a student.'});
   }
   const verify=(s,i)=>[s.sourceSeen,s.roleChanged,s.insecure&&s.insecureNetwork,s.secure&&s.secureNetwork][i];
-  function boot(){if(window.CS_AI&&window.CS50CS&&window.CS_SECURITY_BROWSER)window.CS50CS.start(tasks,fresh,render,verify);}
-  document.addEventListener('cs:framework-ready',boot,{once:true}); if(window.CS_AI&&window.CS50CS&&window.CS_SECURITY_BROWSER)boot();
+  function boot(){if(window.CS_AI&&window.CS_SIMULATOR_WORKSPACE&&window.CS_BROWSER_DEVTOOLS)window.CS_SIMULATOR_WORKSPACE.start(tasks,fresh,render,verify);}
+  document.addEventListener('cs:framework-ready',boot,{once:true}); if(window.CS_AI&&window.CS_SIMULATOR_WORKSPACE&&window.CS_BROWSER_DEVTOOLS)boot();
 })();

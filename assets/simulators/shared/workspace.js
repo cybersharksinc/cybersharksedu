@@ -1,7 +1,7 @@
-/* Shared CS50CS workspace utilities; never duplicates toolbar, hints, or evidence controls. */
+/* Shared simulator workspace utilities; never duplicates toolbar, hints, or evidence controls. */
 (() => {
   'use strict';
-  if (window.CS50CS) return;
+  if (window.CS_SIMULATOR_WORKSPACE) return;
   const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
   function start(tasks, createState, renderWorkspace, verify) {
     let state = createState();
@@ -36,5 +36,5 @@
     draw();
     mission.render();
   }
-  window.CS50CS = { start, escape };
+  window.CS_SIMULATOR_WORKSPACE = { start, escape };
 })();

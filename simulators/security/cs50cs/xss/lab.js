@@ -24,7 +24,7 @@
     if(a==='apply'&&this.selectedFix==='textContent'){this.mode='safe';this.repaired=true;this.posted='';this.message='Repair applied: commentBox.textContent = userComment. Retest both samples.';}
     return `${a}:${v}`;
   }};}
-  function render(s){const B=window.CS_SECURITY_BROWSER, e=B.escape;
+  function render(s){const B=window.CS_BROWSER_DEVTOOLS, e=B.escape;
     let preview='<em>Post a comment to preview it.</em>';
     if(s.posted){
       if(s.mode==='safe')preview=e(s.posted);
@@ -42,6 +42,6 @@
     return B.render({title:'Campus Discussion',url:'https://discussion.school.example/comments',panel:s.panel,website,content,note:'The original Cybersharks XSS repair lab informed this flow: ordinary input, unsafe interpretation, source inspection, repair, and retesting. No arbitrary scripts run.'});
   }
   const verify=(s,i)=>[s.normal,s.markup,s.event&&s.source,s.repaired,s.safeNormal&&s.safeEvent][i];
-  function boot(){if(window.CS_AI&&window.CS50CS&&window.CS_SECURITY_BROWSER)window.CS50CS.start(tasks,fresh,render,verify);}
-  document.addEventListener('cs:framework-ready',boot,{once:true});if(window.CS_AI&&window.CS50CS&&window.CS_SECURITY_BROWSER)boot();
+  function boot(){if(window.CS_AI&&window.CS_SIMULATOR_WORKSPACE&&window.CS_BROWSER_DEVTOOLS)window.CS_SIMULATOR_WORKSPACE.start(tasks,fresh,render,verify);}
+  document.addEventListener('cs:framework-ready',boot,{once:true});if(window.CS_AI&&window.CS_SIMULATOR_WORKSPACE&&window.CS_BROWSER_DEVTOOLS)boot();
 })();

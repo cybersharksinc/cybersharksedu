@@ -20,7 +20,7 @@
     }
     return `${a}:${v}`;
   }};}
-  function render(s){const B=window.CS_SECURITY_BROWSER;
+  function render(s){const B=window.CS_BROWSER_DEVTOOLS;
     const bank=`<h3>Harbor Bank · Account Settings</h3><p>Signed in as account holder. Notifications: <strong>${s.notifications.toUpperCase()}</strong></p><div class="cs-security-pagecard"><p>Choose to keep security notifications enabled.</p><button data-act="legit">Save my notification preference</button></div>`;
     const news=`<h3>Daily News · Sponsored content</h3><p>You opened a second website while still signed in to the bank in another tab.</p><div class="cs-security-pagecard"><strong>Free financial tips</strong><p>Explore an interactive advertisement. This fictional page attempts a background request to the bank.</p><button data-act="forge">Open sponsored widget</button></div>`;
     let content='<p>Use the Website tab to operate the two sites, and Network to inspect requests.</p>';
@@ -33,6 +33,6 @@
     return `<div class="cs-security-field"><strong>Browser tabs:</strong><button data-act="site" data-value="bank" aria-pressed="${s.site==='bank'}">🏦 Harbor Bank</button><button data-act="site" data-value="news" aria-pressed="${s.site==='news'}">📰 Daily News</button></div>`+B.render({title:s.site==='bank'?'Harbor Bank':'Daily News',url:s.site==='bank'?'https://bank.example/settings':'https://news.example/article',panel:s.panel,website:s.site==='bank'?bank:news,content,note:'Controlled simulation: no requests to real websites. Cross-site cookie behavior is simplified to an explicit SameSite comparison.'});
   }
   const verify=(s,i)=>[s.legit,s.forged,s.inspected,s.blocked][i];
-  function boot(){if(window.CS_AI&&window.CS50CS&&window.CS_SECURITY_BROWSER)window.CS50CS.start(tasks,fresh,render,verify);}
-  document.addEventListener('cs:framework-ready',boot,{once:true});if(window.CS_AI&&window.CS50CS&&window.CS_SECURITY_BROWSER)boot();
+  function boot(){if(window.CS_AI&&window.CS_SIMULATOR_WORKSPACE&&window.CS_BROWSER_DEVTOOLS)window.CS_SIMULATOR_WORKSPACE.start(tasks,fresh,render,verify);}
+  document.addEventListener('cs:framework-ready',boot,{once:true});if(window.CS_AI&&window.CS_SIMULATOR_WORKSPACE&&window.CS_BROWSER_DEVTOOLS)boot();
 })();
