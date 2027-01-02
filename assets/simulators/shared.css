@@ -1,0 +1,373 @@
+/* Cybersharks shared simulator stylesheet. Consolidated from framework component stylesheets. */
+/* Load once through assets/simulators/loader.js after the reference migration. */
+/* Rules remain component-scoped; specialized engines keep their own extension stylesheets. */
+
+/* ===== Shared simulator core and evidence dialog (formerly core/core.css) ===== */
+/* Shared simulator presentation. Scenario engines retain their own layout. */
+:root {
+  --cs-accent: #58e7ff;
+  --cs-success: #b7ff45;
+  --cs-panel: #111a28;
+}
+
+.cs-evidence-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: grid;
+  place-items: center;
+  background: #000b;
+  padding: 20px;
+}
+
+.cs-evidence-dialog[hidden] {
+  display: none;
+}
+
+.cs-evidence-dialog__content {
+  background: #111e30;
+  color: #edf4ff;
+  border: 1px solid var(--cs-accent);
+  border-radius: 8px;
+  padding: 24px;
+  width: min(440px, 100%);
+}
+
+.cs-evidence-dialog input {
+  width: 100%;
+  margin: 6px 0 12px;
+  padding: 10px;
+  background: #0b1726;
+  border: 1px solid #4c6580;
+  color: white;
+}
+
+.cs-evidence-dialog button {
+  padding: 9px 14px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.cs-evidence-dialog__error {
+  color: #ffbd59;
+}
+
+/* ===== Shared progressive help and hint controls (formerly sidebar/help.css) ===== */
+/* Cybersharks shared simulator assistance standard v1 */
+.cs-help-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:9px}
+.cs-help-btn{appearance:none;border:1px solid #51718a!important;border-radius:5px!important;background:#183047!important;color:#f0faff!important;font:600 12px/1.4 system-ui,sans-serif!important;padding:7px 11px!important;cursor:pointer!important;min-height:34px}
+.cs-help-btn:hover:not(:disabled){border-color:#58e7ff!important;background:#24445d!important}
+.cs-help-btn:focus-visible{outline:2px solid #b7ff45;outline-offset:2px}
+.cs-help-btn:disabled{opacity:.65;cursor:default!important}
+.cs-help-output{display:block;clear:both;margin:10px 0 5px;padding:11px 13px;background:#193248!important;border:1px solid #58e7ff!important;border-left:4px solid #b7ff45!important;border-radius:5px!important;color:#f0faff!important;box-shadow:0 0 16px #58e7ff15}
+.cs-help-output strong{display:block;color:#b7ff45!important;font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.08em;margin-bottom:6px}
+.cs-help-output p{margin:0!important;color:#f0faff!important;font:13px/1.55 system-ui,sans-serif!important}
+
+
+/* Exact solution lines shown only after revealing Hint 3. */
+.cs-solution-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+  padding: 8px 10px;
+  border: 1px solid #42627a;
+  border-radius: 5px;
+  background: #0b1d2c;
+}
+
+.cs-solution-line code {
+  flex: 1;
+  min-width: 0;
+  color: #d9faff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+/* Previously revealed hints remain readable after opening Why. */
+.cs-help-tier + .cs-help-tier {
+  border-top: 1px solid #416078;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.cs-help-tier p {
+  margin: 5px 0 0;
+}
+
+/* ===== Shared toolbar, breadcrumbs, glossary, and reference controls (formerly toolbar/toolbar.css) ===== */
+.cs-toolbar{background:#0b1c2b;color:#e9f5fb;border-bottom:1px solid #2a4b5e;font:14px/1.5 system-ui,sans-serif}
+.cs-toolbar *{box-sizing:border-box}.cs-toolbar .cs-top{max-width:1280px;margin:auto;padding:12px 20px 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cs-toolbar .cs-brand{font-weight:800;letter-spacing:.09em;color:#e9f5fb;text-decoration:none}.cs-toolbar .cs-tagline{font-size:12px;color:#a7bdca}
+.cs-toolbar .cs-toolbar-row{max-width:1280px;margin:auto;padding:8px 20px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cs-toolbar .cs-crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}.cs-toolbar .cs-crumbs a{color:#45d9bd;text-decoration:none}.cs-toolbar .cs-crumbs a:hover{text-decoration:underline}.cs-toolbar .cs-crumbs [aria-current]{color:#e9f5fb;font-weight:650}.cs-toolbar .cs-separator{color:#7695a8}
+.cs-toolbar .cs-actions{display:flex;flex-wrap:wrap;gap:8px}.cs-toolbar .cs-action{background:#173549;color:#e9f5fb;border:1px solid #416174;border-radius:7px;padding:7px 12px;font:inherit;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.cs-toolbar .cs-action:hover,.cs-toolbar .cs-action:focus-visible{border-color:#45d9bd;outline-color:#45d9bd}
+.cs-toolbar .cs-glossary-panel{max-width:1280px;margin:0 auto 12px;padding:16px 20px;background:#102637;border:1px solid #2a4b5e;border-radius:10px}.cs-toolbar .cs-glossary-panel[hidden]{display:none}.cs-toolbar .cs-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.cs-toolbar .cs-glossary-panel label{display:block;margin:0 0 5px;color:#b9cbd6}
+.cs-toolbar .cs-glossary-panel input{background:#071a28;color:#e9f5fb;border:1px solid #416174;border-radius:7px;padding:10px;width:100%;max-width:520px;font:inherit}
+.cs-toolbar .cs-glossary-results{max-height:300px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;margin:12px 0}.cs-toolbar .cs-glossary-entry{border:1px solid #2a4b5e;border-radius:8px;padding:10px}.cs-toolbar .cs-glossary-entry strong{color:#45d9bd;display:block}.cs-toolbar .cs-glossary-entry small{color:#a7bdca}.cs-toolbar .cs-glossary-entry p{color:#d2e0e8;margin:6px 0}.cs-toolbar .cs-alias{font-size:12px;color:#a7bdca}.cs-toolbar .cs-full-link{color:#45d9bd}
+
+.cs-toolbar .cs-command-example{background:#07131e;border:1px solid #2a4b5e;border-radius:7px;padding:8px;display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:9px}
+.cs-toolbar .cs-command-example code{font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#e9f5fb}
+.cs-toolbar .cs-command-options{font-size:13px}
+
+/* Programming reference language selector */
+.cs-reference-language-label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 9px 0;
+  color: #edf4ff;
+}
+.cs-reference-language-label[hidden] {
+  display: none;
+}
+.cs-reference-language-filter {
+  background: #1c2942;
+  border: 1px solid #ad86ff;
+  color: #ffffff;
+  border-radius: 5px;
+  padding: 7px;
+  font: inherit;
+}
+.cs-reference-language-filter:focus-visible {
+  outline: 3px solid #b7ff45;
+  outline-offset: 2px;
+}
+
+/* ===== Shared evidence identity and toolbar integration (formerly evidence/evidence.css) ===== */
+/* Shared identity and evidence presentation; applies to all Linux simulators. */
+.cs-evidence-identity{padding:14px;margin:0 0 22px;border:1px solid #415672;background:#111b2b;border-left:3px solid #58e7ff}
+.cs-evidence-identity h2{margin:0 0 8px}.cs-evidence-identity p{font-size:12px;color:#9aaabe}
+.cs-evidence-identity label{display:block;font:11px/1.5 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:#a9c7db;margin:10px 0 4px}
+.cs-evidence-identity input{display:block;width:100%;padding:9px;background:#070e18;border:1px solid #476078;color:#edf4ff;border-radius:2px}
+.cs-evidence-identity input:disabled{opacity:.7}.cs-evidence-identity button{margin-top:12px}.cs-evidence-identity .cs-attempt{font:11px "IBM Plex Mono",monospace;color:#58e7ff}
+/* The old hardcoded navigation header is redundant: the shared toolbar owns navigation. */
+body>header{display:none!important}
+
+.cs-toolbar{position:relative;z-index:10}.cs-toolbar .cs-actions button{font:inherit}.cs-toolbar .cs-crumbs{min-width:0}
+
+/* ===== Shared accessibility preferences and interface controls (formerly preferences/preferences.css) ===== */
+/* Shared Noir Pulse controls and accessibility preferences. */
+:root {
+  --cs-button-purple: #8246e9;
+  --cs-button-hover: #a36bff;
+  --cs-button-text: #ffffff;
+}
+
+.cs-toolbar .cs-action,
+.cs-help-btn,
+.cs-help-controls button,
+.cs-preferences-dialog button,
+.cs-evidence-dialog button {
+  background: var(--cs-button-purple) !important;
+  border: 1px solid #b99aff !important;
+  border-radius: 5px !important;
+  color: var(--cs-button-text) !important;
+  font-weight: 700 !important;
+  padding: 9px 13px !important;
+  min-height: 38px;
+}
+
+.cs-toolbar .cs-action:hover,
+.cs-help-btn:hover,
+.cs-help-controls button:hover,
+.cs-preferences-dialog button:hover {
+  background: var(--cs-button-hover) !important;
+}
+
+.cs-toolbar .cs-action:focus-visible,
+.cs-help-btn:focus-visible,
+.cs-preferences-dialog :focus-visible,
+.cs-evidence-dialog :focus-visible {
+  outline: 3px solid #b7ff45 !important;
+  outline-offset: 3px !important;
+}
+
+/* Shared Linux command terminal, with prompt and input visually continuous. */
+body:has(.commandbar) #screen,
+body:has(.commandbar) .commandbar {
+  background: var(--cs-terminal-bg) !important;
+  color: var(--cs-terminal-ink) !important;
+  font-size: var(--cs-terminal-font-size) !important;
+}
+
+body:has(.commandbar) .commandbar input {
+  background: transparent !important;
+  color: var(--cs-terminal-ink) !important;
+  font-size: var(--cs-terminal-font-size) !important;
+  box-shadow: none !important;
+}
+
+body:has(.commandbar) .prompt,
+body:has(.commandbar) .commandbar span {
+  color: var(--cs-terminal-accent) !important;
+}
+
+/* Terminal Survival Skills: same palette and font size. */
+.term {
+  --term-bg: var(--cs-terminal-bg) !important;
+  --term-ink: var(--cs-terminal-ink) !important;
+  --term-accent: var(--cs-terminal-accent) !important;
+}
+
+.term-scroll,
+.term-inputline,
+.term-inputline input {
+  font-size: var(--cs-terminal-font-size) !important;
+}
+
+html[data-cs-wrap-terminal="false"] #screen,
+html[data-cs-wrap-terminal="false"] .term-scroll {
+  white-space: pre !important;
+  overflow-wrap: normal !important;
+}
+
+html[data-cs-wrap-terminal="true"] #screen,
+html[data-cs-wrap-terminal="true"] .term-scroll {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Scale interface text without altering the simulated terminal's own font size. */
+body {
+  font-size: calc(15px * var(--cs-interface-scale, 1));
+}
+
+body:has(main > aside) main {
+  grid-template-columns: minmax(250px, var(--cs-sidebar-width)) minmax(0, 1fr);
+}
+
+html[data-cs-sidebar-collapsed="true"] body:has(main > aside) main {
+  grid-template-columns: 1fr;
+}
+
+html[data-cs-sidebar-collapsed="true"] body:has(main > aside) main > aside {
+  display: none;
+}
+
+html[data-cs-contrast="true"] {
+  --cs-panel: #000000;
+  --cs-panel2: #101010;
+  --cs-ink: #ffffff;
+  --cs-muted: #f1f1f1;
+  --cs-border: #ffffff;
+}
+
+html[data-cs-contrast="true"] .task,
+html[data-cs-contrast="true"] .panel,
+html[data-cs-contrast="true"] aside {
+  border-color: #ffffff !important;
+}
+
+html[data-cs-strong-focus="true"] :focus-visible {
+  outline: 3px solid #b7ff45 !important;
+  outline-offset: 3px !important;
+}
+
+html[data-cs-motion="reduce"] *,
+html[data-cs-motion="reduce"] *::before,
+html[data-cs-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+.cs-preferences-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30000;
+  display: grid;
+  place-items: center;
+  padding: 15px;
+  background: #000d;
+}
+
+.cs-preferences-dialog {
+  width: min(720px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #111a28;
+  color: #edf4ff;
+  border: 2px solid #58e7ff;
+  border-radius: 9px;
+  padding: 22px;
+  box-shadow: 0 16px 50px #000a;
+}
+
+.cs-preferences-heading,
+.cs-preferences-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cs-preferences-heading h2 {
+  margin: 0;
+  color: #edf4ff;
+}
+
+.cs-preferences-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.cs-preferences-grid label,
+.cs-preferences-toggles label {
+  display: block;
+  color: #edf4ff;
+}
+
+.cs-preferences-grid select,
+.cs-preferences-grid input[type="range"] {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.cs-preferences-toggles {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.cs-preferences-toggles input {
+  width: auto;
+}
+
+.cs-preferences-preview {
+  padding: 16px;
+  background: var(--cs-terminal-bg);
+  color: var(--cs-terminal-ink);
+  font: var(--cs-terminal-font-size) / 1.6 monospace;
+  border: 1px solid var(--cs-terminal-accent);
+  overflow-x: auto;
+  margin: 18px 0;
+}
+
+.cs-preferences-preview div:first-child {
+  color: var(--cs-terminal-accent);
+}
+
+@media (max-width: 820px) {
+  body:has(main > aside) main {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-preferences-dialog {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

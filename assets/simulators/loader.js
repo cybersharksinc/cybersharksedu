@@ -10,11 +10,7 @@
   window.CYBERSHARKS_SITE_ROOT = siteRoot.href;
 
   const styles = [
-    'core/core.css',
-    'sidebar/help.css',
-    'toolbar/toolbar.css',
-    'evidence/evidence.css',
-    'preferences/preferences.css'
+    'shared.css'
   ];
 
   const engine = document.body.dataset.csEngine || 'linux';
